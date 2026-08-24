@@ -1,0 +1,154 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const perfil = {
+  nombre: 'Edgar Villarreal',
+  rol: 'Desarrollador de software · Sistemas geoespaciales',
+  ubicacion: 'Jalisco, México',
+  resumen:
+    'Construyo plataformas de mapas georreferenciados: del modelo de datos y los tiles hasta la interfaz que usa la gente. Trabajo con React, TypeScript y PostGIS, y me interesa que los sistemas sean reproducibles y fáciles de operar.',
+  email: '',
+  github: 'https://github.com/GHEgar',
+  linkedin: '',
+};
+
+const stack = [
+  { grupo: 'Frontend', items: ['React', 'TypeScript', 'Vite', 'OpenLayers', 'Astro', 'Tailwind'] },
+  { grupo: 'Backend y datos', items: ['Node.js', 'Python', 'PostgreSQL', 'PostGIS'] },
+  { grupo: 'Infraestructura', items: ['Docker', 'Nginx', 'GitHub Actions', 'Linux'] },
+];
+
+const proyectos = [
+  {
+    nombre: 'MapaEngine',
+    descripcion:
+      'Stack tecnológico configurable y adaptable para mapas georreferenciados. Frontend en React + OpenLayers, backend contenerizado y despliegue reproducible con Docker Compose.',
+    tags: ['React', 'OpenLayers', 'Docker', 'PostGIS'],
+    url: '',
+  },
+  {
+    nombre: 'MapaMex',
+    descripcion:
+      'Plataforma de consulta cartográfica sobre datos abiertos de México, con pipeline propio de generación de tiles y documentación operativa.',
+    tags: ['TypeScript', 'Tiles', 'PostgreSQL'],
+    url: '',
+  },
+];
+
+const anio = new Date().getFullYear();
+---
+
+<Layout
+  title={`${perfil.nombre} — ${perfil.rol}`}
+  description={perfil.resumen}
+>
+  <main class="mx-auto max-w-3xl px-6 py-20 sm:py-28">
+    <header>
+      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">
+        {perfil.nombre}
+      </h1>
+      <p class="mt-3 text-lg text-muted">{perfil.rol}</p>
+      <p class="mt-1 text-sm text-muted">{perfil.ubicacion}</p>
+      <p class="mt-8 text-lg leading-relaxed">{perfil.resumen}</p>
+
+      <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        {
+          perfil.email && (
+            <a
+              class="text-accent underline underline-offset-4 hover:no-underline"
+              href={`mailto:${perfil.email}`}
+            >
+              {perfil.email}
+            </a>
+          )
+        }
+        <a
+          class="text-accent underline underline-offset-4 hover:no-underline"
+          href={perfil.github}
+          rel="me noopener"
+          target="_blank"
+        >
+          GitHub
+        </a>
+        {
+          perfil.linkedin && (
+            <a
+              class="text-accent underline underline-offset-4 hover:no-underline"
+              href={perfil.linkedin}
+              rel="me noopener"
+              target="_blank"
+            >
+              LinkedIn
+            </a>
+          )
+        }
+      </div>
+    </header>
+
+    <section class="mt-20 border-t border-line pt-10">
+      <h2 class="text-sm font-semibold uppercase tracking-widest text-muted">
+        Stack
+      </h2>
+      <dl class="mt-6 space-y-6">
+        {
+          stack.map((bloque) => (
+            <div class="sm:flex sm:gap-8">
+              <dt class="w-40 shrink-0 text-sm font-medium text-muted">
+                {bloque.grupo}
+              </dt>
+              <dd class="mt-2 flex flex-wrap gap-2 sm:mt-0">
+                {bloque.items.map((item) => (
+                  <span class="rounded-full border border-line px-3 py-1 text-sm">
+                    {item}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="mt-16 border-t border-line pt-10">
+      <h2 class="text-sm font-semibold uppercase tracking-widest text-muted">
+        Proyectos
+      </h2>
+      <ul class="mt-6 space-y-10">
+        {
+          proyectos.map((proyecto) => (
+            <li>
+              <h3 class="text-xl font-medium">
+                {proyecto.url ? (
+                  <a
+                    class="underline decoration-line underline-offset-4 hover:decoration-accent"
+                    href={proyecto.url}
+                    rel="noopener"
+                    target="_blank"
+                  >
+                    {proyecto.nombre}
+                  </a>
+                ) : (
+                  proyecto.nombre
+                )}
+              </h3>
+              <p class="mt-2 leading-relaxed text-muted">
+                {proyecto.descripcion}
+              </p>
+              <p class="mt-3 flex flex-wrap gap-2 text-xs text-muted">
+                {proyecto.tags.map((tag) => (
+                  <span class="rounded border border-line px-2 py-0.5">
+                    {tag}
+                  </span>
+                ))}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <footer class="mt-20 border-t border-line pt-8 text-sm text-muted">
+      <p>© {anio} {perfil.nombre}</p>
+    </footer>
+  </main>
+</Layout>

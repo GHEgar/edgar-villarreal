@@ -1,0 +1,44 @@
+# Changelog
+
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
+y versionado según [SemVer](https://semver.org/lang/es/).
+
+## [0.1.0] - 2026-08-25
+
+### Added
+
+- Sitio base con Astro 7, TypeScript en modo `strict` y Tailwind CSS 4.
+- Navegación direccional: el nombre viaja hacia el borde del gesto y ancla ahí,
+  liberando el espacio donde entra cada sección. Funciona con rueda, trackpad,
+  arrastre y flechas del teclado.
+- Cuatro secciones: Proyectos, Stack tecnológico, Trayectoria y Quién soy.
+- Mosaico de 83 tecnologías a sangre completa, con 76 logotipos oficiales de
+  Simple Icons incrustados en tiempo de build y siglas para las 7 restantes.
+- Marcado de categoría al tocar una tecnología, con contorno continuo alrededor
+  del grupo y atenuación del resto.
+- Detalle de tecnología: al seleccionarla, el bloque de título crece una fila y
+  muestra los proyectos donde se usó.
+- Detalle de proyecto: la tarjeta elegida toma la pantalla con previsualización,
+  título, descripción y tecnologías; el resto pasa a un carrusel inferior.
+- Navegación cruzada entre tecnologías y proyectos en ambos sentidos.
+- Transición por desenfoque: el nombre se difumina y reaparece enfocándose en su
+  posición final, sin desplazamiento visible.
+- Tipografías autohospedadas Space Grotesk e Inter, sin peticiones a terceros.
+- Favicon con la letra E, adaptable a modo claro y oscuro, e imagen Open Graph.
+- Sitemap y `robots.txt` apuntando a `eavp.win`.
+
+### Fixed
+
+- El modo claro nunca se aplicaba: Tailwind 4 aplana un `@theme` anidado dentro
+  de una media query, y los valores oscuros sobrescribían a los claros.
+- El clic sobre el nombre no respondía porque `setPointerCapture` redirigía el
+  evento al contenedor.
+- El trackpad navegaba en sentido contrario al arrastre por un desajuste de
+  signos entre `deltaY` y el vector del gesto.
+- Los bloques fijos se desalineaban de la retícula al desplazarse.
+- Las tarjetas ocultas bajo el nombre anclado en la retícula de proyectos.
+
+### Security
+
+- Ningún dato personal en el HTML publicado: el correo de contacto queda como
+  marcador de posición hasta configurar reenvío en el propio dominio.

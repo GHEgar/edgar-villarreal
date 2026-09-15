@@ -1,5 +1,26 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import brutoE from '../assets/marca/e.svg?raw';
+import brutoA from '../assets/marca/a.svg?raw';
+import brutoV from '../assets/marca/v.svg?raw';
+import brutoP from '../assets/marca/p.svg?raw';
+
+const marcaE = brutoE.trim();
+const marcaA = brutoA.trim();
+const marcaV = brutoV.trim();
+const marcaP = brutoP.trim();
+
+const GLIFO: Record<string, string> = { E: marcaE, A: marcaA, V: marcaV, P: marcaP };
+const RUMBO: Record<string, string> = { E: 'left', A: 'top', V: 'bottom', P: 'right' };
+const SECCION: Record<string, string> = {
+  left: 'Trayectoria',
+  top: 'Proyectos',
+  bottom: 'Stack tecnológico',
+  right: 'Quién soy',
+};
+
+const trozos = (texto: string) =>
+  texto.split(' ').map((palabra) => ({ inicial: palabra[0]!, resto: palabra.slice(1) }));
 import * as simpleIcons from 'simple-icons';
 
 const catalogo = new Map<string, { path: string; hex: string }>();
@@ -223,14 +244,31 @@ const perfil = {
 
 <Layout title={`${nombreCorto} — ${rol}`} description={rol}>
   <div id="escena" data-pos="center">
+    <canvas id="campo" aria-hidden="true"></canvas>
     <h1 id="nombre">
-      <button id="volver" type="button" aria-label="Volver al selector de secciones">
-        <svg id="flecha" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 20V4M12 4l-7 7M12 4l7 7" />
-        </svg>
-        <span class="2xl:hidden">{nombreCorto}</span>
-        <span class="hidden 2xl:inline">{nombreLargo}</span>
-      </button>
+      <span class="oculto">{nombreLargo}</span>
+      {
+        [nombreCorto, nombreLargo].map((texto, indice) => (
+          <span class={indice === 0 ? 'letras 2xl:hidden' : 'letras hidden 2xl:inline'}>
+            {trozos(texto).map((t, i, lista) => (
+              <>
+                <button
+                  class="rumbo"
+                  type="button"
+                  data-rumbo={RUMBO[t.inicial]}
+                  data-seccion={SECCION[RUMBO[t.inicial]!]}
+                  aria-label={`Ir a ${SECCION[RUMBO[t.inicial]!]}`}
+                  set:html={GLIFO[t.inicial]}
+                />
+                <span aria-hidden="true">
+                  {t.resto}
+                  {i < lista.length - 1 ? ' ' : ''}
+                </span>
+              </>
+            ))}
+          </span>
+        ))
+      }
     </h1>
 
     <div id="lienzo">
@@ -368,11 +406,15 @@ const perfil = {
     position: fixed;
     inset: 0;
     touch-action: pinch-zoom;
-    cursor: grab;
   }
 
-  #escena:active {
-    cursor: grabbing;
+  #campo {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
   }
 
   #nombre {
@@ -389,56 +431,117 @@ const perfil = {
     transform-origin: 50% 50%;
   }
 
-  #volver {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5em;
+
+  :global(.marca-a),
+  :global(.marca-v) {
+    --marca-roce: -0.028em;
+  }
+
+  :global(.marca) {
+    --marca-alto: 0.7em;
+    --marca-peso: 14;
+    --marca-roce: 0.012em;
+    display: inline-block;
+    width: auto;
+    height: var(--marca-alto);
+    margin-left: var(--marca-roce);
+    margin-right: var(--marca-roce);
+    vertical-align: baseline;
+    stroke-width: var(--marca-peso);
+    overflow: visible;
+  }
+
+  :global(.letras .marca .perilla) {
+    transform: translateX(12.5px);
+    transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  :global(:root[data-theme='light'] .letras .marca .perilla) {
+    transform: translateX(0);
+  }
+
+  .letras > span {
+    font-weight: 400;
+  }
+
+  .rumbo {
+    touch-action: none;
+    cursor: grab;
+    transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+    display: inline-block;
     margin: 0;
     padding: 0;
     border: 0;
     background: none;
     color: inherit;
     font: inherit;
-    letter-spacing: inherit;
-    cursor: pointer;
+    line-height: 0;
+    vertical-align: baseline;
   }
 
-  #flecha {
-    width: 0.72em;
-    height: 0.72em;
-    flex: none;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.25;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    opacity: 0;
-    transition:
-      opacity 200ms ease,
-      transform 200ms ease;
+  .rumbo.tirando {
+    transition: none;
+    cursor: grabbing;
   }
 
-  [data-pos='bottom'] #flecha {
-    opacity: 0.7;
-    transform: rotate(180deg);
+  .rumbo.disparada {
+    transition: transform 420ms cubic-bezier(0.55, 0, 0.95, 0.45);
+    pointer-events: none;
   }
 
-  [data-pos='top'] #flecha,
-  [data-pos='left'] #flecha,
-  [data-pos='right'] #flecha {
-    opacity: 0.7;
-    transform: rotate(0deg);
+  #escena:not([data-pos='center']) .rumbo :global(.marca) {
+    --marca-alto: clamp(1.2rem, 2.2vw, 2.4rem);
   }
+
+  :global([data-pos='center'] .marca-e .perilla) {
+    stroke: var(--color-activo);
+  }
+
+  #nombre {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  :global(.marca) {
+    -webkit-user-drag: none;
+  }
+
+  [data-pos='top'] .rumbo[data-rumbo='top'],
+  [data-pos='right'] .rumbo[data-rumbo='right'],
+  [data-pos='bottom'] .rumbo[data-rumbo='bottom'],
+  [data-pos='left'] .rumbo[data-rumbo='left'] {
+    color: var(--color-activo);
+  }
+
+  #escena:not([data-pos='center']) .rumbo {
+    margin-inline: 0.13em;
+  }
+
+  #escena:not([data-pos='center']) .letras > span {
+    display: none;
+  }
+
+  #escena:not([data-pos='center']) .letras.corta {
+    display: none;
+  }
+
+  #escena:not([data-pos='center']) .letras.larga {
+    display: inline;
+  }
+
+  .rumbo:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+
+
 
   [data-pos='bottom'] #nombre {
     border-top: 1px solid var(--color-line);
     border-right: 1px solid var(--color-line);
   }
 
-  #volver:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 6px;
-  }
 
   [data-pos='center'] #nombre {
     left: 10vw;
@@ -1057,6 +1160,10 @@ const perfil = {
   }
 
   @media (prefers-reduced-motion: reduce) {
+    :global(.letras .marca .perilla) {
+      transition-duration: 1ms;
+    }
+
     #nombre,
     .panel {
       transition-duration: 1ms;
@@ -1070,12 +1177,54 @@ const perfil = {
 </style>
 
 <script>
-  const escena = document.getElementById('escena');
-  const volver = document.getElementById('volver');
+  import { iniciarCampo } from '../scripts/campo';
 
-  if (escena && volver) {
+  const escena = document.getElementById('escena');
+  if (escena) {
+    const lienzoCampo = document.getElementById('campo');
+    const nombreCampo = document.getElementById('nombre');
+    let campoApi: { medir: () => void; leerPaleta: () => void } | undefined;
+    if (lienzoCampo instanceof HTMLCanvasElement && nombreCampo) {
+      if (import.meta.env.DEV && new URLSearchParams(location.search).has('afinar')) {
+        import('../dev/afinador').then((m) => m.montar());
+      }
+      campoApi = iniciarCampo(escena, lienzoCampo, nombreCampo);
+    }
+
+    const raiz = document.documentElement;
+    const prefiereOscuro = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const temaActual = () => (raiz.dataset.theme === 'light' ? 'light' : 'dark');
+
+    const rotularRumbos = () => {
+      escena.querySelectorAll<HTMLElement>('.rumbo').forEach((b) => {
+        const r = b.dataset.rumbo;
+        if (!r) return;
+        const activo = escena.dataset.pos === r;
+        b.classList.toggle('activo', activo);
+        b.setAttribute(
+          'aria-label',
+          activo ? 'Volver al selector de secciones' : `Ir a ${b.dataset.seccion ?? 'la sección'}`
+        );
+        b.setAttribute('aria-current', activo ? 'true' : 'false');
+      });
+    };
+
+    const alternarTema = () => {
+      const siguiente = temaActual() === 'dark' ? 'light' : 'dark';
+      raiz.dataset.theme = siguiente;
+      try {
+        window.localStorage.setItem('tema', siguiente);
+      } catch {}
+      campoApi?.leerPaleta();
+    };
+
+    prefiereOscuro.addEventListener('change', () => campoApi?.leerPaleta());
+    rotularRumbos();
+
     const UMBRAL_RUEDA = 70;
-    const UMBRAL_ARRASTRE = 55;
+    const UMBRAL_LETRA = 190;
+    const VUELO = 420;
     const QUIETO = 150;
     const SALIDA = 260;
     const ENTRADA = 260;
@@ -1085,15 +1234,16 @@ const perfil = {
     let accX = 0;
     let accY = 0;
     let quieto: number | undefined;
-    let inicio: { x: number; y: number } | null = null;
     let consumido = false;
 
-    const mover = (pos: string) => {
+    const mover = (pos: string, silencioso = false) => {
       if (bloqueado || escena.dataset.pos === pos) return;
       bloqueado = true;
+      escena.dispatchEvent(new CustomEvent('campo:mover', { detail: { pos, silencioso } }));
       escena.classList.add('cambiando');
       window.setTimeout(() => {
         escena.dataset.pos = pos;
+        rotularRumbos();
         escena.querySelectorAll('.panel').forEach((p) => {
           p.scrollTop = 0;
         });
@@ -1149,31 +1299,112 @@ const perfil = {
       { passive: false }
     );
 
-    escena.addEventListener('pointerdown', (e) => {
-      consumido = false;
-      inicio = enSeleccion() ? { x: e.clientX, y: e.clientY } : null;
-    });
-
-    escena.addEventListener('pointermove', (e) => {
-      if (!inicio || consumido || !enSeleccion()) return;
-      const dx = e.clientX - inicio.x;
-      const dy = e.clientY - inicio.y;
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < UMBRAL_ARRASTRE) return;
-      porVector(dx, dy);
-      consumido = true;
-    });
-
-    const soltar = () => {
-      inicio = null;
+    const EJE: Record<string, [number, number]> = {
+      top: [0, -1],
+      right: [1, 0],
+      bottom: [0, 1],
+      left: [-1, 0],
     };
 
-    escena.addEventListener('pointerup', soltar);
-    escena.addEventListener('pointercancel', soltar);
+    let tirando: { boton: HTMLElement; lado: string; x: number; y: number; tiro: number } | null =
+      null;
 
-    volver.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (consumido) return;
-      mover('center');
+    const faltaAlBorde = (lado: string, r: DOMRect) => {
+      if (lado === 'left') return r.right + 8;
+      if (lado === 'right') return window.innerWidth - r.left + 8;
+      if (lado === 'top') return r.bottom + 8;
+      return window.innerHeight - r.top + 8;
+    };
+
+    const soltarLetra = (disparar: boolean) => {
+      if (!tirando) return;
+      const { boton, lado, tiro } = tirando;
+      tirando = null;
+      window.removeEventListener('pointermove', alMoverTiro);
+      window.removeEventListener('pointerup', alSoltarTiro);
+      window.removeEventListener('pointercancel', alSoltarTiro);
+      boton.classList.remove('tirando');
+      escena.dispatchEvent(new CustomEvent('campo:arrastre', { detail: { activo: false } }));
+
+      if (!disparar) {
+        boton.style.transform = '';
+        return;
+      }
+
+      consumido = true;
+      const eje = EJE[lado]!;
+      const r = boton.getBoundingClientRect();
+      const falta = faltaAlBorde(lado, r);
+      const total = tiro + falta;
+
+      escena.dispatchEvent(
+        new CustomEvent('campo:disparo', {
+          detail: {
+            lado,
+            x: r.left + r.width / 2,
+            y: r.top + r.height / 2,
+            v: (falta / VUELO) * 1000,
+          },
+        })
+      );
+      boton.classList.add('disparada');
+      boton.style.transform = `translate(${(eje[0] * total).toFixed(1)}px, ${(eje[1] * total).toFixed(1)}px)`;
+
+      window.setTimeout(() => {
+        boton.classList.remove('disparada');
+        boton.style.transform = '';
+        mover(lado, true);
+      }, VUELO);
+    };
+
+    const alMoverTiro = (e: PointerEvent) => {
+      if (!tirando) return;
+      const { boton, lado } = tirando;
+      const eje = EJE[lado]!;
+      const avance = (e.clientX - tirando.x) * eje[0] + (e.clientY - tirando.y) * eje[1];
+      if (avance >= UMBRAL_LETRA) {
+        soltarLetra(true);
+        return;
+      }
+      const tiro = Math.max(0, avance) * 0.62;
+      tirando.tiro = tiro;
+      boton.style.transform = `translate(${(eje[0] * tiro).toFixed(1)}px, ${(eje[1] * tiro).toFixed(1)}px)`;
+    };
+
+    const alSoltarTiro = () => soltarLetra(false);
+
+    escena.querySelectorAll<HTMLElement>('.rumbo').forEach((boton) => {
+      const lado = boton.dataset.rumbo;
+      if (!lado || !EJE[lado]) return;
+
+      boton.addEventListener('pointerdown', (e) => {
+        consumido = false;
+        if (!enSeleccion()) return;
+        e.preventDefault();
+        tirando = { boton, lado, x: e.clientX, y: e.clientY, tiro: 0 };
+        boton.classList.add('tirando');
+        escena.dispatchEvent(new CustomEvent('campo:arrastre', { detail: { activo: true } }));
+        window.addEventListener('pointermove', alMoverTiro);
+        window.addEventListener('pointerup', alSoltarTiro);
+        window.addEventListener('pointercancel', alSoltarTiro);
+      });
+    });
+
+    escena.querySelectorAll<HTMLElement>('.rumbo').forEach((boton) => {
+      boton.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (consumido) return;
+        const rumbo = boton.dataset.rumbo;
+        if (!rumbo) return;
+        mover(escena.dataset.pos === rumbo ? 'center' : rumbo);
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 't' && e.key !== 'T') return;
+      const foco = e.target;
+      if (foco instanceof HTMLElement && foco.closest('input, textarea, select')) return;
+      alternarTema();
     });
 
     const mosaico = escena.querySelector<HTMLElement>('.mosaico');

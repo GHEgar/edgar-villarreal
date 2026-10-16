@@ -3,6 +3,21 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y versionado según [SemVer](https://semver.org/lang/es/).
 
+## [Unreleased]
+
+### Added
+
+- Trece librerías propias en Proyectos (tesela, rotulo, telar, biombo,
+  scroll-edges, cartela, tamiz, teodolito, zootropo, panal, traza, alzado y
+  alebrije), cada una con su ícono en la tarjeta y en la previsualización.
+- Enlaces a la demo y al código en el detalle de proyecto, con íconos de tesela
+  renderizados en tiempo de build.
+
+### Changed
+
+- La tipografía de títulos pasa de Space Grotesk a Rotulo, autohospedada en
+  `public/fonts/` junto con su licencia OFL.
+
 ## [0.1.0] - 2026-08-25
 
 ### Added

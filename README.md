@@ -28,6 +28,15 @@ El contenido vive en constantes al inicio de `src/pages/index.astro`:
 
 Editar esas constantes no requiere tocar el marcado.
 
+Las librerías propias viven aparte, en `src/config/librerias.ts`: repositorio,
+descripción y tecnologías. El ícono sale de `src/assets/proyectos/<repo>.svg` y
+los enlaces a la demo y al código se derivan del nombre del repositorio.
+
+La tipografía de títulos es [Rotulo](https://github.com/GHEgar/rotulo), servida
+desde `public/fonts/Rotulo-Variable.woff2`. Para actualizarla, generarla con
+`python -m rotulo --out build --web build/web` en ese repositorio y copiar el
+`.woff2`.
+
 ## Estructura
 
 ```

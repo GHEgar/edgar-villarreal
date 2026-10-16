@@ -93,6 +93,7 @@ build, y el sitio no lo necesita porque es estático.
 | Build | `build.command` en `wrangler.jsonc` |
 | Salida | `dist` |
 | Rama de producción | `production` |
+| Node | `.node-version` (24); Astro 7.4 exige 22.22 o superior |
 
 El dominio `eavp.win` usa los nameservers de Cloudflare, por lo que los registros
 DNS se crean automáticamente al añadir el dominio personalizado.

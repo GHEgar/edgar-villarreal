@@ -51,6 +51,8 @@ y versionado según [SemVer](https://semver.org/lang/es/).
 
 ### Fixed
 
+- El build de Cloudflare usaba Node 22.16 y Astro 7.4 exige 22.22 o superior;
+  `.node-version` fija Node 24.
 - Tras arrastrar una letra dejaban de responder los clics en el mosaico y en las
   tarjetas.
 - El título y el nombre del stack tapaban tecnologías; ahora reservan sus celdas

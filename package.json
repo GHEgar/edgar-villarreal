@@ -31,7 +31,6 @@
   },
   "overrides": {
     "undici": "^8.12.2",
-    "source-map-js": "^1.2.2",
-    "sharp": "^0.35.5"
+    "source-map-js": "^1.2.2"
   }
 }

@@ -70,7 +70,8 @@ y versionado según [SemVer](https://semver.org/lang/es/).
   `index.astro`.
 - El campo de partículas ya no dibuja a 60 fps cuando no hay nada que pintar.
 - Dependencias de build con vulnerabilidades conocidas: astro 7.4,
-  simple-icons 16.35 y `overrides` de undici, source-map-js y sharp.
+  simple-icons 16.35, `overrides` de undici y source-map-js y sharp 0.35.5
+  como dependencia directa.
 - El build de Cloudflare fallaba al prerenderizar con el adaptador
   `@astrojs/cloudflare` que se inyectaba solo. `wrangler.jsonc` publica el
   sitio como archivos estáticos sin adaptador.

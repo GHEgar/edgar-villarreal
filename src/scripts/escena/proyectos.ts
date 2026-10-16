@@ -1,4 +1,4 @@
-import { SALIDA, type Contexto } from './contexto';
+import { SALIDA, suave, type Contexto } from './contexto';
 
 export function iniciarProyectos(ctx: Contexto) {
   const { escena } = ctx;
@@ -17,17 +17,33 @@ export function iniciarProyectos(ctx: Contexto) {
     detalles.forEach((d) => {
       d.hidden = d.dataset.proyecto !== activo;
     });
-    tarjetas.forEach((t) => t.classList.toggle('enfocado', t.dataset.proyecto === activo));
+    tarjetas.forEach((t) => {
+      const abierta = t.dataset.proyecto === activo;
+      t.classList.toggle('enfocado', abierta);
+      t.setAttribute('aria-expanded', String(abierta));
+    });
     ctx.encajar();
-    if (!activo) return;
+    if (!activo) {
+      tarjetas.find((x) => x.dataset.proyecto === previo)?.focus({ preventScroll: true });
+      return;
+    }
     const t = tarjetas.find((x) => x.dataset.proyecto === activo);
-    t?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    t?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: suave() });
+    detalles
+      .find((d) => d.dataset.proyecto === activo)
+      ?.querySelector<HTMLElement>('h2')
+      ?.focus({ preventScroll: true });
   };
 
   ctx.abrirProyecto = abrirProyecto;
 
+  ctx.cerrarDetalle = () => {
+    if (!panelProy?.dataset.proyecto || escena.dataset.pos !== 'top') return false;
+    abrirProyecto(panelProy.dataset.proyecto);
+    return true;
+  };
+
   rejillaProy?.addEventListener('click', (e) => {
-    if (ctx.consumido) return;
     const t = (e.target as Element | null)?.closest<HTMLElement>('.tarjeta');
     const nombre = t?.dataset.proyecto;
     if (!nombre) return;
@@ -35,11 +51,15 @@ export function iniciarProyectos(ctx: Contexto) {
   });
 
   panelProy?.addEventListener('click', (e) => {
-    const chip = (e.target as Element | null)?.closest<HTMLElement>('.tec-chip');
-    const tec = chip?.dataset.tec;
+    const objetivo = e.target as Element | null;
+    if (objetivo?.closest('.cerrar')) {
+      ctx.cerrarDetalle();
+      return;
+    }
+    const tec = objetivo?.closest<HTMLElement>('.tec-chip')?.dataset.tec;
     if (!tec) return;
     e.stopPropagation();
-    ctx.mover('bottom');
-    window.setTimeout(() => ctx.aplicarSeleccion(tec), SALIDA + 140);
+    if (!ctx.mover('bottom')) return;
+    window.setTimeout(() => ctx.aplicarSeleccion(tec, true), SALIDA + 140);
   });
 }

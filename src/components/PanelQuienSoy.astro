@@ -2,8 +2,8 @@
 import { perfil } from '../data/perfil';
 ---
 
-<section class="panel medio" data-panel="right">
-  <h2>Quién soy</h2>
+<section class="panel medio" data-panel="right" aria-labelledby="titulo-quien" tabindex="0">
+  <h2 id="titulo-quien" tabindex="-1">Quién soy</h2>
   <div class="prosa">
     <p class="entrada">{perfil.entrada}</p>
     <dl class="principios">

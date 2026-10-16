@@ -61,20 +61,37 @@ const propios = [
   },
 ];
 
-export type Proyecto = (typeof propios)[number] & { icono?: string; demo?: string; codigo?: string };
+export type Proyecto = (typeof propios)[number] & {
+  iconoId?: string;
+  simbolo?: string;
+  demo?: string;
+  codigo?: string;
+};
 
 export const proyectos: Proyecto[] = [...propios, ...librerias];
 
-export const sigla = (nombre: string) => {
+const siglaBase = (nombre: string) => {
   const palabras = nombre.trim().split(/\s+/);
   if (palabras.length > 1) return palabras.slice(0, 2).map((p) => p[0]).join('').toUpperCase();
   const mayus = nombre.replace(/[^A-Z]/g, '');
   return (mayus.length >= 2 ? mayus.slice(0, 2) : nombre.slice(0, 2)).toUpperCase();
 };
 
+const siglas = new Map<string, string>();
+for (const p of proyectos) {
+  const usadas = new Set(siglas.values());
+  const letras = p.nombre.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+  const candidatas = [siglaBase(p.nombre), ...[...letras.slice(1)].map((l) => letras[0] + l)];
+  const libre = candidatas.find((c) => !usadas.has(c));
+  if (!libre) throw new Error(`Sin sigla única para ${p.nombre}`);
+  siglas.set(p.nombre, libre);
+}
+
+export const sigla = (nombre: string) => siglas.get(nombre) ?? siglaBase(nombre);
+
 export const proyectosPorTec: Record<string, { nombre: string; sigla: string }[]> = {};
 for (const p of proyectos) {
-  for (const t of p.tecnologias) {
+  for (const t of new Set(p.tecnologias)) {
     (proyectosPorTec[t] ??= []).push({ nombre: p.nombre, sigla: sigla(p.nombre) });
   }
 }

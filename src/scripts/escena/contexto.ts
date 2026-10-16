@@ -1,24 +1,27 @@
 export const SALIDA = 260;
 export const ENTRADA = 260;
 
+export const suave = (): ScrollBehavior =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
 export interface Contexto {
   escena: HTMLElement;
-  consumido: boolean;
-  mover: (pos: string, silencioso?: boolean) => void;
+  mover: (pos: string, silencioso?: boolean) => boolean;
   enSeleccion: () => boolean;
   encajar: () => void;
   abrirProyecto: (nombre: string, alternar?: boolean) => void;
-  aplicarSeleccion: (tec: string) => void;
+  cerrarDetalle: () => boolean;
+  aplicarSeleccion: (tec: string, enfocar?: boolean) => void;
 }
 
 export function crearContexto(escena: HTMLElement): Contexto {
   return {
     escena,
-    consumido: false,
-    mover: () => {},
+    mover: () => false,
     enSeleccion: () => escena.dataset.pos === 'center',
     encajar: () => {},
     abrirProyecto: () => {},
+    cerrarDetalle: () => false,
     aplicarSeleccion: () => {},
   };
 }

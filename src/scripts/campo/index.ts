@@ -1,6 +1,7 @@
 import { campo } from '../../config/campo';
 import { pintarFilo, pintarHalo } from './bordes';
 import { crearPaleta } from './color';
+import { crearOrigenes } from './origenes';
 import { pintarFlecha, pintarPolvo, soltarMota } from './particulas';
 import { DIRV, GLIFOS, LADOS, ORDEN, clamp } from './tipos';
 import type { Colores, Flecha, Lado, Mota } from './tipos';
@@ -35,53 +36,16 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
   const alcanceL: Record<Lado, number> = { top: 1, right: 1, bottom: 1, left: 1 };
   const golpe: Record<Lado, number> = { top: 0.5, right: 0.5, bottom: 0.5, left: 0.5 };
 
-  let ox = 0;
-  let oy = 0;
-  let nw = 160;
-  let nh = 30;
   let ahora = 0;
   let presentado = false;
   let apurando = false;
   let proximoTour = 0;
-  const origen: Record<Lado, { x: number; y: number; w: number; h: number }> = {
-    top: { x: 0, y: 0, w: 0, h: 0 },
-    right: { x: 0, y: 0, w: 0, h: 0 },
-    bottom: { x: 0, y: 0, w: 0, h: 0 },
-    left: { x: 0, y: 0, w: 0, h: 0 },
-  };
+  const { origen, medir } = crearOrigenes(escena, nombre);
   const ultimoRoce: Record<Lado, number> = { top: -1e9, right: -1e9, bottom: -1e9, left: -1e9 };
   let apuntado: Lado | null = null;
   let intensidad = 0;
 
   const enCentro = () => escena.dataset.pos === 'center';
-
-  const medir = () => {
-    const r = nombre.getBoundingClientRect();
-    ox = r.left + r.width / 2;
-    oy = r.top + r.height / 2;
-    nw = r.width;
-    nh = r.height;
-
-    for (const lado of LADOS) {
-      const o = origen[lado];
-      o.x = ox;
-      o.y = oy;
-      o.w = nw;
-      o.h = nh;
-      const nodos = escena.querySelectorAll<HTMLElement>(`.rumbo[data-rumbo="${lado}"]`);
-      nodos.forEach((n) => {
-        const cr = n.getBoundingClientRect();
-        if (cr.width < 1) return;
-        o.x = cr.left + cr.width / 2;
-        o.y = cr.top + cr.height / 2;
-        o.w = cr.width;
-        o.h = cr.height;
-      });
-    }
-
-    origen.right.x = r.right - origen.right.w / 2;
-    origen.left.x = r.left + origen.left.w / 2;
-  };
 
   const lanzar = (t: number, lado: Lado) => {
     if (flechas.length >= 64) flechas.shift();
@@ -111,10 +75,20 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
   };
 
   let anterior = 0;
+  let corriendo = false;
+
+  const sincronizar = () => {
+    if (!corriendo) ahora = performance.now() / 1000;
+  };
+
+  const despertar = () => {
+    if (corriendo) return;
+    corriendo = true;
+    anterior = 0;
+    window.requestAnimationFrame(pintar);
+  };
 
   const pintar = (now: number) => {
-    window.requestAnimationFrame(pintar);
-
     const t = now / 1000;
     if (!anterior) anterior = now;
     let dt = (now - anterior) / 1000;
@@ -214,10 +188,19 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
     flechas.length = vivas;
 
     pintarPolvo(ctx, polvo, t, dt, activo, c.polvo);
+
+    const apagado = LADOS.every((L) => chispa[L] + brasa[L] < 0.004);
+    const esperandoTour = activo && !reduce.matches && !presentado;
+    if (flechas.length === 0 && polvo.length === 0 && apagado && !esperandoTour) {
+      corriendo = false;
+      return;
+    }
+    window.requestAnimationFrame(pintar);
   };
 
   escena.addEventListener('campo:arrastre', ((e: CustomEvent<{ activo: boolean }>) => {
     apurando = e.detail.activo;
+    despertar();
   }) as EventListener);
 
   escena.addEventListener('campo:disparo', ((
@@ -225,6 +208,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
   ) => {
     const lado = e.detail.lado as Lado;
     if (!DIRV[lado]) return;
+    sincronizar();
     if (flechas.length >= 64) flechas.shift();
     const u = DIRV[lado];
     flechas.push({
@@ -239,12 +223,15 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
       lado,
       pd: 0,
     });
+    despertar();
   }) as EventListener);
 
   escena.addEventListener('campo:mover', ((
     e: CustomEvent<{ pos: string; silencioso?: boolean }>
   ) => {
     const pos = e.detail.pos;
+    sincronizar();
+    despertar();
     if (pos === 'center') {
       flechas.length = 0;
       return;
@@ -261,6 +248,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
     boton.addEventListener('pointerenter', () => {
       const lado = boton.dataset.rumbo as Lado | undefined;
       if (!lado || !DIRV[lado] || !enCentro() || reduce.matches || apurando) return;
+      sincronizar();
       if (ahora - ultimoRoce[lado] < campo.cadencia) return;
       ultimoRoce[lado] = ahora;
       presentado = true;
@@ -268,6 +256,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
       intensidad = 1;
       medir();
       lanzar(ahora, lado);
+      despertar();
     });
   });
 
@@ -278,13 +267,15 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
   escena.addEventListener('pointerleave', olvidar);
   window.addEventListener('blur', olvidar);
 
-  window.addEventListener('resize', medir);
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', leerPaleta);
+  window.addEventListener('resize', () => {
+    medir();
+    despertar();
+  });
 
   leerPaleta();
   medir();
   if (document.fonts?.ready) document.fonts.ready.then(medir);
-  window.requestAnimationFrame(pintar);
+  despertar();
 
-  return { medir, leerPaleta };
+  return { leerPaleta };
 }

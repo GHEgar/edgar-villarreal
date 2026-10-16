@@ -6,13 +6,9 @@ export interface Par {
 export interface Campo {
   opacidad: number;
   letra: number;
-  ancho: number;
-  fondo: number;
   grosor: number;
-  curva: number;
   velocidad: number;
   cadencia: number;
-  cola: number;
   opacidadPolvo: number;
   polvo: number;
   grano: number;
@@ -28,9 +24,7 @@ export interface Campo {
   lejania: number;
   grueso: number;
   resplandor: number;
-  recorrer: boolean;
   centrado: boolean;
-  forzarContinua: boolean;
   topePolvo: number;
   colorFlecha: Par;
   colorPolvo: Par;
@@ -52,13 +46,9 @@ export const colores: Array<[keyof Campo, string]> = [
 export const campo: Campo = {
   opacidad: 0.15,
   letra: 40,
-  ancho: 30,
-  fondo: 27,
   grosor: 13,
-  curva: -1,
   velocidad: 40,
   cadencia: 3,
-  cola: 6,
   opacidadPolvo: 0.25,
   polvo: 50,
   grano: 2.1,
@@ -74,9 +64,7 @@ export const campo: Campo = {
   lejania: 0.5,
   grueso: 8,
   resplandor: 0.5,
-  recorrer: true,
   centrado: true,
-  forzarContinua: true,
   topePolvo: 5000,
   colorFlecha: { claro: '#3a3d44', oscuro: '#e6e8ee' },
   colorPolvo: { claro: '#e2e6e9', oscuro: '#a1a3a5' },
@@ -89,13 +77,9 @@ export const campo: Campo = {
 export const limites: Record<string, [number, number, number]> = {
   opacidad: [0.01, 1, 0.01],
   letra: [10, 160, 2],
-  ancho: [4, 60, 1],
-  fondo: [2, 60, 1],
   grosor: [2, 40, 0.5],
-  curva: [-10, 16, 0.5],
   velocidad: [10, 900, 5],
   cadencia: [0.05, 3, 0.05],
-  cola: [0, 6, 0.1],
   opacidadPolvo: [0.01, 1, 0.01],
   polvo: [0, 80, 1],
   grano: [0.4, 8, 0.1],

@@ -4,7 +4,8 @@ Página personal de presentación de Edgar Villarreal.
 
 ## Stack
 
-- [Astro](https://astro.build) 7 — build estático, cero JavaScript en el cliente
+- [Astro](https://astro.build) 7 — build estático; el cliente solo carga la escena y el campo de
+  partículas, unos 8 KB comprimidos
 - TypeScript en modo `strict`
 - [Tailwind CSS](https://tailwindcss.com) 4 vía `@tailwindcss/vite`
 - Bun como gestor de paquetes
@@ -16,18 +17,38 @@ bun install
 bun run dev        # http://localhost:4321
 bun run build      # genera dist/
 bun run preview    # sirve dist/ localmente
+bun run iconos     # regenera favicon.ico, apple-touch-icon.png e icon-512.png desde public/favicon.svg
 ```
+
+Para probar con las cabeceras de `public/_headers` y la página 404 tal como las sirve Cloudflare:
+
+```bash
+bun run build && bunx wrangler dev
+```
+
+## Atajos
+
+| Tecla | Acción |
+|---|---|
+| ← ↑ → ↓ | Abrir Trayectoria, Proyectos, Quién soy y Stack desde el centro |
+| Escape | Cerrar el detalle de proyecto o volver al centro |
+| Alt+Shift+T | Cambiar entre tema claro y oscuro |
 
 ## Contenido
 
 El contenido vive en `src/data/`, separado del marcado:
 
 - `perfil.ts` — nombre, rol, trayectoria y la sección Quién soy
-- `stack.ts` — tecnologías agrupadas por categoría y su ícono de Simple Icons
+- `stack.ts` — tecnologías agrupadas por categoría y su ícono de Simple Icons. Los íconos se
+  sirven como sprite externo en `/stack.svg`, generado por `src/pages/stack.svg.ts` y versionado
+  por su hash
 - `proyectos.ts` — proyectos con descripción, etiquetas y tecnologías
 - `librerias.ts` — librerías propias: repositorio, descripción y tecnologías. El
   ícono sale de `src/assets/proyectos/<repo>.svg` y los enlaces a la demo y al
   código se derivan del nombre del repositorio
+
+El build falla si un proyecto lista una tecnología que no está en `stack.ts`, y las siglas de
+proyecto se generan sin repetirse.
 
 La tipografía de títulos es [Rotulo](https://www.npmjs.com/package/rotulo),
 importada desde npm en `src/styles/global.css`.
@@ -35,21 +56,24 @@ importada desde npm en `src/styles/global.css`.
 ## Estructura
 
 ```
-src/layouts/Layout.astro    meta tags, Open Graph, canonical
+src/layouts/Layout.astro    meta tags, Open Graph, canonical, JSON-LD y precarga de fuentes
 src/pages/index.astro       página única: compone el nombre y los cuatro paneles
+src/pages/404.astro         página de error que Cloudflare sirve para rutas inexistentes
+src/pages/stack.svg.ts      sprite de íconos del stack
 src/components/             Nombre y un componente por panel
 src/data/                   contenido del sitio
 src/styles/global.css       tema, variables de color y tipografías
 src/styles/escena/          estilos de la escena por sección, globales porque
                             dependen del estado de #escena
-src/scripts/escena/         navegación, tema, encaje de rejillas, stack y
-                            proyectos, unidos por un contexto compartido
-src/scripts/campo/          campo de partículas: orquestador, color, bordes y
-                            partículas
+src/scripts/escena/         navegación (rueda, teclado, deslizar, arrastre de
+                            letras), tema, encaje de rejillas, stack y proyectos,
+                            unidos por un contexto compartido
+src/scripts/campo/          campo de partículas: orquestador, orígenes, color,
+                            bordes y partículas; se detiene cuando no dibuja nada
 src/config/campo.ts         parámetros del campo
 src/dev/afinador/           panel de ajuste del campo, solo en desarrollo con
                             ?afinar
-public/                     favicons y robots.txt
+public/                     favicons, manifest, robots.txt y _headers
 ```
 
 ## Ramas
@@ -72,3 +96,37 @@ build, y el sitio no lo necesita porque es estático.
 
 El dominio `eavp.win` usa los nameservers de Cloudflare, por lo que los registros
 DNS se crean automáticamente al añadir el dominio personalizado.
+
+`public/_headers` define las cabeceras de seguridad (CSP, HSTS, `nosniff`,
+`Referrer-Policy`, `Permissions-Policy`) y la caché de un año para `/_astro/*` y
+`/stack.svg`.
+
+### El hash del script del tema
+
+La CSP solo permite un script en línea: el de `src/layouts/Layout.astro` que fija el
+tema antes de pintar. Lo permite por su hash SHA-256, escrito en `public/_headers`
+(`script-src 'self' 'sha256-…'`). Si ese script cambia, aunque sea un espacio, el
+navegador lo bloquea y la página carga sin tema hasta que corre el resto del JS.
+
+Después de editarlo hay que recalcular el hash con el HTML ya compilado:
+
+```bash
+bun run build
+python3 - <<'PY'
+import base64, hashlib, re
+html = open('dist/index.html').read()
+for js in re.findall(r'<script(?![^>]*\bsrc=)(?![^>]*type="application/(?:ld\+)?json")[^>]*>(.*?)</script>', html, re.S):
+    print("'sha256-" + base64.b64encode(hashlib.sha256(js.encode()).digest()).decode() + "'")
+PY
+```
+
+y sustituir el valor en `public/_headers`. Se comprueba con `bunx wrangler dev`: si la
+consola del navegador no muestra errores de Content-Security-Policy, el hash es
+correcto.
+
+Tres ajustes viven en el panel de Cloudflare y no en el repositorio:
+
+- SSL/TLS → Overview: **Automatic SSL/TLS**. Aquí no hay servidor de origen (el sitio
+  lo sirve el propio Worker), así que el modo de cifrado con el origen no aplica.
+- SSL/TLS → Edge Certificates → **Always Use HTTPS**, para redirigir HTTP a HTTPS.
+- Rules → Redirect Rules: de `www.eavp.win/*` a `https://eavp.win/${1}` con 301.

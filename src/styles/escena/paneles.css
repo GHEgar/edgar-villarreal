@@ -40,16 +40,8 @@
   padding: 10vh 16vw 10vh 10vw;
 }
 
-.ancho {
-  --ancho-max: 76rem;
-}
-
 .medio {
   --ancho-max: 44rem;
-}
-
-.angosto {
-  --ancho-max: 30rem;
 }
 
 .panel > * {
@@ -136,4 +128,24 @@
   font-size: 0.9rem;
   line-height: 1.7;
   color: var(--color-muted);
+}
+
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+@media (max-width: 30rem) {
+  .listado li {
+    grid-template-columns: 1fr;
+  }
+
+  .lugar {
+    grid-column: 1;
+  }
+
+  .rol,
+  .lugar {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
 }

@@ -28,4 +28,20 @@
   .cambiando #nombre {
     filter: none;
   }
+
+  .rumbo,
+  .titulo,
+  .vista-previa,
+  .tec-chip,
+  .chip,
+  .cuadro,
+  .cuadro svg,
+  .enlaces a,
+  .cerrar {
+    transition-duration: 1ms;
+  }
+
+  .tarjeta:hover .vista-previa {
+    transform: none;
+  }
 }

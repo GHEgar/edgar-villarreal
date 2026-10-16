@@ -23,28 +23,37 @@ const trozos = (texto: string) =>
   texto.split(' ').map((palabra) => ({ inicial: palabra[0]!, resto: palabra.slice(1) }));
 ---
 
-<h1 id="nombre">
-  <span class="oculto">{nombreLargo}</span>
-  {
-    [nombreCorto, nombreLargo].map((texto, indice) => (
-      <span class={indice === 0 ? 'letras 2xl:hidden' : 'letras hidden 2xl:inline'}>
-        {trozos(texto).map((t, i, lista) => (
-          <>
-            <button
-              class="rumbo"
-              type="button"
-              data-rumbo={RUMBO[t.inicial]}
-              data-seccion={SECCION[RUMBO[t.inicial]!]}
-              aria-label={`Ir a ${SECCION[RUMBO[t.inicial]!]}`}
-              set:html={GLIFO[t.inicial]}
-            />
-            <span aria-hidden="true">
-              {t.resto}
-              {i < lista.length - 1 ? ' ' : ''}
-            </span>
-          </>
-        ))}
-      </span>
-    ))
-  }
-</h1>
+<header id="nombre">
+  <h1 class="oculto">{nombreLargo}</h1>
+  <nav aria-label="Secciones">
+    {
+      [nombreCorto, nombreLargo].map((texto, indice) => (
+        <span
+          class={
+            indice === 0 ? 'letras corta min-[24rem]:hidden' : 'letras larga hidden min-[24rem]:inline'
+          }
+        >
+          {trozos(texto).map((t, i, lista) => (
+            <>
+              <button
+                class="rumbo"
+                type="button"
+                data-rumbo={RUMBO[t.inicial]}
+                data-letra={t.inicial}
+                data-seccion={SECCION[RUMBO[t.inicial]!]}
+                aria-label={`${t.inicial}: ir a ${SECCION[RUMBO[t.inicial]!]}`}
+                set:html={GLIFO[t.inicial]}
+              />
+              <span aria-hidden="true">
+                {t.resto}
+                {i < lista.length - 1 ? ' ' : ''}
+              </span>
+            </>
+          ))}
+        </span>
+      ))
+    }
+    <button type="button" class="salto min-[24rem]:hidden" data-rumbo="top">Ir a Proyectos</button>
+    <button type="button" class="salto min-[24rem]:hidden" data-rumbo="right">Ir a Quién soy</button>
+  </nav>
+</header>

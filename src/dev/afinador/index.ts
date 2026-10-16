@@ -3,7 +3,7 @@ import { montarColores } from './colores';
 import ESTILO from './estilo.css?raw';
 
 const GRUPOS: Array<[string, Array<keyof Campo>]> = [
-  ['flecha', ['opacidad', 'letra', 'ancho', 'fondo', 'grosor', 'curva', 'velocidad', 'cadencia', 'cola']],
+  ['flecha', ['opacidad', 'letra', 'grosor', 'velocidad', 'cadencia']],
   ['cola de polvo', ['opacidadPolvo', 'polvo', 'grano', 'vida', 'arrastre', 'abanico', 'topePolvo']],
   [
     'fogonazo',
@@ -12,9 +12,7 @@ const GRUPOS: Array<[string, Array<keyof Campo>]> = [
 ];
 
 const BANDERAS: Array<[keyof Campo, string]> = [
-  ['recorrer', 'recorrer las cuatro'],
   ['centrado', 'filo centrado en el borde'],
-  ['forzarContinua', 'emisión continua siempre'],
 ];
 
 const CLAVE = 'campo-afinado-2';

@@ -7,6 +7,20 @@ y versionado según [SemVer](https://semver.org/lang/es/).
 
 ### Added
 
+- Las cuatro iniciales del nombre se pueden pulsar desde 24rem: el nombre largo
+  sustituye al corto en el centro y, dentro de los paneles, siempre se ven E, A, V
+  y P. En pantallas más estrechas se navega deslizando el dedo o con los botones de
+  salto que aparecen al enfocarlos con el teclado.
+- Botón para cerrar el detalle de proyecto; Escape lo cierra antes de salir del
+  panel y el foco va al detalle al abrirlo y vuelve a la tarjeta al cerrarlo.
+- Botón de tema en la pantalla central; sin preferencia guardada, el tema sigue al
+  sistema. El atajo pasa de `t` a Alt+Shift+T, para no dispararse al teclear.
+- `<main>`, `<header>` y `<nav>`, `aria-expanded` en las tarjetas, `aria-pressed`
+  en el mosaico, región viva para la tecnología seleccionada y foco al cambiar de
+  panel.
+- JSON-LD de persona, `theme-color`, manifest, precarga de fuentes y página 404.
+- `public/_headers` con CSP, HSTS y caché larga para los archivos con hash.
+- Three.js en el stack y en alebrije.
 - Trece librerías propias en Proyectos (tesela, rotulo, telar, biombo,
   scroll-edges, cartela, tamiz, teodolito, zootropo, panal, traza, alzado y
   alebrije), cada una con su ícono en la tarjeta y en la previsualización.
@@ -16,6 +30,11 @@ y versionado según [SemVer](https://semver.org/lang/es/).
 ### Changed
 
 - La tipografía de títulos pasa de Space Grotesk a Rotulo, instalada desde npm.
+- El HTML pasa de 233 KB a 97 KB: los íconos del stack van en un sprite externo
+  y los de las librerías y de tesela se definen una sola vez como símbolos.
+- Título y descripción más cortos y propios.
+- tesela 0.6.1 y rotulo 0.3.0: centrado óptico de íconos, descendentes más
+  largos y trazo más grueso en los títulos.
 - `index.astro` se divide en componentes por panel, datos en `src/data/`,
   estilos por sección en `src/styles/escena/` y el script en módulos de
   `src/scripts/escena/`, sin cambios visibles.
@@ -25,6 +44,24 @@ y versionado según [SemVer](https://semver.org/lang/es/).
 
 ### Fixed
 
+- Tras arrastrar una letra dejaban de responder los clics en el mosaico y en las
+  tarjetas.
+- El título y el nombre del stack tapaban tecnologías; ahora reservan sus celdas
+  en la rejilla y la selección se desplaza a una posición visible.
+- Un chip pulsado durante una transición dejaba un detalle o un filtro aplicado en
+  un panel oculto.
+- Los atajos de teclado ignoran Alt, Ctrl y Cmd, la repetición de tecla y los
+  campos de texto; Alt+← vuelve a funcionar como "Atrás".
+- Detalle de proyecto, proyectos y Trayectoria se adaptan a móvil vertical y
+  horizontal; el carrusel ya no tapa la información.
+- Siglas de proyecto repetidas en el stack (TE, AL).
+- Contraste del mosaico al filtrar: se atenúa el ícono y no el texto.
+- El ajuste de espaciado de las letras A y V no se aplicaba.
+- Los rellenos de las rejillas volvían a `display: contents` desde la división de
+  `index.astro`.
+- El campo de partículas ya no dibuja a 60 fps cuando no hay nada que pintar.
+- Dependencias de build con vulnerabilidades conocidas: astro 7.4,
+  simple-icons 16.35 y `overrides` de undici, source-map-js y sharp.
 - El build de Cloudflare fallaba al prerenderizar con el adaptador
   `@astrojs/cloudflare` que se inyectaba solo. `wrangler.jsonc` publica el
   sitio como archivos estáticos sin adaptador.

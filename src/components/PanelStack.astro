@@ -1,12 +1,17 @@
 ---
 import { proyectos, proyectosPorTec } from '../data/proyectos';
-import { icono, iniciales, stackPlano } from '../data/stack';
+import { icono, idIcono, iniciales, rutaSprite, stackPlano } from '../data/stack';
+
+const enStack = new Set(stackPlano.map((s) => s.tec));
+const huerfanas = proyectos.flatMap((p) => p.tecnologias.filter((t) => !enStack.has(t)).map((t) => `${p.nombre}: ${t}`));
+if (huerfanas.length) throw new Error(`Tecnologías fuera del stack: ${huerfanas.join(', ')}`);
 ---
 
-<section class="panel lleno" data-panel="bottom">
+<section class="panel lleno" data-panel="bottom" aria-labelledby="titulo-stack">
   <div class="titulo">
-    <h2>Stack tecnológico</h2>
-    <p id="etiqueta" aria-live="polite" hidden>
+    <h2 id="titulo-stack" tabindex="-1">Stack tecnológico</h2>
+    <p id="anuncio-stack" class="oculto" aria-live="polite"></p>
+    <p id="etiqueta" hidden>
       <span id="cat" />
       <span id="tec" />
     </p>
@@ -32,11 +37,13 @@ import { icono, iniciales, stackPlano } from '../data/stack';
               type="button"
               class="cuadro"
               data-grupo={grupo}
+              data-tec={tec}
+              aria-pressed="false"
               style={ic ? `--marca: #${ic.hex}` : undefined}
             >
               {ic ? (
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d={ic.path} />
+                  <use href={`${rutaSprite}#${idIcono(tec)}`} />
                 </svg>
               ) : (
                 <span class="iniciales" aria-hidden="true">

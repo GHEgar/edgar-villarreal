@@ -126,6 +126,17 @@
   border-bottom: 1px solid var(--color-line);
 }
 
+.mosaico li.relleno,
+.mosaico li.reserva,
+.rejilla-proyectos li.relleno {
+  display: block;
+}
+
+.con-detalle .rejilla-proyectos li.relleno {
+  flex: 0 1 auto;
+  scroll-snap-align: none;
+}
+
 .cuadro {
   display: flex;
   flex-direction: column;
@@ -155,8 +166,9 @@
   background-color: color-mix(in oklab, var(--marca, var(--color-accent)) 8%, transparent);
 }
 
-.mosaico.filtrando .cuadro:not(.activo) {
-  opacity: 0.4;
+.mosaico.filtrando .cuadro:not(.activo) svg,
+.mosaico.filtrando .cuadro:not(.activo) .iniciales {
+  opacity: 0.3;
 }
 
 .cuadro svg {

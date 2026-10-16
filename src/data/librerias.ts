@@ -1,10 +1,13 @@
+import { simbolo } from './simbolo';
+
 const iconos = import.meta.glob<string>('../assets/proyectos/*.svg', {
   query: '?raw',
   import: 'default',
   eager: true,
 });
 
-const iconoDe = (repo: string) => iconos[`../assets/proyectos/${repo}.svg`]?.trim() ?? '';
+const simboloDe = (repo: string) =>
+  simbolo(`p-${repo}`, iconos[`../assets/proyectos/${repo}.svg`] ?? '');
 
 const base = ['TypeScript', 'React', 'Vite', 'Vitest', 'npm', 'Git'];
 
@@ -78,7 +81,7 @@ const fichas = [
   {
     repo: 'alebrije',
     descripcion: 'Avatares low-poly headless para three.js: humanoide con esqueleto, animaciones y exportación glTF.',
-    tecnologias: [...base, 'MapLibre'],
+    tecnologias: [...base, 'Three.js', 'MapLibre'],
   },
 ];
 
@@ -87,7 +90,8 @@ export const librerias = fichas.map((f) => ({
   descripcion: f.descripcion,
   tags: f.tecnologias.slice(0, 3),
   tecnologias: f.tecnologias,
-  icono: iconoDe(f.repo),
+  iconoId: `p-${f.repo}`,
+  simbolo: simboloDe(f.repo),
   demo: `https://ghegar.github.io/${f.repo}/`,
   codigo: `https://github.com/GHEgar/${f.repo}`,
 }));

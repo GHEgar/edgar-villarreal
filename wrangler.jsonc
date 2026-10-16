@@ -5,6 +5,7 @@
     "command": "bun run build"
   },
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "not_found_handling": "404-page"
   }
 }

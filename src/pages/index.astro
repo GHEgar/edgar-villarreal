@@ -5,25 +5,30 @@ import PanelProyectos from '../components/PanelProyectos.astro';
 import PanelQuienSoy from '../components/PanelQuienSoy.astro';
 import PanelStack from '../components/PanelStack.astro';
 import PanelTrayectoria from '../components/PanelTrayectoria.astro';
-import { nombreCorto, rol } from '../data/perfil';
+import { descripcion, titulo } from '../data/perfil';
 import '../styles/escena/nombre.css';
 import '../styles/escena/paneles.css';
 import '../styles/escena/proyectos.css';
+import '../styles/escena/detalle.css';
 import '../styles/escena/stack.css';
 import '../styles/escena/transiciones.css';
+import { opacity, renderIcon } from 'tesela';
+
+const iconoTema = renderIcon(opacity, { size: 20, stroke: 1.75 });
 ---
 
-<Layout title={`${nombreCorto} — ${rol}`} description={rol}>
+<Layout title={titulo} description={descripcion}>
   <div id="escena" data-pos="center">
     <canvas id="campo" aria-hidden="true"></canvas>
     <Nombre />
+    <button type="button" class="tema" aria-label="Cambiar tema" set:html={iconoTema} />
 
-    <div id="lienzo">
+    <main id="lienzo">
       <PanelProyectos />
       <PanelStack />
       <PanelTrayectoria />
       <PanelQuienSoy />
-    </div>
+    </main>
   </div>
 </Layout>
 

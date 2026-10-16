@@ -1,10 +1,12 @@
+import { createHash } from 'node:crypto';
 import * as simpleIcons from 'simple-icons';
+import type { SimpleIcon } from 'simple-icons';
 
 const catalogo = new Map<string, { path: string; hex: string }>();
-for (const clave of Object.keys(simpleIcons)) {
-  const ic = (simpleIcons as Record<string, any>)[clave];
-  if (ic && typeof ic === 'object' && ic.title && ic.path) {
-    catalogo.set(String(ic.title).toLowerCase(), { path: ic.path, hex: ic.hex });
+for (const ic of Object.values(simpleIcons) as unknown[]) {
+  const si = ic as Partial<SimpleIcon> | null;
+  if (si && typeof si === 'object' && si.title && si.path && si.hex) {
+    catalogo.set(si.title.toLowerCase(), { path: si.path, hex: si.hex });
   }
 }
 
@@ -18,7 +20,9 @@ const alias: Record<string, string> = {
   alpine: 'alpine linux',
 };
 
-export const icono = (nombre: string) => catalogo.get(alias[nombre.toLowerCase()] ?? nombre.toLowerCase()) ?? null;
+export const icono = (nombre: string) =>
+  catalogo.get(alias[nombre.toLowerCase()] ?? nombre.toLowerCase()) ?? null;
+
 const siglas: Record<string, string> = {
   postgis: 'PG',
   geoserver: 'GS',
@@ -39,7 +43,20 @@ export const stack = [
   },
   {
     grupo: 'Frontend',
-    items: ['React', 'Next.js', 'Vue', 'Svelte', 'Astro', 'Vite', 'Tailwind CSS', 'Sass', 'MUI', 'Storybook', 'Biome'],
+    items: [
+      'React',
+      'Next.js',
+      'Vue',
+      'Svelte',
+      'Astro',
+      'Vite',
+      'Three.js',
+      'Tailwind CSS',
+      'Sass',
+      'MUI',
+      'Storybook',
+      'Biome',
+    ],
   },
   {
     grupo: 'Geoespacial',
@@ -105,3 +122,14 @@ export const stack = [
 ];
 
 export const stackPlano = stack.flatMap((b) => b.items.map((tec) => ({ tec, grupo: b.grupo })));
+
+export const idIcono = (tec: string) => `si-${tec.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+
+export const sprite = `<svg xmlns="http://www.w3.org/2000/svg">${stackPlano
+  .map(({ tec }) => {
+    const ic = icono(tec);
+    return ic ? `<symbol id="${idIcono(tec)}" viewBox="0 0 24 24"><path d="${ic.path}"/></symbol>` : '';
+  })
+  .join('')}</svg>`;
+
+export const rutaSprite = `/stack.svg?v=${createHash('sha256').update(sprite).digest('hex').slice(0, 10)}`;

@@ -10,7 +10,7 @@ const escena = document.getElementById('escena');
 if (escena) {
   const lienzoCampo = document.getElementById('campo');
   const nombreCampo = document.getElementById('nombre');
-  let campoApi: { medir: () => void; leerPaleta: () => void } | undefined;
+  let campoApi: { leerPaleta: () => void } | undefined;
   if (lienzoCampo instanceof HTMLCanvasElement && nombreCampo) {
     if (import.meta.env.DEV && new URLSearchParams(location.search).has('afinar')) {
       import('../../dev/afinador').then((m) => m.montar());

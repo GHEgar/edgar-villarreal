@@ -1,6 +1,10 @@
 export const nombreCorto = 'Edgar Villarreal';
 export const nombreLargo = 'Edgar Alejandro Villarreal Padilla';
 export const rol = 'Desarrollador de software · Sistemas geoespaciales';
+export const titulo = 'Edgar Villarreal — Sistemas geoespaciales';
+export const descripcion =
+  'Desarrollador de software en sistemas geoespaciales: OpenLayers, MapLibre, PostGIS y GeoServer. Autor de librerías abiertas como tesela, rotulo y cartela.';
+export const github = 'https://github.com/GHEgar';
 
 export const trayectoria = [
   { periodo: '2024 — hoy', rol: 'Lorem ipsum dolor', lugar: 'Consectetur adipiscing' },

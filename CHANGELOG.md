@@ -15,8 +15,10 @@ y versionado según [SemVer](https://semver.org/lang/es/).
 
 ### Changed
 
-- La tipografía de títulos pasa de Space Grotesk a Rotulo, autohospedada en
-  `public/fonts/` junto con su licencia OFL.
+- La tipografía de títulos pasa de Space Grotesk a Rotulo, instalada desde npm.
+- `index.astro` se divide en componentes por panel, datos en `src/data/`,
+  estilos por sección en `src/styles/escena/` y el script en módulos de
+  `src/scripts/escena/`, sin cambios visibles.
 
 ## [0.1.0] - 2026-08-25
 

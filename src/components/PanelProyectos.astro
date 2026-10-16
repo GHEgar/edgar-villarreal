@@ -1,0 +1,65 @@
+---
+import { folder, play, renderIcon } from 'tesela';
+import { proyectos } from '../data/proyectos';
+
+const iconoDemo = renderIcon(play, { size: 18, stroke: 1.75 });
+const iconoCodigo = renderIcon(folder, { size: 18, stroke: 1.75 });
+---
+
+<section class="panel lleno" data-panel="top">
+  {
+    proyectos.map((p) => (
+      <article class="detalle" data-proyecto={p.nombre} hidden>
+        <div class="detalle-vista" aria-hidden="true" set:html={p.icono ?? ''} />
+        <div class="detalle-info">
+          <h2>{p.nombre}</h2>
+          <p>{p.descripcion}</p>
+          {(p.demo || p.codigo) && (
+            <ul class="enlaces">
+              {p.demo && (
+                <li>
+                  <a href={p.demo} target="_blank" rel="noopener">
+                    <Fragment set:html={iconoDemo} />
+                    Demo
+                  </a>
+                </li>
+              )}
+              {p.codigo && (
+                <li>
+                  <a href={p.codigo} target="_blank" rel="noopener">
+                    <Fragment set:html={iconoCodigo} />
+                    Código
+                  </a>
+                </li>
+              )}
+            </ul>
+          )}
+          <ul class="tecs">
+            {p.tecnologias.map((t) => (
+              <li>
+                <button type="button" class="tec-chip" data-tec={t}>
+                  {t}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </article>
+    ))
+  }
+
+  <h2 class="oculto">Proyectos</h2>
+  <ul class="rejilla-proyectos">
+    <li class="hueco" aria-hidden="true" />
+    {
+      proyectos.map((p) => (
+        <li>
+          <button type="button" class="tarjeta" data-proyecto={p.nombre}>
+            <span class="vista-previa" aria-hidden="true" set:html={p.icono ?? ''} />
+            <span class="rotulo">{p.nombre}</span>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+</section>

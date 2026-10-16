@@ -1,0 +1,31 @@
+#nombre {
+  filter: blur(0);
+  transition:
+    opacity 260ms ease,
+    filter 260ms ease;
+}
+
+.cambiando #nombre {
+  opacity: 0;
+  filter: blur(18px);
+}
+
+.cambiando .panel {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letras .marca .perilla {
+    transition-duration: 1ms;
+  }
+
+  #nombre,
+  .panel {
+    transition-duration: 1ms;
+    filter: none;
+  }
+
+  .cambiando #nombre {
+    filter: none;
+  }
+}

@@ -1,0 +1,53 @@
+---
+import { proyectos, proyectosPorTec } from '../data/proyectos';
+import { icono, iniciales, stackPlano } from '../data/stack';
+---
+
+<section class="panel lleno" data-panel="bottom">
+  <div class="titulo">
+    <h2>Stack tecnológico</h2>
+    <p id="etiqueta" aria-live="polite" hidden>
+      <span id="cat" />
+      <span id="tec" />
+    </p>
+    <ul id="usos" hidden>
+      {
+        proyectos.map(() => (
+          <li hidden>
+            <button type="button" class="chip" />
+          </li>
+        ))
+      }
+      <li class="vacio" hidden>Sin proyectos aún</li>
+    </ul>
+  </div>
+  <script type="application/json" id="datos-usos" set:html={JSON.stringify(proyectosPorTec)} />
+  <ul class="mosaico">
+    {
+      stackPlano.map(({ tec, grupo }) => {
+        const ic = icono(tec);
+        return (
+          <li>
+            <button
+              type="button"
+              class="cuadro"
+              data-grupo={grupo}
+              style={ic ? `--marca: #${ic.hex}` : undefined}
+            >
+              {ic ? (
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={ic.path} />
+                </svg>
+              ) : (
+                <span class="iniciales" aria-hidden="true">
+                  {iniciales(tec)}
+                </span>
+              )}
+              <span class="cap">{tec}</span>
+            </button>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>

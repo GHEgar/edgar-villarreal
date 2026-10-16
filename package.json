@@ -17,6 +17,7 @@
     "@fontsource-variable/inter": "^5.3.0",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.3.2",
+    "rotulo": "0.2.0",
     "simple-icons": "^16.28.0",
     "tailwindcss": "^4.3.3",
     "tesela": "0.5.0"

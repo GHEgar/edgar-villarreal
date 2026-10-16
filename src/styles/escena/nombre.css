@@ -1,0 +1,196 @@
+html,
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#escena {
+  position: fixed;
+  inset: 0;
+  touch-action: pinch-zoom;
+}
+
+#campo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#nombre {
+  position: fixed;
+  z-index: 3;
+  width: max-content;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  white-space: nowrap;
+  text-align: left;
+  transform-origin: 50% 50%;
+}
+
+.marca-a,
+.marca-v {
+  --marca-roce: -0.028em;
+}
+
+.marca {
+  --marca-alto: 0.7em;
+  --marca-peso: 14;
+  --marca-roce: 0.012em;
+  display: inline-block;
+  width: auto;
+  height: var(--marca-alto);
+  margin-left: var(--marca-roce);
+  margin-right: var(--marca-roce);
+  vertical-align: baseline;
+  stroke-width: var(--marca-peso);
+  overflow: visible;
+}
+
+.letras .marca .perilla {
+  transform: translateX(12.5px);
+  transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root[data-theme='light'] .letras .marca .perilla {
+  transform: translateX(0);
+}
+
+.letras > span {
+  font-weight: 400;
+}
+
+.rumbo {
+  touch-action: none;
+  cursor: grab;
+  transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+.rumbo.tirando {
+  transition: none;
+  cursor: grabbing;
+}
+
+.rumbo.disparada {
+  transition: transform 420ms cubic-bezier(0.55, 0, 0.95, 0.45);
+  pointer-events: none;
+}
+
+#escena:not([data-pos='center']) .rumbo .marca {
+  --marca-alto: clamp(1.2rem, 2.2vw, 2.4rem);
+}
+
+[data-pos='center'] .marca-e .perilla {
+  stroke: var(--color-activo);
+}
+
+#nombre {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.marca {
+  -webkit-user-drag: none;
+}
+
+[data-pos='top'] .rumbo[data-rumbo='top'],
+[data-pos='right'] .rumbo[data-rumbo='right'],
+[data-pos='bottom'] .rumbo[data-rumbo='bottom'],
+[data-pos='left'] .rumbo[data-rumbo='left'] {
+  color: var(--color-activo);
+}
+
+#escena:not([data-pos='center']) .rumbo {
+  margin-inline: 0.13em;
+}
+
+#escena:not([data-pos='center']) .letras > span {
+  display: none;
+}
+
+#escena:not([data-pos='center']) .letras.corta {
+  display: none;
+}
+
+#escena:not([data-pos='center']) .letras.larga {
+  display: inline;
+}
+
+.rumbo:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+[data-pos='bottom'] #nombre {
+  border-top: 1px solid var(--color-line);
+  border-right: 1px solid var(--color-line);
+}
+
+[data-pos='center'] #nombre {
+  left: 10vw;
+  top: 50%;
+  transform: translate(0, -50%) rotate(0deg);
+  font-size: clamp(1.125rem, 3.5vw, 2.75rem);
+}
+
+[data-pos='top'] #nombre {
+  left: 0;
+  top: 0;
+  transform: none;
+  display: grid;
+  place-items: center;
+  padding-inline: 1.5rem;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
+  border-right: 1px solid var(--color-line);
+  font-size: clamp(0.95rem, 1.6vw, 1.25rem);
+}
+
+[data-pos='bottom'] #nombre {
+  left: 0;
+  bottom: auto;
+  transform: none;
+  display: grid;
+  place-items: center;
+  background-color: var(--color-surface);
+  font-size: clamp(0.95rem, 1.6vw, 1.25rem);
+}
+
+[data-pos='left'] #nombre {
+  left: 4vw;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  font-size: clamp(1.05rem, 2.2vw, 1.6rem);
+}
+
+[data-pos='right'] #nombre {
+  left: 96vw;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+  font-size: clamp(1.05rem, 2.2vw, 1.6rem);
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

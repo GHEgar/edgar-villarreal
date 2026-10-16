@@ -1,13 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
-
-@font-face {
-  font-family: "Rotulo";
-  src: url("/fonts/Rotulo-Variable.woff2") format("woff2");
-  font-weight: 200 700;
-  font-style: normal;
-  font-display: swap;
-}
+@import "rotulo";
 
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;

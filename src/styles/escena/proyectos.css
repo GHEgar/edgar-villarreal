@@ -1,0 +1,269 @@
+.rejilla-proyectos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  grid-auto-rows: var(--alto-fila-proy, 14rem);
+  grid-auto-flow: dense;
+  gap: 0;
+  min-height: 100dvh;
+}
+
+@media (max-width: 48rem) {
+  .rejilla-proyectos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.rejilla-proyectos li {
+  display: contents;
+}
+
+.rejilla-proyectos li.hueco {
+  display: block;
+}
+
+.con-detalle .rejilla-proyectos li.hueco {
+  display: none;
+}
+
+.tarjeta {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.tarjeta .vista-previa {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--color-accent) 16%, transparent),
+      transparent 70%
+    ),
+    color-mix(in oklab, var(--color-ink) 4%, transparent);
+  transition: transform 300ms ease;
+}
+
+.tarjeta:hover .vista-previa {
+  transform: scale(1.03);
+}
+
+.vista-previa svg,
+.detalle-vista svg {
+  color: var(--color-accent);
+  --tesela-dir: -1;
+}
+
+:root[data-theme='light'] .vista-previa svg,
+:root[data-theme='light'] .detalle-vista svg,
+:root[data-theme='light'] .enlaces {
+  --tesela-dir: 1;
+}
+
+.vista-previa svg {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: clamp(2.5rem, 4vw, 3.5rem);
+  height: auto;
+  opacity: 0.85;
+}
+
+.con-detalle .vista-previa svg {
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 1.75rem;
+}
+
+.rotulo {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.125rem;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.8vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.tarjeta:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -4px;
+}
+
+.tarjeta.enfocado .vista-previa {
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--color-accent) 30%, transparent),
+      transparent 70%
+    ),
+    color-mix(in oklab, var(--color-ink) 4%, transparent);
+}
+
+.tarjeta.enfocado .rotulo {
+  color: var(--color-accent);
+}
+
+.detalle {
+  position: absolute;
+  inset: 0 0 var(--alto-carrusel, 9rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 3vw;
+  align-items: center;
+  padding: 12vh 5vw 3vh;
+  z-index: 2;
+  background-color: var(--color-surface);
+}
+
+.detalle[hidden] {
+  display: none;
+}
+
+.detalle-vista {
+  display: grid;
+  place-items: center;
+  height: min(52vh, 100%);
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--color-accent) 18%, transparent),
+      transparent 70%
+    ),
+    color-mix(in oklab, var(--color-ink) 4%, transparent);
+}
+
+.detalle-info h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.detalle-info p {
+  margin-top: 0.875rem;
+  max-width: 46ch;
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+
+.detalle-vista svg {
+  width: min(9rem, 40%);
+  height: auto;
+}
+
+.enlaces {
+  --tesela-dir: -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.enlaces a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  color: var(--color-accent);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.enlaces a:hover,
+.enlaces a:focus-visible {
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+}
+
+.tecs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.75rem;
+  max-height: 22vh;
+  overflow-y: auto;
+}
+
+.tec-chip {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: none;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.tec-chip:hover,
+.tec-chip:focus-visible {
+  border-color: var(--color-accent);
+  background-color: color-mix(in oklab, var(--color-accent) 10%, transparent);
+  color: var(--color-ink);
+  outline: none;
+}
+
+.con-detalle .rejilla-proyectos {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  min-height: 0;
+  height: var(--alto-carrusel, 9rem);
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-top: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  scroll-snap-type: x proximity;
+}
+
+.con-detalle .rejilla-proyectos li {
+  display: block;
+  flex: 0 0 clamp(11rem, 22vw, 16rem);
+  scroll-snap-align: start;
+}
+
+.con-detalle .rotulo {
+  left: 0.875rem;
+  bottom: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.tarjeta.enfocado .vista-previa {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-accent) 45%, transparent);
+}
+
+.tarjeta.enfocado h3 {
+  color: var(--color-accent);
+}

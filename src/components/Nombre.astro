@@ -1,0 +1,50 @@
+---
+import brutoE from '../assets/marca/e.svg?raw';
+import brutoA from '../assets/marca/a.svg?raw';
+import brutoV from '../assets/marca/v.svg?raw';
+import brutoP from '../assets/marca/p.svg?raw';
+import { nombreCorto, nombreLargo } from '../data/perfil';
+
+const marcaE = brutoE.trim();
+const marcaA = brutoA.trim();
+const marcaV = brutoV.trim();
+const marcaP = brutoP.trim();
+
+const GLIFO: Record<string, string> = { E: marcaE, A: marcaA, V: marcaV, P: marcaP };
+const RUMBO: Record<string, string> = { E: 'left', A: 'top', V: 'bottom', P: 'right' };
+const SECCION: Record<string, string> = {
+  left: 'Trayectoria',
+  top: 'Proyectos',
+  bottom: 'Stack tecnológico',
+  right: 'Quién soy',
+};
+
+const trozos = (texto: string) =>
+  texto.split(' ').map((palabra) => ({ inicial: palabra[0]!, resto: palabra.slice(1) }));
+---
+
+<h1 id="nombre">
+  <span class="oculto">{nombreLargo}</span>
+  {
+    [nombreCorto, nombreLargo].map((texto, indice) => (
+      <span class={indice === 0 ? 'letras 2xl:hidden' : 'letras hidden 2xl:inline'}>
+        {trozos(texto).map((t, i, lista) => (
+          <>
+            <button
+              class="rumbo"
+              type="button"
+              data-rumbo={RUMBO[t.inicial]}
+              data-seccion={SECCION[RUMBO[t.inicial]!]}
+              aria-label={`Ir a ${SECCION[RUMBO[t.inicial]!]}`}
+              set:html={GLIFO[t.inicial]}
+            />
+            <span aria-hidden="true">
+              {t.resto}
+              {i < lista.length - 1 ? ' ' : ''}
+            </span>
+          </>
+        ))}
+      </span>
+    ))
+  }
+</h1>

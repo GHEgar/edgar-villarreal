@@ -1,0 +1,18 @@
+---
+import { trayectoria } from '../data/perfil';
+---
+
+<section class="panel medio" data-panel="left">
+  <h2>Trayectoria</h2>
+  <ol class="listado">
+    {
+      trayectoria.map((t) => (
+        <li>
+          <span class="periodo">{t.periodo}</span>
+          <span class="rol">{t.rol}</span>
+          <span class="lugar">{t.lugar}</span>
+        </li>
+      ))
+    }
+  </ol>
+</section>

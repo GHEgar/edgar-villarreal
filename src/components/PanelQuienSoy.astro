@@ -1,0 +1,21 @@
+---
+import { perfil } from '../data/perfil';
+---
+
+<section class="panel medio" data-panel="right">
+  <h2>Quién soy</h2>
+  <div class="prosa">
+    <p class="entrada">{perfil.entrada}</p>
+    <dl class="principios">
+      {
+        perfil.principios.map((pr) => (
+          <div>
+            <dt>{pr.titulo}</dt>
+            <dd>{pr.texto}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="cierre">{perfil.cierre}</p>
+  </div>
+</section>

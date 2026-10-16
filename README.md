@@ -20,29 +20,31 @@ bun run preview    # sirve dist/ localmente
 
 ## Contenido
 
-El contenido vive en constantes al inicio de `src/pages/index.astro`:
+El contenido vive en `src/data/`, separado del marcado:
 
-- `perfil` — nombre, rol, resumen y enlaces de contacto
-- `stack` — tecnologías agrupadas por categoría
-- `proyectos` — listado de proyectos con etiquetas
+- `perfil.ts` — nombre, rol, trayectoria y la sección Quién soy
+- `stack.ts` — tecnologías agrupadas por categoría y su ícono de Simple Icons
+- `proyectos.ts` — proyectos con descripción, etiquetas y tecnologías
+- `librerias.ts` — librerías propias: repositorio, descripción y tecnologías. El
+  ícono sale de `src/assets/proyectos/<repo>.svg` y los enlaces a la demo y al
+  código se derivan del nombre del repositorio
 
-Editar esas constantes no requiere tocar el marcado.
-
-Las librerías propias viven aparte, en `src/config/librerias.ts`: repositorio,
-descripción y tecnologías. El ícono sale de `src/assets/proyectos/<repo>.svg` y
-los enlaces a la demo y al código se derivan del nombre del repositorio.
-
-La tipografía de títulos es [Rotulo](https://github.com/GHEgar/rotulo), servida
-desde `public/fonts/Rotulo-Variable.woff2`. Para actualizarla, generarla con
-`python -m rotulo --out build --web build/web` en ese repositorio y copiar el
-`.woff2`.
+La tipografía de títulos es [Rotulo](https://www.npmjs.com/package/rotulo),
+importada desde npm en `src/styles/global.css`.
 
 ## Estructura
 
 ```
 src/layouts/Layout.astro    meta tags, Open Graph, canonical
-src/pages/index.astro       página única
-src/styles/global.css       tema y variables de color
+src/pages/index.astro       página única: compone el nombre y los cuatro paneles
+src/components/             Nombre y un componente por panel
+src/data/                   contenido del sitio
+src/styles/global.css       tema, variables de color y tipografías
+src/styles/escena/          estilos de la escena por sección, globales porque
+                            dependen del estado de #escena
+src/scripts/escena/         navegación, tema, encaje de rejillas, stack y
+                            proyectos, unidos por un contexto compartido
+src/scripts/campo.ts        campo de partículas
 public/                     favicons y robots.txt
 ```
 

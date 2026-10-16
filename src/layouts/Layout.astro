@@ -1,7 +1,7 @@
 ---
 import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import rotuloUrl from 'rotulo/fonts/Rotulo-Variable.woff2?url';
-import { github, nombreCorto, nombreLargo, rol } from '../data/perfil';
+import { enlaces, nombreCorto, nombreLargo, rol } from '../data/perfil';
 import { stack } from '../data/stack';
 import '../styles/global.css';
 
@@ -22,7 +22,7 @@ const persona = {
   image: ogImage.href,
   jobTitle: rol,
   knowsAbout: stack.find((b) => b.grupo === 'Geoespacial')?.items ?? [],
-  sameAs: [github],
+  sameAs: enlaces.map((e) => e.url),
 };
 const datosPersona = JSON.stringify(persona).replace(/</g, '\\u003c');
 ---

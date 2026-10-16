@@ -9,7 +9,8 @@ const iconos = import.meta.glob<string>('../assets/proyectos/*.svg', {
 const simboloDe = (repo: string) =>
   simbolo(`p-${repo}`, iconos[`../assets/proyectos/${repo}.svg`] ?? '');
 
-const base = ['TypeScript', 'React', 'Vite', 'Vitest', 'npm', 'Git'];
+const base = ['TypeScript', 'React', 'Vite', 'Vitest', 'ESLint', 'npm', 'GitHub Actions', 'Git'];
+const e2e = [...base, 'Playwright'];
 
 const fichas = [
   {
@@ -22,61 +23,61 @@ const fichas = [
     repo: 'rotulo',
     descripcion:
       'Tipografía monolínea generada desde esqueletos de rectas y arcos, con una variante de lectura para dislexia.',
-    tecnologias: ['Python', 'GeoServer', 'npm', 'Git'],
+    tecnologias: ['Python', 'Pytest', 'Ruff', 'PyPI', 'npm', 'GeoServer', 'GitHub Actions', 'Git'],
   },
   {
     repo: 'telar',
     descripcion:
       'Componentes React headless publicados por separado: calendario, archivos, diálogo, pestañas, tooltip, menú y combobox.',
-    tecnologias: base,
+    tecnologias: e2e,
   },
   {
     repo: 'biombo',
     descripcion: 'Gestor headless de paneles y ventanas para React.',
-    tecnologias: base,
+    tecnologias: e2e,
   },
   {
     repo: 'scroll-edges',
     descripcion: 'Detector headless de desborde de scroll para React.',
-    tecnologias: base,
+    tecnologias: e2e,
   },
   {
     repo: 'cartela',
     descripcion:
       'Exportación de mapas OpenLayers a PNG, PDF y video: hoja, leyendas, escala, retícula, minimapa, ruta y órbita.',
-    tecnologias: [...base, 'OpenLayers'],
+    tecnologias: [...e2e, 'OpenLayers'],
   },
   {
     repo: 'tamiz',
     descripcion: 'Tabla de atributos headless para capas WFS de GeoServer, con puente a OpenLayers.',
-    tecnologias: [...base, 'OpenLayers', 'GeoServer'],
+    tecnologias: [...e2e, 'OpenLayers', 'GeoServer'],
   },
   {
     repo: 'teodolito',
     descripcion: 'Herramientas headless de medición y dibujo para OpenLayers.',
-    tecnologias: [...base, 'OpenLayers'],
+    tecnologias: [...e2e, 'OpenLayers'],
   },
   {
     repo: 'zootropo',
     descripcion:
       'Reproductor temporal headless para capas WMS: secuencias por fecha, play y pausa, y reloj compartido para comparar.',
-    tecnologias: [...base, 'OpenLayers', 'GeoServer'],
+    tecnologias: [...e2e, 'OpenLayers', 'GeoServer'],
   },
   {
     repo: 'panal',
     descripcion: 'Hexbin headless sobre H3 para OpenLayers: agregación, resolución por zoom, clasificación y leyenda.',
-    tecnologias: [...base, 'OpenLayers'],
+    tecnologias: [...e2e, 'OpenLayers', 'H3'],
   },
   {
     repo: 'traza',
     descripcion:
       'Infografías de calles: póster de la traza, rosa de orientación, estadísticas de la red y nombres, desde OSM o GeoJSON.',
-    tecnologias: ['TypeScript', 'Vite', 'Vitest', 'OpenLayers', 'npm', 'Git'],
+    tecnologias: ['TypeScript', 'Vite', 'Vitest', 'ESLint', 'OpenLayers', 'npm', 'GitHub Actions', 'Git'],
   },
   {
     repo: 'alzado',
     descripcion: 'Puente de cámara entre OpenLayers 2D y MapLibre 3D: centro, zoom, rumbo, pitch y terreno.',
-    tecnologias: [...base, 'OpenLayers', 'MapLibre'],
+    tecnologias: [...e2e, 'OpenLayers', 'MapLibre'],
   },
   {
     repo: 'alebrije',

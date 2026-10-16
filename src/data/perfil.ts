@@ -4,7 +4,13 @@ export const rol = 'Desarrollador de software · Sistemas geoespaciales';
 export const titulo = 'Edgar Villarreal — Sistemas geoespaciales';
 export const descripcion =
   'Desarrollador de software en sistemas geoespaciales: OpenLayers, MapLibre, PostGIS y GeoServer. Autor de librerías abiertas como tesela, rotulo y cartela.';
-export const github = 'https://github.com/GHEgar';
+export const enlaces = [
+  { nombre: 'LinkedIn', url: 'https://www.linkedin.com/in/edgar-alejandro-villarreal-padilla' },
+  { nombre: 'GitHub', url: 'https://github.com/GHEgar' },
+  { nombre: 'npm', url: 'https://www.npmjs.com/~npmegar' },
+  { nombre: 'PyPI', url: 'https://pypi.org/user/PYEgar/' },
+  { nombre: 'Scilit', url: 'https://www.scilit.com/scholars/019f2a1a709571068b8917ed035c4db4' },
+];
 
 export const trayectoria = [
   { periodo: '2024 — hoy', rol: 'Lorem ipsum dolor', lugar: 'Consectetur adipiscing' },

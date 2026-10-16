@@ -149,3 +149,30 @@
     overflow-wrap: anywhere;
   }
 }
+
+.perfiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+
+.perfiles a {
+  display: inline-block;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.perfiles a:hover,
+.perfiles a:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+

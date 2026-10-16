@@ -1,5 +1,5 @@
 ---
-import { perfil } from '../data/perfil';
+import { enlaces, perfil } from '../data/perfil';
 ---
 
 <section class="panel medio" data-panel="right" aria-labelledby="titulo-quien" tabindex="0">
@@ -17,5 +17,16 @@ import { perfil } from '../data/perfil';
       }
     </dl>
     <p class="cierre">{perfil.cierre}</p>
+    <ul class="perfiles">
+      {
+        enlaces.map((e) => (
+          <li>
+            <a href={e.url} target="_blank" rel="noopener me">
+              {e.nombre}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>

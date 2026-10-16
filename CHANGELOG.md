@@ -21,6 +21,12 @@ y versionado según [SemVer](https://semver.org/lang/es/).
 - JSON-LD de persona, `theme-color`, manifest, precarga de fuentes y página 404.
 - `public/_headers` con CSP, HSTS y caché larga para los archivos con hash.
 - Three.js en el stack y en alebrije.
+- vobo e Imagescence en Proyectos, en lugar de los tres proyectos de relleno.
+- Enlaces a LinkedIn, GitHub, npm, PyPI y Scilit en Quién soy y en el JSON-LD.
+- El stack refleja lo que usan los repos: entran ESLint, Playwright, Pytest, Ruff,
+  Pydantic, SQLAlchemy, React Router, Zod, H3, LangChain, LangGraph, MCP, pandas y
+  PyPI; salen las tecnologías sin uso real. Las tecnologías de cada proyecto salen
+  de sus dependencias y configuración.
 - Trece librerías propias en Proyectos (tesela, rotulo, telar, biombo,
   scroll-edges, cartela, tamiz, teodolito, zootropo, panal, traza, alzado y
   alebrije), cada una con su ícono en la tarjeta y en la previsualización.

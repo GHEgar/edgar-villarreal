@@ -1,0 +1,10 @@
+{
+  "name": "edgar-villarreal",
+  "compatibility_date": "2026-10-12",
+  "build": {
+    "command": "bun run build"
+  },
+  "assets": {
+    "directory": "./dist"
+  }
+}

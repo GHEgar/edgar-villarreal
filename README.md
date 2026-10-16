@@ -55,13 +55,16 @@ public/                     favicons y robots.txt
 
 ## Despliegue
 
-Cloudflare Pages, conectado al repositorio por Git.
+Cloudflare Workers Builds, conectado al repositorio por Git. `wrangler.jsonc`
+publica `dist/` como archivos estáticos y corre `bun run build` antes de subirlo.
+Sin ese archivo, Cloudflare inyecta el adaptador `@astrojs/cloudflare` en cada
+build, y el sitio no lo necesita porque es estático.
 
 | Ajuste | Valor |
 |---|---|
-| Build command | `bun run build` |
-| Output directory | `dist` |
-| Production branch | `production` |
+| Build | `build.command` en `wrangler.jsonc` |
+| Salida | `dist` |
+| Rama de producción | `production` |
 
 El dominio `eavp.win` usa los nameservers de Cloudflare, por lo que los registros
-DNS los crea Pages automáticamente al añadir el dominio personalizado.
+DNS se crean automáticamente al añadir el dominio personalizado.

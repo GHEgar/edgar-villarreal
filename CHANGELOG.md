@@ -20,6 +20,12 @@ y versionado según [SemVer](https://semver.org/lang/es/).
   estilos por sección en `src/styles/escena/` y el script en módulos de
   `src/scripts/escena/`, sin cambios visibles.
 
+### Fixed
+
+- El build de Cloudflare fallaba al prerenderizar con el adaptador
+  `@astrojs/cloudflare` que se inyectaba solo. `wrangler.jsonc` publica el
+  sitio como archivos estáticos sin adaptador.
+
 ## [0.1.0] - 2026-08-25
 
 ### Added

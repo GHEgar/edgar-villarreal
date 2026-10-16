@@ -37,7 +37,7 @@ const propios = [
       'Validación guiada de un ciclo de cambios: casos paso a paso por persona y decisión por herramienta de desplegar o aplazar.',
     tags: ['Python', 'FastAPI', 'React'],
     tecnologias: [
-      'Python', 'FastAPI', 'Pydantic', 'SQLAlchemy', 'SQLite', 'Pytest', 'Ruff', 'React',
+      'Python', 'FastAPI', 'Pydantic', 'SQLAlchemy', 'SQLite', 'OpenID Connect', 'Pytest', 'Ruff', 'React',
       'JavaScript', 'Vite', 'Tailwind CSS', 'React Router', 'Zod', 'ESLint', 'Docker', 'Nginx',
       'Make', 'Debian', 'Alpine', 'Git',
     ],

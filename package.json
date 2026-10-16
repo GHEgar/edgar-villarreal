@@ -20,7 +20,7 @@
     "rotulo": "0.3.0",
     "simple-icons": "^16.35.0",
     "tailwindcss": "^4.3.3",
-    "tesela": "0.6.1"
+    "tesela": "0.7.0"
   },
   "allowScripts": {
     "esbuild": true

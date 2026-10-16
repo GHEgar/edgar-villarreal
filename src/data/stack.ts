@@ -15,6 +15,7 @@ const alias: Record<string, string> = {
   traefik: 'traefik proxy',
   alpine: 'alpine linux',
   h3: 'h3 uber',
+  'openid connect': 'openid',
 };
 
 export const icono = (nombre: string) =>
@@ -82,6 +83,7 @@ export const stack = [
       'LangChain',
       'LangGraph',
       'Model Context Protocol',
+      'OpenID Connect',
     ],
   },
   {
@@ -103,6 +105,7 @@ export const stack = [
       'Nginx',
       'Traefik',
       'Terraform',
+      'Google Cloud',
       'Cloudflare',
     ],
   },

@@ -26,7 +26,8 @@ y versionado según [SemVer](https://semver.org/lang/es/).
 - Trayectoria y Quién soy con contenido real en lugar del texto de relleno.
 - El stack refleja lo que usan los repos: entran ESLint, Playwright, Pytest, Ruff,
   Pydantic, SQLAlchemy, React Router, Zod, H3, LangChain, LangGraph, MCP, pandas y
-  PyPI; salen las tecnologías sin uso real. Las tecnologías de cada proyecto salen
+  PyPI, además de Google Cloud y OpenID Connect del CV; salen las tecnologías sin
+  uso real. Las tecnologías de cada proyecto salen
   de sus dependencias y configuración.
 - Trece librerías propias en Proyectos (tesela, rotulo, telar, biombo,
   scroll-edges, cartela, tamiz, teodolito, zootropo, panal, traza, alzado y
@@ -40,7 +41,7 @@ y versionado según [SemVer](https://semver.org/lang/es/).
 - El HTML pasa de 233 KB a 97 KB: los íconos del stack van en un sprite externo
   y los de las librerías y de tesela se definen una sola vez como símbolos.
 - Título y descripción más cortos y propios.
-- tesela 0.6.1 y rotulo 0.3.0: centrado óptico de íconos, descendentes más
+- tesela 0.7.0 y rotulo 0.3.0: centrado óptico de íconos, descendentes más
   largos y trazo más grueso en los títulos.
 - `index.astro` se divide en componentes por panel, datos en `src/data/`,
   estilos por sección en `src/styles/escena/` y el script en módulos de

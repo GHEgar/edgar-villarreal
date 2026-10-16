@@ -12,7 +12,7 @@
         "rotulo": "0.3.0",
         "simple-icons": "^16.35.0",
         "tailwindcss": "^4.3.3",
-        "tesela": "0.6.1",
+        "tesela": "0.7.0",
       },
       "devDependencies": {
         "sharp": "0.35.5",
@@ -588,7 +588,7 @@
 
     "tapable": ["tapable@2.3.3", "", {}, "sha512-uxc/zpqFg6x7C8vOE7lh6Lbda8eEL9zmVm/PLeTPBRhh1xCgdWaQ+J1CUieGpIfm2HdtsUpRv+HshiasBMcc6A=="],
 
-    "tesela": ["tesela@0.6.1", "", { "peerDependencies": { "react": ">=19" }, "optionalPeers": ["react"] }, "sha512-5VOEhfQSRTWhwt2mNp55CwKFkRmTZRjFQBaoAQcZab2PvmxxuDLQDC7lHvjlWPQVmX0BHqQ34VDRTvP0/mseJg=="],
+    "tesela": ["tesela@0.7.0", "", { "peerDependencies": { "react": ">=19" }, "optionalPeers": ["react"] }, "sha512-MLP5y3/ScELsuv+8W8wiYMW9slZSCHk3BleWdDDmDLsZMT24pDi2rB/T+/LUt9onWt/cPi2a8/cdUeMFym3xeQ=="],
 
     "tiny-inflate": ["tiny-inflate@1.0.3", "", {}, "sha512-pkY1fj1cKHb2seWDy0B16HeWyczlJA9/WW3u3c4z/NiWDsO3DOU5D7nhTLE9CF0yXv/QZFY7sEJmj24dK+Rrqw=="],
 

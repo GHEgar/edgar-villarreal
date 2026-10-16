@@ -19,6 +19,9 @@ y versionado según [SemVer](https://semver.org/lang/es/).
 - `index.astro` se divide en componentes por panel, datos en `src/data/`,
   estilos por sección en `src/styles/escena/` y el script en módulos de
   `src/scripts/escena/`, sin cambios visibles.
+- El campo de partículas se divide en `src/scripts/campo/` (orquestador, color,
+  bordes y partículas) y el afinador en `src/dev/afinador/`, con su hoja de
+  estilos en un archivo CSS, sin cambios visibles.
 
 ### Fixed
 

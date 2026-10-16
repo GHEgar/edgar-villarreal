@@ -44,7 +44,11 @@ src/styles/escena/          estilos de la escena por sección, globales porque
                             dependen del estado de #escena
 src/scripts/escena/         navegación, tema, encaje de rejillas, stack y
                             proyectos, unidos por un contexto compartido
-src/scripts/campo.ts        campo de partículas
+src/scripts/campo/          campo de partículas: orquestador, color, bordes y
+                            partículas
+src/config/campo.ts         parámetros del campo
+src/dev/afinador/           panel de ajuste del campo, solo en desarrollo con
+                            ?afinar
 public/                     favicons y robots.txt
 ```
 

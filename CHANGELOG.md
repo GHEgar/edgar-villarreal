@@ -22,7 +22,8 @@ y versionado según [SemVer](https://semver.org/lang/es/).
 - `public/_headers` con CSP, HSTS y caché larga para los archivos con hash.
 - Three.js en el stack y en alebrije.
 - vobo e Imagescence en Proyectos, en lugar de los tres proyectos de relleno.
-- Enlaces a LinkedIn, GitHub, npm, PyPI y Scilit en Quién soy y en el JSON-LD.
+- Enlaces a LinkedIn, GitHub, GitLab, npm, PyPI y Scilit en Quién soy y en el JSON-LD.
+- Trayectoria y Quién soy con contenido real en lugar del texto de relleno.
 - El stack refleja lo que usan los repos: entran ESLint, Playwright, Pytest, Ruff,
   Pydantic, SQLAlchemy, React Router, Zod, H3, LangChain, LangGraph, MCP, pandas y
   PyPI; salen las tecnologías sin uso real. Las tecnologías de cada proyecto salen

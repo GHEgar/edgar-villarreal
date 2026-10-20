@@ -8,7 +8,6 @@ export interface Campo {
     letra: number;
     grosor: number;
     velocidad: number;
-    cadencia: number;
     opacidadPolvo: number;
     polvo: number;
     grano: number;
@@ -25,6 +24,8 @@ export interface Campo {
     grueso: number;
     resplandor: number;
     centrado: boolean;
+    permanencia: number;
+    viento: number;
     topePolvo: number;
     colorFlecha: Par;
     colorPolvo: Par;
@@ -33,6 +34,16 @@ export interface Campo {
     colorHalo: Par;
     colorQuema: Par;
 }
+
+export const tonosPolvo: Array<{ nombre: string; color: string | null }> = [
+    { nombre: 'Gris', color: null },
+    { nombre: 'Cobre', color: '#d0814f' },
+    { nombre: 'Jade', color: '#2fb38f' },
+    { nombre: 'Fucsia', color: '#e0479e' },
+    { nombre: 'Ámbar', color: '#e8a72c' },
+    { nombre: 'Violeta', color: '#8f6cf2' },
+    { nombre: 'Turquesa', color: '#22b5cf' },
+];
 
 export const colores: Array<[keyof Campo, string]> = [
     ['colorFlecha', 'flecha'],
@@ -47,13 +58,12 @@ export const campo: Campo = {
     opacidad: 0.15,
     letra: 40,
     grosor: 13,
-    velocidad: 40,
-    cadencia: 3,
+    velocidad: 900,
     opacidadPolvo: 0.25,
     polvo: 50,
     grano: 2.1,
     vida: 20,
-    arrastre: 0.7,
+    arrastre: 0.18,
     abanico: 40,
     destello: 0.5,
     caida: 1.5,
@@ -65,9 +75,11 @@ export const campo: Campo = {
     grueso: 8,
     resplandor: 0.5,
     centrado: true,
+    permanencia: 5,
+    viento: 70,
     topePolvo: 5000,
     colorFlecha: { claro: '#3a3d44', oscuro: '#e6e8ee' },
-    colorPolvo: { claro: '#e2e6e9', oscuro: '#a1a3a5' },
+    colorPolvo: { claro: '#8a919b', oscuro: '#a1a3a5' },
     colorFilo: { claro: '#2e3138', oscuro: '#f4f6fa' },
     colorSombra: { claro: '#6b6f78', oscuro: '#aeb3bd' },
     colorHalo: { claro: '#4a4e57', oscuro: '#ccd1da' },
@@ -78,8 +90,7 @@ export const limites: Record<string, [number, number, number]> = {
     opacidad: [0.01, 1, 0.01],
     letra: [10, 160, 2],
     grosor: [2, 40, 0.5],
-    velocidad: [10, 900, 5],
-    cadencia: [0.05, 3, 0.05],
+    velocidad: [100, 3000, 10],
     opacidadPolvo: [0.01, 1, 0.01],
     polvo: [0, 80, 1],
     grano: [0.4, 8, 0.1],

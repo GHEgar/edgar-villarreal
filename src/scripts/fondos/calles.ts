@@ -1,0 +1,149 @@
+import { calles as cfg } from '../../config/fondos';
+import type { Calor } from './calor';
+import { limpiar, type Fondo, type Lienzo, type Tinta } from './tipos';
+
+const TRAMOS = 4;
+
+interface Datos {
+    ancho: number;
+    alto: number;
+    mayores: number[][];
+    menores: number[][];
+}
+
+interface Via {
+    puntos: Float32Array;
+    mayor: boolean;
+    caja: [number, number, number, number];
+}
+
+const cajaDe = (p: Float32Array): [number, number, number, number] => {
+    let x0 = Infinity;
+    let y0 = Infinity;
+    let x1 = -Infinity;
+    let y1 = -Infinity;
+    for (let i = 0; i < p.length; i += 2) {
+        const x = p[i] ?? 0;
+        const y = p[i + 1] ?? 0;
+        if (x < x0) x0 = x;
+        if (y < y0) y0 = y;
+        if (x > x1) x1 = x;
+        if (y > y1) y1 = y;
+    }
+    return [x0, y0, x1, y1];
+};
+
+const decodificar = (delta: number[], s: number, ox: number, oy: number) => {
+    const puntos = new Float32Array(delta.length);
+    let x = 0;
+    let y = 0;
+    for (let i = 0; i < delta.length; i += 2) {
+        x += delta[i] ?? 0;
+        y += delta[i + 1] ?? 0;
+        puntos[i] = x * s + ox;
+        puntos[i + 1] = y * s + oy;
+    }
+    return puntos;
+};
+
+export function crearCalles(tinta: Tinta, avisar: () => void): Fondo {
+    let datos: Datos | null = null;
+    let cargando = false;
+    let vias: Via[] = [];
+    let mayores = new Path2D();
+    let menores = new Path2D();
+
+    const trazo = (p: Path2D, v: Via) => {
+        p.moveTo(v.puntos[0] ?? 0, v.puntos[1] ?? 0);
+        for (let i = 2; i < v.puntos.length; i += 2) p.lineTo(v.puntos[i] ?? 0, v.puntos[i + 1] ?? 0);
+    };
+
+    const ajustar = (l: Lienzo) => {
+        if (!datos) return;
+        const s = Math.max(l.w / datos.ancho, l.h / datos.alto);
+        const ox = (l.w - datos.ancho * s) / 2;
+        const oy = (l.h - datos.alto * s) / 2;
+        const via = (d: number[], mayor: boolean): Via => {
+            const puntos = decodificar(d, s, ox, oy);
+            return { puntos, mayor, caja: cajaDe(puntos) };
+        };
+        vias = [...datos.mayores.map((d) => via(d, true)), ...datos.menores.map((d) => via(d, false))];
+        mayores = new Path2D();
+        menores = new Path2D();
+        for (const v of vias) trazo(v.mayor ? mayores : menores, v);
+    };
+
+    const dibujar = (l: Lienzo) => {
+        const { ctx } = l;
+        limpiar(l);
+        if (!vias.length) return;
+        ctx.strokeStyle = tinta.linea;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.globalAlpha = cfg.opacidadMenor;
+        ctx.lineWidth = cfg.grosorMenor;
+        ctx.stroke(menores);
+        ctx.globalAlpha = cfg.opacidadMayor;
+        ctx.lineWidth = cfg.grosorMayor;
+        ctx.stroke(mayores);
+        ctx.globalAlpha = 0.45;
+        ctx.fillStyle = tinta.linea;
+        ctx.font = '10px "Inter Variable", system-ui, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('Guadalajara · © OpenStreetMap', l.w - 12, l.h - 10);
+        ctx.globalAlpha = 1;
+    };
+
+    const resaltar = (ctx: CanvasRenderingContext2D, calor: Calor) => {
+        const caja = calor.caja();
+        if (!caja) return;
+        const tramos = Array.from({ length: TRAMOS }, () => new Path2D());
+        for (const v of vias) {
+            if (v.caja[2] < caja[0] || v.caja[0] > caja[2] || v.caja[3] < caja[1] || v.caja[1] > caja[3]) continue;
+            let q = 0;
+            for (let i = 0; i < v.puntos.length; i += 2) q = Math.max(q, calor.en(v.puntos[i] ?? 0, v.puntos[i + 1] ?? 0));
+            if (q < 0.04) continue;
+            const p = tramos[Math.min(TRAMOS - 1, Math.floor(q * TRAMOS))];
+            if (p) trazo(p, v);
+        }
+        ctx.save();
+        ctx.strokeStyle = tinta.acento;
+        ctx.lineWidth = cfg.grosorMayor * 1.4;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        tramos.forEach((p, k) => {
+            ctx.globalAlpha = cfg.opacidadCalor * ((k + 1) / TRAMOS);
+            ctx.stroke(p);
+        });
+        ctx.restore();
+    };
+
+    const preparar = (l: Lienzo) => {
+        if (datos) {
+            ajustar(l);
+            dibujar(l);
+            return;
+        }
+        limpiar(l);
+        if (cargando) return;
+        cargando = true;
+        import('../../data/calles.json').then((m) => {
+            datos = m.default as Datos;
+            avisar();
+        });
+    };
+
+    return {
+        nombre: 'Calles de Guadalajara',
+        textura: { ancho: 16, alto: 16, d: 'M0 5H16M0 13H16M5 0V16M12 0V16M0 16L16 0' },
+        respira: false,
+        preparar: (l) => preparar(l),
+        repintar: (l) => (vias.length || !datos ? dibujar(l) : preparar(l)),
+        actualizar: (l) => {
+            if (vias.length || !datos) return;
+            ajustar(l);
+            dibujar(l);
+        },
+        resaltar,
+    };
+}

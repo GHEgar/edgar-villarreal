@@ -9,18 +9,46 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
-- Entrada del nombre: la E aparece grande al centro y viaja a su lugar, luego entran A, V y P y al
-  final el resto del nombre y el botón de tema. Una tecla o un toque la adelantan, y con movimiento
-  reducido el nombre aparece directo.
-- Relieve de curvas de nivel en el fondo, con curva maestra cada cinco. Se dibuja una sola vez, se
-  revela desde el centro durante la entrada, se abomba bajo el cursor en la pantalla central y sigue
-  el tema.
-- Los proyectiles empujan el relieve a su paso y, al chocar con el borde, dejan una onda que se abre
-  y se apaga.
+- Entrada del nombre: la E aparece grande al centro y viaja despacio a su lugar, luego entran A, V
+  y P y al final el resto del nombre con un barrido suave de izquierda a derecha. Una tecla o un toque la adelantan, y con movimiento reducido
+  el nombre aparece directo.
+- Relieve de curvas de nivel en el fondo, con curva maestra cada cinco. Respira despacio por su
+  cuenta, se revela desde el centro durante la entrada y sigue el tema.
+- El cursor y los proyectiles dejan un rastro de calor que ilumina las líneas del fondo y se apaga
+  en 1,6 s; en los hexágonos pinta las celdas de blanco.
+- Un clic en la pantalla central dispara un proyectil desde la P hacia ese punto. A su paso empuja
+  el relieve y al chocar con el borde deja una onda que se abre y se apaga.
+- Doble clic hacia un lado: el proyectil abre la sección del borde que toca.
+- Un clic en la P dispara hacia la derecha; un doble clic en la P abre Quién soy.
+- Quedarse quieto cinco segundos fuera del nombre, entre él y un borde, hace vibrar el cursor y atrae
+  hacia él todo el polvo de la pantalla mientras las letras tiemblan cada vez más; al completarse
+  estalla y la sección de ese lado se abre en un círculo desde ese punto, con el polvo
+  dispersándose ya dentro. Solo se activa al terminar la entrada del nombre, y un clic la cancela.
+- La E cambia el tema: su palo sale por la izquierda, un círculo nace en la E y llena la pantalla
+  (a claro) o la pantalla clara se contrae hasta la E (a oscuro), y el palo vuelve con el tono del
+  tema nuevo, negro en claro.
+- La A cambia el fondo, con un fundido que nace en ella y un rótulo breve: curvas de nivel,
+  hexágonos, viento, calles de Guadalajara (OpenStreetMap, cargadas bajo demanda) y retícula de
+  coordenadas. El fondo inicial es aleatorio y rota solo cada 30 s; la A reinicia la cuenta y toma
+  la textura del fondo activo. Con el viento, el polvo se deja llevar por el flujo.
+- La V cambia el color de las partículas (gris, cobre, jade, fucsia, ámbar, violeta y turquesa)
+  con una bocanada del nuevo color y se tiñe de él; las partículas que ya estaban conservan el suyo
+  y la elección se recuerda.
+- La P gira hacia donde sale cada proyectil y se endereza al segundo.
+- `bun run calles` regenera `src/data/calles.json` desde Overpass.
+- Cuatro botones de salto a las secciones, visibles al enfocarlos con el teclado.
 
 ### Cambiado
 
-- El recorrido de flechas del campo espera a que entren las iniciales.
+- En la pantalla central las letras ya no navegan; dentro de las secciones siguen siendo la barra
+  de navegación.
+- La rueda y las flechas del teclado disparan desde la P hacia la sección.
+- El polvo en tema claro es más oscuro (`#8a919b`) para que se vea sobre el fondo.
+
+### Eliminado
+
+- Botón de tema de la esquina; el tema se cambia con la E o con Alt+Shift+T.
+- Recorrido de flechas al cargar, disparo al pasar sobre una letra y arrastre de letras.
 
 ## [0.2.0] - 2026-10-20
 

@@ -1,0 +1,121 @@
+import { viento as cfg } from '../../config/fondos';
+import { crearRuido } from './ruido';
+import type { Calor } from './calor';
+import { gauss, limpiar, type Fondo, type Fuente, type Lienzo, type Tinta } from './tipos';
+
+const TRAMOS = 4;
+
+export function crearViento(tinta: Tinta): Fondo {
+    const ruido = crearRuido();
+    let semillas: Array<[number, number]> = [];
+    let trazos: Float32Array[] = [];
+
+    const direccion = (x: number, y: number, t: number, fuentes: Fuente[]): [number, number] => {
+        const a = t * cfg.deriva;
+        const ang = ruido(x * cfg.escala + a, y * cfg.escala - a * 0.4) * Math.PI * 1.4 + 0.3;
+        let ux = Math.cos(ang);
+        let uy = Math.sin(ang);
+        for (const f of fuentes) {
+            const g = gauss(f, x, y) * f.k * cfg.giro;
+            if (g < 0.01) continue;
+            const dx = x - f.x;
+            const dy = y - f.y;
+            const d = Math.hypot(dx, dy) || 1;
+            ux += (-dy / d) * g;
+            uy += (dx / d) * g;
+        }
+        const n = Math.hypot(ux, uy) || 1;
+        return [ux / n, uy / n];
+    };
+
+    const dibujar = (l: Lienzo, t: number, fuentes: Fuente[]) => {
+        const { ctx } = l;
+        limpiar(l);
+        const camino = new Path2D();
+        const puntas = new Path2D();
+        trazos = semillas.map(([sx, sy]) => {
+            const linea = new Float32Array((cfg.pasos + 1) * 2);
+            let x = sx;
+            let y = sy;
+            linea[0] = x;
+            linea[1] = y;
+            camino.moveTo(x, y);
+            for (let k = 1; k <= cfg.pasos; k++) {
+                const [ux, uy] = direccion(x, y, t, fuentes);
+                x += ux * cfg.paso;
+                y += uy * cfg.paso;
+                linea[k * 2] = x;
+                linea[k * 2 + 1] = y;
+                camino.lineTo(x, y);
+            }
+            puntas.moveTo(x + 0.9, y);
+            puntas.arc(x, y, 0.9, 0, Math.PI * 2);
+            return linea;
+        });
+        ctx.strokeStyle = tinta.linea;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = cfg.grosor;
+        ctx.globalAlpha = cfg.opacidad;
+        ctx.stroke(camino);
+        ctx.fillStyle = tinta.linea;
+        ctx.globalAlpha = cfg.opacidad * 1.6;
+        ctx.fill(puntas);
+        ctx.globalAlpha = 1;
+    };
+
+    const preparar = (l: Lienzo, t: number, fuentes: Fuente[]) => {
+        semillas = [];
+        const s = cfg.separacion;
+        let azar = 7;
+        const siguiente = () => {
+            azar = (azar * 16807) % 2147483647;
+            return azar / 2147483647;
+        };
+        for (let y = -s; y < l.h + s; y += s) {
+            for (let x = -s; x < l.w + s; x += s) {
+                semillas.push([x + siguiente() * s, y + siguiente() * s]);
+            }
+        }
+        dibujar(l, t, fuentes);
+    };
+
+    const resaltar = (ctx: CanvasRenderingContext2D, calor: Calor) => {
+        const caja = calor.caja();
+        if (!caja) return;
+        const tramos = Array.from({ length: TRAMOS }, () => new Path2D());
+        const m = cfg.pasos * cfg.paso;
+        for (const linea of trazos) {
+            const x = linea[0] ?? 0;
+            const y = linea[1] ?? 0;
+            if (x < caja[0] - m || x > caja[2] + m || y < caja[1] - m || y > caja[3] + m) continue;
+            const q = calor.en(linea[cfg.pasos] ?? x, linea[cfg.pasos + 1] ?? y);
+            if (q < 0.04) continue;
+            const p = tramos[Math.min(TRAMOS - 1, Math.floor(q * TRAMOS))];
+            if (!p) continue;
+            p.moveTo(x, y);
+            for (let k = 2; k < linea.length; k += 2) p.lineTo(linea[k] ?? 0, linea[k + 1] ?? 0);
+        }
+        ctx.save();
+        ctx.strokeStyle = tinta.acento;
+        ctx.lineWidth = cfg.grosor * 1.6;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        tramos.forEach((p, k) => {
+            ctx.globalAlpha = cfg.opacidadCalor * ((k + 1) / TRAMOS);
+            ctx.stroke(p);
+        });
+        ctx.restore();
+    };
+
+    return {
+        nombre: 'Viento',
+        textura: { ancho: 20, alto: 14, d: 'M1 5Q5 1 10 4M10 12Q14 8 19 11' },
+        respira: true,
+        preparar,
+        repintar: dibujar,
+        actualizar: (l, t, fuentes) => dibujar(l, t, fuentes),
+        resaltar,
+        flujo: (x, y, t) => direccion(x, y, t, []),
+    };
+}

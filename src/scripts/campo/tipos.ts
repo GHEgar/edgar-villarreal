@@ -6,7 +6,7 @@ export interface Flecha {
     t0: number;
     d: number;
     v: number;
-    mudo: boolean;
+    llave: boolean;
     ux: number;
     uy: number;
     x0: number;
@@ -23,6 +23,7 @@ export interface Mota {
     t0: number;
     r: number;
     k: number;
+    c: Rgb | null;
 }
 
 export interface Colores {
@@ -36,12 +37,18 @@ export interface Colores {
 
 export const TAU = Math.PI * 2;
 export const LADOS: Lado[] = ['top', 'right', 'bottom', 'left'];
-export const ORDEN: Lado[] = ['left', 'top', 'bottom', 'right'];
 export const DIRV: Record<Lado, [number, number]> = {
     top: [0, -1],
     right: [1, 0],
     bottom: [0, 1],
     left: [-1, 0],
+};
+
+export const alcance = (x0: number, y0: number, ux: number, uy: number, w: number, h: number): [number, Lado] => {
+    const tx = ux > 1e-6 ? (w - x0) / ux : ux < -1e-6 ? -x0 / ux : Infinity;
+    const ty = uy > 1e-6 ? (h - y0) / uy : uy < -1e-6 ? -y0 / uy : Infinity;
+    if (tx < ty) return [tx, ux > 0 ? 'right' : 'left'];
+    return [ty, uy > 0 ? 'bottom' : 'top'];
 };
 
 export const clamp = (n: number, a: number, b: number) => (n < a ? a : n > b ? b : n);

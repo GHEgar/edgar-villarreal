@@ -1,15 +1,10 @@
+import type { Fuente } from './tipos';
+
 export interface Caja {
     x0: number;
     y0: number;
     x1: number;
     y1: number;
-}
-
-export interface Fuente {
-    x: number;
-    y: number;
-    r: number;
-    a: number;
 }
 
 export interface Impacto {
@@ -34,16 +29,24 @@ export const cajaDe = (f: Fuente, m: Malla): Caja => {
     };
 };
 
-export const alzar = (alto: Float32Array, base: Float32Array, m: Malla, caja: Caja, fuentes: Fuente[]) => {
+export const alzar = (
+    alto: Float32Array,
+    base: Float32Array,
+    m: Malla,
+    caja: Caja,
+    fuentes: Fuente[],
+    amplitud: (f: Fuente) => number
+) => {
+    const amps = fuentes.map(amplitud);
     for (let j = caja.y0; j <= caja.y1; j++) {
         for (let i = caja.x0; i <= caja.x1; i++) {
             const n = j * m.cols + i;
             let v = base[n] ?? 0;
-            for (const f of fuentes) {
+            fuentes.forEach((f, k) => {
                 const dx = i * m.celda - f.x;
                 const dy = j * m.celda - f.y;
-                v += f.a * Math.exp(-(dx * dx + dy * dy) / (f.r * f.r));
-            }
+                v += (amps[k] ?? 0) * Math.exp(-(dx * dx + dy * dy) / (f.r * f.r));
+            });
             alto[n] = v;
         }
     }
@@ -53,5 +56,5 @@ export const iguales = (a: Fuente[], b: Fuente[]) =>
     a.length === b.length &&
     a.every((f, i) => {
         const g = b[i];
-        return !!g && f.x === g.x && f.y === g.y && f.r === g.r && f.a === g.a;
+        return !!g && f.x === g.x && f.y === g.y && f.r === g.r && f.k === g.k && f.tipo === g.tipo;
     });

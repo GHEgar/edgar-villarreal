@@ -66,8 +66,8 @@ body {
 }
 
 .rumbo {
-    touch-action: none;
-    cursor: grab;
+    touch-action: manipulation;
+    cursor: pointer;
     transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
     display: inline-block;
     margin: 0;
@@ -80,14 +80,8 @@ body {
     vertical-align: baseline;
 }
 
-.rumbo.tirando {
-    transition: none;
-    cursor: grabbing;
-}
-
-.rumbo.disparada {
-    transition: transform 420ms cubic-bezier(0.55, 0, 0.95, 0.45);
-    pointer-events: none;
+.rumbo[tabindex='-1'] {
+    cursor: default;
 }
 
 #escena:not([data-pos='center']) .rumbo .marca {
@@ -96,6 +90,10 @@ body {
 
 [data-pos='center'] .marca-e .perilla {
     stroke: var(--color-activo);
+}
+
+:root[data-theme='light'] [data-pos='center'] .marca-e .perilla {
+    stroke: var(--color-ink);
 }
 
 #nombre {
@@ -223,10 +221,6 @@ body {
     overflow: hidden;
 }
 
-.salto + .salto {
-    left: 8.5rem;
-}
-
 .salto:focus-visible {
     clip-path: none;
     width: auto;
@@ -240,46 +234,38 @@ body {
     display: none;
 }
 
-.tema {
+.capa {
     position: fixed;
-    right: max(1rem, 3vw);
-    bottom: max(1rem, 3vh);
+    left: 50%;
+    bottom: max(1.25rem, 4vh);
     z-index: 3;
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
-    border: 1px solid var(--color-line);
-    border-radius: 999px;
-    background: var(--color-surface);
+    margin: 0;
+    transform: translate(-50%, 0.4rem);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--color-muted);
-    cursor: pointer;
-    --tesela-dir: -1;
-    transition:
-        border-color 160ms ease,
-        color 160ms ease,
-        opacity 260ms ease;
-}
-
-:root[data-theme='light'] .tema {
-    --tesela-dir: 1;
-}
-
-.tema:hover,
-.tema:focus-visible {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
-}
-
-.tema:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-}
-
-#escena:not([data-pos='center']) .tema,
-.cambiando .tema {
     opacity: 0;
-    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 400ms ease,
+        transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.capa.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+#escena:not([data-pos='center']) .capa {
+    display: none;
+}
+
+.letras .marca-v {
+    color: var(--tono-polvo, currentColor);
+    transition: color 400ms ease;
+}
+
+.letras .marca-p {
+    transition: rotate 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}

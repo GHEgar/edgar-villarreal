@@ -1,5 +1,6 @@
-import { iniciarArrastre } from './arrastre';
+import { fuentes as fondos } from '../../config/fondos';
 import { ENTRADA, SALIDA, type Contexto } from './contexto';
+import { iniciarDisparo } from './disparo';
 
 const UMBRAL_RUEDA = 70;
 const UMBRAL_DESLIZ = 48;
@@ -22,10 +23,39 @@ export function iniciarNavegacion(ctx: Contexto) {
     const { escena, enSeleccion } = ctx;
     const rumbos = Array.from(escena.querySelectorAll<HTMLElement>('.rumbo'));
 
+    const enCentro = () => (escena.dataset.pos ?? 'center') === 'center';
+
+    const rotularCentro = (b: HTMLElement) => {
+        const letra = b.dataset.letra ?? '';
+        b.classList.remove('activo');
+        b.removeAttribute('aria-current');
+        const etiquetas: Record<string, () => string> = {
+            E: ctx.etiquetaTema,
+            A: () => `Cambiar el fondo a ${ctx.fondoSiguiente()}`,
+            V: () => `Cambiar el color de las partículas a ${ctx.polvoSiguiente()}`,
+        };
+        const etiqueta = etiquetas[letra];
+        if (etiqueta) {
+            b.removeAttribute('tabindex');
+            b.removeAttribute('aria-hidden');
+            b.setAttribute('aria-label', etiqueta());
+            return;
+        }
+        b.setAttribute('tabindex', '-1');
+        b.setAttribute('aria-hidden', 'true');
+        b.removeAttribute('aria-label');
+    };
+
     const rotularRumbos = () => {
         rumbos.forEach((b) => {
             const r = b.dataset.rumbo;
             if (!r) return;
+            if (enCentro()) {
+                rotularCentro(b);
+                return;
+            }
+            b.removeAttribute('tabindex');
+            b.removeAttribute('aria-hidden');
             const activo = escena.dataset.pos === r;
             b.classList.toggle('activo', activo);
             const letra = b.dataset.letra ?? '';
@@ -39,11 +69,13 @@ export function iniciarNavegacion(ctx: Contexto) {
     };
 
     rotularRumbos();
+    document.addEventListener('escena:tema', rotularRumbos);
 
     const enfocarDestino = (pos: string, previo: string) => {
         if (pos === 'center') {
             const letra =
-                rumbos.find((b) => b.dataset.rumbo === previo && visible(b)) ?? rumbos.find(visible);
+                rumbos.find((b) => b.dataset.rumbo === previo && visible(b) && !b.hasAttribute('tabindex')) ??
+                rumbos.find((b) => visible(b) && !b.hasAttribute('tabindex'));
             letra?.focus({ preventScroll: true });
             return;
         }
@@ -145,12 +177,48 @@ export function iniciarNavegacion(ctx: Contexto) {
         desliz = null;
     });
 
-    const arrastre = iniciarArrastre(ctx);
+    iniciarDisparo(ctx);
+
+    let rotacion: number | undefined;
+    const programar = () => {
+        window.clearInterval(rotacion);
+        rotacion = window.setInterval(() => {
+            if (!document.hidden && !escena.classList.contains('cargando')) rotarFondo();
+        }, fondos.rotacion * 1000);
+    };
+    const rotarFondo = (a?: HTMLElement) => {
+        const letra = a ?? rumbos.find((b) => b.dataset.letra === 'A' && visible(b));
+        const r = letra?.getBoundingClientRect();
+        const x = r ? r.left + r.width / 2 : window.innerWidth / 2;
+        const y = r ? r.top + r.height / 2 : window.innerHeight / 2;
+        anunciar(ctx.siguienteFondo(x, y));
+        rotularRumbos();
+        programar();
+    };
+    programar();
+
+    const rotulo = escena.querySelector<HTMLElement>('.capa');
+    let ocultar: number | undefined;
+    const anunciar = (nombre: string) => {
+        if (!rotulo || !nombre) return;
+        rotulo.textContent = nombre;
+        rotulo.classList.add('visible');
+        window.clearTimeout(ocultar);
+        ocultar = window.setTimeout(() => rotulo.classList.remove('visible'), 1800);
+    };
 
     rumbos.forEach((boton) => {
         boton.addEventListener('click', (e) => {
             e.stopPropagation();
-            if (arrastre.tomarConsumido()) return;
+            if (enCentro()) {
+                if (boton.dataset.letra === 'E') ctx.alternarTema();
+                const r = boton.getBoundingClientRect();
+                const [x, y] = [r.left + r.width / 2, r.top + r.height / 2];
+                if (boton.dataset.letra === 'A') rotarFondo(boton);
+                if (boton.dataset.letra === 'V') anunciar(`Partículas · ${ctx.siguientePolvo(x, y)}`);
+                rotularRumbos();
+                return;
+            }
             const rumbo = boton.dataset.rumbo;
             if (!rumbo) return;
             mover(escena.dataset.pos === rumbo ? 'center' : rumbo);

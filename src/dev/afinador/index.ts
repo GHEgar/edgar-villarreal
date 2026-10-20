@@ -3,7 +3,7 @@ import { montarColores } from './colores';
 import ESTILO from './estilo.css?raw';
 
 const GRUPOS: Array<[string, Array<keyof Campo>]> = [
-    ['flecha', ['opacidad', 'letra', 'grosor', 'velocidad', 'cadencia']],
+    ['flecha', ['opacidad', 'letra', 'grosor', 'velocidad']],
     ['cola de polvo', ['opacidadPolvo', 'polvo', 'grano', 'vida', 'arrastre', 'abanico', 'topePolvo']],
     [
         'fogonazo',

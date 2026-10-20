@@ -12,6 +12,12 @@ export interface Contexto {
     abrirProyecto: (nombre: string, alternar?: boolean) => void;
     cerrarDetalle: () => boolean;
     aplicarSeleccion: (tec: string, enfocar?: boolean) => void;
+    alternarTema: () => void;
+    etiquetaTema: () => string;
+    siguienteFondo: (x: number, y: number) => string;
+    fondoSiguiente: () => string;
+    siguientePolvo: (x: number, y: number) => string;
+    polvoSiguiente: () => string;
 }
 
 export function crearContexto(escena: HTMLElement): Contexto {
@@ -23,5 +29,11 @@ export function crearContexto(escena: HTMLElement): Contexto {
         abrirProyecto: () => {},
         cerrarDetalle: () => false,
         aplicarSeleccion: () => {},
+        alternarTema: () => {},
+        etiquetaTema: () => 'Cambiar tema',
+        siguienteFondo: () => '',
+        fondoSiguiente: () => '',
+        siguientePolvo: () => '',
+        polvoSiguiente: () => '',
     };
 }

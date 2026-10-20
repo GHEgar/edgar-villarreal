@@ -1,6 +1,11 @@
 import { campo } from '../../config/campo';
 import { clamp, type Colores, type Rgb } from './tipos';
 
+export const hexARgb = (hex: string): Rgb => {
+    const n = Number.parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+
 export const tinta = (c: Rgb, a: number) =>
     `rgba(${c[0]},${c[1]},${c[2]},${clamp(a, 0, 1).toFixed(4)})`;
 

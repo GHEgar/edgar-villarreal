@@ -2,7 +2,7 @@ import { campo } from '../../config/campo';
 import { tinta } from './color';
 import { TAU, clamp, type Flecha, type Mota, type Rgb } from './tipos';
 
-export function soltarMota(polvo: Mota[], f: Flecha, dd: number, t: number) {
+export function soltarMota(polvo: Mota[], f: Flecha, dd: number, t: number, c: Rgb | null) {
     const vel = f.v;
     if (polvo.length >= campo.topePolvo) polvo.shift();
     const px = -f.uy;
@@ -19,6 +19,7 @@ export function soltarMota(polvo: Mota[], f: Flecha, dd: number, t: number) {
         t0: t,
         r: campo.grano * (0.35 + Math.random() * 0.75),
         k: 0.3 + Math.random() * 0.7,
+        c,
     });
 }
 
@@ -27,11 +28,13 @@ export function pintarFlecha(
     trazo: Path2D,
     tx: number,
     ty: number,
+    angulo: number,
     color: Rgb
 ) {
     const s = campo.letra / 100;
     ctx.save();
     ctx.translate(tx, ty);
+    ctx.rotate(angulo);
     ctx.scale(s, s);
     ctx.translate(-50, -50);
     ctx.lineWidth = campo.grosor;
@@ -50,7 +53,8 @@ export function pintarPolvo(
     activo: boolean,
     color: Rgb
 ) {
-    ctx.fillStyle = tinta(color, 1);
+    const base = tinta(color, 1);
+    let actual = '';
     const kv = Math.exp(-dt / 2.2);
     let vp = 0;
     for (const p of polvo) {
@@ -63,6 +67,11 @@ export function pintarPolvo(
         polvo[vp++] = p;
         if (!activo) continue;
         const q = clamp((e - 0.25) / 0.75, 0, 1);
+        const relleno = p.c ? tinta(p.c, 1) : base;
+        if (relleno !== actual) {
+            ctx.fillStyle = relleno;
+            actual = relleno;
+        }
         ctx.globalAlpha = clamp(campo.opacidadPolvo * p.k * (1 - q * q * (3 - 2 * q)), 0, 1);
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r * (1 - e * 0.25), 0, TAU);

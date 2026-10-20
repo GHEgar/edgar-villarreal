@@ -11,7 +11,7 @@ const escena = document.getElementById('escena');
 if (escena) {
     const lienzoCampo = document.getElementById('campo');
     const nombreCampo = document.getElementById('nombre');
-    let campoApi: { leerPaleta: () => void } | undefined;
+    let campoApi: ReturnType<typeof iniciarCampo>;
     if (lienzoCampo instanceof HTMLCanvasElement && nombreCampo) {
         if (import.meta.env.DEV && new URLSearchParams(location.search).has('afinar')) {
             import('../../dev/afinador').then((m) => m.montar());
@@ -21,7 +21,13 @@ if (escena) {
 
     iniciarEntrada(escena);
     const ctx = crearContexto(escena);
-    iniciarTema(campoApi);
+    const tema = iniciarTema(campoApi);
+    ctx.alternarTema = tema.alternar;
+    ctx.etiquetaTema = tema.etiqueta;
+    ctx.siguienteFondo = (x, y) => campoApi?.siguienteFondo(x, y) ?? '';
+    ctx.fondoSiguiente = () => campoApi?.fondoSiguiente() ?? '';
+    ctx.siguientePolvo = (x, y) => campoApi?.siguientePolvo(x, y) ?? '';
+    ctx.polvoSiguiente = () => campoApi?.polvoSiguiente() ?? '';
     iniciarNavegacion(ctx);
     const pintarGrupo = iniciarEncaje(ctx);
 

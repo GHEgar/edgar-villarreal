@@ -1,10 +1,12 @@
 import { campo } from '../../config/campo';
+import { crearFondos } from '../fondos';
 import { pintarFilo, pintarHalo } from './bordes';
+import { atraer, dispersar, pintarNucleo, soplar, type Carga } from './carga';
 import { crearPaleta } from './color';
-import { crearRelieve } from '../relieve';
+import { crearLetras } from './letras';
 import { crearOrigenes } from './origenes';
 import { pintarFlecha, pintarPolvo, soltarMota } from './particulas';
-import { DIRV, GLIFOS, LADOS, ORDEN, clamp } from './tipos';
+import { DIRV, GLIFOS, LADOS, alcance, clamp } from './tipos';
 import type { Colores, Flecha, Lado, Mota } from './tipos';
 
 export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nombre: HTMLElement) {
@@ -23,13 +25,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         quema: estado.quemaAuto,
     };
 
-    const trazos: Record<Lado, Path2D> = {
-        top: new Path2D(GLIFOS.top),
-        right: new Path2D(GLIFOS.right),
-        bottom: new Path2D(GLIFOS.bottom),
-        left: new Path2D(GLIFOS.left),
-    };
-
+    const trazo = new Path2D(GLIFOS.right);
     const flechas: Flecha[] = [];
     const cabezas: Array<[number, number]> = [];
     const polvo: Mota[] = [];
@@ -39,44 +35,51 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
     const golpe: Record<Lado, number> = { top: 0.5, right: 0.5, bottom: 0.5, left: 0.5 };
 
     let ahora = 0;
-    let presentado = false;
-    let apurando = false;
-    let proximoTour = 0;
     const { origen, medir } = crearOrigenes(escena, nombre);
-    const ultimoRoce: Record<Lado, number> = { top: -1e9, right: -1e9, bottom: -1e9, left: -1e9 };
     let apuntado: Lado | null = null;
     let intensidad = 0;
 
     const enCentro = () => escena.dataset.pos === 'center';
-    const relieve = crearRelieve(() => despertar(), enCentro);
-    let enEspera = document.documentElement.hasAttribute('data-entrada');
+    const letras = crearLetras(nombre);
+    const { temblar, girarP } = letras;
+    const relieve = crearFondos(() => despertar(), enCentro);
+    const carga: Carga = { lado: null, x: 0, y: 0, t0: 0, q: 0 };
 
-    const lanzar = (t: number, lado: Lado) => {
+    const disparar = (t: number, tx: number, ty: number, llave: boolean) => {
+        const o = origen.right;
+        const dx = tx - o.x;
+        const dy = ty - o.y;
+        const n = Math.hypot(dx, dy);
+        if (n < 1) return;
         if (flechas.length >= 64) flechas.shift();
-        const u = DIRV[lado];
-        const o = origen[lado];
-        const medio = (o.w * Math.abs(u[0]) + o.h * Math.abs(u[1])) / 2 + campo.letra * 0.55;
+        const ux = dx / n;
+        const uy = dy / n;
+        girarP(Math.atan2(uy, ux));
+        const borde = Math.min(Math.abs(ux) > 1e-6 ? o.w / 2 / Math.abs(ux) : Infinity, Math.abs(uy) > 1e-6 ? o.h / 2 / Math.abs(uy) : Infinity);
+        const medio = borde + campo.letra * 0.3;
         flechas.push({
             t0: t,
             d: 0,
             v: campo.velocidad,
-            mudo: false,
-            ux: u[0],
-            uy: u[1],
-            x0: o.x + u[0] * medio,
-            y0: o.y + u[1] * medio,
-            lado,
+            llave,
+            ux,
+            uy,
+            x0: o.x + ux * medio,
+            y0: o.y + uy * medio,
+            lado: 'right',
             pd: 0,
         });
     };
 
-    const impactar = (lado: Lado, x: number, y: number, w: number, h: number) => {
+    const impactar = (f: Flecha, x: number, y: number, w: number, h: number) => {
+        const lado = f.lado;
         chispa[lado] = Math.min(1.8, chispa[lado] + campo.destello);
         brasa[lado] = Math.min(1, brasa[lado] + campo.destello * 0.32);
         alcanceL[lado] = 0.14;
         const s = lado === 'top' || lado === 'bottom' ? x / w : y / h;
         golpe[lado] += (clamp(s, 0.04, 0.96) - golpe[lado]) * 0.45;
         relieve.impactar(x, y, ahora);
+        if (f.llave) escena.dispatchEvent(new CustomEvent('escena:llegada', { detail: { lado } }));
     };
 
     let anterior = 0;
@@ -114,22 +117,28 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
 
         const activo = enCentro();
 
-        if (activo && !reduce.matches && !presentado && !enEspera) {
-            if (proximoTour === 0) proximoTour = t + 0.35;
-            if (t >= proximoTour) {
-                for (const lado of ORDEN) lanzar(t, lado);
-                presentado = true;
-            }
-        }
-
         const kc = Math.exp(-dt / campo.caida);
         const kb = Math.exp(-dt / campo.rescoldo);
         const ke = 1 - Math.exp(-dt / campo.expansion);
         for (const L of LADOS) {
-            const apagon = Math.exp(-dt / 0.25);
-            chispa[L] *= activo && !apurando ? kc : apagon;
-            brasa[L] *= activo && !apurando ? kb : apagon;
+            chispa[L] *= activo ? kc : Math.exp(-dt / 0.25);
+            brasa[L] *= activo ? kb : Math.exp(-dt / 0.25);
             alcanceL[L] += (1 - alcanceL[L]) * ke;
+        }
+        if (carga.lado && activo) {
+            carga.q = Math.min(1, (t - carga.t0) / campo.permanencia);
+            temblar(carga.q);
+            atraer(polvo, carga, t, dt, letras.tono());
+            if (carga.q >= 1) {
+                const lado = carga.lado;
+                dispersar(polvo, carga, t);
+                relieve.impactar(carga.x, carga.y, t);
+                carga.lado = null;
+                carga.q = 0;
+                escena.classList.remove('cargando');
+                temblar(0);
+                escena.dispatchEvent(new CustomEvent('escena:llegada', { detail: { lado, x: carga.x, y: carga.y } }));
+            }
         }
         if (activo && reduce.matches && apuntado && intensidad > 0.15) {
             brasa[apuntado] = intensidad * 0.7;
@@ -154,25 +163,17 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         let vivas = 0;
 
         for (const f of flechas) {
-            f.d += f.v * (apurando ? 9 : 1) * dt;
+            f.d += f.v * dt;
             const d = f.d;
-            if (d < 0) {
-                flechas[vivas++] = f;
-                continue;
-            }
-
-            let lim: number;
-            if (f.ux > 0.5) lim = w - f.x0;
-            else if (f.ux < -0.5) lim = f.x0;
-            else if (f.uy > 0.5) lim = h - f.y0;
-            else lim = f.y0;
+            const [lim, lado] = alcance(f.x0, f.y0, f.ux, f.uy, w, h);
+            f.lado = lado;
 
             const tope = Math.min(d, lim);
             if (activo) {
                 let n = 0;
                 while (f.pd + paso <= tope && n < 60) {
                     f.pd += paso;
-                    soltarMota(polvo, f, f.pd, t);
+                    soltarMota(polvo, f, f.pd, t, letras.tono());
                     n++;
                 }
                 if (n >= 60) f.pd = tope;
@@ -181,24 +182,33 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
             }
 
             if (d >= lim) {
-                impactar(f.lado, f.x0 + f.ux * lim, f.y0 + f.uy * lim, w, h);
+                impactar(f, f.x0 + f.ux * lim, f.y0 + f.uy * lim, w, h);
                 continue;
             }
 
             flechas[vivas++] = f;
-            cabezas.push([f.x0 + f.ux * d, f.y0 + f.uy * d]);
+            const x = f.x0 + f.ux * d;
+            const y = f.y0 + f.uy * d;
+            cabezas.push([x, y]);
 
-            if (!activo || f.mudo) continue;
-
-            pintarFlecha(ctx, trazos[f.lado], f.x0 + f.ux * d, f.y0 + f.uy * d, c.flecha);
+            if (activo) pintarFlecha(ctx, trazo, x, y, Math.atan2(f.uy, f.ux), c.flecha);
         }
         flechas.length = vivas;
 
-        pintarPolvo(ctx, polvo, t, dt, activo, c.polvo);
+        const flujo = relieve.flujo();
+        if (flujo) {
+            const k = Math.min(1, dt * 0.8);
+            for (const p of polvo) {
+                const [ux, uy] = flujo(p.x, p.y, t);
+                p.vx += (ux * campo.viento - p.vx) * k;
+                p.vy += (uy * campo.viento - p.vy) * k;
+            }
+        }
+        pintarPolvo(ctx, polvo, t, dt, true, c.polvo);
+        if (carga.lado && activo) pintarNucleo(ctx, carga, puntero, estado.oscuro, c.flecha);
 
-        const apagado = LADOS.every((L) => chispa[L] + brasa[L] < 0.004);
-        const esperandoTour = activo && !reduce.matches && !presentado && !enEspera;
-        if (flechas.length === 0 && polvo.length === 0 && apagado && !esperandoTour && !relieve.ocupado(t)) {
+        const apagado = !carga.lado && LADOS.every((L) => chispa[L] + brasa[L] < 0.004);
+        if (flechas.length === 0 && polvo.length === 0 && apagado && !relieve.ocupado(t)) {
             corriendo = false;
             return;
         }
@@ -210,42 +220,28 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         relieve.empezar(ahora);
     });
 
-    escena.addEventListener('campo:presentar', () => {
-        enEspera = false;
-        despertar();
-    });
-
-    escena.addEventListener('campo:arrastre', ((e: CustomEvent<{ activo: boolean }>) => {
-        apurando = e.detail.activo;
-        despertar();
-    }) as EventListener);
-
-    escena.addEventListener('campo:disparo', ((
-        e: CustomEvent<{ lado: string; x: number; y: number; v: number }>
-    ) => {
-        const lado = e.detail.lado as Lado;
-        if (!DIRV[lado]) return;
+    escena.addEventListener('campo:tiro', ((e: CustomEvent<{ x: number; y: number; llave: boolean }>) => {
+        if (reduce.matches) return;
         sincronizar();
-        if (flechas.length >= 64) flechas.shift();
-        const u = DIRV[lado];
-        flechas.push({
-            t0: ahora,
-            d: 0,
-            v: e.detail.v,
-            mudo: true,
-            ux: u[0],
-            uy: u[1],
-            x0: e.detail.x,
-            y0: e.detail.y,
-            lado,
-            pd: 0,
-        });
+        medir();
+        disparar(ahora, e.detail.x, e.detail.y, e.detail.llave);
         despertar();
     }) as EventListener);
 
-    escena.addEventListener('campo:mover', ((
-        e: CustomEvent<{ pos: string; silencioso?: boolean }>
-    ) => {
+    escena.addEventListener('campo:carga', ((e: CustomEvent<{ lado: Lado | null; x: number; y: number }>) => {
+        sincronizar();
+        const { lado, x, y } = e.detail;
+        carga.lado = reduce.matches ? null : lado;
+        escena.classList.toggle('cargando', !!carga.lado);
+        if (!carga.lado) temblar(0);
+        carga.x = x;
+        carga.y = y;
+        carga.t0 = ahora;
+        carga.q = 0;
+        despertar();
+    }) as EventListener);
+
+    escena.addEventListener('campo:mover', ((e: CustomEvent<{ pos: string; silencioso?: boolean }>) => {
         const pos = e.detail.pos;
         sincronizar();
         despertar();
@@ -257,24 +253,16 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         const lado = pos as Lado;
         apuntado = lado;
         intensidad = 1;
-        presentado = true;
-        if (!e.detail.silencioso) lanzar(ahora, lado);
+        if (e.detail.silencioso || reduce.matches) return;
+        const o = origen.right;
+        const [ux, uy] = DIRV[lado];
+        disparar(ahora, o.x + ux * 4000, o.y + uy * 4000, false);
     }) as EventListener);
 
-    escena.querySelectorAll<HTMLElement>('.rumbo').forEach((boton) => {
-        boton.addEventListener('pointerenter', () => {
-            const lado = boton.dataset.rumbo as Lado | undefined;
-            if (!lado || !DIRV[lado] || !enCentro() || reduce.matches || apurando) return;
-            sincronizar();
-            if (ahora - ultimoRoce[lado] < campo.cadencia) return;
-            ultimoRoce[lado] = ahora;
-            presentado = true;
-            apuntado = lado;
-            intensidad = 1;
-            medir();
-            lanzar(ahora, lado);
-            despertar();
-        });
+    const puntero: [number, number] = [0, 0];
+    window.addEventListener('pointermove', (e) => {
+        puntero[0] = e.clientX;
+        puntero[1] = e.clientY;
     });
 
     const olvidar = () => {
@@ -291,14 +279,36 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
 
     const entintarTodo = () => {
         leerPaleta();
-        relieve.entintar(leerToken('--color-muted') ?? estado.acento);
+        relieve.entintar(leerToken('--color-muted') ?? estado.acento, estado.acento, leerToken('--color-ink') ?? estado.acento);
         despertar();
     };
 
+    const siguienteFondo = (x: number, y: number) => {
+        sincronizar();
+        const nombreFondo = relieve.siguiente(x, y, ahora);
+        letras.texturizarA(relieve.textura());
+        return nombreFondo;
+    };
+
+    const siguientePolvo = (x: number, y: number) => {
+        const nombreTono = letras.siguienteTono();
+        sincronizar();
+        if (!reduce.matches) soplar(polvo, x, y, ahora, letras.tono());
+        despertar();
+        return nombreTono;
+    };
+
     entintarTodo();
+    letras.texturizarA(relieve.textura());
     medir();
     if (document.fonts?.ready) document.fonts.ready.then(medir);
     despertar();
 
-    return { leerPaleta: entintarTodo };
+    return {
+        leerPaleta: entintarTodo,
+        siguienteFondo,
+        fondoSiguiente: relieve.siguienteNombre,
+        siguientePolvo,
+        polvoSiguiente: letras.tonoSiguiente,
+    };
 }

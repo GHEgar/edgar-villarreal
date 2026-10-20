@@ -20,6 +20,7 @@
         "preview": "astro preview",
         "astro": "astro",
         "iconos": "node scripts/iconos.mjs",
+        "calles": "node scripts/calles.mjs",
         "lint": "eslint ."
     },
     "dependencies": {

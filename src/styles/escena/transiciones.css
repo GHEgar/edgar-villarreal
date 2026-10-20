@@ -14,6 +14,63 @@
     opacity: 0;
 }
 
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+.a-claro::view-transition-new(root) {
+    animation: tema-abrir 900ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.a-oscuro::view-transition-old(root) {
+    z-index: 2;
+    animation: tema-cerrar 900ms cubic-bezier(0.55, 0, 0.25, 1) both;
+}
+
+@keyframes tema-abrir {
+    from {
+        clip-path: circle(0 at var(--tema-x) var(--tema-y));
+    }
+
+    to {
+        clip-path: circle(var(--tema-r) at var(--tema-x) var(--tema-y));
+    }
+}
+
+@keyframes tema-cerrar {
+    from {
+        clip-path: circle(var(--tema-r) at var(--tema-x) var(--tema-y));
+    }
+
+    to {
+        clip-path: circle(0 at var(--tema-x) var(--tema-y));
+    }
+}
+
+#escena.cargando,
+#escena.cargando * {
+    cursor: none;
+}
+
+@keyframes estallido {
+    from {
+        clip-path: circle(0 at var(--origen-x) var(--origen-y));
+    }
+
+    to {
+        clip-path: circle(150% at var(--origen-x) var(--origen-y));
+    }
+}
+
+#escena.explosion[data-pos='top'] .panel[data-panel='top'],
+#escena.explosion[data-pos='bottom'] .panel[data-panel='bottom'],
+#escena.explosion[data-pos='left'] .panel[data-panel='left'],
+#escena.explosion[data-pos='right'] .panel[data-panel='right'] {
+    animation: estallido 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .letras .marca .perilla {
         transition-duration: 1ms;
@@ -47,10 +104,9 @@
 }
 
 :root[data-entrada] #nombre .marca,
-:root[data-entrada] #nombre .letras > span,
-:root[data-entrada] #escena .tema {
+:root[data-entrada] #nombre .letras > span {
     opacity: 0;
-    animation: entrada-respaldo 0s 3s forwards;
+    animation: entrada-respaldo 0s 4s forwards;
 }
 
 @keyframes entrada-respaldo {

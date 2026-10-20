@@ -19,6 +19,7 @@ bun run build      # genera dist/
 bun run preview    # sirve dist/ localmente
 bun run lint       # ESLint con @npmegar/eslint-config
 bun run iconos     # regenera favicon.ico, apple-touch-icon.png e icon-512.png desde public/favicon.svg
+bun run calles     # descarga de Overpass las calles del centro de Guadalajara a src/data/calles.json
 ```
 
 Para probar con las cabeceras de `public/_headers` y la página 404 tal como las sirve Cloudflare:
@@ -32,6 +33,13 @@ bun run build && bunx wrangler dev
 | Tecla | Acción |
 |---|---|
 | ← ↑ → ↓ | Abrir Trayectoria, Proyectos, Quién soy y Stack desde el centro |
+| Clic | Disparar desde la P hacia ese punto |
+| Doble clic | Abrir la sección del borde que toca el proyectil |
+| Clic en la P | Disparar hacia la derecha |
+| Quieto 5 s fuera del nombre | Atraer el polvo y abrir la sección de ese lado |
+| E | Cambiar el tema |
+| A | Cambiar el fondo (rota solo cada 30 s) |
+| V | Cambiar el color de las partículas |
 | Escape | Cerrar el detalle de proyecto o volver al centro |
 | Alt+Shift+T | Cambiar entre tema claro y oscuro |
 
@@ -66,18 +74,20 @@ src/data/                   contenido del sitio
 src/styles/global.css       tema, variables de color y tipografías
 src/styles/escena/          estilos de la escena por sección, globales porque
                             dependen del estado de #escena
-src/scripts/escena/         navegación (rueda, teclado, deslizar, arrastre de
-                            letras), entrada del nombre, tema, encaje de
-                            rejillas, stack y proyectos,
+src/scripts/escena/         navegación (rueda, teclado, deslizar, disparo con
+                            clic y doble clic), entrada del nombre, tema, encaje
+                            de rejillas, stack y proyectos,
                             unidos por un contexto compartido
 src/scripts/campo/          campo de partículas: orquestador, orígenes, color,
                             bordes y partículas; se detiene cuando no dibuja nada
-src/scripts/relieve/        relieve de curvas de nivel: ruido Perlin y marching
-                            squares en una capa que se dibuja una vez y solo se
-                            retoca alrededor del cursor, los proyectiles y sus
-                            impactos
+src/scripts/fondos/         fondos que cambia la A: curvas de nivel, hexágonos,
+                            viento, calles y retícula; un administrador común
+                            para los proyectiles, los impactos, el calor que
+                            deja el cursor, la respiración y el fundido
 src/config/campo.ts         parámetros del campo
-src/config/relieve.ts       parámetros del relieve
+src/config/fondos.ts        parámetros de los fondos
+src/data/calles.json        calles del centro de Guadalajara (© OpenStreetMap,
+                            ODbL), generadas con bun run calles
 src/dev/afinador/           panel de ajuste del campo, solo en desarrollo con
                             ?afinar
 public/                     favicons, manifest, robots.txt y _headers

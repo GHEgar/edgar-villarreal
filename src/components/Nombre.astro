@@ -53,7 +53,12 @@ const trozos = (texto: string) =>
                 </span>
             ))
         }
-        <button type="button" class="salto min-[24rem]:hidden" data-rumbo="top">Ir a Proyectos</button>
-        <button type="button" class="salto min-[24rem]:hidden" data-rumbo="right">Ir a Quién soy</button>
+        {
+            Object.entries(SECCION).map(([rumbo, seccion]) => (
+                <button type="button" class="salto" data-rumbo={rumbo}>
+                    Ir a {seccion}
+                </button>
+            ))
+        }
     </nav>
 </header>

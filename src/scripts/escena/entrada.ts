@@ -1,7 +1,9 @@
-const VIAJE = 1300;
-const INICIALES = 1100;
-const PASO_INICIAL = 130;
-const PASO_RESTO = 90;
+const VIAJE = 2400;
+const INICIALES = 2000;
+const PASO_INICIAL = 260;
+const BARRIDO = 1600;
+const MASCARA = 'linear-gradient(90deg, #000 33%, transparent 66%)';
+const SUAVE = 'cubic-bezier(.22,1,.36,1)';
 const ESPERA_FUENTES = 1200;
 
 const visible = (el: Element) => el.getClientRects().length > 0;
@@ -14,27 +16,22 @@ const fuentes = () =>
 
 export function iniciarEntrada(escena: HTMLElement) {
     const raiz = document.documentElement;
-    if (!raiz.hasAttribute('data-entrada')) return;
+    const lista = () => escena.setAttribute('data-lista', '');
+    if (!raiz.hasAttribute('data-entrada')) {
+        lista();
+        return;
+    }
 
     const animaciones: Animation[] = [];
-    let terminada = false;
-
-    const presentar = () => {
-        if (terminada) return;
-        terminada = true;
-        escena.dispatchEvent(new CustomEvent('campo:presentar'));
-    };
 
     const adelantar = () => {
         animaciones.forEach((a) => a.finish());
-        presentar();
     };
 
     fuentes().then(() => {
         const letras = Array.from(escena.querySelectorAll<HTMLElement>('#nombre .letras')).find(visible);
         const marcas = letras ? Array.from(letras.querySelectorAll<SVGElement>('.rumbo .marca')) : [];
         const restos = letras ? Array.from(letras.querySelectorAll<HTMLElement>(':scope > span')) : [];
-        const extras = Array.from(escena.querySelectorAll<HTMLElement>('.tema'));
         const [e, ...avp] = marcas;
 
         if (e) {
@@ -45,8 +42,8 @@ export function iniciarEntrada(escena: HTMLElement) {
             animaciones.push(
                 e.animate(
                     [
-                        { opacity: 0, transform: grande, filter: 'blur(10px)', easing: 'ease-out' },
-                        { opacity: 1, transform: grande, filter: 'blur(0px)', offset: 0.4, easing: 'cubic-bezier(.65,0,.15,1)' },
+                        { opacity: 0, transform: grande, filter: 'blur(14px)', easing: 'cubic-bezier(.33,0,.2,1)' },
+                        { opacity: 1, transform: grande, filter: 'blur(0px)', offset: 0.42, easing: 'cubic-bezier(.45,0,.15,1)' },
                         { opacity: 1, transform: 'none', filter: 'blur(0px)' },
                     ],
                     { duration: VIAJE, fill: 'backwards' }
@@ -58,37 +55,45 @@ export function iniciarEntrada(escena: HTMLElement) {
             animaciones.push(
                 m.animate(
                     [
-                        { opacity: 0, transform: 'translateY(.35em) scale(.6)' },
-                        { opacity: 1, transform: 'none' },
+                        { opacity: 0, transform: 'translateY(.2em) scale(.85)', filter: 'blur(6px)' },
+                        { opacity: 1, transform: 'none', filter: 'blur(0px)' },
                     ],
-                    { duration: 480, delay: INICIALES + i * PASO_INICIAL, easing: 'cubic-bezier(.2,.8,.2,1.2)', fill: 'backwards' }
+                    { duration: 900, delay: INICIALES + i * PASO_INICIAL, easing: SUAVE, fill: 'backwards' }
                 )
             );
         });
 
         const t0 = INICIALES + avp.length * PASO_INICIAL;
-        restos.forEach((s, i) => {
-            animaciones.push(
-                s.animate(
-                    [
-                        { opacity: 0, filter: 'blur(4px)' },
-                        { opacity: 1, filter: 'blur(0px)' },
-                    ],
-                    { duration: 440, delay: t0 + i * PASO_RESTO, easing: 'ease-out', fill: 'backwards' }
-                )
+        const marco = letras?.getBoundingClientRect();
+        const ancho = marco?.width || 1;
+        restos.forEach((s) => {
+            const r = s.getBoundingClientRect();
+            const desde = (r.left - (marco?.left ?? 0)) / ancho;
+            const tramo = Math.max(0.12, r.width / ancho);
+            s.style.setProperty('mask-image', MASCARA);
+            s.style.setProperty('mask-size', '300% 100%');
+            s.style.setProperty('mask-repeat', 'no-repeat');
+            s.style.setProperty('-webkit-mask-image', MASCARA);
+            s.style.setProperty('-webkit-mask-size', '300% 100%');
+            s.style.setProperty('-webkit-mask-repeat', 'no-repeat');
+            const barrido = s.animate(
+                [
+                    { maskPosition: '100% 0', webkitMaskPosition: '100% 0' },
+                    { maskPosition: '0% 0', webkitMaskPosition: '0% 0' },
+                ],
+                { duration: BARRIDO * tramo * 1.8, delay: t0 + BARRIDO * desde, easing: 'linear', fill: 'backwards' }
             );
+            barrido.finished.then(() => {
+                for (const p of ['mask-image', 'mask-size', 'mask-repeat', '-webkit-mask-image', '-webkit-mask-size', '-webkit-mask-repeat']) {
+                    s.style.removeProperty(p);
+                }
+            });
+            animaciones.push(barrido);
         });
 
-        const t1 = t0 + restos.length * PASO_RESTO + 120;
-        extras.forEach((x) => {
-            animaciones.push(
-                x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: t1, easing: 'ease-out', fill: 'backwards' })
-            );
-        });
-
+        Promise.allSettled(animaciones.map((a) => a.finished)).then(lista);
         raiz.removeAttribute('data-entrada');
         escena.dispatchEvent(new CustomEvent('campo:entrada'));
-        window.setTimeout(presentar, t0);
         window.addEventListener('keydown', adelantar, { once: true });
         escena.addEventListener('pointerdown', adelantar, { once: true });
     });

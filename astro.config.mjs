@@ -4,9 +4,9 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://eavp.win',
-  integrations: [sitemap()],
-  vite: {
-    plugins: [tailwindcss()],
-  },
+    site: 'https://eavp.win',
+    integrations: [sitemap()],
+    vite: {
+        plugins: [tailwindcss()],
+    },
 });

@@ -3,30 +3,30 @@ import { enlaces, perfil } from '../data/perfil';
 ---
 
 <section class="panel medio" data-panel="right" aria-labelledby="titulo-quien" tabindex="0">
-  <h2 id="titulo-quien" tabindex="-1">Quién soy</h2>
-  <div class="prosa">
-    <p class="entrada">{perfil.entrada}</p>
-    <dl class="principios">
-      {
-        perfil.principios.map((pr) => (
-          <div>
-            <dt>{pr.titulo}</dt>
-            <dd>{pr.texto}</dd>
-          </div>
-        ))
-      }
-    </dl>
-    <p class="cierre">{perfil.cierre}</p>
-    <ul class="perfiles">
-      {
-        enlaces.map((e) => (
-          <li>
-            <a href={e.url} target="_blank" rel="noopener me">
-              {e.nombre}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
+    <h2 id="titulo-quien" tabindex="-1">Quién soy</h2>
+    <div class="prosa">
+        <p class="entrada">{perfil.entrada}</p>
+        <dl class="principios">
+            {
+                perfil.principios.map((pr) => (
+                    <div>
+                        <dt>{pr.titulo}</dt>
+                        <dd>{pr.texto}</dd>
+                    </div>
+                ))
+            }
+        </dl>
+        <p class="cierre">{perfil.cierre}</p>
+        <ul class="perfiles">
+            {
+                enlaces.map((e) => (
+                    <li>
+                        <a href={e.url} target="_blank" rel="noopener me">
+                            {e.nombre}
+                        </a>
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
 </section>

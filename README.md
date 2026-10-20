@@ -17,6 +17,7 @@ bun install
 bun run dev        # http://localhost:4321
 bun run build      # genera dist/
 bun run preview    # sirve dist/ localmente
+bun run lint       # ESLint con @npmegar/eslint-config
 bun run iconos     # regenera favicon.ico, apple-touch-icon.png e icon-512.png desde public/favicon.svg
 ```
 

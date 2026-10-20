@@ -1,11 +1,13 @@
-# Changelog
+# Registro de cambios
 
-Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
-y versionado según [SemVer](https://semver.org/lang/es/).
+Todos los cambios notables de este proyecto se documentan en este archivo.
 
-## [Unreleased]
+El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
+adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
-### Added
+## [0.2.0] - 2026-10-20
+
+### Agregado
 
 - Las cuatro iniciales del nombre se pueden pulsar desde 24rem: el nombre largo
   sustituye al corto en el centro y, dentro de los paneles, siempre se ven E, A, V
@@ -34,9 +36,12 @@ y versionado según [SemVer](https://semver.org/lang/es/).
   alebrije), cada una con su ícono en la tarjeta y en la previsualización.
 - Enlaces a la demo y al código en el detalle de proyecto, con íconos de tesela
   renderizados en tiempo de build.
+- ESLint con `@npmegar/eslint-config` y `eslint-plugin-astro`; `bun run lint`.
 
-### Changed
+### Cambiado
 
+- Sangría de 4 espacios en todo el código y el registro de cambios pasa a
+  `docs/CHANGELOG.md`.
 - La tipografía de títulos pasa de Space Grotesk a Rotulo, instalada desde npm.
 - El HTML pasa de 233 KB a 97 KB: los íconos del stack van en un sprite externo
   y los de las librerías y de tesela se definen una sola vez como símbolos.
@@ -50,7 +55,7 @@ y versionado según [SemVer](https://semver.org/lang/es/).
   bordes y partículas) y el afinador en `src/dev/afinador/`, con su hoja de
   estilos en un archivo CSS, sin cambios visibles.
 
-### Fixed
+### Corregido
 
 - El build de Cloudflare usaba Node 22.16 y Astro 7.4 exige 22.22 o superior;
   `.node-version` fija Node 24.
@@ -79,7 +84,7 @@ y versionado según [SemVer](https://semver.org/lang/es/).
 
 ## [0.1.0] - 2026-08-25
 
-### Added
+### Agregado
 
 - Sitio base con Astro 7, TypeScript en modo `strict` y Tailwind CSS 4.
 - Navegación direccional: el nombre viaja hacia el borde del gesto y ancla ahí,
@@ -100,8 +105,10 @@ y versionado según [SemVer](https://semver.org/lang/es/).
 - Tipografías autohospedadas Space Grotesk e Inter, sin peticiones a terceros.
 - Favicon con la letra E, adaptable a modo claro y oscuro, e imagen Open Graph.
 - Sitemap y `robots.txt` apuntando a `eavp.win`.
+- Ningún dato personal en el HTML publicado: el correo de contacto queda como
+  marcador de posición hasta configurar reenvío en el propio dominio.
 
-### Fixed
+### Corregido
 
 - El modo claro nunca se aplicaba: Tailwind 4 aplana un `@theme` anidado dentro
   de una media query, y los valores oscuros sobrescribían a los claros.
@@ -111,8 +118,3 @@ y versionado según [SemVer](https://semver.org/lang/es/).
   signos entre `deltaY` y el vector del gesto.
 - Los bloques fijos se desalineaban de la retícula al desplazarse.
 - Las tarjetas ocultas bajo el nombre anclado en la retícula de proyectos.
-
-### Security
-
-- Ningún dato personal en el HTML publicado: el correo de contacto queda como
-  marcador de posición hasta configurar reenvío en el propio dominio.

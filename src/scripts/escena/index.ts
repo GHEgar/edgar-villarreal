@@ -8,24 +8,24 @@ import { iniciarTema } from './tema';
 
 const escena = document.getElementById('escena');
 if (escena) {
-  const lienzoCampo = document.getElementById('campo');
-  const nombreCampo = document.getElementById('nombre');
-  let campoApi: { leerPaleta: () => void } | undefined;
-  if (lienzoCampo instanceof HTMLCanvasElement && nombreCampo) {
-    if (import.meta.env.DEV && new URLSearchParams(location.search).has('afinar')) {
-      import('../../dev/afinador').then((m) => m.montar());
+    const lienzoCampo = document.getElementById('campo');
+    const nombreCampo = document.getElementById('nombre');
+    let campoApi: { leerPaleta: () => void } | undefined;
+    if (lienzoCampo instanceof HTMLCanvasElement && nombreCampo) {
+        if (import.meta.env.DEV && new URLSearchParams(location.search).has('afinar')) {
+            import('../../dev/afinador').then((m) => m.montar());
+        }
+        campoApi = iniciarCampo(escena, lienzoCampo, nombreCampo);
     }
-    campoApi = iniciarCampo(escena, lienzoCampo, nombreCampo);
-  }
 
-  const ctx = crearContexto(escena);
-  iniciarTema(campoApi);
-  iniciarNavegacion(ctx);
-  const pintarGrupo = iniciarEncaje(ctx);
+    const ctx = crearContexto(escena);
+    iniciarTema(campoApi);
+    iniciarNavegacion(ctx);
+    const pintarGrupo = iniciarEncaje(ctx);
 
-  const mosaico = escena.querySelector<HTMLElement>('.mosaico');
-  if (mosaico) {
-    iniciarStack(ctx, mosaico, pintarGrupo);
-    iniciarProyectos(ctx);
-  }
+    const mosaico = escena.querySelector<HTMLElement>('.mosaico');
+    if (mosaico) {
+        iniciarStack(ctx, mosaico, pintarGrupo);
+        iniciarProyectos(ctx);
+    }
 }

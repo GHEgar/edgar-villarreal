@@ -4,34 +4,34 @@ import { nombreCorto } from '../data/perfil';
 ---
 
 <Layout title={`Página no encontrada — ${nombreCorto}`} description="La dirección no existe o cambió.">
-  <main class="error">
-    <h1>Página no encontrada</h1>
-    <p>La dirección no existe o cambió.</p>
-    <a href="/">Volver al inicio</a>
-  </main>
+    <main class="error">
+        <h1>Página no encontrada</h1>
+        <p>La dirección no existe o cambió.</p>
+        <a href="/">Volver al inicio</a>
+    </main>
 </Layout>
 
 <style>
-  .error {
-    display: grid;
-    place-content: center;
-    gap: 1rem;
-    min-height: 100dvh;
-    padding: 1.5rem;
-    text-align: center;
-  }
+    .error {
+        display: grid;
+        place-content: center;
+        gap: 1rem;
+        min-height: 100dvh;
+        padding: 1.5rem;
+        text-align: center;
+    }
 
-  h1 {
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
-    font-weight: 600;
-  }
+    h1 {
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
+        font-weight: 600;
+    }
 
-  p {
-    color: var(--color-muted);
-  }
+    p {
+        color: var(--color-muted);
+    }
 
-  a {
-    color: var(--color-accent);
-  }
+    a {
+        color: var(--color-accent);
+    }
 </style>

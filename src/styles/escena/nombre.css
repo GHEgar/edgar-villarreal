@@ -1,285 +1,285 @@
 html,
 body {
-  overflow: hidden;
-  overscroll-behavior: none;
+    overflow: hidden;
+    overscroll-behavior: none;
 }
 
 #escena {
-  position: fixed;
-  inset: 0;
-  touch-action: pinch-zoom;
+    position: fixed;
+    inset: 0;
+    touch-action: pinch-zoom;
 }
 
 #campo {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
 }
 
 #nombre {
-  position: fixed;
-  z-index: 3;
-  width: max-content;
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-  white-space: nowrap;
-  text-align: left;
-  transform-origin: 50% 50%;
+    position: fixed;
+    z-index: 3;
+    width: max-content;
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    white-space: nowrap;
+    text-align: left;
+    transform-origin: 50% 50%;
 }
 
 .marca.marca-a,
 .marca.marca-v {
-  --marca-roce: -0.028em;
+    --marca-roce: -0.028em;
 }
 
 .marca {
-  --marca-alto: 0.7em;
-  --marca-peso: 14;
-  --marca-roce: 0.012em;
-  display: inline-block;
-  width: auto;
-  height: var(--marca-alto);
-  margin-left: var(--marca-roce);
-  margin-right: var(--marca-roce);
-  vertical-align: baseline;
-  stroke-width: var(--marca-peso);
-  overflow: visible;
+    --marca-alto: 0.7em;
+    --marca-peso: 14;
+    --marca-roce: 0.012em;
+    display: inline-block;
+    width: auto;
+    height: var(--marca-alto);
+    margin-left: var(--marca-roce);
+    margin-right: var(--marca-roce);
+    vertical-align: baseline;
+    stroke-width: var(--marca-peso);
+    overflow: visible;
 }
 
 .letras .marca .perilla {
-  transform: translateX(12.5px);
-  transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1);
+    transform: translateX(12.5px);
+    transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 :root[data-theme='light'] .letras .marca .perilla {
-  transform: translateX(0);
+    transform: translateX(0);
 }
 
 .letras > span {
-  font-weight: 400;
+    font-weight: 400;
 }
 
 .rumbo {
-  touch-action: none;
-  cursor: grab;
-  transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
-  display: inline-block;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  line-height: 0;
-  vertical-align: baseline;
+    touch-action: none;
+    cursor: grab;
+    transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: 0;
+    vertical-align: baseline;
 }
 
 .rumbo.tirando {
-  transition: none;
-  cursor: grabbing;
+    transition: none;
+    cursor: grabbing;
 }
 
 .rumbo.disparada {
-  transition: transform 420ms cubic-bezier(0.55, 0, 0.95, 0.45);
-  pointer-events: none;
+    transition: transform 420ms cubic-bezier(0.55, 0, 0.95, 0.45);
+    pointer-events: none;
 }
 
 #escena:not([data-pos='center']) .rumbo .marca {
-  --marca-alto: clamp(1.2rem, 2.2vw, 2.4rem);
+    --marca-alto: clamp(1.2rem, 2.2vw, 2.4rem);
 }
 
 [data-pos='center'] .marca-e .perilla {
-  stroke: var(--color-activo);
+    stroke: var(--color-activo);
 }
 
 #nombre {
-  user-select: none;
-  -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 .marca {
-  -webkit-user-drag: none;
+    -webkit-user-drag: none;
 }
 
 [data-pos='top'] .rumbo[data-rumbo='top'],
 [data-pos='right'] .rumbo[data-rumbo='right'],
 [data-pos='bottom'] .rumbo[data-rumbo='bottom'],
 [data-pos='left'] .rumbo[data-rumbo='left'] {
-  color: var(--color-activo);
+    color: var(--color-activo);
 }
 
 #escena:not([data-pos='center']) .rumbo {
-  margin-inline: 0.13em;
+    margin-inline: 0.13em;
 }
 
 #escena:not([data-pos='center']) .letras > span {
-  display: none;
+    display: none;
 }
 
 #escena:not([data-pos='center']) .letras.corta {
-  display: none;
+    display: none;
 }
 
 #escena:not([data-pos='center']) .letras.larga {
-  display: inline;
+    display: inline;
 }
 
 .rumbo:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
 }
 
 [data-pos='bottom'] #nombre {
-  border-top: 1px solid var(--color-line);
-  border-right: 1px solid var(--color-line);
+    border-top: 1px solid var(--color-line);
+    border-right: 1px solid var(--color-line);
 }
 
 [data-pos='center'] #nombre {
-  left: 10vw;
-  top: 50%;
-  transform: translate(0, -50%) rotate(0deg);
-  font-size: clamp(1.125rem, 3.5vw, 2.75rem);
+    left: 10vw;
+    top: 50%;
+    transform: translate(0, -50%) rotate(0deg);
+    font-size: clamp(1.125rem, 3.5vw, 2.75rem);
 }
 
 [data-pos='top'] #nombre {
-  left: 0;
-  top: 0;
-  transform: none;
-  display: grid;
-  place-items: center;
-  padding-inline: 1.5rem;
-  background-color: var(--color-surface);
-  border-bottom: 1px solid var(--color-line);
-  border-right: 1px solid var(--color-line);
-  font-size: clamp(0.95rem, 1.6vw, 1.25rem);
+    left: 0;
+    top: 0;
+    transform: none;
+    display: grid;
+    place-items: center;
+    padding-inline: 1.5rem;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-line);
+    border-right: 1px solid var(--color-line);
+    font-size: clamp(0.95rem, 1.6vw, 1.25rem);
 }
 
 [data-pos='bottom'] #nombre {
-  left: 0;
-  bottom: auto;
-  transform: none;
-  display: grid;
-  place-items: center;
-  background-color: var(--color-surface);
-  font-size: clamp(0.95rem, 1.6vw, 1.25rem);
+    left: 0;
+    bottom: auto;
+    transform: none;
+    display: grid;
+    place-items: center;
+    background-color: var(--color-surface);
+    font-size: clamp(0.95rem, 1.6vw, 1.25rem);
 }
 
 [data-pos='left'] #nombre {
-  left: 4vw;
-  top: 50%;
-  transform: translate(-50%, -50%) rotate(-90deg);
-  font-size: clamp(1.05rem, 2.2vw, 1.6rem);
+    left: 4vw;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    font-size: clamp(1.05rem, 2.2vw, 1.6rem);
 }
 
 [data-pos='right'] #nombre {
-  left: 96vw;
-  top: 50%;
-  transform: translate(-50%, -50%) rotate(90deg);
-  font-size: clamp(1.05rem, 2.2vw, 1.6rem);
+    left: 96vw;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    font-size: clamp(1.05rem, 2.2vw, 1.6rem);
 }
 
 .oculto {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .rumbo {
-  position: relative;
+    position: relative;
 }
 
 .rumbo::after {
-  content: '';
-  position: absolute;
-  inset: -0.45em -0.2em;
+    content: '';
+    position: absolute;
+    inset: -0.45em -0.2em;
 }
 
 .salto {
-  position: absolute;
-  top: calc(100% + 0.75rem);
-  left: 0;
-  padding: 0.5rem 0.9rem;
-  border: 1px solid var(--color-accent);
-  border-radius: 999px;
-  background: var(--color-surface);
-  color: var(--color-accent);
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  white-space: nowrap;
-  clip-path: inset(50%);
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    left: 0;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-accent);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    white-space: nowrap;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
 }
 
 .salto + .salto {
-  left: 8.5rem;
+    left: 8.5rem;
 }
 
 .salto:focus-visible {
-  clip-path: none;
-  width: auto;
-  height: auto;
-  overflow: visible;
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+    clip-path: none;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
 }
 
 #escena:not([data-pos='center']) .salto {
-  display: none;
+    display: none;
 }
 
 .tema {
-  position: fixed;
-  right: max(1rem, 3vw);
-  bottom: max(1rem, 3vh);
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 1px solid var(--color-line);
-  border-radius: 999px;
-  background: var(--color-surface);
-  color: var(--color-muted);
-  cursor: pointer;
-  --tesela-dir: -1;
-  transition:
-    border-color 160ms ease,
-    color 160ms ease,
-    opacity 260ms ease;
+    position: fixed;
+    right: max(1rem, 3vw);
+    bottom: max(1rem, 3vh);
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-muted);
+    cursor: pointer;
+    --tesela-dir: -1;
+    transition:
+        border-color 160ms ease,
+        color 160ms ease,
+        opacity 260ms ease;
 }
 
 :root[data-theme='light'] .tema {
-  --tesela-dir: 1;
+    --tesela-dir: 1;
 }
 
 .tema:hover,
 .tema:focus-visible {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
 }
 
 .tema:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
 }
 
 #escena:not([data-pos='center']) .tema,
 .cambiando .tema {
-  opacity: 0;
-  visibility: hidden;
+    opacity: 0;
+    visibility: hidden;
 }
 

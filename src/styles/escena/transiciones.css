@@ -1,47 +1,47 @@
 #nombre {
-  filter: blur(0);
-  transition:
-    opacity 260ms ease,
-    filter 260ms ease;
+    filter: blur(0);
+    transition:
+        opacity 260ms ease,
+        filter 260ms ease;
 }
 
 .cambiando #nombre {
-  opacity: 0;
-  filter: blur(18px);
+    opacity: 0;
+    filter: blur(18px);
 }
 
 .cambiando .panel {
-  opacity: 0;
+    opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .letras .marca .perilla {
-    transition-duration: 1ms;
-  }
+    .letras .marca .perilla {
+        transition-duration: 1ms;
+    }
 
-  #nombre,
-  .panel {
-    transition-duration: 1ms;
-    filter: none;
-  }
+    #nombre,
+    .panel {
+        transition-duration: 1ms;
+        filter: none;
+    }
 
-  .cambiando #nombre {
-    filter: none;
-  }
+    .cambiando #nombre {
+        filter: none;
+    }
 
-  .rumbo,
-  .titulo,
-  .vista-previa,
-  .tec-chip,
-  .chip,
-  .cuadro,
-  .cuadro svg,
-  .enlaces a,
-  .cerrar {
-    transition-duration: 1ms;
-  }
+    .rumbo,
+    .titulo,
+    .vista-previa,
+    .tec-chip,
+    .chip,
+    .cuadro,
+    .cuadro svg,
+    .enlaces a,
+    .cerrar {
+        transition-duration: 1ms;
+    }
 
-  .tarjeta:hover .vista-previa {
-    transform: none;
-  }
+    .tarjeta:hover .vista-previa {
+        transform: none;
+    }
 }

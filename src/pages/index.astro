@@ -18,20 +18,20 @@ const iconoTema = renderIcon(opacity, { size: 20, stroke: 1.75 });
 ---
 
 <Layout title={titulo} description={descripcion}>
-  <div id="escena" data-pos="center">
-    <canvas id="campo" aria-hidden="true"></canvas>
-    <Nombre />
-    <button type="button" class="tema" aria-label="Cambiar tema" set:html={iconoTema} />
+    <div id="escena" data-pos="center">
+        <canvas id="campo" aria-hidden="true"></canvas>
+        <Nombre />
+        <button type="button" class="tema" aria-label="Cambiar tema" set:html={iconoTema} />
 
-    <main id="lienzo">
-      <PanelProyectos />
-      <PanelStack />
-      <PanelTrayectoria />
-      <PanelQuienSoy />
-    </main>
-  </div>
+        <main id="lienzo">
+            <PanelProyectos />
+            <PanelStack />
+            <PanelTrayectoria />
+            <PanelQuienSoy />
+        </main>
+    </div>
 </Layout>
 
 <script>
-  import '../scripts/escena';
+    import '../scripts/escena';
 </script>

@@ -15,6 +15,8 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 - Relieve de curvas de nivel en el fondo, con curva maestra cada cinco. Se dibuja una sola vez, se
   revela desde el centro durante la entrada, se abomba bajo el cursor en la pantalla central y sigue
   el tema.
+- Los proyectiles empujan el relieve a su paso y, al chocar con el borde, dejan una onda que se abre
+  y se apaga.
 
 ### Cambiado
 

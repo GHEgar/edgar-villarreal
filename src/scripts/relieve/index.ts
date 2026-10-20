@@ -1,5 +1,6 @@
 import { relieve as cfg } from '../../config/relieve';
 import type { Rgb } from '../campo/tipos';
+import { alzar, cajaDe, iguales, type Caja, type Fuente, type Impacto } from './fuentes';
 import { crearRuido } from './ruido';
 
 type Arista = readonly [number, number];
@@ -8,13 +9,6 @@ const SEG: ReadonlyArray<ReadonlyArray<Arista>> = [
     [], [[3, 2]], [[2, 1]], [[3, 1]], [[0, 1]], [[3, 0], [2, 1]], [[0, 2]], [[3, 0]],
     [[3, 0]], [[0, 2]], [[0, 1], [3, 2]], [[0, 1]], [[3, 1]], [[2, 1]], [[3, 2]], [],
 ];
-
-interface Caja {
-    x0: number;
-    y0: number;
-    x1: number;
-    y1: number;
-}
 
 const suavizar = (q: number) => 1 - (1 - q) ** 3;
 
@@ -32,10 +26,13 @@ export function crearRelieve(despertar: () => void, habilitado: () => boolean) {
     let base = new Float32Array(0);
     let alto = new Float32Array(0);
     let niveles: number[] = [];
-    let amplitud = 0;
+    let rango = 0;
     let tinta = 'rgb(120,128,140)';
     let inicio = document.documentElement.hasAttribute('data-entrada') ? -1 : 0;
-    let previa: Caja | null = null;
+    let previas: Caja[] = [];
+    let ultimas: Fuente[] = [];
+    let quieto = true;
+    const impactos: Impacto[] = [];
     const ptr = { x: 0, y: 0, tx: 0, ty: 0, s: 0, ts: 0 };
 
     const valor = (i: number, j: number) => alto[j * cols + i] ?? 0;
@@ -112,76 +109,80 @@ export function crearRelieve(despertar: () => void, habilitado: () => boolean) {
         }
         const paso = (max - min) / (cfg.niveles + 1);
         niveles = Array.from({ length: cfg.niveles }, (_, k) => min + paso * (k + 1));
-        amplitud = cfg.alza * (max - min);
+        rango = max - min;
         alto = base.slice();
-        previa = null;
+        previas = [];
+        ultimas = [];
         redibujar();
     };
 
-    const alzar = (caja: Caja) => {
-        const r2 = cfg.radio * cfg.radio;
-        for (let j = caja.y0; j <= caja.y1; j++) {
-            for (let i = caja.x0; i <= caja.x1; i++) {
-                const n = j * cols + i;
-                const dx = i * cfg.celda - ptr.x;
-                const dy = j * cfg.celda - ptr.y;
-                const empuje = ptr.s > 0 ? amplitud * ptr.s * Math.exp(-(dx * dx + dy * dy) / r2) : 0;
-                alto[n] = (base[n] ?? 0) + empuje;
-            }
-        }
-    };
-
-    const cajaActual = (): Caja => {
-        const alcance = cfg.radio * 2.6;
-        const c = cfg.celda;
-        return {
-            x0: Math.max(0, Math.floor((ptr.x - alcance) / c)),
-            y0: Math.max(0, Math.floor((ptr.y - alcance) / c)),
-            x1: Math.min(cols - 1, Math.ceil((ptr.x + alcance) / c)),
-            y1: Math.min(filas - 1, Math.ceil((ptr.y + alcance) / c)),
-        };
-    };
-
-    const retocar = () => {
+    const retocar = (fuentes: Fuente[]) => {
         if (!cctx) return;
-        const ahora = cajaActual();
-        const caja = previa
-            ? {
-                x0: Math.min(previa.x0, ahora.x0),
-                y0: Math.min(previa.y0, ahora.y0),
-                x1: Math.max(previa.x1, ahora.x1),
-                y1: Math.max(previa.y1, ahora.y1),
-            }
-            : ahora;
-        alzar(caja);
+        const malla = { celda: cfg.celda, cols, filas };
+        const actuales = fuentes.map((f) => cajaDe(f, malla));
         const c = cfg.celda;
-        cctx.save();
-        cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        cctx.beginPath();
-        cctx.rect(caja.x0 * c, caja.y0 * c, (caja.x1 - caja.x0) * c, (caja.y1 - caja.y0) * c);
-        cctx.clip();
-        cctx.clearRect(caja.x0 * c, caja.y0 * c, (caja.x1 - caja.x0) * c, (caja.y1 - caja.y0) * c);
-        trazar(caja.x0, caja.y0, caja.x1, caja.y1);
-        cctx.restore();
-        previa = ptr.s > 0 ? ahora : null;
+        for (const caja of [...previas, ...actuales]) {
+            alzar(alto, base, malla, caja, fuentes);
+            const x = caja.x0 * c;
+            const y = caja.y0 * c;
+            const an = (caja.x1 - caja.x0) * c;
+            const al = (caja.y1 - caja.y0) * c;
+            cctx.save();
+            cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            cctx.beginPath();
+            cctx.rect(x, y, an, al);
+            cctx.clip();
+            cctx.clearRect(x, y, an, al);
+            trazar(caja.x0, caja.y0, caja.x1, caja.y1);
+            cctx.restore();
+        }
+        previas = actuales;
+    };
+
+    const reunir = (t: number, cabezas: ReadonlyArray<readonly [number, number]>) => {
+        const fuentes: Fuente[] = [];
+        if (reduce.matches) return fuentes;
+        if (ptr.s > 0) fuentes.push({ x: ptr.x, y: ptr.y, r: cfg.radio, a: rango * cfg.alza * ptr.s });
+        for (const [x, y] of cabezas) fuentes.push({ x, y, r: cfg.radioFlecha, a: rango * cfg.alzaFlecha });
+        for (let k = impactos.length - 1; k >= 0; k--) {
+            const im = impactos[k];
+            if (!im) continue;
+            const q = (t - im.t0) / cfg.vidaImpacto;
+            if (q >= 1) {
+                impactos.splice(k, 1);
+                continue;
+            }
+            const r = cfg.radioImpacto * (0.6 + 0.8 * q);
+            fuentes.push({ x: im.x, y: im.y, r, a: rango * cfg.alzaImpacto * (1 - q) ** 2 });
+        }
+        return fuentes;
     };
 
     const lejos = () => Math.abs(ptr.tx - ptr.x) + Math.abs(ptr.ty - ptr.y) > 0.5;
     const pendiente = () => ptr.s !== ptr.ts || (ptr.s > 0 && lejos());
 
     const seguir = () => {
-        if (!pendiente()) return false;
+        if (!pendiente()) return;
         if (Math.abs(ptr.ts - ptr.s) <= 0.002) ptr.s = ptr.ts;
         else ptr.s += (ptr.ts - ptr.s) * cfg.respuesta;
         ptr.x += (ptr.tx - ptr.x) * cfg.seguimiento;
         ptr.y += (ptr.ty - ptr.y) * cfg.seguimiento;
-        return true;
     };
 
-    const pintar = (ctx: CanvasRenderingContext2D, ancho: number, altura: number, t: number) => {
+    const pintar = (
+        ctx: CanvasRenderingContext2D,
+        ancho: number,
+        altura: number,
+        t: number,
+        cabezas: ReadonlyArray<readonly [number, number]>
+    ) => {
         if (inicio < 0) return;
         construir(ancho, altura);
-        if (seguir()) retocar();
+        seguir();
+        const fuentes = reunir(t, cabezas);
+        quieto = iguales(fuentes, ultimas);
+        if (!quieto) retocar(fuentes);
+        ultimas = fuentes;
         ctx.drawImage(capa, 0, 0, w, h);
         const q = reduce.matches ? 1 : (t - inicio) / cfg.revelado;
         if (q >= 1) return;
@@ -199,7 +200,13 @@ export function crearRelieve(despertar: () => void, habilitado: () => boolean) {
     const ocupado = (t: number) => {
         if (inicio < 0) return false;
         if (!reduce.matches && t - inicio < cfg.revelado) return true;
-        return pendiente();
+        return pendiente() || impactos.length > 0 || !quieto;
+    };
+
+    const impactar = (x: number, y: number, t: number) => {
+        if (reduce.matches || inicio < 0) return;
+        if (impactos.length >= 8) impactos.shift();
+        impactos.push({ x, y, t0: t });
     };
 
     const entintar = (color: Rgb) => {
@@ -233,5 +240,5 @@ export function crearRelieve(despertar: () => void, habilitado: () => boolean) {
         despertar();
     });
 
-    return { pintar, ocupado, entintar, empezar };
+    return { pintar, ocupado, entintar, empezar, impactar };
 }

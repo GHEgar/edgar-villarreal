@@ -31,6 +31,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
     };
 
     const flechas: Flecha[] = [];
+    const cabezas: Array<[number, number]> = [];
     const polvo: Mota[] = [];
     const chispa: Record<Lado, number> = { top: 0, right: 0, bottom: 0, left: 0 };
     const brasa: Record<Lado, number> = { top: 0, right: 0, bottom: 0, left: 0 };
@@ -75,6 +76,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         alcanceL[lado] = 0.14;
         const s = lado === 'top' || lado === 'bottom' ? x / w : y / h;
         golpe[lado] += (clamp(s, 0.04, 0.96) - golpe[lado]) * 0.45;
+        relieve.impactar(x, y, ahora);
     };
 
     let anterior = 0;
@@ -136,7 +138,8 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, w, h);
-        relieve.pintar(ctx, w, h, t);
+        relieve.pintar(ctx, w, h, t, cabezas);
+        cabezas.length = 0;
 
         for (const L of LADOS) {
             const tot = chispa[L] + brasa[L];
@@ -183,6 +186,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
             }
 
             flechas[vivas++] = f;
+            cabezas.push([f.x0 + f.ux * d, f.y0 + f.uy * d]);
 
             if (!activo || f.mudo) continue;
 

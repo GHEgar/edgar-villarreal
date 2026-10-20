@@ -73,7 +73,9 @@ src/scripts/escena/         navegación (rueda, teclado, deslizar, arrastre de
 src/scripts/campo/          campo de partículas: orquestador, orígenes, color,
                             bordes y partículas; se detiene cuando no dibuja nada
 src/scripts/relieve/        relieve de curvas de nivel: ruido Perlin y marching
-                            squares en una capa que se dibuja una vez
+                            squares en una capa que se dibuja una vez y solo se
+                            retoca alrededor del cursor, los proyectiles y sus
+                            impactos
 src/config/campo.ts         parámetros del campo
 src/config/relieve.ts       parámetros del relieve
 src/dev/afinador/           panel de ajuste del campo, solo en desarrollo con

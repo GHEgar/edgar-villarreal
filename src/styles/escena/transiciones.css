@@ -45,3 +45,16 @@
         transform: none;
     }
 }
+
+:root[data-entrada] #nombre .marca,
+:root[data-entrada] #nombre .letras > span,
+:root[data-entrada] #escena .tema {
+    opacity: 0;
+    animation: entrada-respaldo 0s 3s forwards;
+}
+
+@keyframes entrada-respaldo {
+    to {
+        opacity: 1;
+    }
+}

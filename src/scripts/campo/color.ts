@@ -66,5 +66,5 @@ export function crearPaleta() {
         c.quema = resolver(campo.colorQuema[tk], estado.quemaAuto);
     };
 
-    return { estado, leerPaleta, resolverColores };
+    return { estado, leerPaleta, resolverColores, leerToken };
 }

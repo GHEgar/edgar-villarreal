@@ -4,8 +4,8 @@ Página personal de presentación de Edgar Villarreal.
 
 ## Stack
 
-- [Astro](https://astro.build) 7 — build estático; el cliente solo carga la escena y el campo de
-  partículas, unos 8 KB comprimidos
+- [Astro](https://astro.build) 7 — build estático; el cliente solo carga la escena, el campo de
+  partículas y el relieve, unos 11 KB comprimidos
 - TypeScript en modo `strict`
 - [Tailwind CSS](https://tailwindcss.com) 4 vía `@tailwindcss/vite`
 - Bun como gestor de paquetes
@@ -67,11 +67,15 @@ src/styles/global.css       tema, variables de color y tipografías
 src/styles/escena/          estilos de la escena por sección, globales porque
                             dependen del estado de #escena
 src/scripts/escena/         navegación (rueda, teclado, deslizar, arrastre de
-                            letras), tema, encaje de rejillas, stack y proyectos,
+                            letras), entrada del nombre, tema, encaje de
+                            rejillas, stack y proyectos,
                             unidos por un contexto compartido
 src/scripts/campo/          campo de partículas: orquestador, orígenes, color,
                             bordes y partículas; se detiene cuando no dibuja nada
+src/scripts/relieve/        relieve de curvas de nivel: ruido Perlin y marching
+                            squares en una capa que se dibuja una vez
 src/config/campo.ts         parámetros del campo
+src/config/relieve.ts       parámetros del relieve
 src/dev/afinador/           panel de ajuste del campo, solo en desarrollo con
                             ?afinar
 public/                     favicons, manifest, robots.txt y _headers

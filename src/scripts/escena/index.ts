@@ -1,6 +1,7 @@
 import { iniciarCampo } from '../campo';
 import { crearContexto } from './contexto';
 import { iniciarEncaje } from './encaje';
+import { iniciarEntrada } from './entrada';
 import { iniciarNavegacion } from './navegacion';
 import { iniciarProyectos } from './proyectos';
 import { iniciarStack } from './stack';
@@ -18,6 +19,7 @@ if (escena) {
         campoApi = iniciarCampo(escena, lienzoCampo, nombreCampo);
     }
 
+    iniciarEntrada(escena);
     const ctx = crearContexto(escena);
     iniciarTema(campoApi);
     iniciarNavegacion(ctx);

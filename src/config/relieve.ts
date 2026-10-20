@@ -1,0 +1,16 @@
+export const relieve = {
+    celda: 10,
+    escala: 0.0032,
+    detalle: 0.5,
+    niveles: 16,
+    maestra: 5,
+    opacidad: 0.1,
+    opacidadMaestra: 0.22,
+    grosor: 0.6,
+    grosorMaestra: 1.1,
+    revelado: 2.2,
+    radio: 150,
+    alza: 0.3,
+    seguimiento: 0.12,
+    respuesta: 0.06,
+};

@@ -1,6 +1,7 @@
 import { campo } from '../../config/campo';
 import { pintarFilo, pintarHalo } from './bordes';
 import { crearPaleta } from './color';
+import { crearRelieve } from '../relieve';
 import { crearOrigenes } from './origenes';
 import { pintarFlecha, pintarPolvo, soltarMota } from './particulas';
 import { DIRV, GLIFOS, LADOS, ORDEN, clamp } from './tipos';
@@ -11,7 +12,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
     if (!ctx) return;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const { estado, leerPaleta, resolverColores } = crearPaleta();
+    const { estado, leerPaleta, resolverColores, leerToken } = crearPaleta();
 
     const c: Colores = {
         flecha: estado.acento,
@@ -46,6 +47,8 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
     let intensidad = 0;
 
     const enCentro = () => escena.dataset.pos === 'center';
+    const relieve = crearRelieve(() => despertar(), enCentro);
+    let enEspera = document.documentElement.hasAttribute('data-entrada');
 
     const lanzar = (t: number, lado: Lado) => {
         if (flechas.length >= 64) flechas.shift();
@@ -109,7 +112,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
 
         const activo = enCentro();
 
-        if (activo && !reduce.matches && !presentado) {
+        if (activo && !reduce.matches && !presentado && !enEspera) {
             if (proximoTour === 0) proximoTour = t + 0.35;
             if (t >= proximoTour) {
                 for (const lado of ORDEN) lanzar(t, lado);
@@ -133,6 +136,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, w, h);
+        relieve.pintar(ctx, w, h, t);
 
         for (const L of LADOS) {
             const tot = chispa[L] + brasa[L];
@@ -189,13 +193,23 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         pintarPolvo(ctx, polvo, t, dt, activo, c.polvo);
 
         const apagado = LADOS.every((L) => chispa[L] + brasa[L] < 0.004);
-        const esperandoTour = activo && !reduce.matches && !presentado;
-        if (flechas.length === 0 && polvo.length === 0 && apagado && !esperandoTour) {
+        const esperandoTour = activo && !reduce.matches && !presentado && !enEspera;
+        if (flechas.length === 0 && polvo.length === 0 && apagado && !esperandoTour && !relieve.ocupado(t)) {
             corriendo = false;
             return;
         }
         window.requestAnimationFrame(pintar);
     };
+
+    escena.addEventListener('campo:entrada', () => {
+        sincronizar();
+        relieve.empezar(ahora);
+    });
+
+    escena.addEventListener('campo:presentar', () => {
+        enEspera = false;
+        despertar();
+    });
 
     escena.addEventListener('campo:arrastre', ((e: CustomEvent<{ activo: boolean }>) => {
         apurando = e.detail.activo;
@@ -271,10 +285,16 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         despertar();
     });
 
-    leerPaleta();
+    const entintarTodo = () => {
+        leerPaleta();
+        relieve.entintar(leerToken('--color-muted') ?? estado.acento);
+        despertar();
+    };
+
+    entintarTodo();
     medir();
     if (document.fonts?.ready) document.fonts.ready.then(medir);
     despertar();
 
-    return { leerPaleta };
+    return { leerPaleta: entintarTodo };
 }

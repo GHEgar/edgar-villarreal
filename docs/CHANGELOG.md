@@ -5,6 +5,21 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.3.0] - 2026-10-20
+
+### Agregado
+
+- Entrada del nombre: la E aparece grande al centro y viaja a su lugar, luego entran A, V y P y al
+  final el resto del nombre y el botón de tema. Una tecla o un toque la adelantan, y con movimiento
+  reducido el nombre aparece directo.
+- Relieve de curvas de nivel en el fondo, con curva maestra cada cinco. Se dibuja una sola vez, se
+  revela desde el centro durante la entrada, se abomba bajo el cursor en la pantalla central y sigue
+  el tema.
+
+### Cambiado
+
+- El recorrido de flechas del campo espera a que entren las iniciales.
+
 ## [0.2.0] - 2026-10-20
 
 ### Agregado

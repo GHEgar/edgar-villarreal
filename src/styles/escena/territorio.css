@@ -4,7 +4,7 @@
 
 .territorio .cima {
     fill: var(--tono);
-    opacity: 0.4;
+    opacity: 0.6;
 }
 
 .territorio .menor {
@@ -136,5 +136,85 @@
         border-top: 1px solid var(--color-line);
         font-size: 0.8rem;
         color: var(--color-muted);
+    }
+}
+
+.territorio .luz {
+    opacity: 0;
+    transition: opacity 400ms ease;
+    pointer-events: none;
+}
+
+.territorio .luz path {
+    fill: none;
+    stroke: var(--tono);
+    stroke-width: 1.6;
+}
+
+.territorio svg.iluminado .luz {
+    opacity: 1;
+}
+
+.territorio .pulso {
+    fill: none;
+    stroke: var(--tono);
+    stroke-width: 1.5;
+    opacity: 0;
+    pointer-events: none;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.territorio svg.pulsando .pulso {
+    animation: pulso 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes pulso {
+    from {
+        opacity: 0.9;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(5);
+    }
+}
+
+.territorio .desplazable svg > .menor,
+.territorio .desplazable svg > .maestra,
+.territorio .desplazable svg > .luz {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: deriva 22s ease-in-out infinite alternate;
+}
+
+.territorio .desplazable svg > .maestra {
+    animation-duration: 28s;
+    animation-direction: alternate-reverse;
+}
+
+@keyframes deriva {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+        transform: translate(4px, -3px) scale(1.006);
+    }
+
+    66% {
+        transform: translate(-3px, 2px) scale(0.996);
+    }
+
+    100% {
+        transform: translate(2px, 4px) scale(1.004);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .territorio svg.pulsando .pulso,
+    .territorio .desplazable svg > * {
+        animation: none;
     }
 }

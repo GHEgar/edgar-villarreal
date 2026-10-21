@@ -63,6 +63,7 @@ body {
 
 .letras > span {
     font-weight: 400;
+    opacity: 0.68;
 }
 
 .rumbo {
@@ -213,6 +214,11 @@ body {
 
 .letras .marca-a .neon {
     stroke: var(--tono-polvo, transparent);
+}
+
+.letras .marca-a .neon .relleno {
+    fill: var(--tono-polvo, transparent);
+    stroke: none;
 }
 
 .letras .marca-p {

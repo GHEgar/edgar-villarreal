@@ -85,6 +85,11 @@ export function iniciarNavegacion(ctx: Contexto) {
     let bloqueado = false;
 
     const mover = (pos: string, silencioso = false) => {
+        if (pos === 'right') {
+            ctx.abrirCajon();
+            return true;
+        }
+        ctx.cerrarCajon();
         if (bloqueado || escena.dataset.pos === pos) return false;
         bloqueado = true;
         const previo = escena.dataset.pos ?? 'center';
@@ -224,10 +229,24 @@ export function iniciarNavegacion(ctx: Contexto) {
         });
     });
 
-    escena.querySelector<HTMLElement>('#nombre .centro')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        mover('center');
-    });
+    escena.querySelectorAll<HTMLElement>('#nombre .centro, .volver').forEach((b) =>
+        b.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mover('center');
+        })
+    );
+
+    const volver = escena.querySelector<HTMLElement>('.volver');
+    let apagar: number | undefined;
+    const asomar = () => {
+        if (!volver || enCentro()) return;
+        volver.classList.add('visible');
+        window.clearTimeout(apagar);
+        apagar = window.setTimeout(() => volver.classList.remove('visible'), 2600);
+    };
+    window.addEventListener('pointermove', asomar, { passive: true });
+    window.addEventListener('pointerdown', asomar, { passive: true });
+    escena.addEventListener('scroll', asomar, { capture: true, passive: true });
 
     escena.querySelectorAll<HTMLElement>('.salto').forEach((boton) => {
         boton.addEventListener('click', () => {
@@ -247,8 +266,13 @@ export function iniciarNavegacion(ctx: Contexto) {
         };
         const destino = mapa[e.key];
         if (!destino) return;
-        if (e.key === 'Escape' && ctx.cerrarDetalle()) {
+        if (e.key === 'Escape' && ctx.cerrarCajon()) {
             e.preventDefault();
+            return;
+        }
+        if (destino === 'right') {
+            e.preventDefault();
+            ctx.abrirCajon();
             return;
         }
         if (destino !== 'center' && !enSeleccion()) return;

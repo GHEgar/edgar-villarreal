@@ -1,8 +1,10 @@
 ---
+import { proyectos } from '../data/proyectos';
 import { ALTO, ANCHO, duracion, hitos, SENDERO_ALTO, SENDERO_ANCHO, svgPerfil, svgSendero } from '../data/secciones/perfil';
 
 const datos = hitos.map((h) => ({ periodo: h.periodo, rol: h.rol, lugar: h.lugar, duracion: duracion(h) }));
 const ultimo = datos[datos.length - 1];
+const porAnio = Object.entries(Object.groupBy(proyectos, (p) => p.inicio.slice(0, 4))).sort(([a], [b]) => b.localeCompare(a));
 ---
 
 <section class="panel mapa" data-panel="left" aria-labelledby="titulo-trayectoria" tabindex="0">
@@ -12,16 +14,31 @@ const ultimo = datos[datos.length - 1];
             <svg class="perfil" viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label="Perfil de elevación de la trayectoria" set:html={svgPerfil} />
         </div>
         <svg class="perfil sendero" viewBox={`0 0 ${SENDERO_ANCHO} ${SENDERO_ALTO}`} role="img" aria-label="Sendero de la trayectoria" set:html={svgSendero} />
-        {
-            ultimo && (
-                <div class="tarjeta-hito" aria-live="polite">
-                    <span class="per">{ultimo.periodo}</span>
-                    <span class="rol">{ultimo.rol}</span>
-                    <span class="dur">{ultimo.duracion}</span>
-                    <span class="lug">{ultimo.lugar}</span>
-                </div>
-            )
-        }
+        <aside class="lateral">
+            {
+                ultimo && (
+                    <div class="tarjeta-hito" aria-live="polite">
+                        <span class="per">{ultimo.periodo}</span>
+                        <span class="rol">{ultimo.rol}</span>
+                        <span class="dur">{ultimo.duracion}</span>
+                        <span class="lug">{ultimo.lugar}</span>
+                    </div>
+                )
+            }
+            <section class="inicios">
+                <h3>Inicio de proyectos</h3>
+                <ol>
+                    {
+                        porAnio.map(([anio, lista]) => (
+                            <li>
+                                <span>{anio}</span>
+                                {(lista ?? []).map((p) => p.nombre).join(', ')}
+                            </li>
+                        ))
+                    }
+                </ol>
+            </section>
+        </aside>
     </div>
     <ol class="oculto">
         {

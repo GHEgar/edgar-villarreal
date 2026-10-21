@@ -1,4 +1,5 @@
 import { iniciarLupa } from './lupa';
+import { iniciarRelieve } from './relieve';
 
 interface Hito {
     periodo: string;
@@ -96,12 +97,17 @@ function iniciarTerritorio(escena: HTMLElement) {
     const total = escena.querySelector<HTMLElement>('.territorio .lectura')?.dataset.total ?? '';
     if (!lamina || !lectura) return;
     const leerCota = (e: Event) => {
-        const g = (e.target as Element | null)?.closest<SVGGElement>('.cota');
-        if (!g) return;
-        lamina.querySelectorAll('.cota.activa').forEach((c) => c.classList.remove('activa'));
-        g.classList.add('activa');
-        lectura.textContent = `${g.dataset.tec ?? ''} · ${g.dataset.u ?? 0} de ${total} proyectos`;
+        const el = (e.target as Element | null)?.closest<HTMLElement | SVGGElement>('.cota, [data-tec]');
+        const tec = el?.dataset.tec;
+        if (!tec) return;
+        lamina.querySelectorAll('.activa').forEach((c) => c.classList.remove('activa'));
+        lamina.querySelectorAll<HTMLElement | SVGGElement>(`[data-tec="${CSS.escape(tec)}"]`).forEach((c) => c.classList.add('activa'));
+        const g = lamina.querySelector<SVGGElement>(`.cota[data-tec="${CSS.escape(tec)}"]`);
+        lectura.textContent = `${tec} · ${g?.dataset.u ?? 0} de ${total} proyectos`;
     };
+    activar(lamina.querySelector('.grupos') ?? lamina, '[data-tec]', (li) => {
+        lamina.dispatchEvent(new CustomEvent('cota', { detail: li.dataset.tec ?? '' }));
+    });
     lamina.addEventListener('pointerover', leerCota);
     lamina.addEventListener('focusin', leerCota);
 }
@@ -114,4 +120,5 @@ export function iniciarSecciones(escena: HTMLElement) {
     iniciarConstelacion(escena);
     iniciarTerritorio(escena);
     iniciarLupa(escena);
+    iniciarRelieve(escena);
 }

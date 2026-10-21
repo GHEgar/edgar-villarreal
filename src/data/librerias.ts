@@ -1,3 +1,4 @@
+import { medioDe } from './medios';
 import { simbolo } from './simbolo';
 
 const iconos = import.meta.glob<string>('../assets/proyectos/*.svg', {
@@ -127,8 +128,9 @@ const fichas: Array<{ repo: string; descripcion: string; tecnologias: string[]; 
 export const librerias = fichas.map((f) => ({
     nombre: f.repo,
     descripcion: f.descripcion,
-    tags: f.tecnologias.slice(0, 3),
     tecnologias: f.tecnologias,
+    inicio: '2026-10',
+    medio: medioDe(f.repo),
     iconoId: `p-${f.repo}`,
     simbolo: simboloDe(f.repo),
     demo: f.demo === false ? undefined : `https://ghegar.github.io/${f.repo}/`,

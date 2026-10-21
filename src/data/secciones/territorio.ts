@@ -2,8 +2,8 @@ import { proyectos } from '../proyectos';
 import { stack } from '../stack';
 import { anim, esc, f1, SEGMENTOS } from './comun';
 
-export const ANCHO = 900;
-export const ALTO = 540;
+export const ANCHO = 1100;
+export const ALTO = 640;
 export const MOVIL_ANCHO = 260;
 export const MOVIL_ALTO = 470;
 
@@ -39,7 +39,8 @@ const disponer = (r: Relieve) => {
     });
     const cotas: Cota[] = stack.flatMap((g, gi) => {
         const [gx, gy] = centros[gi] ?? [0, 0];
-        return [...g.items]
+        return g.items
+            .filter((t) => usos(t) > 0)
             .sort((a, b) => usos(b) - usos(a))
             .map((t, k) => {
                 const a = k * 2.399;
@@ -115,13 +116,15 @@ const dibujar = (r: Relieve, centros: Array<[number, number]>, cotas: Cota[]) =>
         }
     }
     return `<path d="${cima}" class="cima">${anim('opacity', '0.4;0.22;0.4', 3.4)}</path>` +
-        `<path d="${menores}" class="menor"/><path d="${maestras}" class="maestra"/><path d="${fronteras}" class="frontera"/>`;
+        `<path d="${menores}" class="menor">${anim('opacity', '0.3;0.5;0.3', 7)}</path>` +
+        `<path d="${maestras}" class="maestra">${anim('opacity', '0.5;0.65;0.5', 9, 2)}</path>` +
+        `<path d="${fronteras}" class="frontera">${anim('stroke-dashoffset', '0;-25', 8)}</path>`;
 };
 
 const alto = (u: number) => u / maxUso >= 0.45;
 
 const amplio: Relieve = {
-    ancho: ANCHO, alto: ALTO, celda: 8, radio: [285, 172], paso: 22, escala: [1.2, 0.8],
+    ancho: ANCHO, alto: ALTO, celda: 8, radio: [370, 215], paso: 25, escala: [1.2, 0.8],
     peso: [0.4, 14], sigma: 1500, niveles: 12, base: 0.5, cada: 4, cima: 9,
 };
 const vertical: Relieve = {
@@ -131,16 +134,19 @@ const vertical: Relieve = {
 
 const a = disponer(amplio);
 export const cotas = a.cotas;
+const latido = (u: number, k: number) => (alto(u) ? anim('r', '3.2;4.6;3.2', 2.6 + (k % 4) * 0.5, (k % 7) * 0.4) : '');
 const marcas = a.cotas
-    .map((p) => `<g class="cota" data-tec="${esc(p.t)}" data-u="${p.u}" tabindex="0"><circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="${alto(p.u) ? 3.2 : 2}" class="${alto(p.u) ? 'alta' : ''}"/>` +
-        (p.u / maxUso >= 0.2 ? `<text x="${f1(p.x + 5)}" y="${f1(p.y - 4)}" class="etq-t">${esc(p.t)}</text>` : '') + '</g>')
+    .map((p, k) => `<g class="cota" data-tec="${esc(p.t)}" data-u="${p.u}" tabindex="0"><circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="${alto(p.u) ? 3.2 : 2}" class="${alto(p.u) ? 'alta' : ''}">${latido(p.u, k)}</circle>` +
+        `<text x="${f1(p.x + 5)}" y="${f1(p.y - 4)}" class="etq-t${p.u / maxUso >= 0.2 ? '' : ' chica'}">${esc(p.t)}</text></g>`)
     .join('');
 
-export const svgTerritorio = `<defs><filter id="suave-territorio" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2"/></filter></defs>` +
+export const svgTerritorio = `<defs><filter id="suave-territorio" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2"/></filter>` +
+    `<radialGradient id="luz-territorio"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>` +
+    `<mask id="foco-territorio"><circle class="foco" r="170" fill="url(#luz-territorio)"/></mask></defs>` +
     dibujar(amplio, a.centros, a.cotas).replace('class="cima"', 'class="cima" filter="url(#suave-territorio)"') +
-    stack.map((g, i) => `<text x="${f1(a.centros[i]?.[0] ?? 0)}" y="${f1((a.centros[i]?.[1] ?? 0) - 46)}" text-anchor="middle" class="region">${esc(g.grupo.toUpperCase())}</text>`).join('') +
-    marcas +
-    `<text x="24" y="30" class="etq">ELEVACIÓN = PROYECTOS QUE LA USAN · REGIONES = GRUPOS</text>`;
+    stack.map((g, i) => `<text x="${f1(a.centros[i]?.[0] ?? 0)}" y="${f1((a.centros[i]?.[1] ?? 0) - 58)}" text-anchor="middle" class="region">${esc(g.grupo.toUpperCase())}</text>`).join('') +
+    `<g class="luz" mask="url(#foco-territorio)"></g><circle class="pulso" r="5"/>` +
+    marcas;
 
 const v = disponer(vertical);
 const nombresMovil = v.cotas

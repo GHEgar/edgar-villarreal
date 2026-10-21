@@ -1,0 +1,176 @@
+.grupos {
+    display: grid;
+    gap: 1rem;
+}
+
+.grupos h3 {
+    margin: 0 0 0.35rem;
+    font: 600 0.65rem var(--font-sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+
+.grupos ul {
+    display: grid;
+    gap: 0.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.grupos li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 3.5rem 1.5rem;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.1rem 0.3rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.grupos li i {
+    height: 3px;
+    border-radius: 2px;
+    background:
+        linear-gradient(var(--tono), var(--tono)) left / calc(var(--uso) * 100%) 100% no-repeat,
+        var(--color-line);
+}
+
+.grupos li small {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+}
+
+.grupos li:hover,
+.grupos li.activa {
+    color: var(--tono);
+}
+
+.grupos li:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+.territorio .etq-t.chica {
+    font-size: 8px;
+    opacity: 0.55;
+}
+
+.cota.activa .etq-t.chica {
+    opacity: 1;
+}
+
+.inicios h3 {
+    margin: 0 0 0.5rem;
+    font: 600 0.65rem var(--font-sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+
+.inicios ol {
+    display: grid;
+    gap: 0.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.inicios li {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.inicios li span {
+    font-variant-numeric: tabular-nums;
+    color: var(--tono);
+}
+
+#escena:not([data-pos='center']) .panel h2 {
+    display: flex;
+    align-items: center;
+    min-height: 2.25rem;
+    margin-top: 0;
+    padding-left: 3rem;
+}
+
+@media (min-width: 40.01rem) {
+    .mapa:not(.estrecho) {
+        display: flex;
+        flex-direction: column;
+        padding: 1.25rem 3vw 1.5rem;
+    }
+
+    .volver {
+        top: 1.25rem;
+        left: 3vw;
+    }
+}
+
+@media (min-width: 40.01rem) {
+    .mapa:not(.estrecho) > * {
+        max-width: none;
+    }
+
+    .mapa:not(.estrecho) > .lamina {
+        display: grid;
+        flex: 1 1 auto;
+        grid-template-columns: minmax(0, 1fr) minmax(16rem, 21rem);
+        min-height: 24rem;
+    }
+
+    .mapa:not(.estrecho) .desplazable {
+        display: grid;
+        min-height: 0;
+    }
+
+    .mapa:not(.estrecho) .desplazable > svg {
+        height: 100%;
+    }
+
+    .lateral,
+    .constelacion .fichas {
+        display: grid;
+        align-content: start;
+        gap: 1.25rem;
+        min-height: 0;
+        padding: 1.25rem 1.25rem 6.5rem;
+        border-left: 1px solid var(--color-line);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+    }
+
+    .lateral .tarjeta-hito {
+        grid-template-columns: 1fr auto;
+        padding: 0;
+        border: 0;
+    }
+
+    .lateral .tarjeta-hito .rol,
+    .lateral .tarjeta-hito .lug {
+        grid-column: 1 / -1;
+    }
+
+    .territorio .lateral .lectura {
+        padding: 0;
+        border: 0;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 40rem) {
+    .lateral {
+        display: contents;
+    }
+
+    .grupos,
+    .inicios {
+        display: none;
+    }
+}

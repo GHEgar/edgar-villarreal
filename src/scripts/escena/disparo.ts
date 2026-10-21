@@ -37,7 +37,7 @@ const ladoDesdeCentro = (x: number, y: number) => {
 export function iniciarDisparo(ctx: Contexto) {
     const { escena } = ctx;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const enCentro = () => (escena.dataset.pos ?? 'center') === 'center';
+    const enCentro = () => (escena.dataset.pos ?? 'center') === 'center' && !escena.dataset.cajon;
     let pulsado: { id: number; x: number; y: number } | null = null;
     let ultimo: { t: number; x: number; y: number } | null = null;
     let espera: { lado: string; x: number; y: number } | null = null;

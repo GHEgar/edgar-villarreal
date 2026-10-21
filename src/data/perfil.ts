@@ -15,7 +15,7 @@ export const enlaces = [
 
 export const trayectoria = [
     {
-        periodo: '2025',
+        periodo: '2025 — 2026',
         rol: 'Coordinador de representaciones visuales',
         lugar: 'Instituto de Información Estadística y Geográfica de Jalisco (IIEG)',
     },
@@ -35,7 +35,8 @@ export const trayectoria = [
 
 export const perfil = {
     entrada:
-        'Construyo sistemas geoespaciales: del modelo de datos y la generación de tiles hasta la interfaz que usa la gente. Llevo seis años haciendo aplicaciones web para el sector público, con React y TypeScript en la interfaz, Python y FastAPI detrás, y GeoServer y PostGIS para los datos.',
+        'Construyo sistemas geoespaciales de extremo a extremo: del modelo de datos y la generación de tiles hasta la interfaz que usa la gente. Hoy desarrollo la plataforma de mapas del IIEG y publico librerías abiertas para mapas, interfaz y tipografía, con React y TypeScript en la interfaz, Python y FastAPI detrás, y GeoServer y PostGIS para los datos.',
+    desde: { informatica: 2007, programando: 2020 },
     principios: [
         {
             titulo: 'Reproducible antes que ingenioso',
@@ -53,6 +54,4 @@ export const perfil = {
                 'Prefiero una pieza aburrida que opere sola a una elegante que exija atención: una SPA detrás de Nginx con metadatos desde FastAPI antes que un framework de renderizado en servidor.',
         },
     ],
-    cierre:
-        'Hoy desarrollo de extremo a extremo la plataforma de mapas del IIEG y publico librerías abiertas para mapas, interfaz y tipografía.',
 };

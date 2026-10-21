@@ -84,18 +84,19 @@ export function crearLetras(nombre: HTMLElement) {
             if (!d || svg.querySelector('.neon')) return;
             const defs = svg.querySelector('defs') ?? crear('defs', {});
             const recorte = crear('clipPath', { id: `recorte-neon-${i}` });
-            recorte.append(crear('polygon', { points: '50,22 4,114 4,130 96,130 96,114' }));
-            const filtros = [1.2, 3.5].map((desvio, k) => {
-                const filtro = crear('filter', { id: `neon-${i}-${k}`, x: '-50%', y: '-50%', width: '200%', height: '200%' });
+            recorte.append(crear('polygon', { points: '50,7 8,91 92,91' }));
+            const filtros = [1.4, 4, 9].map((desvio, k) => {
+                const filtro = crear('filter', { id: `neon-${i}-${k}`, x: '-60%', y: '-60%', width: '220%', height: '220%' });
                 filtro.append(crear('feGaussianBlur', { stdDeviation: String(desvio) }));
                 return filtro;
             });
             defs.append(recorte, ...filtros);
             if (!defs.parentNode) svg.prepend(defs);
-            const grupo = crear('g', { class: 'neon', 'clip-path': `url(#recorte-neon-${i})`, transform: 'translate(0 2.5)' });
+            const grupo = crear('g', { class: 'neon', 'clip-path': `url(#recorte-neon-${i})` });
             grupo.append(
-                crear('path', { d, 'stroke-width': '15', filter: `url(#neon-${i}-1)`, opacity: '0.9' }),
-                crear('path', { d, 'stroke-width': '11.5', filter: `url(#neon-${i}-0)` })
+                crear('path', { d: 'M50 24L21 82H79Z', class: 'relleno', filter: `url(#neon-${i}-2)`, opacity: '0.75', transform: 'translate(0 5)' }),
+                crear('path', { d, 'stroke-width': '18', filter: `url(#neon-${i}-1)`, opacity: '0.7', transform: 'translate(0 2)' }),
+                crear('path', { d, 'stroke-width': '12', filter: `url(#neon-${i}-0)`, opacity: '0.85' })
             );
             svg.insertBefore(grupo, svg.querySelector(':scope > path'));
         });

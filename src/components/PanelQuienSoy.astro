@@ -2,15 +2,36 @@
 import { enlaces, perfil } from '../data/perfil';
 import { marca, simbolos } from '../data/secciones/leyenda';
 
+const hoy = new Date().getFullYear();
+const informatica = hoy - perfil.desde.informatica;
+const programando = hoy - perfil.desde.programando;
 const dominio = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
 
-<section class="panel mapa estrecho" data-panel="right" aria-labelledby="titulo-quien" tabindex="0">
-    <h2 id="titulo-quien" tabindex="-1">Quién soy</h2>
+<section class="panel mapa estrecho" data-panel="right" role="dialog" aria-modal="true" aria-labelledby="titulo-quien" tabindex="0">
+    <div class="cabecera">
+        <h2 id="titulo-quien" tabindex="-1">Quién soy</h2>
+        <button type="button" class="cerrar" aria-label="Cerrar Quién soy">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+    </div>
     <div class="leyenda-hoja">
         <section>
             <h3>Nota</h3>
             <p class="nota">{perfil.entrada}</p>
+        </section>
+        <section class="anios" aria-label={`${informatica} años en informática, ${programando} programando`}>
+            <div class="cifra">
+                <b data-hasta={informatica}>{informatica}</b>
+                <span>años en informática<small>desde {perfil.desde.informatica}</small></span>
+            </div>
+            <div class="cifra rubro">
+                <b data-hasta={programando}>{programando}</b>
+                <span>años programando<small>desde {perfil.desde.programando}</small></span>
+            </div>
+            <div class="barra" aria-hidden="true">
+                {Array.from({ length: informatica }, (_, k) => <i class={k >= informatica - programando ? 'rubro' : undefined} style={`--k: ${k}`} />)}
+            </div>
         </section>
         <section>
             <h3>Leyenda</h3>
@@ -45,18 +66,6 @@ const dominio = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(
                     ))
                 }
             </ul>
-        </section>
-        <section class="pie-hoja">
-            <p>{perfil.cierre}</p>
-            <svg viewBox="0 0 200 40" class="escala" role="img" aria-label="Escala de seis años y norte">
-                <path d="M10 26h40" class="lleno" />
-                <path d="M50 26h40" class="vacio" />
-                <text x="10" y="14" class="etq">0</text>
-                <text x="90" y="14" text-anchor="end" class="etq">6 AÑOS</text>
-                <path d="M170 6l7 22-7-5-7 5z" class="norte" />
-                <text x="170" y="38" text-anchor="middle" class="etq">N</text>
-            </svg>
-            <span class="coord">20.674° N · 103.345° O · Guadalajara</span>
         </section>
     </div>
 </section>

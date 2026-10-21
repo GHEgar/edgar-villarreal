@@ -1,4 +1,5 @@
 import { trayectoria } from '../perfil';
+import { proyectos } from '../proyectos';
 import { anim, esc, f1 } from './comun';
 
 export const ANCHO = 900;
@@ -58,11 +59,24 @@ const estela = [0, 0.18, 0.36, 0.54]
     .join('');
 const cimaY = cota(HOY) + 26;
 
+const pila = new Map<string, number>();
+const inicios = [...proyectos]
+    .sort((a, b) => a.inicio.localeCompare(b.inicio))
+    .map((p) => {
+        const [anio = 2026, mes = 1] = p.inicio.split('-').map(Number);
+        const n = pila.get(p.inicio) ?? 0;
+        pila.set(p.inicio, n + 1);
+        const a = anio + (mes - 0.5) / 12;
+        const px = Math.min(x(2027.2), x(a) + ((n % 3) - 1) * 7);
+        const py = Math.min(352, cota(a) + 12 + Math.floor(n / 3) * 7);
+        return `<circle cx="${f1(px)}" cy="${f1(py)}" r="2.6" class="inicio"><title>${esc(p.nombre)} · ${p.inicio}</title></circle>`;
+    })
+    .join('');
+
 export const svgPerfil = `<defs><clipPath id="terreno"><path d="${area}"/></clipPath><clipPath id="cima-perfil"><rect x="0" y="0" width="${ANCHO}" height="${f1(cimaY)}"/></clipPath><filter id="suave-perfil" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.2"/></filter></defs>` +
-    `<text x="64" y="40" class="etq">ELEVACIÓN · AÑOS DE CAMINO</text>` +
     `<g clip-path="url(#terreno)"><path d="${bandas}" class="banda"/><path d="${maestras}" class="maestra"/>` +
     `<g clip-path="url(#cima-perfil)"><path d="${area}" class="cima" filter="url(#suave-perfil)">${anim('opacity', '0.45;0.25;0.45', 3.2)}</path></g></g>` +
-    `<path d="${ruta}" class="ruta"/><path d="M40 360H${ANCHO - 30}" class="eje"/>${ejeX}${ejeY}` +
+    `<g class="inicios-perfil">${inicios}</g><path d="${ruta}" class="ruta"/><path d="M40 360H${ANCHO - 30}" class="eje"/>${ejeX}${ejeY}` +
     hitos.map(bandera).join('') + estela +
     `<text x="${f1(x(HOY))}" y="${f1(cota(HOY) - 14)}" text-anchor="middle" class="etq hoy">HOY</text>`;
 

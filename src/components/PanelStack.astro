@@ -17,15 +17,29 @@ const masUsada = stackPlano.map((s) => s.tec).sort((a, b) => usos(b) - usos(a))[
         </div>
         <svg class="lupa-territorio" viewBox={`0 0 ${MOVIL_ANCHO} ${MOVIL_ALTO}`} role="img" aria-label="Stack como mapa topográfico vertical; mantén el dedo para ampliar" set:html={svgTerritorioMovil} />
         <p class="pista-lupa">Mantén el dedo sobre el mapa</p>
-        <p class="lectura" aria-live="polite" data-total={total}>Pasa por una cota: <b id="lectura-stack">{masUsada} · {usos(masUsada)} de {total} proyectos</b></p>
+        <aside class="lateral">
+            <p class="lectura" aria-live="polite" data-total={total}><b id="lectura-stack">{masUsada} · {usos(masUsada)} de {total} proyectos</b></p>
+            <div class="grupos">
+                {
+                    stack.map((g) => (
+                        <section>
+                            <h3>{g.grupo}</h3>
+                            <ul>
+                                {g.items
+                                    .filter((t) => usos(t) > 0)
+                                    .sort((a, b) => usos(b) - usos(a))
+                                    .map((t) => (
+                                        <li data-tec={t} tabindex="0">
+                                            <span>{t}</span>
+                                            <i style={`--uso: ${usos(t) / total}`} />
+                                            <small>{usos(t)}</small>
+                                        </li>
+                                    ))}
+                            </ul>
+                        </section>
+                    ))
+                }
+            </div>
+        </aside>
     </div>
-    <ul class="oculto">
-        {
-            stack.map((g) => (
-                <li>
-                    {g.grupo}: {g.items.map((t) => `${t} (${usos(t)})`).join(', ')}
-                </li>
-            ))
-        }
-    </ul>
 </section>

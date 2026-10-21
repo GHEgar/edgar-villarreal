@@ -22,13 +22,15 @@ const productos = proyectos.map((_, i) => i).filter((i) => !proyectos[i]?.iconoI
 const libs = proyectos.map((_, i) => i).filter((i) => !!proyectos[i]?.iconoId);
 const tec = (i: number) => proyectos[i]?.tecnologias ?? [];
 
-const masCercano = (i: number) =>
-    productos.reduce((m, j) => (afinidad(tec(i), tec(j)) > afinidad(tec(i), tec(m)) ? j : m), productos[0] ?? 0);
+const masCercano = (i: number) => {
+    const usuario = productos.find((j) => proyectos[j]?.usa?.includes(proyectos[i]?.nombre ?? ''));
+    return usuario ?? productos.reduce((m, j) => (afinidad(tec(i), tec(j)) > afinidad(tec(i), tec(m)) ? j : m), productos[0] ?? 0);
+};
 
 const pos: Array<[number, number]> = [];
 productos.forEach((i, k) => {
     const a = -Math.PI / 2 + (k / productos.length) * Math.PI * 2;
-    pos[i] = [CX + Math.cos(a) * 125, CY + Math.sin(a) * 100];
+    pos[i] = [CX + Math.cos(a) * 175, CY + Math.sin(a) * 135];
 });
 const orden = [...libs].sort(
     (a, b) => productos.indexOf(masCercano(a)) - productos.indexOf(masCercano(b)) || (proyectos[a]?.nombre ?? '').localeCompare(proyectos[b]?.nombre ?? '')
@@ -38,15 +40,17 @@ orden.forEach((i, k) => {
     pos[i] = [CX + Math.cos(a) * 310, CY + Math.sin(a) * 222];
 });
 
-export const aristas: Array<[number, number, number]> = libs.map((i) => [i, masCercano(i), afinidad(tec(i), tec(masCercano(i)))]);
-for (let a = 0; a < productos.length; a++) {
-    for (let b = a + 1; b < productos.length; b++) {
-        const pa = productos[a] ?? 0;
-        const pb = productos[b] ?? 0;
-        const s = afinidad(tec(pa), tec(pb));
-        if (s > 0.3) aristas.push([pa, pb, s]);
-    }
-}
+const indice = new Map(proyectos.map((p, i) => [p.nombre, i]));
+const vistas = new Set<string>();
+export const aristas: Array<[number, number, number]> = productos.flatMap((j) =>
+    (proyectos[j]?.usa ?? []).flatMap((nombre) => {
+        const i = indice.get(nombre);
+        const clave = [i, j].sort().join('-');
+        if (i === undefined || vistas.has(clave)) return [];
+        vistas.add(clave);
+        return [[i, j, afinidad(tec(i), tec(j))] as [number, number, number]];
+    })
+);
 
 const punto = (i: number) => pos[i] ?? [CX, CY];
 const curva = ([i, j]: [number, number, number]) => {
@@ -55,9 +59,9 @@ const curva = ([i, j]: [number, number, number]) => {
     return `M${f1(ax)} ${f1(ay)}Q${f1(CX + (ax + bx - 2 * CX) * 0.3)} ${f1(CY + (ay + by - 2 * CY) * 0.3)} ${f1(bx)} ${f1(by)}`;
 };
 
-const orbitas = `<g class="orbitas"><ellipse cx="${CX}" cy="${CY}" rx="125" ry="100" stroke-dasharray="2 5"/>` +
+const orbitas = `<g class="orbitas"><ellipse cx="${CX}" cy="${CY}" rx="175" ry="135" stroke-dasharray="2 5"/>` +
     `<ellipse cx="${CX}" cy="${CY}" rx="310" ry="222" stroke-dasharray="2 6"><animate attributeName="stroke-dashoffset" values="0;-80" dur="20s" repeatCount="indefinite"/></ellipse>` +
-    `<ellipse cx="${CX}" cy="${CY}" rx="215" ry="160" opacity="0.5"/></g>`;
+    `<ellipse cx="${CX}" cy="${CY}" rx="245" ry="180" opacity="0.5"/></g>`;
 
 const enlaces = aristas
     .map((ar, k) => `<path class="arista" data-a="${ar[0]}" data-b="${ar[1]}" d="${curva(ar)}" stroke-width="${f1(0.5 + ar[2] * 1.4)}"/>` +
@@ -83,31 +87,28 @@ const nodos = proyectos
 export const svgConstelacion = `${orbitas}<text x="${CX}" y="${CY + 4}" text-anchor="middle" class="etq">EAVP</text>${enlaces}${nodos}`;
 
 export const vecinosDe = (i: number) => aristas.filter(([a, b]) => a === i || b === i).map(([a, b]) => (a === i ? b : a));
-export const cercanoDe = (i: number) => (proyectos[i]?.iconoId ? masCercano(i) : null);
-export const inicial = productos[1] ?? 0;
+export const inicial = Math.max(0, proyectos.findIndex((p) => p.nombre === 'tukun'));
 
-export const MOVIL_ANCHO = 340;
-export const MOVIL_ALTO = 560;
+export const MOVIL_ANCHO = 400;
+export const MOVIL_ALTO = 660;
 const MX = MOVIL_ANCHO / 2;
 const MY = MOVIL_ALTO / 2;
 const posMovil: Array<[number, number]> = [];
 const angulo: number[] = [];
 productos.forEach((i, k) => {
-    const a = -Math.PI / 2 + (k / productos.length) * Math.PI * 2;
-    posMovil[i] = [MX + Math.cos(a) * 42, MY + Math.sin(a) * 92];
+    posMovil[i] = [MX + (k % 2 ? 16 : -16), MY - 230 + (k * 460) / Math.max(1, productos.length - 1)];
 });
 orden.forEach((i, k) => {
     const a = -Math.PI / 2 + ((k + 0.5) / orden.length) * Math.PI * 2;
     angulo[i] = a;
-    posMovil[i] = [MX + Math.cos(a) * 96, MY + Math.sin(a) * 250];
+    posMovil[i] = [MX + Math.cos(a) * 140, MY + Math.sin(a) * 300];
 });
 const puntoMovil = (i: number) => posMovil[i] ?? [MX, MY];
 
 const rotuloMovil = (i: number, producto: boolean) => {
     const [px, py] = puntoMovil(i);
     const nombre = esc(proyectos[i]?.nombre ?? '');
-    if (producto && py <= MY) return `<text x="${f1(px)}" y="${f1(py - 12)}" text-anchor="middle" class="etq-f">${nombre}</text>`;
-    if (producto) return `<text x="${f1(px + (px < MX ? 6 : -6))}" y="${f1(py + 19)}" text-anchor="${px < MX ? 'end' : 'start'}" class="etq-f">${nombre}</text>`;
+    if (producto) return `<text x="${f1(px < MX ? px - 11 : px + 11)}" y="${f1(py + 3.5)}" text-anchor="${px < MX ? 'end' : 'start'}" class="etq-f">${nombre}</text>`;
     const a = angulo[i] ?? 0;
     const c = Math.cos(a);
     const ancla = Math.abs(c) < 0.08 ? 'middle' : c > 0 ? 'start' : 'end';
@@ -116,7 +117,7 @@ const rotuloMovil = (i: number, producto: boolean) => {
     return `<text x="${f1(px + dx)}" y="${f1(py + dy + 3)}" text-anchor="${ancla}" class="etq-t">${nombre}</text>`;
 };
 
-export const svgConstelacionMovil = `<g class="orbitas"><ellipse cx="${MX}" cy="${MY}" rx="96" ry="250" stroke-dasharray="2 5"/><ellipse cx="${MX}" cy="${MY}" rx="42" ry="92" stroke-dasharray="2 5"/><ellipse cx="${MX}" cy="${MY}" rx="70" ry="172" opacity="0.5"/></g>` +
+export const svgConstelacionMovil = `<g class="orbitas"><ellipse cx="${MX}" cy="${MY}" rx="140" ry="300" stroke-dasharray="2 5"/><path d="M${MX} ${MY - 245}V${MY + 245}" stroke-dasharray="2 5"/></g>` +
     aristas
         .map(([a, b, s]) => {
             const [ax, ay] = puntoMovil(a);

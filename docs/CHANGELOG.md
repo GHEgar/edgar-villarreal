@@ -5,6 +5,51 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.6.0] - 2026-10-21
+
+### Agregado
+
+- Catorce proyectos de trabajo: Mapalab, Sextante, mariachi, gateway, dataengine, acervo, huachicol, SIEEJ, MEL,
+  Vine, Intranet, REPD, REPD público y Retinopatía.
+- Quién soy es un cajón que se abre desde la derecha sobre el inicio o cualquier sección, con
+  entrada escalonada y botón para cerrar.
+- En el stack las curvas derivan despacio como en el inicio, se iluminan alrededor del cursor y un
+  pulso marca la tecnología elegida en la barra lateral; las cimas toman el color de las partículas.
+- El perfil de Trayectoria marca con puntos, sobre la zona rayada, el inicio de cada proyecto.
+- Animaciones sutiles en el stack: curvas que respiran, fronteras que avanzan y cotas altas que
+  laten.
+- Cada ficha de proyecto muestra una imagen o GIF de lo que hace y su año de inicio.
+- Botón para volver al inicio junto al título de cada sección; aparece al mover el cursor, tocar o
+  desplazar.
+- En escritorio las secciones ocupan la pantalla completa, con barra lateral: la etapa y el inicio
+  de los proyectos por año en Trayectoria, y los grupos con su uso en Stack.
+- En el stack de escritorio aparecen también los nombres de las tecnologías menos usadas.
+
+### Cambiado
+
+- tukun es el proyecto elegido al abrir Proyectos.
+- La constelación une cada librería con los productos que de verdad la usan y los productos que
+  trabajan juntos.
+- Las tecnologías sin uso ya no aparecen en el stack.
+- Las tecnologías de cada proyecto pasan a una línea discreta.
+- Coordinador de representaciones visuales abarca 2025 — 2026.
+- El neón de la A llena el triángulo de la letra, más difuminado y sin salir de su contorno.
+- Quién soy une la nota y el cierre en un solo texto y cuenta los años: 19 en informática y 6
+  programando, con cifras que suben y una barra animada; la hoja ya no lleva divisiones.
+- Las letras que no son iniciales del nombre se ven más tenues.
+
+### Eliminado
+
+- Las notas de acción («conexiones en la constelación», «Pasa por una cota») y los rótulos de
+  leyenda dentro de los mapas.
+- La ubicación, el norte y la escala de seis años en Quién soy.
+- Código sin uso: siglas y etiquetas de proyectos.
+
+### Corregido
+
+- El cursor ya no se oculta sobre Quién soy: la carga por permanencia se detiene con el cajón
+  abierto.
+
 ## [0.5.0] - 2026-10-20
 
 ### Agregado

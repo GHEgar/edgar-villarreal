@@ -1,22 +1,41 @@
 import { librerias } from './librerias';
+import { medioDe } from './medios';
 
 export interface Proyecto {
     nombre: string;
     descripcion: string;
-    tags: string[];
     tecnologias: string[];
+    inicio: string;
+    usa?: string[];
     iconoId?: string;
     simbolo?: string;
+    medio?: string;
     demo?: string;
     codigo?: string;
 }
 
 const propios: Proyecto[] = [
     {
+        nombre: 'tukun',
+        inicio: '2026-10',
+        usa: [
+            'tesela', 'rotulo', 'telar', 'biombo', 'scroll-edges', 'cartela', 'tamiz', 'teodolito', 'zootropo', 'panal',
+            'traza', 'alzado', 'alebrije', 'urdimbre', 'eslint-config', 'sacbe',
+        ],
+        descripcion:
+            'Geoportal propio que compone todas las librerías de mapas: MapLibre con PMTiles y globo, OpenLayers bajo demanda, capas por usuario y estado en la URL.',
+        tecnologias: [
+            'React', 'TypeScript', 'Vite', 'MapLibre', 'OpenLayers', 'Three.js', 'H3', 'DuckDB', 'PostgreSQL',
+            'PostGIS', 'GeoServer', 'Python', 'FastAPI', 'Pydantic', 'Model Context Protocol', 'OpenID Connect',
+            'Pytest', 'Ruff', 'Vitest', 'Playwright', 'ESLint', 'Docker', 'GitHub Actions', 'Make', 'Git',
+        ],
+    },
+    {
         nombre: 'MapaEngine',
+        inicio: '2026-06',
+        usa: ['MapaMex'],
         codigo: 'https://github.com/GHEgar/mapaengine',
         descripcion: 'Stack configurable y adaptable para mapas georreferenciados.',
-        tags: ['React', 'OpenLayers', 'Docker'],
         tecnologias: [
             'React', 'TypeScript', 'Vite', 'MUI', 'Biome', 'OpenLayers', 'PostGIS', 'GeoServer',
             'PostgreSQL', 'Redis', 'MinIO', 'Python', 'FastAPI', 'Pydantic', 'Pytest', 'Ruff', 'Bun',
@@ -25,9 +44,9 @@ const propios: Proyecto[] = [
     },
     {
         nombre: 'MapaMex',
+        inicio: '2026-07',
         codigo: 'https://github.com/GHEgar/mapamex',
         descripcion: 'Consulta cartográfica sobre datos abiertos de México.',
-        tags: ['React', 'GeoServer', 'PostGIS'],
         tecnologias: [
             'React', 'JavaScript', 'Vite', 'Tailwind CSS', 'React Router', 'OpenLayers', 'PROJ',
             'PostGIS', 'GeoServer', 'PostgreSQL', 'SQLite', 'Redis', 'MinIO', 'Python', 'FastAPI',
@@ -37,22 +56,12 @@ const propios: Proyecto[] = [
         ],
     },
     {
-        nombre: 'tukun',
-        descripcion:
-            'Geoportal propio que compone todas las librerías de mapas: MapLibre con PMTiles y globo, OpenLayers bajo demanda, capas por usuario y estado en la URL.',
-        tags: ['MapLibre', 'OpenLayers', 'PostGIS'],
-        tecnologias: [
-            'React', 'TypeScript', 'Vite', 'MapLibre', 'OpenLayers', 'Three.js', 'H3', 'DuckDB', 'PostgreSQL',
-            'PostGIS', 'GeoServer', 'Python', 'FastAPI', 'Pydantic', 'Model Context Protocol', 'OpenID Connect',
-            'Pytest', 'Ruff', 'Vitest', 'Playwright', 'ESLint', 'Docker', 'GitHub Actions', 'Make', 'Git',
-        ],
-    },
-    {
         nombre: 'vobo',
+        inicio: '2026-10',
+        usa: ['tesela', 'rotulo', 'telar', 'tequio', 'eslint-config'],
         codigo: 'https://github.com/GHEgar/vobo',
         descripcion:
             'Validación guiada de un ciclo de cambios: casos paso a paso por persona y decisión por herramienta de desplegar o aplazar.',
-        tags: ['Python', 'FastAPI', 'React'],
         tecnologias: [
             'Python', 'FastAPI', 'Pydantic', 'SQLAlchemy', 'SQLite', 'OpenID Connect', 'Pytest', 'Ruff', 'React',
             'JavaScript', 'Vite', 'Tailwind CSS', 'React Router', 'Zod', 'ESLint', 'Docker', 'Nginx',
@@ -61,39 +70,144 @@ const propios: Proyecto[] = [
     },
     {
         nombre: 'Imagescence',
+        inicio: '2026-09',
+        usa: ['eslint-config'],
         descripcion: 'Sitio de una asesora de imagen: servicios, presentación y formulario de contacto.',
-        tags: ['Astro', 'Cloudflare'],
-        tecnologias: [
-            'Astro', 'TypeScript', 'Cloudflare', 'Node.js', 'Docker', 'ESLint', 'Git',
-        ],
+        tecnologias: ['Astro', 'TypeScript', 'Cloudflare', 'Node.js', 'Docker', 'ESLint', 'Git'],
         demo: 'https://imagescence.eavp.win',
+    },
+    {
+        nombre: 'SIEEJ',
+        inicio: '2026-04',
+        usa: ['biombo', 'mariachi', 'gateway'],
+        codigo: 'https://github.com/iieg-oficial/sieej',
+        descripcion:
+            'Plataforma con la que las dependencias de Jalisco entregan datos, enlaces técnicos e inventario de sus bases de datos.',
+        tecnologias: [
+            'React', 'JavaScript', 'Vite', 'Tailwind CSS', 'React Router', 'Vitest', 'ESLint', 'Python', 'FastAPI',
+            'PostgreSQL', 'Redis', 'Docker', 'Nginx', 'Git',
+        ],
+    },
+    {
+        nombre: 'MEL',
+        inicio: '2026-07',
+        usa: ['mariachi', 'gateway'],
+        codigo: 'https://github.com/iieg-oficial/mariachi',
+        descripcion:
+            'Manual de Estilo y Lineamientos: identidad visual multimarca con tokens, fuentes y contraste WCAG exportados a CSS y DTCG.',
+        tecnologias: [
+            'React', 'Vite', 'Tailwind CSS', 'Python', 'FastAPI', 'Pydantic', 'SQLAlchemy', 'PostgreSQL', 'Docker', 'Git',
+        ],
+    },
+    {
+        nombre: 'Vine',
+        inicio: '2026-06',
+        usa: ['eslint-config', 'mariachi', 'gateway'],
+        descripcion:
+            'Asistencias e incidencias del personal a partir de las checadas de un reloj biométrico, con reportes en Excel y PDF.',
+        tecnologias: [
+            'React', 'JavaScript', 'Vite', 'MUI', 'React Router', 'Vitest', 'ESLint', 'Python', 'FastAPI', 'Pydantic',
+            'SQLAlchemy', 'PostgreSQL', 'Pytest', 'OpenID Connect', 'Nginx', 'Docker', 'Make', 'Alpine', 'Git',
+        ],
+    },
+    {
+        nombre: 'Intranet',
+        inicio: '2025-11',
+        usa: ['biombo', 'eslint-config', 'mariachi'],
+        descripcion:
+            'Sistema web interno: directorio, calendario, documentos, galería, herramientas y estado de los servicios.',
+        tecnologias: [
+            'React', 'JavaScript', 'Vite', 'Tailwind CSS', 'React Router', 'Vitest', 'ESLint', 'Python', 'FastAPI',
+            'Pydantic', 'SQLAlchemy', 'PostgreSQL', 'MinIO', 'Pytest', 'Ruff', 'OpenID Connect', 'Nginx', 'Docker',
+            'Make', 'Alpine', 'Git',
+        ],
+    },
+    {
+        nombre: 'Mapalab',
+        inicio: '2025-12',
+        usa: ['zootropo', 'eslint-config', 'mariachi', 'gateway', 'scroll-edges', 'biombo'],
+        codigo: 'https://github.com/iieg-oficial/mapalab',
+        descripcion:
+            'Visor de mapas institucional: catálogo de capas, series de tiempo, tabla de atributos, impresión, vista 3D y widget embebible.',
+        tecnologias: [
+            'React', 'JavaScript', 'Vite', 'Tailwind CSS', 'OpenLayers', 'MapLibre', 'Three.js', 'H3', 'Vitest', 'ESLint',
+            'Python', 'FastAPI', 'Pydantic', 'SQLAlchemy', 'PostgreSQL', 'PostGIS', 'GeoServer', 'Docker', 'Nginx', 'Make', 'Git',
+        ],
+    },
+    {
+        nombre: 'Sextante',
+        inicio: '2026-02',
+        usa: ['dataengine', 'Mapalab', 'sacbe'],
+        codigo: 'https://github.com/iieg-oficial/sextante',
+        descripcion: 'Servidor de capas WMS y WFS: GeoServer sobre la imagen sacbe, con proxy, caché de teselas, fuentes y respaldos.',
+        tecnologias: ['GeoServer', 'PostGIS', 'Nginx', 'Docker', 'Alpine', 'Bash', 'Make', 'Git'],
+    },
+    {
+        nombre: 'mariachi',
+        inicio: '2026-01',
+        usa: ['gateway', 'dataengine'],
+        codigo: 'https://github.com/iieg-oficial/mariachi',
+        descripcion: 'API y administración central del ecosistema: catálogos, usuarios, contenido y servicios que consumen los visores.',
+        tecnologias: [
+            'Python', 'FastAPI', 'Pydantic', 'SQLAlchemy', 'PostgreSQL', 'Redis', 'MinIO', 'Pytest', 'Ruff', 'React',
+            'TypeScript', 'Vite', 'OpenLayers', 'Vitest', 'ESLint', 'Docker', 'Nginx', 'Make', 'Git',
+        ],
+    },
+    {
+        nombre: 'gateway',
+        inicio: '2026-03',
+        codigo: 'https://github.com/iieg-oficial/gateway-hub',
+        descripcion: 'Puerta de entrada del ecosistema: Nginx que enruta, certifica y pone en mantenimiento cada servicio.',
+        tecnologias: ['Nginx', 'Docker', 'Bash', 'Make', 'Git'],
+    },
+    {
+        nombre: 'dataengine',
+        inicio: '2026-02',
+        descripcion: 'Base de datos central: PostgreSQL con pgbouncer, migraciones, respaldos y trabajos programados.',
+        tecnologias: ['PostgreSQL', 'PostGIS', 'SQL', 'Python', 'SQLAlchemy', 'Docker', 'Bash', 'Make', 'Git'],
+    },
+    {
+        nombre: 'acervo',
+        inicio: '2026-01',
+        usa: ['mariachi', 'gateway'],
+        codigo: 'https://github.com/iieg-oficial/acervo',
+        descripcion: 'Almacenamiento de objetos del ecosistema compatible con S3, con proxy, respaldos y restauración.',
+        tecnologias: ['MinIO', 'Docker', 'Nginx', 'Bash', 'Make', 'Git'],
+    },
+    {
+        nombre: 'huachicol',
+        inicio: '2025-11',
+        usa: ['mariachi', 'gateway'],
+        codigo: 'https://github.com/iieg-oficial/huachicol',
+        descripcion: 'Monitoreo y alertas del ecosistema: revisa servicios, versiones y salud, y avisa cuando algo falla.',
+        tecnologias: ['Python', 'Docker', 'Alpine', 'Bash', 'Make', 'Git'],
+    },
+    {
+        nombre: 'REPD público',
+        inicio: '2023-08',
+        demo: 'https://version-publica-repd.jalisco.gob.mx',
+        descripcion:
+            'Versión pública del registro estatal de personas desaparecidas: consulta de cédulas e información para familias.',
+        tecnologias: ['React', 'JavaScript', 'MUI', 'React Router', 'Docker', 'Nginx', 'Git'],
+    },
+    {
+        nombre: 'REPD',
+        inicio: '2023-01',
+        usa: ['REPD público'],
+        descripcion:
+            'Registro estatal de personas desaparecidas: unifica registros, evita duplicados y se sincroniza con el registro nacional.',
+        tecnologias: ['React', 'JavaScript', 'Python', 'Django', 'PostgreSQL', 'Nginx', 'Docker', 'Bash', 'SQL', 'Git'],
+    },
+    {
+        nombre: 'Retinopatía',
+        inicio: '2022-10',
+        descripcion:
+            'Plataforma web para el tamizaje de retinopatía diabética: carga de estudios, análisis asíncrono y consulta de resultados.',
+        tecnologias: ['React', 'JavaScript', 'Python', 'FastAPI', 'Redis', 'Docker', 'Nginx', 'Google Cloud', 'Git'],
     },
 ];
 
-export const proyectos: Proyecto[] = [...propios, ...librerias];
-
-const siglaBase = (nombre: string) => {
-    const palabras = nombre.trim().split(/\s+/);
-    if (palabras.length > 1) return palabras.slice(0, 2).map((p) => p[0]).join('').toUpperCase();
-    const mayus = nombre.replace(/[^A-Z]/g, '');
-    return (mayus.length >= 2 ? mayus.slice(0, 2) : nombre.slice(0, 2)).toUpperCase();
-};
-
-const siglas = new Map<string, string>();
-for (const p of proyectos) {
-    const usadas = new Set(siglas.values());
-    const letras = p.nombre.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-    const candidatas = [siglaBase(p.nombre), ...[...letras.slice(1)].map((l) => letras[0] + l)];
-    const libre = candidatas.find((c) => !usadas.has(c));
-    if (!libre) throw new Error(`Sin sigla única para ${p.nombre}`);
-    siglas.set(p.nombre, libre);
-}
-
-export const sigla = (nombre: string) => siglas.get(nombre) ?? siglaBase(nombre);
-
-export const proyectosPorTec: Record<string, { nombre: string; sigla: string }[]> = {};
-for (const p of proyectos) {
-    for (const t of new Set(p.tecnologias)) {
-        (proyectosPorTec[t] ??= []).push({ nombre: p.nombre, sigla: sigla(p.nombre) });
-    }
-}
+export const proyectos: Proyecto[] = [
+    ...propios.map((p) => ({ ...p, medio: medioDe(p.nombre.toLowerCase()) })),
+    ...librerias,
+];

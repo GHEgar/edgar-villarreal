@@ -1,7 +1,7 @@
 ---
 import { folder, play, renderIcon } from 'tesela';
 import { proyectos } from '../data/proyectos';
-import { ALTO, ANCHO, aristas, cercanoDe, inicial, MOVIL_ALTO, MOVIL_ANCHO, svgConstelacion, svgConstelacionMovil, vecinosDe } from '../data/secciones/constelacion';
+import { ALTO, ANCHO, aristas, inicial, MOVIL_ALTO, MOVIL_ANCHO, svgConstelacion, svgConstelacionMovil, vecinosDe } from '../data/secciones/constelacion';
 import { simbolo } from '../data/simbolo';
 
 const simbolos = [
@@ -9,7 +9,7 @@ const simbolos = [
     simbolo('i-codigo', renderIcon(folder, { size: 18, stroke: 1.75 })),
     ...proyectos.map((p) => p.simbolo ?? ''),
 ].join('');
-const relacion = proyectos.map((_, i) => ({ vecinos: vecinosDe(i), cercano: cercanoDe(i) }));
+const relacion = proyectos.map((_, i) => ({ vecinos: vecinosDe(i) }));
 const comunes = (i: number) => {
     const otras = new Set(vecinosDe(i).flatMap((j) => proyectos[j]?.tecnologias ?? []));
     return new Set((proyectos[i]?.tecnologias ?? []).filter((t) => otras.has(t)));
@@ -28,11 +28,10 @@ const comunes = (i: number) => {
             <button type="button" class="asa" aria-label="Subir la ficha" aria-expanded="false"></button>
             {
                 proyectos.map((p, i) => {
-                    const cercano = relacion[i]?.cercano;
                     const compartidas = comunes(i);
                     return (
                         <article class="ficha" data-i={i} hidden={i !== inicial}>
-                            <span class="serie">{p.iconoId ? 'Librería abierta' : 'Producto'}</span>
+                            <span class="serie">{p.iconoId ? 'Librería abierta' : 'Producto'} · {p.inicio.slice(0, 4)}</span>
                             <h3>
                                 {p.iconoId && (
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -42,6 +41,7 @@ const comunes = (i: number) => {
                                 {p.nombre}
                             </h3>
                             <p class="descripcion">{p.descripcion}</p>
+                            {p.medio && <img class="medio" src={p.medio} alt={`Vista de ${p.nombre}`} loading="lazy" decoding="async" />}
                             {(p.demo || p.codigo) && (
                                 <ul class="enlaces">
                                     {p.demo && (
@@ -67,12 +67,6 @@ const comunes = (i: number) => {
                                     <li class={compartidas.has(t) ? 'comun' : undefined}>{t}</li>
                                 ))}
                             </ul>
-                            <p class="nota-ficha">
-                                {cercano !== null && cercano !== undefined
-                                    ? `Más cerca de ${proyectos[cercano]?.nombre ?? ''}.`
-                                    : `${relacion[i]?.vecinos.length ?? 0} conexiones en la constelación.`}{' '}
-                                En color, lo que comparte con sus vecinos.
-                            </p>
                         </article>
                     );
                 })

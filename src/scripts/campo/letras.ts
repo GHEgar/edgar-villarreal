@@ -33,8 +33,8 @@ export function crearLetras(nombre: HTMLElement) {
     const tenir = () => {
         const hex = tonosPolvo[indice]?.color;
         tono = hex ? hexARgb(hex) : null;
-        if (hex) nombre.style.setProperty('--tono-polvo', hex);
-        else nombre.style.removeProperty('--tono-polvo');
+        if (hex) document.documentElement.style.setProperty('--tono-polvo', hex);
+        else document.documentElement.style.removeProperty('--tono-polvo');
     };
 
     const temblar = (q: number) => {

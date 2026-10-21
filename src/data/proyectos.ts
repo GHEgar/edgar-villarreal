@@ -1,8 +1,20 @@
 import { librerias } from './librerias';
 
-const propios = [
+export interface Proyecto {
+    nombre: string;
+    descripcion: string;
+    tags: string[];
+    tecnologias: string[];
+    iconoId?: string;
+    simbolo?: string;
+    demo?: string;
+    codigo?: string;
+}
+
+const propios: Proyecto[] = [
     {
         nombre: 'MapaEngine',
+        codigo: 'https://github.com/GHEgar/mapaengine',
         descripcion: 'Stack configurable y adaptable para mapas georreferenciados.',
         tags: ['React', 'OpenLayers', 'Docker'],
         tecnologias: [
@@ -13,6 +25,7 @@ const propios = [
     },
     {
         nombre: 'MapaMex',
+        codigo: 'https://github.com/GHEgar/mapamex',
         descripcion: 'Consulta cartográfica sobre datos abiertos de México.',
         tags: ['React', 'GeoServer', 'PostGIS'],
         tecnologias: [
@@ -24,15 +37,19 @@ const propios = [
         ],
     },
     {
-        nombre: 'MapaMex Docs',
-        descripcion: 'Documentación operativa y runbooks del ecosistema.',
-        tags: ['PostGIS', 'GeoServer'],
+        nombre: 'tukun',
+        descripcion:
+            'Geoportal propio que compone todas las librerías de mapas: MapLibre con PMTiles y globo, OpenLayers bajo demanda, capas por usuario y estado en la URL.',
+        tags: ['MapLibre', 'OpenLayers', 'PostGIS'],
         tecnologias: [
-            'PostgreSQL', 'PostGIS', 'GeoServer', 'SQL', 'Bash', 'Python', 'Git',
+            'React', 'TypeScript', 'Vite', 'MapLibre', 'OpenLayers', 'Three.js', 'H3', 'DuckDB', 'PostgreSQL',
+            'PostGIS', 'GeoServer', 'Python', 'FastAPI', 'Pydantic', 'Model Context Protocol', 'OpenID Connect',
+            'Pytest', 'Ruff', 'Vitest', 'Playwright', 'ESLint', 'Docker', 'GitHub Actions', 'Make', 'Git',
         ],
     },
     {
         nombre: 'vobo',
+        codigo: 'https://github.com/GHEgar/vobo',
         descripcion:
             'Validación guiada de un ciclo de cambios: casos paso a paso por persona y decisión por herramienta de desplegar o aplazar.',
         tags: ['Python', 'FastAPI', 'React'],
@@ -49,16 +66,9 @@ const propios = [
         tecnologias: [
             'Astro', 'TypeScript', 'Cloudflare', 'Node.js', 'Docker', 'ESLint', 'Git',
         ],
-        demo: 'https://imagesense.eavp.win/',
+        demo: 'https://imagescence.eavp.win',
     },
 ];
-
-export type Proyecto = (typeof propios)[number] & {
-    iconoId?: string;
-    simbolo?: string;
-    demo?: string;
-    codigo?: string;
-};
 
 export const proyectos: Proyecto[] = [...propios, ...librerias];
 

@@ -54,6 +54,7 @@ const trozos = (texto: string) =>
                 </span>
             ))
         }
+        <button type="button" class="centro" aria-label="Volver al centro"></button>
         {
             Object.entries(SECCION).map(([rumbo, seccion]) => (
                 <button type="button" class="salto" data-rumbo={rumbo}>

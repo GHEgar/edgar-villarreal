@@ -1,18 +1,36 @@
 ---
-import { trayectoria } from '../data/perfil';
+import { ALTO, ANCHO, duracion, hitos, SENDERO_ALTO, SENDERO_ANCHO, svgPerfil, svgSendero } from '../data/secciones/perfil';
+
+const datos = hitos.map((h) => ({ periodo: h.periodo, rol: h.rol, lugar: h.lugar, duracion: duracion(h) }));
+const ultimo = datos[datos.length - 1];
 ---
 
-<section class="panel medio" data-panel="left" aria-labelledby="titulo-trayectoria" tabindex="0">
+<section class="panel mapa" data-panel="left" aria-labelledby="titulo-trayectoria" tabindex="0">
     <h2 id="titulo-trayectoria" tabindex="-1">Trayectoria</h2>
-    <ol class="listado">
+    <div class="lamina">
+        <div class="desplazable">
+            <svg class="perfil" viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label="Perfil de elevación de la trayectoria" set:html={svgPerfil} />
+        </div>
+        <svg class="perfil sendero" viewBox={`0 0 ${SENDERO_ANCHO} ${SENDERO_ALTO}`} role="img" aria-label="Sendero de la trayectoria" set:html={svgSendero} />
         {
-            trayectoria.map((t) => (
+            ultimo && (
+                <div class="tarjeta-hito" aria-live="polite">
+                    <span class="per">{ultimo.periodo}</span>
+                    <span class="rol">{ultimo.rol}</span>
+                    <span class="dur">{ultimo.duracion}</span>
+                    <span class="lug">{ultimo.lugar}</span>
+                </div>
+            )
+        }
+    </div>
+    <ol class="oculto">
+        {
+            datos.map((d) => (
                 <li>
-                    <span class="periodo">{t.periodo}</span>
-                    <span class="rol">{t.rol}</span>
-                    <span class="lugar">{t.lugar}</span>
+                    {d.periodo}: {d.rol}, {d.lugar}
                 </li>
             ))
         }
     </ol>
+    <script type="application/json" id="datos-hitos" set:html={JSON.stringify(datos)} />
 </section>

@@ -5,6 +5,50 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.5.0] - 2026-10-20
+
+### Agregado
+
+- Las secciones hablan el mismo lenguaje cartográfico que el inicio, con el color del polvo como
+  acento:
+  - Trayectoria como perfil de elevación: curvas de nivel, cima teñida, un caminante que recorre la
+    ruta y banderines que abren cada etapa.
+  - Proyectos como constelación: productos en la órbita interior, librerías junto al producto con el
+    que más tecnología comparten, polvo viajando por los enlaces y una ficha con demo, código y
+    tecnologías compartidas.
+  - Quién soy como hoja de leyenda: nota, principios con símbolos animados, fuentes con los íconos
+    oficiales de cada perfil, escala y norte.
+  - Stack como territorio: cada grupo es una región, la elevación es el uso y las cimas se tiñen.
+- Rosa de los vientos para moverse entre secciones: el nombre se pliega en una brújula sencilla abajo a la derecha,
+  el centro regresa al inicio y cada punta abre la sección de ese lado.
+- Versión para celular de las secciones:
+  - Trayectoria como sendero vertical que arranca pegado a la izquierda y se abre al subir, con la
+    ficha de la etapa fija abajo.
+  - Proyectos con la constelación estirada en vertical, con nombres, y una hoja que plegada muestra nombre y descripción; al
+    tocarla o subir el asa aparecen enlaces, tecnologías y vecinos.
+  - Stack como territorio vertical: al mantener el dedo aparece un círculo de aumento por encima con
+    los nombres de esa zona, y se va al soltar.
+- Seis librerías nuevas en Proyectos: tequio (con demo), urdimbre, calco, sacbe, eslint-config y
+  garita. Los productos públicos enlazan a su código.
+
+### Cambiado
+
+- tukun, el geoportal propio, toma el lugar de MapaMex Docs entre los productos.
+- Trayectoria: los roles actuales son Coordinador de representaciones visuales y Forward Deployed
+  Engineer.
+- El color del polvo se define en el documento y no solo en el nombre, para que lo usen las
+  secciones.
+
+### Eliminado
+
+- El nombre acomodado en el borde de cada sección, reemplazado por la rosa.
+- El mosaico del stack, las tarjetas y el detalle con carrusel de proyectos, y su script de encaje.
+
+### Corregido
+
+- El demo de Imagescence apuntaba al dominio anterior.
+- El sprite de símbolos de Proyectos ocupaba espacio sobre el título.
+
 ## [0.4.0] - 2026-10-20
 
 ### Cambiado

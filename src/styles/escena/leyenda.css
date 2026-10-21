@@ -1,0 +1,176 @@
+.leyenda-hoja {
+    display: grid;
+    border: 1.5px solid var(--color-ink);
+}
+
+.leyenda-hoja > section {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--color-line);
+}
+
+.leyenda-hoja > section:first-child {
+    border-top: 0;
+}
+
+.leyenda-hoja h3 {
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+
+.leyenda-hoja .nota {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.simbolos-leyenda {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+}
+
+.simbolo {
+    display: grid;
+    grid-template-columns: 4.75rem 1fr;
+    gap: 1rem;
+    align-items: center;
+}
+
+.simbolo svg {
+    width: 4.75rem;
+    height: auto;
+}
+
+.simbolo dt {
+    font: 600 1rem var(--font-display);
+}
+
+.simbolo dd {
+    margin: 0.15rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--color-muted);
+}
+
+.simbolo .reticula {
+    stroke: var(--color-ink);
+    stroke-width: 0.8;
+    opacity: 0.5;
+}
+
+.simbolo .tono {
+    fill: var(--tono);
+}
+
+.simbolo .cara {
+    fill: var(--color-ink);
+    opacity: 0.35;
+}
+
+.simbolo .tapa {
+    fill: var(--color-ink);
+}
+
+.simbolo .camino {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 5;
+    stroke-linecap: round;
+    opacity: 0.85;
+}
+
+.simbolo .carril {
+    fill: none;
+    stroke: var(--color-surface);
+    stroke-width: 0.9;
+    stroke-dasharray: 3 3;
+}
+
+.fuentes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: 0.5rem 1rem;
+}
+
+.fuentes a {
+    display: grid;
+    grid-template-columns: 1.4rem 1fr;
+    gap: 0.6rem;
+    align-items: center;
+    min-width: 0;
+    color: var(--color-ink);
+    text-decoration: none;
+}
+
+.fuentes svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    transition: color 160ms ease;
+}
+
+.fuentes a:hover svg,
+.fuentes a:focus-visible svg {
+    color: var(--tono);
+}
+
+.fuentes span {
+    overflow: hidden;
+    font-size: 0.85rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fuentes small {
+    display: block;
+    overflow: hidden;
+    font-size: 0.7rem;
+    text-overflow: ellipsis;
+    color: var(--color-muted);
+}
+
+.pie-hoja {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.75rem;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pie-hoja p {
+    margin: 0;
+    max-width: 36rem;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+
+.pie-hoja .escala {
+    width: 12.5rem;
+    max-width: 100%;
+    height: auto;
+}
+
+.escala .lleno,
+.escala .vacio {
+    stroke: var(--color-ink);
+    stroke-width: 4;
+}
+
+.escala .vacio {
+    opacity: 0.3;
+}
+
+.escala .norte {
+    fill: var(--color-ink);
+}
+
+.pie-hoja .coord {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--tono);
+}

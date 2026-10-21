@@ -1,32 +1,62 @@
 ---
 import { enlaces, perfil } from '../data/perfil';
+import { marca, simbolos } from '../data/secciones/leyenda';
+
+const dominio = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
 
-<section class="panel medio" data-panel="right" aria-labelledby="titulo-quien" tabindex="0">
+<section class="panel mapa estrecho" data-panel="right" aria-labelledby="titulo-quien" tabindex="0">
     <h2 id="titulo-quien" tabindex="-1">Quién soy</h2>
-    <div class="prosa">
-        <p class="entrada">{perfil.entrada}</p>
-        <dl class="principios">
-            {
-                perfil.principios.map((pr) => (
-                    <div>
-                        <dt>{pr.titulo}</dt>
-                        <dd>{pr.texto}</dd>
-                    </div>
-                ))
-            }
-        </dl>
-        <p class="cierre">{perfil.cierre}</p>
-        <ul class="perfiles">
-            {
-                enlaces.map((e) => (
-                    <li>
-                        <a href={e.url} target="_blank" rel="noopener me">
-                            {e.nombre}
-                        </a>
-                    </li>
-                ))
-            }
-        </ul>
+    <div class="leyenda-hoja">
+        <section>
+            <h3>Nota</h3>
+            <p class="nota">{perfil.entrada}</p>
+        </section>
+        <section>
+            <h3>Leyenda</h3>
+            <dl class="simbolos-leyenda">
+                {
+                    perfil.principios.map((pr, i) => (
+                        <div class="simbolo">
+                            <svg viewBox="0 0 76 52" aria-hidden="true" set:html={simbolos[i] ?? ''} />
+                            <div>
+                                <dt>{pr.titulo}</dt>
+                                <dd>{pr.texto}</dd>
+                            </div>
+                        </div>
+                    ))
+                }
+            </dl>
+        </section>
+        <section>
+            <h3>Fuentes</h3>
+            <ul class="fuentes">
+                {
+                    enlaces.map((e) => (
+                        <li>
+                            <a href={e.url} target="_blank" rel="noopener me">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" set:html={marca(e.nombre)} />
+                                <span>
+                                    {e.nombre}
+                                    <small>{dominio(e.url)}</small>
+                                </span>
+                            </a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </section>
+        <section class="pie-hoja">
+            <p>{perfil.cierre}</p>
+            <svg viewBox="0 0 200 40" class="escala" role="img" aria-label="Escala de seis años y norte">
+                <path d="M10 26h40" class="lleno" />
+                <path d="M50 26h40" class="vacio" />
+                <text x="10" y="14" class="etq">0</text>
+                <text x="90" y="14" text-anchor="end" class="etq">6 AÑOS</text>
+                <path d="M170 6l7 22-7-5-7 5z" class="norte" />
+                <text x="170" y="38" text-anchor="middle" class="etq">N</text>
+            </svg>
+            <span class="coord">20.674° N · 103.345° O · Guadalajara</span>
+        </section>
     </div>
 </section>

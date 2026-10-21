@@ -12,7 +12,7 @@ const simboloDe = (repo: string) =>
 const base = ['TypeScript', 'React', 'Vite', 'Vitest', 'ESLint', 'npm', 'GitHub Actions', 'Git'];
 const e2e = [...base, 'Playwright'];
 
-const fichas = [
+const fichas: Array<{ repo: string; descripcion: string; tecnologias: string[]; demo?: boolean }> = [
     {
         repo: 'tesela',
         descripcion:
@@ -84,6 +84,44 @@ const fichas = [
         descripcion: 'Avatares low-poly headless para three.js: humanoide con esqueleto, animaciones y exportación glTF.',
         tecnologias: [...base, 'Three.js', 'MapLibre'],
     },
+    {
+        repo: 'tequio',
+        descripcion:
+            'Grafo vivo de participación: proyectos al centro, personas alrededor y enlaces tan gruesos como el trabajo, para TV y para imprimir.',
+        tecnologias: e2e,
+    },
+    {
+        repo: 'urdimbre',
+        descripcion:
+            'Núcleo headless de capas de mapa: cliente OGC, compositor de filtros CQL, catálogo de capas y reconciliador entre OpenLayers y MapLibre.',
+        tecnologias: ['TypeScript', 'Vitest', 'ESLint', 'OpenLayers', 'MapLibre', 'GeoServer', 'npm', 'Git'],
+        demo: false,
+    },
+    {
+        repo: 'calco',
+        descripcion: 'Genera y lee estilos SLD en ambos sentidos y traduce sus etiquetas a capas de MapLibre.',
+        tecnologias: ['Python', 'Pytest', 'Ruff', 'PyPI', 'GeoServer', 'MapLibre', 'GitHub Actions', 'Git'],
+        demo: false,
+    },
+    {
+        repo: 'sacbe',
+        descripcion: 'Imagen Docker mínima de GeoServer: WAR oficial, extensiones elegidas y sin privilegios de root.',
+        tecnologias: ['Docker', 'GeoServer', 'Bash', 'GitHub Actions', 'Git'],
+        demo: false,
+    },
+    {
+        repo: 'eslint-config',
+        descripcion: 'Configuración compartida de ESLint en formato flat, con presets para React y TypeScript.',
+        tecnologias: ['JavaScript', 'ESLint', 'Vitest', 'npm', 'GitHub Actions', 'Git'],
+        demo: false,
+    },
+    {
+        repo: 'garita',
+        descripcion:
+            'Plugin de Claude Code que cuida los repos de contexto: bloquea el push, rechaza atribuciones de agentes y confirma cada commit.',
+        tecnologias: ['JavaScript', 'Node.js', 'Bash', 'Git'],
+        demo: false,
+    },
 ];
 
 export const librerias = fichas.map((f) => ({
@@ -93,6 +131,6 @@ export const librerias = fichas.map((f) => ({
     tecnologias: f.tecnologias,
     iconoId: `p-${f.repo}`,
     simbolo: simboloDe(f.repo),
-    demo: `https://ghegar.github.io/${f.repo}/`,
+    demo: f.demo === false ? undefined : `https://ghegar.github.io/${f.repo}/`,
     codigo: `https://github.com/GHEgar/${f.repo}`,
 }));

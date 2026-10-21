@@ -1,0 +1,74 @@
+.centro {
+    display: none;
+}
+
+#escena:not([data-pos='center']) #nombre {
+    --rosa: 4.5rem;
+    top: auto;
+    left: auto;
+    right: max(1.25rem, env(safe-area-inset-right, 0px));
+    bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+    transform: none;
+    font-size: 1rem;
+}
+
+#escena:not([data-pos='center']) #nombre nav {
+    display: grid;
+    grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+    place-items: center;
+    width: var(--rosa);
+    height: var(--rosa);
+    border-radius: 50%;
+    background: color-mix(in oklch, var(--color-surface) 82%, transparent);
+}
+
+#escena:not([data-pos='center']) .rumbo .marca {
+    --marca-alto: 0.85rem;
+}
+
+#escena:not([data-pos='center']) .rumbo[data-rumbo='top'] {
+    grid-area: 1 / 2;
+}
+
+#escena:not([data-pos='center']) .rumbo[data-rumbo='bottom'] {
+    grid-area: 3 / 2;
+}
+
+#escena:not([data-pos='center']) .rumbo[data-rumbo='left'] {
+    grid-area: 2 / 1;
+}
+
+#escena:not([data-pos='center']) .rumbo[data-rumbo='right'] {
+    grid-area: 2 / 3;
+}
+
+#escena:not([data-pos='center']) .centro {
+    position: relative;
+    display: block;
+    grid-area: 2 / 2;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--color-ink) 0 3px, transparent 3.5px);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 200ms ease;
+}
+
+.centro:hover {
+    background: radial-gradient(circle, var(--color-activo) 0 4px, transparent 4.5px);
+}
+
+.centro:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 40rem) {
+    #escena:not([data-pos='center']) #nombre {
+        right: max(0.75rem, env(safe-area-inset-right, 0px));
+        bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+    }
+}

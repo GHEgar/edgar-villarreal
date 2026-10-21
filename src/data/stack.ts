@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import * as simpleIcons from 'simple-icons';
 import type { SimpleIcon } from 'simple-icons';
 
@@ -20,19 +19,6 @@ const alias: Record<string, string> = {
 
 export const icono = (nombre: string) =>
     catalogo.get(alias[nombre.toLowerCase()] ?? nombre.toLowerCase()) ?? null;
-
-const siglas: Record<string, string> = {
-    postgis: 'PG',
-    geoserver: 'GS',
-    proj: 'PJ',
-    h3: 'H3',
-    playwright: 'PW',
-    systemd: 'SD',
-    sql: 'SQL',
-};
-
-export const iniciales = (nombre: string) =>
-    siglas[nombre.toLowerCase()] ?? nombre.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase();
 
 export const stack = [
     {
@@ -140,14 +126,3 @@ export const stack = [
 ];
 
 export const stackPlano = stack.flatMap((b) => b.items.map((tec) => ({ tec, grupo: b.grupo })));
-
-export const idIcono = (tec: string) => `si-${tec.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-
-export const sprite = `<svg xmlns="http://www.w3.org/2000/svg">${stackPlano
-    .map(({ tec }) => {
-        const ic = icono(tec);
-        return ic ? `<symbol id="${idIcono(tec)}" viewBox="0 0 24 24"><path d="${ic.path}"/></symbol>` : '';
-    })
-    .join('')}</svg>`;
-
-export const rutaSprite = `/stack.svg?v=${createHash('sha256').update(sprite).digest('hex').slice(0, 10)}`;

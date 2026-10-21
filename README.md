@@ -41,7 +41,8 @@ bun run build && bunx wrangler dev
 | E | Cambiar el tema |
 | A | Cambiar el color de las partículas |
 | V | Cambiar el fondo (rota solo cada 30 s) |
-| Escape | Cerrar el detalle de proyecto o volver al centro |
+| Rosa de los vientos | Dentro de una sección: el centro regresa y cada punta abre la sección de ese lado |
+| Escape | Volver al centro |
 | Alt+Shift+T | Cambiar entre tema claro y oscuro |
 
 ## Contenido
@@ -49,16 +50,17 @@ bun run build && bunx wrangler dev
 El contenido vive en `src/data/`, separado del marcado:
 
 - `perfil.ts` — nombre, rol, trayectoria y la sección Quién soy
-- `stack.ts` — tecnologías agrupadas por categoría y su ícono de Simple Icons. Los íconos se
-  sirven como sprite externo en `/stack.svg`, generado por `src/pages/stack.svg.ts` y versionado
-  por su hash
+- `stack.ts` — tecnologías agrupadas por categoría; el ícono de Simple Icons se usa para las marcas
+  de los perfiles
 - `proyectos.ts` — proyectos con descripción, etiquetas y tecnologías
 - `librerias.ts` — librerías propias: repositorio, descripción y tecnologías. El
   ícono sale de `src/assets/proyectos/<repo>.svg` y los enlaces a la demo y al
   código se derivan del nombre del repositorio
 
-El build falla si un proyecto lista una tecnología que no está en `stack.ts`, y las siglas de
-proyecto se generan sin repetirse.
+- `secciones/` — geometría de las secciones calculada en el build: perfil de elevación,
+  constelación, territorio y leyenda
+
+El build falla si un proyecto lista una tecnología que no está en `stack.ts`.
 
 La tipografía de títulos es [Rotulo](https://www.npmjs.com/package/rotulo),
 importada desde npm en `src/styles/global.css`.
@@ -69,19 +71,18 @@ importada desde npm en `src/styles/global.css`.
 src/layouts/Layout.astro    meta tags, Open Graph, canonical, JSON-LD y precarga de fuentes
 src/pages/index.astro       página única: compone el nombre y los cuatro paneles
 src/pages/404.astro         página de error que Cloudflare sirve para rutas inexistentes
-src/pages/stack.svg.ts      sprite de íconos del stack
 src/components/             Nombre y un componente por panel
 src/data/                   contenido del sitio
 src/styles/global.css       tema, variables de color y tipografías
 src/styles/escena/          estilos de la escena por sección, globales porque
                             dependen del estado de #escena
 src/scripts/escena/         navegación (rueda, teclado, deslizar, disparo con
-                            clic y doble clic), entrada del nombre, tema, encaje
-                            de rejillas, stack y proyectos,
+                            clic y doble clic), entrada del nombre, tema,
+                            interacción de las secciones y lupa del stack,
                             unidos por un contexto compartido
 src/scripts/campo/          campo de partículas: orquestador, orígenes, color,
                             bordes y partículas; se detiene cuando no dibuja nada
-src/scripts/fondos/         fondos que cambia la A: curvas de nivel, hexágonos,
+src/scripts/fondos/         fondos que cambia la V: curvas de nivel, hexágonos,
                             viento, calles y retícula; un administrador común
                             para los proyectiles, los impactos, el calor que
                             deja el cursor, la respiración y el fundido
@@ -119,8 +120,7 @@ El dominio `eavp.win` usa los nameservers de Cloudflare, por lo que los registro
 DNS se crean automáticamente al añadir el dominio personalizado.
 
 `public/_headers` define las cabeceras de seguridad (CSP, HSTS, `nosniff`,
-`Referrer-Policy`, `Permissions-Policy`) y la caché de un año para `/_astro/*` y
-`/stack.svg`.
+`Referrer-Policy`, `Permissions-Policy`) y la caché de un año para `/_astro/*`.
 
 ### El hash del script del tema
 

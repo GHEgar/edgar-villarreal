@@ -1,60 +1,31 @@
 ---
-import { proyectos, proyectosPorTec } from '../data/proyectos';
-import { icono, idIcono, iniciales, rutaSprite, stackPlano } from '../data/stack';
+import { proyectos } from '../data/proyectos';
+import { ALTO, ANCHO, MOVIL_ALTO, MOVIL_ANCHO, svgTerritorio, svgTerritorioMovil, total, usos } from '../data/secciones/territorio';
+import { stack, stackPlano } from '../data/stack';
 
 const enStack = new Set(stackPlano.map((s) => s.tec));
 const huerfanas = proyectos.flatMap((p) => p.tecnologias.filter((t) => !enStack.has(t)).map((t) => `${p.nombre}: ${t}`));
 if (huerfanas.length) throw new Error(`Tecnologías fuera del stack: ${huerfanas.join(', ')}`);
+const masUsada = stackPlano.map((s) => s.tec).sort((a, b) => usos(b) - usos(a))[0] ?? '';
 ---
 
-<section class="panel lleno" data-panel="bottom" aria-labelledby="titulo-stack">
-    <div class="titulo">
-        <h2 id="titulo-stack" tabindex="-1">Stack tecnológico</h2>
-        <p id="anuncio-stack" class="oculto" aria-live="polite"></p>
-        <p id="etiqueta" hidden>
-            <span id="cat" />
-            <span id="tec" />
-        </p>
-        <ul id="usos" hidden>
-            {
-                proyectos.map(() => (
-                    <li hidden>
-                        <button type="button" class="chip" />
-                    </li>
-                ))
-            }
-            <li class="vacio" hidden>Sin proyecto publicado</li>
-        </ul>
+<section class="panel mapa" data-panel="bottom" aria-labelledby="titulo-stack" tabindex="0">
+    <h2 id="titulo-stack" tabindex="-1">Stack tecnológico</h2>
+    <div class="lamina territorio">
+        <div class="desplazable">
+            <svg viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label="Stack como mapa topográfico: cada grupo es una región y la elevación es el uso" set:html={svgTerritorio} />
+        </div>
+        <svg class="lupa-territorio" viewBox={`0 0 ${MOVIL_ANCHO} ${MOVIL_ALTO}`} role="img" aria-label="Stack como mapa topográfico vertical; mantén el dedo para ampliar" set:html={svgTerritorioMovil} />
+        <p class="pista-lupa">Mantén el dedo sobre el mapa</p>
+        <p class="lectura" aria-live="polite" data-total={total}>Pasa por una cota: <b id="lectura-stack">{masUsada} · {usos(masUsada)} de {total} proyectos</b></p>
     </div>
-    <script type="application/json" id="datos-usos" set:html={JSON.stringify(proyectosPorTec)} />
-    <ul class="mosaico">
+    <ul class="oculto">
         {
-            stackPlano.map(({ tec, grupo }) => {
-                const ic = icono(tec);
-                return (
-                    <li>
-                        <button
-                            type="button"
-                            class="cuadro"
-                            data-grupo={grupo}
-                            data-tec={tec}
-                            aria-pressed="false"
-                            style={ic ? `--marca: #${ic.hex}` : undefined}
-                        >
-                            {ic ? (
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <use href={`${rutaSprite}#${idIcono(tec)}`} />
-                                </svg>
-                            ) : (
-                                <span class="iniciales" aria-hidden="true">
-                                    {iniciales(tec)}
-                                </span>
-                            )}
-                            <span class="cap">{tec}</span>
-                        </button>
-                    </li>
-                );
-            })
+            stack.map((g) => (
+                <li>
+                    {g.grupo}: {g.items.map((t) => `${t} (${usos(t)})`).join(', ')}
+                </li>
+            ))
         }
     </ul>
 </section>

@@ -96,7 +96,6 @@ export function iniciarNavegacion(ctx: Contexto) {
             escena.querySelectorAll('.panel').forEach((p) => {
                 p.scrollTop = 0;
             });
-            ctx.encajar();
             enfocarDestino(pos, previo);
             window.requestAnimationFrame(() => {
                 window.requestAnimationFrame(() => {
@@ -223,6 +222,11 @@ export function iniciarNavegacion(ctx: Contexto) {
             if (!rumbo) return;
             mover(escena.dataset.pos === rumbo ? 'center' : rumbo);
         });
+    });
+
+    escena.querySelector<HTMLElement>('#nombre .centro')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        mover('center');
     });
 
     escena.querySelectorAll<HTMLElement>('.salto').forEach((boton) => {

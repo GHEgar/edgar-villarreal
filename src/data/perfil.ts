@@ -15,13 +15,13 @@ export const enlaces = [
 
 export const trayectoria = [
     {
-        periodo: '2025 — hoy',
-        rol: 'Desarrollador Full-Stack',
+        periodo: '2025',
+        rol: 'Coordinador de representaciones visuales',
         lugar: 'Instituto de Información Estadística y Geográfica de Jalisco (IIEG)',
     },
     {
-        periodo: '2025 — hoy',
-        rol: 'Desarrollador Full-Stack',
+        periodo: '2026 — hoy',
+        rol: 'Forward Deployed Engineer',
         lugar: 'Visor geoespacial comercial · proyecto independiente',
     },
     { periodo: '2020 — 2024', rol: 'Desarrollador Front-End', lugar: 'Administración de Unidad de Apoyo' },

@@ -46,7 +46,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
     const carga: Carga = { lado: null, x: 0, y: 0, t0: 0, q: 0 };
 
     const disparar = (t: number, tx: number, ty: number, llave: boolean) => {
-        const o = origen.right;
+        const o = letras.cajaP() ?? origen.right;
         const dx = tx - o.x;
         const dy = ty - o.y;
         const n = Math.hypot(dx, dy);
@@ -254,7 +254,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         apuntado = lado;
         intensidad = 1;
         if (e.detail.silencioso || reduce.matches) return;
-        const o = origen.right;
+        const o = letras.cajaP() ?? origen.right;
         const [ux, uy] = DIRV[lado];
         disparar(ahora, o.x + ux * 4000, o.y + uy * 4000, false);
     }) as EventListener);
@@ -286,7 +286,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
     const siguienteFondo = (x: number, y: number) => {
         sincronizar();
         const nombreFondo = relieve.siguiente(x, y, ahora);
-        letras.texturizarA(relieve.textura());
+        letras.vestirV(relieve.id());
         return nombreFondo;
     };
 
@@ -299,7 +299,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
     };
 
     entintarTodo();
-    letras.texturizarA(relieve.textura());
+    letras.vestirV(relieve.id());
     medir();
     if (document.fonts?.ready) document.fonts.ready.then(medir);
     despertar();

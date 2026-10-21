@@ -103,7 +103,7 @@ export function crearPanal(tinta: Tinta): Fondo {
 
     return {
         nombre: 'Hexágonos',
-        textura: { ancho: 13.86, alto: 24, d: 'M6.93 0L13.86 4L13.86 12L6.93 16L0 12L0 4ZM6.93 16L6.93 24' },
+        id: 'panal',
         respira: true,
         preparar: (l, t) => preparar(l, t),
         repintar: (l) => dibujar(l),

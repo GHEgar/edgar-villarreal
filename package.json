@@ -1,6 +1,6 @@
 {
     "name": "edgar-villarreal",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "description": "Página personal de presentación de Edgar Villarreal.",
     "keywords": [
         "astro",
@@ -21,6 +21,7 @@
         "astro": "astro",
         "iconos": "node scripts/iconos.mjs",
         "calles": "node scripts/calles.mjs",
+        "v-nativa": "node scripts/v-nativa.mjs",
         "lint": "eslint ."
     },
     "dependencies": {

@@ -137,7 +137,7 @@ export function crearReticula(tinta: Tinta): Fondo {
 
     return {
         nombre: 'Retícula',
-        textura: { ancho: 14, alto: 14, d: 'M0 7H14M7 0V14' },
+        id: 'reticula',
         respira: true,
         preparar: dibujar,
         repintar: dibujar,

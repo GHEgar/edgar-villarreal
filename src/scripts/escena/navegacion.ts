@@ -31,8 +31,8 @@ export function iniciarNavegacion(ctx: Contexto) {
         b.removeAttribute('aria-current');
         const etiquetas: Record<string, () => string> = {
             E: ctx.etiquetaTema,
-            A: () => `Cambiar el fondo a ${ctx.fondoSiguiente()}`,
-            V: () => `Cambiar el color de las partículas a ${ctx.polvoSiguiente()}`,
+            A: () => `Cambiar el color de las partículas a ${ctx.polvoSiguiente()}`,
+            V: () => `Cambiar el fondo a ${ctx.fondoSiguiente()}`,
         };
         const etiqueta = etiquetas[letra];
         if (etiqueta) {
@@ -186,8 +186,8 @@ export function iniciarNavegacion(ctx: Contexto) {
             if (!document.hidden && !escena.classList.contains('cargando')) rotarFondo();
         }, fondos.rotacion * 1000);
     };
-    const rotarFondo = (a?: HTMLElement) => {
-        const letra = a ?? rumbos.find((b) => b.dataset.letra === 'A' && visible(b));
+    const rotarFondo = (v?: HTMLElement) => {
+        const letra = v ?? rumbos.find((b) => b.dataset.letra === 'V' && visible(b));
         const r = letra?.getBoundingClientRect();
         const x = r ? r.left + r.width / 2 : window.innerWidth / 2;
         const y = r ? r.top + r.height / 2 : window.innerHeight / 2;
@@ -214,8 +214,8 @@ export function iniciarNavegacion(ctx: Contexto) {
                 if (boton.dataset.letra === 'E') ctx.alternarTema();
                 const r = boton.getBoundingClientRect();
                 const [x, y] = [r.left + r.width / 2, r.top + r.height / 2];
-                if (boton.dataset.letra === 'A') rotarFondo(boton);
-                if (boton.dataset.letra === 'V') anunciar(`Partículas · ${ctx.siguientePolvo(x, y)}`);
+                if (boton.dataset.letra === 'V') rotarFondo(boton);
+                if (boton.dataset.letra === 'A') anunciar(`Partículas · ${ctx.siguientePolvo(x, y)}`);
                 rotularRumbos();
                 return;
             }

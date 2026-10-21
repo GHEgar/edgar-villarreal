@@ -5,6 +5,26 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.4.0] - 2026-10-20
+
+### Cambiado
+
+- La A cambia el color de las partículas y lo muestra como un neón en el borde inferior de sus
+  trazos, sin pintarla y sin pasar del borde superior; la V cambia el fondo.
+- La V se arma con el material de cada fondo, animada y con acentos del color del polvo: cimas de un
+  relieve calculado, un hexbin en relieve que sube y baja como ecualizador con la densidad real de
+  calles, algas que ondulan, la traza real del centro de Guadalajara con tráfico y una retícula con
+  pin de ubicación. Sus datos se cargan aparte, solo cuando hacen falta.
+- E, A, V y P miden lo mismo que el asta de las minúsculas (0,91 em en vez de 0,7 em), con el trazo
+  ajustado para conservar el grosor.
+- En pantallas de hasta 640 px el nombre va en dos líneas para dejar espacio al fondo, y el barrido
+  de la entrada las recorre en orden de lectura.
+
+### Corregido
+
+- Los proyectiles salían del extremo derecho del nombre y no de la P; ahora parten de la letra, también
+  en celular con el nombre en dos líneas.
+
 ## [0.3.0] - 2026-10-20
 
 ### Agregado

@@ -48,6 +48,7 @@ const trozos = (texto: string) =>
                                 {t.resto}
                                 {i < lista.length - 1 ? ' ' : ''}
                             </span>
+                            {i === lista.length / 2 - 1 && <br class="quiebre" />}
                         </>
                     ))}
                 </span>

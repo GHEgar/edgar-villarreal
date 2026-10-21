@@ -110,7 +110,7 @@ export function crearViento(tinta: Tinta): Fondo {
 
     return {
         nombre: 'Viento',
-        textura: { ancho: 20, alto: 14, d: 'M1 5Q5 1 10 4M10 12Q14 8 19 11' },
+        id: 'viento',
         respira: true,
         preparar,
         repintar: dibujar,

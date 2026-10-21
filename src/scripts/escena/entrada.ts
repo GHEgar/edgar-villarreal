@@ -64,12 +64,13 @@ export function iniciarEntrada(escena: HTMLElement) {
         });
 
         const t0 = INICIALES + avp.length * PASO_INICIAL;
-        const marco = letras?.getBoundingClientRect();
-        const ancho = marco?.width || 1;
-        restos.forEach((s) => {
-            const r = s.getBoundingClientRect();
-            const desde = (r.left - (marco?.left ?? 0)) / ancho;
-            const tramo = Math.max(0.12, r.width / ancho);
+        const anchos = restos.map((s) => s.getBoundingClientRect().width);
+        const ancho = anchos.reduce((a, b) => a + b, 0) || 1;
+        let recorrido = 0;
+        restos.forEach((s, i) => {
+            const desde = recorrido / ancho;
+            const tramo = Math.max(0.12, (anchos[i] ?? 0) / ancho);
+            recorrido += anchos[i] ?? 0;
             s.style.setProperty('mask-image', MASCARA);
             s.style.setProperty('mask-size', '300% 100%');
             s.style.setProperty('mask-repeat', 'no-repeat');

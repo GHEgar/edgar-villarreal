@@ -20,6 +20,7 @@ bun run preview    # sirve dist/ localmente
 bun run lint       # ESLint con @npmegar/eslint-config
 bun run iconos     # regenera favicon.ico, apple-touch-icon.png e icon-512.png desde public/favicon.svg
 bun run calles     # descarga de Overpass las calles del centro de Guadalajara a src/data/calles.json
+bun run v-nativa   # recorta de calles.json la traza y el hexbin que usa la V (src/data/v-nativa.json)
 ```
 
 Para probar con las cabeceras de `public/_headers` y la página 404 tal como las sirve Cloudflare:
@@ -38,8 +39,8 @@ bun run build && bunx wrangler dev
 | Clic en la P | Disparar hacia la derecha |
 | Quieto 5 s fuera del nombre | Atraer el polvo y abrir la sección de ese lado |
 | E | Cambiar el tema |
-| A | Cambiar el fondo (rota solo cada 30 s) |
-| V | Cambiar el color de las partículas |
+| A | Cambiar el color de las partículas |
+| V | Cambiar el fondo (rota solo cada 30 s) |
 | Escape | Cerrar el detalle de proyecto o volver al centro |
 | Alt+Shift+T | Cambiar entre tema claro y oscuro |
 
@@ -85,6 +86,8 @@ src/scripts/fondos/         fondos que cambia la A: curvas de nivel, hexágonos,
                             para los proyectiles, los impactos, el calor que
                             deja el cursor, la respiración y el fundido
 src/config/campo.ts         parámetros del campo
+src/scripts/campo/v/        la V de cada fondo: cimas, ecualizador, algas, traza
+                            con tráfico y coordenadas
 src/config/fondos.ts        parámetros de los fondos
 src/data/calles.json        calles del centro de Guadalajara (© OpenStreetMap,
                             ODbL), generadas con bun run calles

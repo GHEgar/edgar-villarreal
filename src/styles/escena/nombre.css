@@ -39,8 +39,8 @@ body {
 }
 
 .marca {
-    --marca-alto: 0.7em;
-    --marca-peso: 14;
+    --marca-alto: 0.91em;
+    --marca-peso: 10.8;
     --marca-roce: 0.012em;
     display: inline-block;
     width: auto;
@@ -261,11 +261,28 @@ body {
     display: none;
 }
 
-.letras .marca-v {
-    color: var(--tono-polvo, currentColor);
-    transition: color 400ms ease;
+.letras .marca-a .neon {
+    stroke: var(--tono-polvo, transparent);
 }
 
 .letras .marca-p {
     transition: rotate 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.quiebre {
+    display: none;
+}
+
+@media (max-width: 40rem) {
+    [data-pos='center'] .letras .quiebre {
+        display: inline;
+    }
+
+    [data-pos='center'] #nombre {
+        line-height: 1.2;
+    }
+}
+
+.letras .marca-v {
+    --tono: var(--tono-polvo, #8a919b);
 }

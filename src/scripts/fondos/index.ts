@@ -208,7 +208,7 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
         impactar,
         nombre: () => fondo.nombre,
         flujo: () => fondo.flujo,
-        textura: () => fondo.textura,
+        id: () => fondo.id,
         siguienteNombre: () => obtener((indice + 1) % fabricas.length).nombre,
     };
 }

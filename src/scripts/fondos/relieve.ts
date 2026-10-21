@@ -127,7 +127,7 @@ export function crearRelieve(tinta: Tinta): Fondo {
 
     return {
         nombre: 'Curvas de nivel',
-        textura: { ancho: 24, alto: 16, d: 'M0 4C6 1 12 7 24 4M0 12C8 9 14 15 24 12' },
+        id: 'relieve',
         respira: true,
         preparar,
         repintar,

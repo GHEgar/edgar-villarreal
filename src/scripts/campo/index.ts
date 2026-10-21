@@ -205,7 +205,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
             }
         }
         pintarPolvo(ctx, polvo, t, dt, true, c.polvo);
-        if (carga.lado && activo) pintarNucleo(ctx, carga, puntero, estado.oscuro, c.flecha);
+        if (carga.lado && activo) pintarNucleo(ctx, carga, puntero, estado.oscuro, c.flecha, t, letras.tono());
 
         const apagado = !carga.lado && LADOS.every((L) => chispa[L] + brasa[L] < 0.004);
         if (flechas.length === 0 && polvo.length === 0 && apagado && !relieve.ocupado(t)) {

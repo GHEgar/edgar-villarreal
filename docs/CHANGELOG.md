@@ -5,6 +5,14 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.7.0] - 2026-10-21
+
+### Agregado
+
+- La carga por permanencia se dibuja como un agujero negro: horizonte, anillo de fotones, disco de
+  acreción que gira con un lado más brillante y halo de lente; el polvo entra en espiral achatada y
+  desaparece al cruzar el horizonte.
+
 ## [0.6.0] - 2026-10-21
 
 ### Agregado

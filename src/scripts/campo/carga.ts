@@ -1,5 +1,6 @@
 import { campo } from '../../config/campo';
 import { tinta } from './color';
+import { horizonte, INCLINACION, pintarHoyo } from './hoyo';
 import { TAU, type Lado, type Mota, type Rgb } from './tipos';
 
 export interface Carga {
@@ -16,17 +17,23 @@ export function atraer(polvo: Mota[], c: Carga, t: number, dt: number, tono: Rgb
     const v = 40 + 420 * q * q;
     const mezcla = Math.min(1, dt * (1.5 + 4 * q));
     let cerca = 0;
+    const R = horizonte(q);
+    const plano = 1 - (1 - INCLINACION) * q;
     for (const p of polvo) {
         const dx = c.x - p.x;
-        const dy = c.y - p.y;
+        const dy = (c.y - p.y) / plano;
         const d = Math.hypot(dx, dy) || 1;
         if (d < 200) cerca++;
+        if (d < R * 1.1) {
+            p.t0 = Math.min(p.t0, t - campo.vida * 0.97);
+            continue;
+        }
         const ux = dx / d;
         const uy = dy / d;
-        const giro = 0.35 * v * Math.min(1, d / 60);
-        const meta = d < 10 ? 0 : v;
+        const giro = (0.35 + 0.9 * q) * v * Math.min(1, d / 60);
+        const meta = v * (0.55 + 0.45 * (1 - q));
         p.vx += (ux * meta - uy * giro - p.vx) * mezcla;
-        p.vy += (uy * meta + ux * giro - p.vy) * mezcla;
+        p.vy += ((uy * meta + ux * giro) * plano - p.vy) * mezcla;
         p.t0 = Math.max(p.t0, t - campo.vida * 0.3);
     }
     if (q < 0.08 || cerca > 90 * q || polvo.length >= campo.topePolvo) return;
@@ -79,8 +86,17 @@ export function dispersar(polvo: Mota[], c: Carga, t: number) {
 
 const FLECHA = new Path2D('M0 0L0 16L4.2 12.2L7 18.5L9.6 17.4L6.9 11.2L12 11.2Z');
 
-export function pintarNucleo(ctx: CanvasRenderingContext2D, c: Carga, cursor: [number, number], oscuro: boolean, color: Rgb) {
+export function pintarNucleo(
+    ctx: CanvasRenderingContext2D,
+    c: Carga,
+    cursor: [number, number],
+    oscuro: boolean,
+    color: Rgb,
+    t: number,
+    tono: Rgb | null
+) {
     const q = c.q;
+    pintarHoyo(ctx, c.x, c.y, q, t, oscuro, tono);
     const temblor = 0.3 + 3.2 * q * q;
     const [cx, cy] = c.tactil ? [c.x, c.y] : cursor;
     const x = cx + (Math.random() * 2 - 1) * temblor;

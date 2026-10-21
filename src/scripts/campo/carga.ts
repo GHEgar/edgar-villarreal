@@ -8,6 +8,7 @@ export interface Carga {
     y: number;
     t0: number;
     q: number;
+    tactil: boolean;
 }
 
 export function atraer(polvo: Mota[], c: Carga, t: number, dt: number, tono: Rgb | null) {
@@ -81,16 +82,24 @@ const FLECHA = new Path2D('M0 0L0 16L4.2 12.2L7 18.5L9.6 17.4L6.9 11.2L12 11.2Z'
 export function pintarNucleo(ctx: CanvasRenderingContext2D, c: Carga, cursor: [number, number], oscuro: boolean, color: Rgb) {
     const q = c.q;
     const temblor = 0.3 + 3.2 * q * q;
-    const x = cursor[0] + (Math.random() * 2 - 1) * temblor;
-    const y = cursor[1] + (Math.random() * 2 - 1) * temblor;
+    const [cx, cy] = c.tactil ? [c.x, c.y] : cursor;
+    const x = cx + (Math.random() * 2 - 1) * temblor;
+    const y = cy + (Math.random() * 2 - 1) * temblor;
     ctx.save();
     ctx.translate(x, y);
-    ctx.lineJoin = 'round';
-    ctx.lineWidth = 1.2;
-    ctx.fillStyle = oscuro ? '#ffffff' : '#111111';
-    ctx.strokeStyle = oscuro ? '#111111' : '#ffffff';
-    ctx.stroke(FLECHA);
-    ctx.fill(FLECHA);
+    if (c.tactil) {
+        ctx.fillStyle = tinta(color, 0.35 + 0.6 * q);
+        ctx.beginPath();
+        ctx.arc(0, 0, 2.2 + 2.6 * q, 0, TAU);
+        ctx.fill();
+    } else {
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 1.2;
+        ctx.fillStyle = oscuro ? '#ffffff' : '#111111';
+        ctx.strokeStyle = oscuro ? '#111111' : '#ffffff';
+        ctx.stroke(FLECHA);
+        ctx.fill(FLECHA);
+    }
     ctx.restore();
     if (q <= 0.02) return;
     ctx.save();

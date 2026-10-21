@@ -53,7 +53,13 @@ export function iniciarDisparo(ctx: Contexto) {
     const nombre = escena.querySelector<HTMLElement>('#nombre');
 
     escena.addEventListener('pointerdown', (e) => {
+        const cancelo = !!espera;
         soltar();
+        if (cancelo && e.pointerType !== 'mouse') {
+            pulsado = null;
+            ultimo = null;
+            return;
+        }
         if (!e.isPrimary || e.button !== 0 || !enCentro() || interactivo(e.target)) return;
         pulsado = { id: e.pointerId, x: e.clientX, y: e.clientY };
     });
@@ -72,6 +78,12 @@ export function iniciarDisparo(ctx: Contexto) {
         ultimo = doble ? null : { t, x, y };
         if (reduce.matches) {
             if (doble) ctx.mover(ladoDesdeCentro(x, y));
+            return;
+        }
+        if (doble && e.pointerType !== 'mouse' && escena.hasAttribute('data-lista') && nombre) {
+            const lado = ladoFuera(x, y, nombre.getBoundingClientRect()) ?? ladoDesdeCentro(x, y);
+            espera = { lado, x, y };
+            escena.dispatchEvent(new CustomEvent('campo:carga', { detail: { ...espera, tactil: true } }));
             return;
         }
         escena.dispatchEvent(new CustomEvent('campo:tiro', { detail: { x, y, llave: doble } }));
@@ -95,7 +107,9 @@ export function iniciarDisparo(ctx: Contexto) {
         window.clearTimeout(reloj);
         if (reduce.matches) reloj = window.setTimeout(() => ctx.mover(lado), campo.permanencia * 1000);
     });
-    document.documentElement.addEventListener('pointerleave', soltar);
+    document.documentElement.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') soltar();
+    });
     escena.addEventListener('campo:mover', soltar);
 
     escena.addEventListener('escena:llegada', ((e: CustomEvent<{ lado: string; x?: number; y?: number }>) => {

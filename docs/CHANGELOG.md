@@ -17,8 +17,10 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
   pin de ubicación. Sus datos se cargan aparte, solo cuando hacen falta.
 - E, A, V y P miden lo mismo que el asta de las minúsculas (0,91 em en vez de 0,7 em), con el trazo
   ajustado para conservar el grosor.
-- En pantallas de hasta 640 px el nombre va en dos líneas para dejar espacio al fondo, y el barrido
-  de la entrada las recorre en orden de lectura.
+- En pantallas de hasta 640 px el nombre va en dos líneas, más grande y con más aire entre ellas, y
+  el barrido de la entrada las recorre en orden de lectura.
+- En pantallas táctiles el doble toque ya no dispara: arranca la carga donde se tocó (un núcleo que
+  vibra y atrae el polvo) hasta abrir la sección de ese lado; un toque en otro lado la cancela.
 
 ### Corregido
 

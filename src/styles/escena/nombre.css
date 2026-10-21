@@ -279,7 +279,8 @@ body {
     }
 
     [data-pos='center'] #nombre {
-        line-height: 1.2;
+        font-size: clamp(1.5rem, 8vw, 2.4rem);
+        line-height: 1.45;
     }
 }
 

@@ -43,7 +43,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
     const letras = crearLetras(nombre);
     const { temblar, girarP } = letras;
     const relieve = crearFondos(() => despertar(), enCentro);
-    const carga: Carga = { lado: null, x: 0, y: 0, t0: 0, q: 0 };
+    const carga: Carga = { lado: null, x: 0, y: 0, t0: 0, q: 0, tactil: false };
 
     const disparar = (t: number, tx: number, ty: number, llave: boolean) => {
         const o = letras.cajaP() ?? origen.right;
@@ -228,9 +228,10 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         despertar();
     }) as EventListener);
 
-    escena.addEventListener('campo:carga', ((e: CustomEvent<{ lado: Lado | null; x: number; y: number }>) => {
+    escena.addEventListener('campo:carga', ((e: CustomEvent<{ lado: Lado | null; x: number; y: number; tactil?: boolean }>) => {
         sincronizar();
         const { lado, x, y } = e.detail;
+        carga.tactil = !!e.detail.tactil;
         carga.lado = reduce.matches ? null : lado;
         escena.classList.toggle('cargando', !!carga.lado);
         if (!carga.lado) temblar(0);

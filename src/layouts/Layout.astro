@@ -39,7 +39,7 @@ const datosPersona = JSON.stringify(persona).replace(/</g, '\\u003c');
             } catch {
                 t = null;
             }
-            if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            if (t !== 'dark') t = 'light';
             document.documentElement.setAttribute('data-theme', t);
             if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.setAttribute('data-entrada', '');
         </script>

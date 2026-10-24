@@ -5,6 +5,26 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.8.0] - 2026-10-23
+
+### Agregado
+
+- Proyectos en escritorio parten desordenados sobre una regla de tiempo: la posición horizontal de
+  cada punto sigue su fecha de inicio y la regla marca años y meses. Al elegir uno, sus conexiones
+  se juntan a su alrededor y los demás se apartan; al soltarlo o elegir otro vuelven a su lugar.
+- Guía punteada del punto a su marca en la regla al pasar el cursor o enfocar.
+
+### Cambiado
+
+- La E cambia el color del polvo: su barra media toma ese color y se vuelve a trazar al cambiar, sin
+  moverse. La A cambia el tema y su neón es blanco en oscuro y negro en claro.
+- El tema por defecto es claro; el oscuro solo se usa si se eligió antes.
+- El botón para volver queda fijo en las secciones.
+
+### Eliminado
+
+- El anillo y el punto que acompañaban al agujero negro durante la carga.
+
 ## [0.7.0] - 2026-10-21
 
 ### Agregado

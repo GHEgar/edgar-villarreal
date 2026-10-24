@@ -102,10 +102,24 @@ export function crearLetras(nombre: HTMLElement) {
         });
     };
 
+    const encenderPerilla = () => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        nombre.querySelectorAll<SVGPathElement>('.letras .marca-e .perilla path').forEach((p) =>
+            p.animate(
+                [
+                    { strokeDasharray: '0 1', scale: '1.25', transformOrigin: '25px 50px' },
+                    { strokeDasharray: '1 0', scale: '1', transformOrigin: '25px 50px' },
+                ],
+                { duration: 560, easing: 'cubic-bezier(.22,1,.36,1)' }
+            )
+        );
+    };
+
     const siguienteTono = () => {
         indice = (indice + 1) % tonosPolvo.length;
         guardarTono(indice);
         tenir();
+        encenderPerilla();
         return tonosPolvo[indice]?.nombre ?? '';
     };
 

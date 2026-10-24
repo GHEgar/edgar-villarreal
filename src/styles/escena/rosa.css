@@ -108,8 +108,7 @@
     display: grid;
 }
 
-#escena:not([data-pos='center']) .volver.visible,
-#escena:not([data-pos='center']) .volver:focus-visible {
+#escena:not([data-pos='center']) .volver {
     opacity: 1;
     pointer-events: auto;
 }

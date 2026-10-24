@@ -30,8 +30,8 @@ export function iniciarNavegacion(ctx: Contexto) {
         b.classList.remove('activo');
         b.removeAttribute('aria-current');
         const etiquetas: Record<string, () => string> = {
-            E: ctx.etiquetaTema,
-            A: () => `Cambiar el color de las partículas a ${ctx.polvoSiguiente()}`,
+            E: () => `Cambiar el color de las partículas a ${ctx.polvoSiguiente()}`,
+            A: ctx.etiquetaTema,
             V: () => `Cambiar el fondo a ${ctx.fondoSiguiente()}`,
         };
         const etiqueta = etiquetas[letra];
@@ -215,11 +215,11 @@ export function iniciarNavegacion(ctx: Contexto) {
         boton.addEventListener('click', (e) => {
             e.stopPropagation();
             if (enCentro()) {
-                if (boton.dataset.letra === 'E') ctx.alternarTema();
+                if (boton.dataset.letra === 'A') ctx.alternarTema();
                 const r = boton.getBoundingClientRect();
                 const [x, y] = [r.left + r.width / 2, r.top + r.height / 2];
                 if (boton.dataset.letra === 'V') rotarFondo(boton);
-                if (boton.dataset.letra === 'A') anunciar(`Partículas · ${ctx.siguientePolvo(x, y)}`);
+                if (boton.dataset.letra === 'E') anunciar(`Partículas · ${ctx.siguientePolvo(x, y)}`);
                 rotularRumbos();
                 return;
             }
@@ -235,18 +235,6 @@ export function iniciarNavegacion(ctx: Contexto) {
             mover('center');
         })
     );
-
-    const volver = escena.querySelector<HTMLElement>('.volver');
-    let apagar: number | undefined;
-    const asomar = () => {
-        if (!volver || enCentro()) return;
-        volver.classList.add('visible');
-        window.clearTimeout(apagar);
-        apagar = window.setTimeout(() => volver.classList.remove('visible'), 2600);
-    };
-    window.addEventListener('pointermove', asomar, { passive: true });
-    window.addEventListener('pointerdown', asomar, { passive: true });
-    escena.addEventListener('scroll', asomar, { capture: true, passive: true });
 
     escena.querySelectorAll<HTMLElement>('.salto').forEach((boton) => {
         boton.addEventListener('click', () => {

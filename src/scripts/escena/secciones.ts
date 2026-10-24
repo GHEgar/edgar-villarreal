@@ -1,3 +1,5 @@
+import type { Punto } from '../../data/secciones/cielo';
+import { crearCielo } from './cielo';
 import { iniciarLupa } from './lupa';
 import { iniciarRelieve } from './relieve';
 
@@ -57,25 +59,40 @@ function iniciarConstelacion(escena: HTMLElement) {
     const hoja = escena.querySelector<HTMLElement>('.fichas');
     const asa = hoja?.querySelector<HTMLButtonElement>('.asa');
     if (!cielos.length) return;
-    const elegir = (i: number) => {
-        const cerca = new Set([i, ...(vecinos[i] ?? [])]);
-        cielos.forEach((cielo) => {
-            cielo.classList.add('eligiendo');
-            cielo.querySelectorAll<SVGElement>('.arista, .viajero').forEach((el) => {
-                const toca = Number(el.dataset.a) === i || Number(el.dataset.b) === i;
+    const amplio = cielos.find((c) => !c.classList.contains('cielo-movil'));
+    const libre = leer<Punto[]>(escena, 'datos-cielo', []);
+    const cielo = amplio && libre.length ? crearCielo(amplio, libre, vecinos) : null;
+    let elegido: number | null = null;
+    const mostrar = (i: number | null) => {
+        const cerca = new Set(i === null ? [] : [i, ...(vecinos[i] ?? [])]);
+        cielos.forEach((c) => {
+            c.classList.toggle('eligiendo', i !== null);
+            c.querySelectorAll<SVGElement>('.arista, .viajero').forEach((el) => {
+                const toca = i !== null && (Number(el.dataset.a) === i || Number(el.dataset.b) === i);
                 el.classList.toggle(el.classList.contains('arista') ? 'activa' : 'activo', toca);
             });
-            cielo.querySelectorAll<SVGGElement>('.nodo').forEach((g) => {
+            c.querySelectorAll<SVGGElement>('.nodo').forEach((g) => {
                 const j = Number(g.dataset.i);
                 g.classList.toggle('cerca', cerca.has(j));
                 g.classList.toggle('activo', j === i);
+                if (g.classList.contains('activo')) g.setAttribute('aria-pressed', 'true');
+                else g.removeAttribute('aria-pressed');
             });
         });
         fichas.forEach((f) => {
-            f.hidden = Number(f.dataset.i) !== i;
+            f.hidden = Number(f.dataset.i) !== (i ?? -1);
         });
         if (hoja) hoja.scrollTop = 0;
     };
+    const elegir = (i: number | null) => {
+        elegido = i === elegido ? null : i;
+        mostrar(elegido);
+        if (elegido === null) cielo?.soltar();
+        else cielo?.juntar(elegido);
+    };
+    amplio?.addEventListener('click', (e) => {
+        if (!(e.target as Element | null)?.closest('.nodo') && elegido !== null) elegir(null);
+    });
     cielos.forEach((cielo) => activar(cielo, '.nodo', (g) => elegir(Number(g.dataset.i))));
     const levantar = (alta: boolean) => {
         hoja?.classList.toggle('alta', alta);
@@ -87,8 +104,7 @@ function iniciarConstelacion(escena: HTMLElement) {
         const t = e.target as Element | null;
         if (asa && !hoja.classList.contains('alta') && t?.closest('.ficha') && !t.closest('a') && getComputedStyle(asa).display !== 'none') levantar(true);
     });
-    const visible = fichas.find((f) => !f.hidden);
-    elegir(Number(visible?.dataset.i ?? 0));
+    mostrar(null);
 }
 
 function iniciarTerritorio(escena: HTMLElement) {

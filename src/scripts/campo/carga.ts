@@ -1,5 +1,4 @@
 import { campo } from '../../config/campo';
-import { tinta } from './color';
 import { horizonte, INCLINACION, pintarHoyo } from './hoyo';
 import { TAU, type Lado, type Mota, type Rgb } from './tipos';
 
@@ -97,32 +96,16 @@ export function pintarNucleo(
 ) {
     const q = c.q;
     pintarHoyo(ctx, c.x, c.y, q, t, oscuro, tono);
+    if (c.tactil) return;
     const temblor = 0.3 + 3.2 * q * q;
-    const [cx, cy] = c.tactil ? [c.x, c.y] : cursor;
-    const x = cx + (Math.random() * 2 - 1) * temblor;
-    const y = cy + (Math.random() * 2 - 1) * temblor;
+    const [cx, cy] = cursor;
     ctx.save();
-    ctx.translate(x, y);
-    if (c.tactil) {
-        ctx.fillStyle = tinta(color, 0.35 + 0.6 * q);
-        ctx.beginPath();
-        ctx.arc(0, 0, 2.2 + 2.6 * q, 0, TAU);
-        ctx.fill();
-    } else {
-        ctx.lineJoin = 'round';
-        ctx.lineWidth = 1.2;
-        ctx.fillStyle = oscuro ? '#ffffff' : '#111111';
-        ctx.strokeStyle = oscuro ? '#111111' : '#ffffff';
-        ctx.stroke(FLECHA);
-        ctx.fill(FLECHA);
-    }
-    ctx.restore();
-    if (q <= 0.02) return;
-    ctx.save();
-    ctx.strokeStyle = tinta(color, 0.35 * q);
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(x, y, 6 + 30 * (1 - q), 0, TAU);
-    ctx.stroke();
+    ctx.translate(cx + (Math.random() * 2 - 1) * temblor, cy + (Math.random() * 2 - 1) * temblor);
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 1.2;
+    ctx.fillStyle = oscuro ? '#ffffff' : '#111111';
+    ctx.strokeStyle = oscuro ? '#111111' : '#ffffff';
+    ctx.stroke(FLECHA);
+    ctx.fill(FLECHA);
     ctx.restore();
 }

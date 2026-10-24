@@ -53,12 +53,7 @@ body {
 }
 
 .letras .marca .perilla {
-    transform: translateX(12.5px);
-    transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-:root[data-theme='light'] .letras .marca .perilla {
-    transform: translateX(0);
+    transition: stroke 420ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .letras > span {
@@ -86,11 +81,7 @@ body {
 }
 
 [data-pos='center'] .marca-e .perilla {
-    stroke: var(--color-activo);
-}
-
-:root[data-theme='light'] [data-pos='center'] .marca-e .perilla {
-    stroke: var(--color-ink);
+    stroke: var(--tono-polvo, var(--color-activo));
 }
 
 #nombre {
@@ -212,12 +203,8 @@ body {
     display: none;
 }
 
-.letras .marca-a .neon {
-    stroke: var(--tono-polvo, transparent);
-}
-
 .letras .marca-a .neon .relleno {
-    fill: var(--tono-polvo, transparent);
+    fill: currentColor;
     stroke: none;
 }
 

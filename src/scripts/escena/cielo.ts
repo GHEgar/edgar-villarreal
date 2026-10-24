@@ -1,9 +1,10 @@
-import { CENTRO, curva, juntar, rotulo, type Punto } from '../../data/secciones/cielo';
+import { curva, juntar, rotulo, type Lienzo, type Punto } from '../../data/secciones/cielo';
 
 const DURACION = 820;
 const suave = (t: number) => 1 - (1 - t) ** 4;
 
-export function crearCielo(svg: SVGSVGElement, libre: Punto[], vecinos: number[][]) {
+export function crearCielo(svg: SVGSVGElement, libre: Punto[], vecinos: number[][], lienzo: Lienzo) {
+    const CENTRO = lienzo.centro;
     const nodos = Array.from(svg.querySelectorAll<SVGGElement>('.nodo'));
     const aristas = Array.from(svg.querySelectorAll<SVGPathElement>('.arista'));
     const viajeros = Array.from(svg.querySelectorAll<SVGCircleElement>('.viajero'));
@@ -18,7 +19,7 @@ export function crearCielo(svg: SVGSVGElement, libre: Punto[], vecinos: number[]
             g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
             const texto = g.querySelector('text');
             if (!texto) return;
-            const r = rotulo([x, y], g.classList.contains('producto'), centro);
+            const r = rotulo([x, y], g.classList.contains('producto'), centro, lienzo);
             texto.setAttribute('x', String(r.x));
             texto.setAttribute('y', String(r.y));
             texto.setAttribute('text-anchor', r.ancla);
@@ -74,7 +75,7 @@ export function crearCielo(svg: SVGSVGElement, libre: Punto[], vecinos: number[]
     return {
         juntar: (i: number) => {
             marcar(new Set(vecinos[i] ?? []), i);
-            mover(juntar(i, vecinos[i] ?? [], libre), CENTRO);
+            mover(juntar(i, vecinos[i] ?? [], libre, lienzo), CENTRO);
         },
         soltar: () => {
             marcar(new Set(), null);

@@ -9,8 +9,9 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
-- Proyectos en escritorio parten desordenados sobre una regla de tiempo: la posición horizontal de
-  cada punto sigue su fecha de inicio y la regla marca años y meses. Al elegir uno, sus conexiones
+- Proyectos parten desordenados sobre una regla de tiempo, horizontal en escritorio y vertical en
+  celular: la posición de cada punto sobre el eje sigue su fecha de inicio y la regla marca años y
+  meses. Al elegir uno, sus conexiones
   se juntan a su alrededor y los demás se apartan; al soltarlo o elegir otro vuelven a su lugar.
 - Guía punteada del punto a su marca en la regla al pasar el cursor o enfocar.
 

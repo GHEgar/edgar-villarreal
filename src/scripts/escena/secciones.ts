@@ -1,4 +1,4 @@
-import type { Punto } from '../../data/secciones/cielo';
+import { AMPLIO, MOVIL, type Punto } from '../../data/secciones/cielo';
 import { crearCielo } from './cielo';
 import { iniciarLupa } from './lupa';
 import { iniciarRelieve } from './relieve';
@@ -59,9 +59,12 @@ function iniciarConstelacion(escena: HTMLElement) {
     const hoja = escena.querySelector<HTMLElement>('.fichas');
     const asa = hoja?.querySelector<HTMLButtonElement>('.asa');
     if (!cielos.length) return;
-    const amplio = cielos.find((c) => !c.classList.contains('cielo-movil'));
-    const libre = leer<Punto[]>(escena, 'datos-cielo', []);
-    const cielo = amplio && libre.length ? crearCielo(amplio, libre, vecinos) : null;
+    const libre = leer<{ amplio: Punto[]; movil: Punto[] }>(escena, 'datos-cielo', { amplio: [], movil: [] });
+    const animados = cielos.map((c) => {
+        const movil = c.classList.contains('cielo-movil');
+        const puntos = movil ? libre.movil : libre.amplio;
+        return puntos.length ? crearCielo(c, puntos, vecinos, movil ? MOVIL : AMPLIO) : null;
+    });
     let elegido: number | null = null;
     const mostrar = (i: number | null) => {
         const cerca = new Set(i === null ? [] : [i, ...(vecinos[i] ?? [])]);
@@ -87,12 +90,16 @@ function iniciarConstelacion(escena: HTMLElement) {
     const elegir = (i: number | null) => {
         elegido = i === elegido ? null : i;
         mostrar(elegido);
-        if (elegido === null) cielo?.soltar();
-        else cielo?.juntar(elegido);
+        animados.forEach((c) => {
+            if (elegido === null) c?.soltar();
+            else c?.juntar(elegido);
+        });
     };
-    amplio?.addEventListener('click', (e) => {
-        if (!(e.target as Element | null)?.closest('.nodo') && elegido !== null) elegir(null);
-    });
+    cielos.forEach((c) =>
+        c.addEventListener('click', (e) => {
+            if (!(e.target as Element | null)?.closest('.nodo') && elegido !== null) elegir(null);
+        })
+    );
     cielos.forEach((cielo) => activar(cielo, '.nodo', (g) => elegir(Number(g.dataset.i))));
     const levantar = (alta: boolean) => {
         hoja?.classList.toggle('alta', alta);

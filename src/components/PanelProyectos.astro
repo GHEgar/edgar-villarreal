@@ -2,7 +2,7 @@
 import Isla from './Isla.astro';
 import { folder, play, renderIcon } from 'tesela';
 import { proyectos } from '../data/proyectos';
-import { ALTO, ANCHO, aristas, libre, MOVIL_ALTO, MOVIL_ANCHO, svgConstelacion, svgConstelacionMovil, vecinosDe } from '../data/secciones/constelacion';
+import { ALTO, ANCHO, aristas, libre, libreMovil, MOVIL_ALTO, MOVIL_ANCHO, svgConstelacion, svgConstelacionMovil, vecinosDe } from '../data/secciones/constelacion';
 import { simbolo } from '../data/simbolo';
 
 const simbolos = [
@@ -11,6 +11,7 @@ const simbolos = [
     ...proyectos.map((p) => p.simbolo ?? ''),
 ].join('');
 const relacion = proyectos.map((_, i) => ({ vecinos: vecinosDe(i) }));
+const redondear = (puntos: Array<[number, number]>) => puntos.map(([x, y]) => [Math.round(x * 10) / 10, Math.round(y * 10) / 10]);
 const desde = proyectos.reduce((m, p) => (p.inicio < m ? p.inicio : m), proyectos[0]?.inicio ?? '').slice(0, 4);
 const comunes = (i: number) => {
     const otras = new Set(vecinosDe(i).flatMap((j) => proyectos[j]?.tecnologias ?? []));
@@ -81,5 +82,5 @@ const comunes = (i: number) => {
         </div>
     </div>
     <script type="application/json" id="datos-constelacion" set:html={JSON.stringify(relacion.map((r) => r.vecinos))} />
-    <script type="application/json" id="datos-cielo" set:html={JSON.stringify(libre.map(([x, y]) => [Math.round(x * 10) / 10, Math.round(y * 10) / 10]))} />
+    <script type="application/json" id="datos-cielo" set:html={JSON.stringify({ amplio: redondear(libre), movil: redondear(libreMovil) })} />
 </section>

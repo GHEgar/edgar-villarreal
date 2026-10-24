@@ -22,12 +22,16 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 - El tema por defecto es claro; el oscuro solo se usa si se eligió antes.
 - El botón para volver queda fijo en las secciones.
 - La isla EAVP sustituye al título de cada sección: la sección activa es la píldora con su nombre y
-  las otras iniciales lo despliegan al pasar el cursor o enfocar; la P abre Quién soy.
+  las otras iniciales lo despliegan al pasar el cursor o enfocar. Queda fija al desplazarse, a la
+  altura del botón para volver, y en celular Stack se nombra corto.
+- Quién soy es una sección como las demás, en celular y en escritorio, con las fuentes en la barra
+  lateral; deja de ser un cajón.
 
 ### Eliminado
 
 - El anillo y el punto que acompañaban al agujero negro durante la carga.
 - La rosa de los vientos fuera del centro.
+- El cajón de Quién soy, su velo y su botón de cerrar.
 
 ## [0.7.0] - 2026-10-21
 

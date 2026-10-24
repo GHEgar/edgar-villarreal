@@ -15,7 +15,12 @@ const activo = rumbos.find((r) => r.rumbo === actual);
         activo && (
             <h2 id={id} tabindex="-1" class="isla-actual" data-letra={activo.letra}>
                 <span class="isla-letra" set:html={activo.glifo} />
-                {activo.seccion}
+                <span class="isla-largo">{activo.seccion}</span>
+                {activo.corto !== activo.seccion && (
+                    <span class="isla-corto" aria-hidden="true">
+                        {activo.corto}
+                    </span>
+                )}
             </h2>
         )
     }

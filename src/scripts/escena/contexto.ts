@@ -8,8 +8,6 @@ export interface Contexto {
     escena: HTMLElement;
     mover: (pos: string, silencioso?: boolean) => boolean;
     enSeleccion: () => boolean;
-    abrirCajon: () => void;
-    cerrarCajon: () => boolean;
     alternarTema: () => void;
     etiquetaTema: () => string;
     siguienteFondo: (x: number, y: number) => string;
@@ -22,9 +20,7 @@ export function crearContexto(escena: HTMLElement): Contexto {
     return {
         escena,
         mover: () => false,
-        enSeleccion: () => escena.dataset.pos === 'center' && !escena.dataset.cajon,
-        abrirCajon: () => {},
-        cerrarCajon: () => false,
+        enSeleccion: () => escena.dataset.pos === 'center',
         alternarTema: () => {},
         etiquetaTema: () => 'Cambiar tema',
         siguienteFondo: () => '',

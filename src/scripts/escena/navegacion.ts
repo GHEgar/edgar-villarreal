@@ -85,11 +85,6 @@ export function iniciarNavegacion(ctx: Contexto) {
     let bloqueado = false;
 
     const mover = (pos: string, silencioso = false) => {
-        if (pos === 'right') {
-            ctx.abrirCajon();
-            return true;
-        }
-        ctx.cerrarCajon();
         if (bloqueado || escena.dataset.pos === pos) return false;
         bloqueado = true;
         const previo = escena.dataset.pos ?? 'center';
@@ -262,15 +257,6 @@ export function iniciarNavegacion(ctx: Contexto) {
         };
         const destino = mapa[e.key];
         if (!destino) return;
-        if (e.key === 'Escape' && ctx.cerrarCajon()) {
-            e.preventDefault();
-            return;
-        }
-        if (destino === 'right') {
-            e.preventDefault();
-            ctx.abrirCajon();
-            return;
-        }
         if (destino !== 'center' && !enSeleccion()) return;
         e.preventDefault();
         mover(destino);

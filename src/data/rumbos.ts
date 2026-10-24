@@ -4,10 +4,10 @@ import brutoV from '../assets/marca/v.svg?raw';
 import brutoP from '../assets/marca/p.svg?raw';
 
 export const rumbos = [
-    { letra: 'E', rumbo: 'left', seccion: 'Trayectoria', glifo: brutoE.trim() },
-    { letra: 'A', rumbo: 'top', seccion: 'Proyectos', glifo: brutoA.trim() },
-    { letra: 'V', rumbo: 'bottom', seccion: 'Stack tecnológico', glifo: brutoV.trim() },
-    { letra: 'P', rumbo: 'right', seccion: 'Quién soy', glifo: brutoP.trim() },
+    { letra: 'E', rumbo: 'left', seccion: 'Trayectoria', corto: 'Trayectoria', glifo: brutoE.trim() },
+    { letra: 'A', rumbo: 'top', seccion: 'Proyectos', corto: 'Proyectos', glifo: brutoA.trim() },
+    { letra: 'V', rumbo: 'bottom', seccion: 'Stack tecnológico', corto: 'Stack', glifo: brutoV.trim() },
+    { letra: 'P', rumbo: 'right', seccion: 'Quién soy', corto: 'Quién soy', glifo: brutoP.trim() },
 ] as const;
 
 export type Rumbo = (typeof rumbos)[number]['rumbo'];

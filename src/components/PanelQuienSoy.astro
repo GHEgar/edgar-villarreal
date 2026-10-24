@@ -1,4 +1,5 @@
 ---
+import Isla from './Isla.astro';
 import { enlaces, perfil } from '../data/perfil';
 import { marca, simbolos } from '../data/secciones/leyenda';
 
@@ -8,64 +9,63 @@ const programando = hoy - perfil.desde.programando;
 const dominio = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
 
-<section class="panel mapa estrecho" data-panel="right" role="dialog" aria-modal="true" aria-labelledby="titulo-quien" tabindex="0">
-    <div class="cabecera">
-        <h2 id="titulo-quien" tabindex="-1">Quién soy</h2>
-        <button type="button" class="cerrar" aria-label="Cerrar Quién soy">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" /></svg>
-        </button>
-    </div>
-    <div class="leyenda-hoja">
-        <section>
-            <h3>Nota</h3>
-            <p class="nota">{perfil.entrada}</p>
-        </section>
-        <section class="anios" aria-label={`${informatica} años en informática, ${programando} programando`}>
-            <div class="cifra">
-                <b data-hasta={informatica}>{informatica}</b>
-                <span>años en informática<small>desde {perfil.desde.informatica}</small></span>
-            </div>
-            <div class="cifra rubro">
-                <b data-hasta={programando}>{programando}</b>
-                <span>años programando<small>desde {perfil.desde.programando}</small></span>
-            </div>
-            <div class="barra" aria-hidden="true">
-                {Array.from({ length: informatica }, (_, k) => <i class={k >= informatica - programando ? 'rubro' : undefined} style={`--k: ${k}`} />)}
-            </div>
-        </section>
-        <section>
-            <h3>Leyenda</h3>
-            <dl class="simbolos-leyenda">
-                {
-                    perfil.principios.map((pr, i) => (
-                        <div class="simbolo">
-                            <svg viewBox="0 0 76 52" aria-hidden="true" set:html={simbolos[i] ?? ''} />
-                            <div>
-                                <dt>{pr.titulo}</dt>
-                                <dd>{pr.texto}</dd>
+<section class="panel mapa quien" data-panel="right" aria-labelledby="titulo-quien" tabindex="0">
+    <Isla actual="right" id="titulo-quien" />
+    <div class="lamina leyenda-hoja">
+        <div class="principal">
+            <section>
+                <h3>Nota</h3>
+                <p class="nota">{perfil.entrada}</p>
+            </section>
+            <section class="anios" aria-label={`${informatica} años en informática, ${programando} programando`}>
+                <div class="cifra">
+                    <b data-hasta={informatica}>{informatica}</b>
+                    <span>años en informática<small>desde {perfil.desde.informatica}</small></span>
+                </div>
+                <div class="cifra rubro">
+                    <b data-hasta={programando}>{programando}</b>
+                    <span>años programando<small>desde {perfil.desde.programando}</small></span>
+                </div>
+                <div class="barra" aria-hidden="true">
+                    {Array.from({ length: informatica }, (_, k) => <i class={k >= informatica - programando ? 'rubro' : undefined} style={`--k: ${k}`} />)}
+                </div>
+            </section>
+            <section>
+                <h3>Leyenda</h3>
+                <dl class="simbolos-leyenda">
+                    {
+                        perfil.principios.map((pr, i) => (
+                            <div class="simbolo">
+                                <svg viewBox="0 0 76 52" aria-hidden="true" set:html={simbolos[i] ?? ''} />
+                                <div>
+                                    <dt>{pr.titulo}</dt>
+                                    <dd>{pr.texto}</dd>
+                                </div>
                             </div>
-                        </div>
-                    ))
-                }
-            </dl>
-        </section>
-        <section>
-            <h3>Fuentes</h3>
-            <ul class="fuentes">
-                {
-                    enlaces.map((e) => (
-                        <li>
-                            <a href={e.url} target="_blank" rel="noopener me">
-                                <svg viewBox="0 0 24 24" aria-hidden="true" set:html={marca(e.nombre)} />
-                                <span>
-                                    {e.nombre}
-                                    <small>{dominio(e.url)}</small>
-                                </span>
-                            </a>
-                        </li>
-                    ))
-                }
-            </ul>
-        </section>
+                        ))
+                    }
+                </dl>
+            </section>
+        </div>
+        <aside class="lateral">
+            <section>
+                <h3>Fuentes</h3>
+                <ul class="fuentes">
+                    {
+                        enlaces.map((e) => (
+                            <li>
+                                <a href={e.url} target="_blank" rel="noopener me">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true" set:html={marca(e.nombre)} />
+                                    <span>
+                                        {e.nombre}
+                                        <small>{dominio(e.url)}</small>
+                                    </span>
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </section>
+        </aside>
     </div>
 </section>

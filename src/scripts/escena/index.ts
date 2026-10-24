@@ -1,5 +1,5 @@
 import { iniciarCampo } from '../campo';
-import { iniciarCajon } from './cajon';
+import { iniciarQuien } from './quien';
 import { crearContexto } from './contexto';
 import { iniciarEntrada } from './entrada';
 import { iniciarNavegacion } from './navegacion';
@@ -27,7 +27,7 @@ if (escena) {
     ctx.fondoSiguiente = () => campoApi?.fondoSiguiente() ?? '';
     ctx.siguientePolvo = (x, y) => campoApi?.siguientePolvo(x, y) ?? '';
     ctx.polvoSiguiente = () => campoApi?.polvoSiguiente() ?? '';
-    iniciarCajon(ctx);
+    iniciarQuien(ctx);
     iniciarNavegacion(ctx);
     iniciarSecciones(escena);
 }

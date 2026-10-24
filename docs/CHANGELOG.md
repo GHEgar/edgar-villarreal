@@ -14,6 +14,10 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
   meses. Al elegir uno, sus conexiones
   se juntan a su alrededor y los demás se apartan; al soltarlo o elegir otro vuelven a su lugar.
 - Guía punteada del punto a su marca en la regla al pasar el cursor o enfocar.
+- Stack en celular es un mosaico de logos sin huecos: cada tesela es una tecnología, más grande
+  entre más proyectos la usan, y el grupo se insinúa con un tinte. Al tocarla, una onda recorre el
+  mosaico y una ficha nace de la tesela con el grupo, el conteo, una barra y los proyectos que la
+  usan. Quieto 4 s, un visor recorre el mosaico a saltos y abre fichas hasta que se toca algo.
 
 ### Cambiado
 
@@ -32,6 +36,7 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 - El anillo y el punto que acompañaban al agujero negro durante la carga.
 - La rosa de los vientos fuera del centro.
 - El cajón de Quién soy, su velo y su botón de cerrar.
+- La lupa del mapa de Stack en celular.
 
 ## [0.7.0] - 2026-10-21
 

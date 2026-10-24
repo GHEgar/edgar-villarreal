@@ -1,6 +1,7 @@
 import { AMPLIO, MOVIL, type Punto } from '../../data/secciones/cielo';
 import { crearCielo } from './cielo';
-import { iniciarLupa } from './lupa';
+import { iniciarMosaico } from './mosaico';
+import { iniciarRecorrido } from './recorrido';
 import { iniciarRelieve } from './relieve';
 
 interface Hito {
@@ -142,6 +143,7 @@ export function iniciarSecciones(escena: HTMLElement) {
     iniciarTrayectoria(escena);
     iniciarConstelacion(escena);
     iniciarTerritorio(escena);
-    iniciarLupa(escena);
+    const mosaico = iniciarMosaico(escena);
+    if (mosaico) iniciarRecorrido(escena, mosaico);
     iniciarRelieve(escena);
 }

@@ -4,8 +4,6 @@ import { anim, esc, f1, SEGMENTOS } from './comun';
 
 export const ANCHO = 1100;
 export const ALTO = 640;
-export const MOVIL_ANCHO = 260;
-export const MOVIL_ALTO = 470;
 
 export const usos = (t: string) => proyectos.filter((p) => p.tecnologias.includes(t)).length;
 const maxUso = Math.max(...stack.flatMap((g) => g.items.map(usos)), 1);
@@ -127,11 +125,6 @@ const amplio: Relieve = {
     ancho: ANCHO, alto: ALTO, celda: 8, radio: [370, 215], paso: 25, escala: [1.2, 0.8],
     peso: [0.4, 14], sigma: 1500, niveles: 12, base: 0.5, cada: 4, cima: 9,
 };
-const vertical: Relieve = {
-    ancho: MOVIL_ANCHO, alto: MOVIL_ALTO, celda: 5, radio: [72, 178], paso: 11, escala: [0.9, 1.1],
-    peso: [0.3, 10], sigma: 620, niveles: 12, base: 0.35, cada: 3, cima: 10,
-};
-
 const a = disponer(amplio);
 export const cotas = a.cotas;
 const latido = (u: number, k: number) => (alto(u) ? anim('r', '3.2;4.6;3.2', 2.6 + (k % 4) * 0.5, (k % 7) * 0.4) : '');
@@ -147,18 +140,5 @@ export const svgTerritorio = `<defs><filter id="suave-territorio" x="-5%" y="-5%
     stack.map((g, i) => `<text x="${f1(a.centros[i]?.[0] ?? 0)}" y="${f1((a.centros[i]?.[1] ?? 0) - 58)}" text-anchor="middle" class="region">${esc(g.grupo.toUpperCase())}</text>`).join('') +
     `<g class="luz" mask="url(#foco-territorio)"></g><circle class="pulso" r="5"/>` +
     marcas;
-
-const v = disponer(vertical);
-const nombresMovil = v.cotas
-    .filter((p) => p.u > 0)
-    .map((p) => `<circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="0.9" class="${alto(p.u) ? 'alta' : ''}"/><text x="${f1(p.x + 1.6)}" y="${f1(p.y - 1.2)}">${esc(p.t)} · ${p.u}</text>`)
-    .join('');
-
-export const svgTerritorioMovil = `<defs><clipPath id="lente-stack"><circle class="lente" r="52"/></clipPath></defs>` +
-    `<g id="territorio-movil">${dibujar(vertical, v.centros, v.cotas)}` +
-    stack.map((g, i) => `<text x="${f1(Math.min(MOVIL_ANCHO - 44, Math.max(44, v.centros[i]?.[0] ?? 0)))}" y="${f1((v.centros[i]?.[1] ?? 0) - 30)}" text-anchor="middle" class="region">${esc(g.grupo.toUpperCase())}</text>`).join('') +
-    `</g><g class="lupa"><g clip-path="url(#lente-stack)"><rect width="${MOVIL_ANCHO}" height="${MOVIL_ALTO}" class="fondo-lente"/>` +
-    `<g class="zoom"><g class="nombres">${nombresMovil}</g></g></g>` +
-    `<circle class="aro" r="52"/><circle class="dedo" r="4"/></g>`;
 
 export const total = proyectos.length;

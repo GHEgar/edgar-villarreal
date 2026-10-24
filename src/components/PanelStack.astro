@@ -1,7 +1,8 @@
 ---
 import Isla from './Isla.astro';
 import { proyectos } from '../data/proyectos';
-import { ALTO, ANCHO, MOVIL_ALTO, MOVIL_ANCHO, svgTerritorio, svgTerritorioMovil, total, usos } from '../data/secciones/territorio';
+import { detalles, teselas } from '../data/secciones/mosaico';
+import { ALTO, ANCHO, svgTerritorio, total, usos } from '../data/secciones/territorio';
 import { stack, stackPlano } from '../data/stack';
 
 const enStack = new Set(stackPlano.map((s) => s.tec));
@@ -16,8 +17,53 @@ const masUsada = stackPlano.map((s) => s.tec).sort((a, b) => usos(b) - usos(a))[
         <div class="desplazable">
             <svg viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label="Stack como mapa topográfico: cada grupo es una región y la elevación es el uso" set:html={svgTerritorio} />
         </div>
-        <svg class="lupa-territorio" viewBox={`0 0 ${MOVIL_ANCHO} ${MOVIL_ALTO}`} role="img" aria-label="Stack como mapa topográfico vertical; mantén el dedo para ampliar" set:html={svgTerritorioMovil} />
-        <p class="pista-lupa">Mantén el dedo sobre el mapa</p>
+        <ul class="mosaico-stack" aria-label="Stack: cada tesela es una tecnología, más grande entre más proyectos la usan">
+            {
+                teselas.map((m) => (
+                    <li
+                        class:list={['tesela', `t${m.tam}`, `g${m.grupo}`, m.u ? null : 'cero', m.contraste]}
+                        style={m.color ? `--marca: ${m.color}` : undefined}
+                        data-tec={m.t}
+                        tabindex="0"
+                        aria-label={`${m.t}, ${m.u} de ${total} proyectos`}
+                    >
+                        {m.path ? (
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d={m.path} />
+                            </svg>
+                        ) : (
+                            <span class="monograma" aria-hidden="true">
+                                {m.monograma}
+                            </span>
+                        )}
+                        {m.primera && (
+                            <small class="grupo" aria-hidden="true">
+                                {m.nombreGrupo}
+                            </small>
+                        )}
+                    </li>
+                ))
+            }
+        </ul>
+        <div class="detalle-tesela" role="dialog" aria-labelledby="detalle-nombre" hidden>
+            <button type="button" class="cerrar-detalle" aria-label="Cerrar detalle">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+            <div class="cabeza">
+                <span class="logo" aria-hidden="true"></span>
+                <div>
+                    <h3 id="detalle-nombre"></h3>
+                    <span class="grupo-detalle"></span>
+                </div>
+            </div>
+            <div class="uso">
+                <b class="cifra">0</b>
+                <span>de {total} proyectos</span>
+                <span class="barra" aria-hidden="true"><i></i></span>
+            </div>
+            <ul class="usan"></ul>
+        </div>
+        <script type="application/json" id="datos-mosaico" set:html={JSON.stringify(detalles)} />
         <aside class="lateral">
             <p class="lectura" aria-live="polite" data-total={total}><b id="lectura-stack">{masUsada} · {usos(masUsada)} de {total} proyectos</b></p>
             <div class="grupos">

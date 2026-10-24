@@ -1,4 +1,5 @@
 ---
+import Isla from './Isla.astro';
 import { proyectos } from '../data/proyectos';
 import { ALTO, ANCHO, MOVIL_ALTO, MOVIL_ANCHO, svgTerritorio, svgTerritorioMovil, total, usos } from '../data/secciones/territorio';
 import { stack, stackPlano } from '../data/stack';
@@ -10,7 +11,7 @@ const masUsada = stackPlano.map((s) => s.tec).sort((a, b) => usos(b) - usos(a))[
 ---
 
 <section class="panel mapa" data-panel="bottom" aria-labelledby="titulo-stack" tabindex="0">
-    <h2 id="titulo-stack" tabindex="-1">Stack tecnológico</h2>
+    <Isla actual="bottom" id="titulo-stack" />
     <div class="lamina territorio">
         <div class="desplazable">
             <svg viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label="Stack como mapa topográfico: cada grupo es una región y la elevación es el uso" set:html={svgTerritorio} />

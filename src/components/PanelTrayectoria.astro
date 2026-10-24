@@ -1,4 +1,5 @@
 ---
+import Isla from './Isla.astro';
 import { proyectos } from '../data/proyectos';
 import { ALTO, ANCHO, duracion, hitos, SENDERO_ALTO, SENDERO_ANCHO, svgPerfil, svgSendero } from '../data/secciones/perfil';
 
@@ -8,7 +9,7 @@ const porAnio = Object.entries(Object.groupBy(proyectos, (p) => p.inicio.slice(0
 ---
 
 <section class="panel mapa" data-panel="left" aria-labelledby="titulo-trayectoria" tabindex="0">
-    <h2 id="titulo-trayectoria" tabindex="-1">Trayectoria</h2>
+    <Isla actual="left" id="titulo-trayectoria" />
     <div class="lamina">
         <div class="desplazable">
             <svg class="perfil" viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label="Perfil de elevación de la trayectoria" set:html={svgPerfil} />

@@ -1,4 +1,5 @@
 ---
+import Isla from './Isla.astro';
 import { folder, play, renderIcon } from 'tesela';
 import { proyectos } from '../data/proyectos';
 import { ALTO, ANCHO, aristas, libre, MOVIL_ALTO, MOVIL_ANCHO, svgConstelacion, svgConstelacionMovil, vecinosDe } from '../data/secciones/constelacion';
@@ -19,7 +20,7 @@ const comunes = (i: number) => {
 
 <section class="panel mapa" data-panel="top" aria-labelledby="titulo-proyectos">
     <svg class="simbolos" aria-hidden="true" focusable="false" set:html={simbolos} />
-    <h2 id="titulo-proyectos" tabindex="-1">Proyectos</h2>
+    <Isla actual="top" id="titulo-proyectos" />
     <div class="lamina constelacion">
         <div class="desplazable">
             <svg class="cielo" viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label={`Constelación de ${proyectos.length} proyectos con ${aristas.length} enlaces`} set:html={svgConstelacion} />

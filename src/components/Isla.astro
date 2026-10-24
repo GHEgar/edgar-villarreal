@@ -1,0 +1,36 @@
+---
+import { rumbos, type Rumbo } from '../data/rumbos';
+
+interface Props {
+    actual: Rumbo;
+    id: string;
+}
+
+const { actual, id } = Astro.props;
+const activo = rumbos.find((r) => r.rumbo === actual);
+---
+
+<div class="isla">
+    {
+        activo && (
+            <h2 id={id} tabindex="-1" class="isla-actual" data-letra={activo.letra}>
+                <span class="isla-letra" set:html={activo.glifo} />
+                {activo.seccion}
+            </h2>
+        )
+    }
+    <nav aria-label="Otras secciones">
+        {
+            rumbos
+                .filter((r) => r.rumbo !== actual)
+                .map((r) => (
+                    <button type="button" class="isla-ir" data-rumbo={r.rumbo} data-letra={r.letra} aria-label={`Ir a ${r.seccion}`}>
+                        <span class="isla-letra" set:html={r.glifo} />
+                        <span class="isla-nombre" aria-hidden="true">
+                            {r.seccion}
+                        </span>
+                    </button>
+                ))
+        }
+    </nav>
+</div>

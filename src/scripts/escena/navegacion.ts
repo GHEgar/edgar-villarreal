@@ -236,6 +236,14 @@ export function iniciarNavegacion(ctx: Contexto) {
         })
     );
 
+    escena.querySelectorAll<HTMLElement>('.isla-ir').forEach((boton) => {
+        boton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const rumbo = boton.dataset.rumbo;
+            if (rumbo) mover(rumbo);
+        });
+    });
+
     escena.querySelectorAll<HTMLElement>('.salto').forEach((boton) => {
         boton.addEventListener('click', () => {
             const rumbo = boton.dataset.rumbo;

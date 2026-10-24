@@ -20,10 +20,13 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
   moverse. La A cambia el tema y su neón es blanco en oscuro y negro en claro.
 - El tema por defecto es claro; el oscuro solo se usa si se eligió antes.
 - El botón para volver queda fijo en las secciones.
+- La isla EAVP sustituye al título de cada sección: la sección activa es la píldora con su nombre y
+  las otras iniciales lo despliegan al pasar el cursor o enfocar; la P abre Quién soy.
 
 ### Eliminado
 
 - El anillo y el punto que acompañaban al agujero negro durante la carga.
+- La rosa de los vientos fuera del centro.
 
 ## [0.7.0] - 2026-10-21
 

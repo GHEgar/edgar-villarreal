@@ -1,23 +1,10 @@
 ---
-import brutoE from '../assets/marca/e.svg?raw';
-import brutoA from '../assets/marca/a.svg?raw';
-import brutoV from '../assets/marca/v.svg?raw';
-import brutoP from '../assets/marca/p.svg?raw';
 import { nombreCorto, nombreLargo } from '../data/perfil';
+import { rumbos } from '../data/rumbos';
 
-const marcaE = brutoE.trim();
-const marcaA = brutoA.trim();
-const marcaV = brutoV.trim();
-const marcaP = brutoP.trim();
-
-const GLIFO: Record<string, string> = { E: marcaE, A: marcaA, V: marcaV, P: marcaP };
-const RUMBO: Record<string, string> = { E: 'left', A: 'top', V: 'bottom', P: 'right' };
-const SECCION: Record<string, string> = {
-    left: 'Trayectoria',
-    top: 'Proyectos',
-    bottom: 'Stack tecnológico',
-    right: 'Quién soy',
-};
+const GLIFO: Record<string, string> = Object.fromEntries(rumbos.map((r) => [r.letra, r.glifo]));
+const RUMBO: Record<string, string> = Object.fromEntries(rumbos.map((r) => [r.letra, r.rumbo]));
+const SECCION: Record<string, string> = Object.fromEntries(rumbos.map((r) => [r.rumbo, r.seccion]));
 
 const trozos = (texto: string) =>
     texto.split(' ').map((palabra) => ({ inicial: palabra[0]!, resto: palabra.slice(1) }));

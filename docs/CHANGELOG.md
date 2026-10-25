@@ -30,6 +30,8 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
   altura del botón para volver, y en celular Stack se nombra corto.
 - Quién soy es una sección como las demás, en celular y en escritorio, con las fuentes en la barra
   lateral; deja de ser un cajón.
+- En escritorio, Quién soy cierra con un retrato en teselas: llegan girando, arman un busto y se
+  encienden una por año en informática, en color las de los años programando.
 
 ### Eliminado
 

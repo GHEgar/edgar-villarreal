@@ -2,6 +2,7 @@
 import Isla from './Isla.astro';
 import { enlaces, perfil } from '../data/perfil';
 import { marca, simbolos } from '../data/secciones/leyenda';
+import { RETRATO_ALTO, RETRATO_ANCHO, svgRetrato } from '../data/secciones/retrato';
 
 const hoy = new Date().getFullYear();
 const informatica = hoy - perfil.desde.informatica;
@@ -45,6 +46,10 @@ const dominio = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(
                         ))
                     }
                 </dl>
+            </section>
+            <section class="retrato">
+                <h3>Retrato</h3>
+                <svg viewBox={`0 0 ${RETRATO_ANCHO} ${RETRATO_ALTO}`} role="img" aria-label={`Retrato en teselas: ${informatica} encendidas por los años en informática, ${programando} en color por los años programando`} set:html={svgRetrato} />
             </section>
         </div>
         <aside class="lateral">

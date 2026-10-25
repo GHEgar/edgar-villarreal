@@ -19,7 +19,17 @@ export function iniciarQuien(ctx: Contexto) {
         });
     };
 
+    const retrato = panel.querySelector<HTMLElement>('.retrato');
+    const armar = () => {
+        if (!retrato) return;
+        retrato.classList.remove('corre');
+        void retrato.offsetWidth;
+        retrato.classList.add('corre');
+    };
+
     new MutationObserver(() => {
-        if (escena.dataset.pos === 'right') contar();
+        if (escena.dataset.pos !== 'right') return;
+        contar();
+        armar();
     }).observe(escena, { attributes: true, attributeFilter: ['data-pos'] });
 }

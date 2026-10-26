@@ -12,7 +12,6 @@ const simbolos = [
 ].join('');
 const relacion = proyectos.map((_, i) => ({ vecinos: vecinosDe(i) }));
 const redondear = (puntos: Array<[number, number]>) => puntos.map(([x, y]) => [Math.round(x * 10) / 10, Math.round(y * 10) / 10]);
-const desde = proyectos.reduce((m, p) => (p.inicio < m ? p.inicio : m), proyectos[0]?.inicio ?? '').slice(0, 4);
 const comunes = (i: number) => {
     const otras = new Set(vecinosDe(i).flatMap((j) => proyectos[j]?.tecnologias ?? []));
     return new Set((proyectos[i]?.tecnologias ?? []).filter((t) => otras.has(t)));
@@ -29,11 +28,6 @@ const comunes = (i: number) => {
         <svg class="cielo cielo-movil" viewBox={`0 0 ${MOVIL_ANCHO} ${MOVIL_ALTO}`} role="img" aria-label={`Constelación de ${proyectos.length} proyectos`} set:html={svgConstelacionMovil} />
         <div class="fichas" aria-live="polite">
             <button type="button" class="asa" aria-label="Subir la ficha" aria-expanded="false"></button>
-            <article class="ficha vacia" data-i="-1">
-                <span class="serie">{proyectos.length} proyectos · {desde} a hoy</span>
-                <h3>Elige uno</h3>
-                <p class="descripcion">Sus conexiones se juntan a su alrededor: lo que usa y lo que lo usa. Vuelve a tocarlo o toca el fondo para soltarlos.</p>
-            </article>
             {
                 proyectos.map((p, i) => {
                     const compartidas = comunes(i);

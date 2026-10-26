@@ -83,18 +83,23 @@ export function crearLetras(nombre: HTMLElement) {
             const d = svg.querySelector(':scope > path')?.getAttribute('d');
             if (!d || svg.querySelector('.neon')) return;
             const defs = svg.querySelector('defs') ?? crear('defs', {});
-            const recorte = crear('clipPath', { id: `recorte-neon-${i}` });
-            recorte.append(crear('polygon', { points: '50,7 8,91 92,91' }));
+            const degradado = crear('linearGradient', { id: `degradado-neon-${i}`, gradientUnits: 'userSpaceOnUse', x1: '0', y1: '40', x2: '0', y2: '72' });
+            degradado.append(crear('stop', { offset: '0', 'stop-color': '#fff' }), crear('stop', { offset: '1', 'stop-color': '#000' }));
+            const mascara = crear('mask', { id: `mascara-neon-${i}`, maskUnits: 'userSpaceOnUse', x: '0', y: '0', width: '100', height: '100' });
+            mascara.append(
+                crear('path', { d, fill: 'none', stroke: `url(#degradado-neon-${i})` }),
+                crear('path', { d: 'M50 22L22 78H78Z', fill: `url(#degradado-neon-${i})`, stroke: 'none' })
+            );
             const filtros = [1.4, 4, 9].map((desvio, k) => {
                 const filtro = crear('filter', { id: `neon-${i}-${k}`, x: '-60%', y: '-60%', width: '220%', height: '220%' });
                 filtro.append(crear('feGaussianBlur', { stdDeviation: String(desvio) }));
                 return filtro;
             });
-            defs.append(recorte, ...filtros);
+            defs.append(degradado, mascara, ...filtros);
             if (!defs.parentNode) svg.prepend(defs);
-            const grupo = crear('g', { class: 'neon', 'clip-path': `url(#recorte-neon-${i})` });
+            const grupo = crear('g', { class: 'neon', mask: `url(#mascara-neon-${i})` });
             grupo.append(
-                crear('path', { d: 'M50 24L21 82H79Z', class: 'relleno', filter: `url(#neon-${i}-2)`, opacity: '0.75', transform: 'translate(0 5)' }),
+                crear('path', { d: 'M50 24L27 70H73Z', class: 'relleno', filter: `url(#neon-${i}-2)`, opacity: '0.75', transform: 'translate(0 5)' }),
                 crear('path', { d, 'stroke-width': '18', filter: `url(#neon-${i}-1)`, opacity: '0.7', transform: 'translate(0 2)' }),
                 crear('path', { d, 'stroke-width': '12', filter: `url(#neon-${i}-0)`, opacity: '0.85' })
             );

@@ -119,8 +119,7 @@ function regla(l: Lienzo, vertical: boolean) {
         .join('');
     const marcas = porFecha.map((i, k) => linea(inicio + (k + 0.5) * paso, c - 4, c + 4, 'marca').replace('<path ', `<path data-i="${i}" `)).join('');
     const eje = vertical ? `<path class="eje" d="M${c} ${inicio}V${fin}"/>` : `<path class="eje" d="M${inicio} ${c}H${fin}"/>`;
-    const nota = vertical ? '' : `<text x="${fin}" y="${c + 46}" text-anchor="end" class="nota">cada marca es un proyecto, por fecha de inicio</text>`;
-    return `<g class="regla" aria-hidden="true">${eje}${meses}${anios}${marcas}${nota}</g>`;
+    return `<g class="regla" aria-hidden="true">${eje}${meses}${anios}${marcas}</g>`;
 }
 
 function cielo(l: Lienzo, vertical: boolean, puntos: Punto[]) {

@@ -5,7 +5,7 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
-## [0.8.0] - 2026-10-23
+## [0.8.0] - 2026-10-26
 
 ### Agregado
 
@@ -24,6 +24,8 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 - La E cambia el color del polvo: su barra media toma ese color y se vuelve a trazar al cambiar, sin
   moverse. La A cambia el tema y su neón es blanco en oscuro y negro en claro.
 - El tema por defecto es claro; el oscuro solo se usa si se eligió antes.
+- El neón de la A queda dentro de la letra: llena la punta del triángulo interior y se difumina
+  hacia abajo.
 - El botón para volver queda fijo en las secciones.
 - La isla EAVP sustituye al título de cada sección: la sección activa es la píldora con su nombre y
   las otras iniciales lo despliegan al pasar el cursor o enfocar. Queda fija al desplazarse, a la
@@ -37,6 +39,7 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 - El anillo y el punto que acompañaban al agujero negro durante la carga.
 - La rosa de los vientos fuera del centro.
+- Los textos de ayuda de Proyectos: la ficha de «Elige uno» y la nota de la regla.
 - El cajón de Quién soy, su velo y su botón de cerrar.
 - La lupa del mapa de Stack en celular.
 

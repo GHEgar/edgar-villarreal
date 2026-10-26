@@ -53,12 +53,6 @@
     letter-spacing: 0.04em;
 }
 
-.cielo .regla .nota {
-    font-size: 8.5px;
-    letter-spacing: 0.06em;
-    opacity: 0.8;
-}
-
 .cielo .arista:not(.activa) {
     opacity: 0.1;
 }
@@ -98,8 +92,12 @@
     font-weight: 600;
 }
 
-.ficha.vacia h3 {
-    font-family: var(--font-display);
+.mapa .constelacion:not(:has(.ficha:not([hidden]))) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.mapa .constelacion:not(:has(.ficha:not([hidden]))) .fichas {
+    display: none;
 }
 
 .cielo .enlaces {

@@ -6,7 +6,6 @@ export interface Flecha {
     t0: number;
     d: number;
     v: number;
-    llave: boolean;
     ux: number;
     uy: number;
     x0: number;

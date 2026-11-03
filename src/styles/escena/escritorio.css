@@ -91,24 +91,10 @@
     color: var(--tono);
 }
 
-#escena:not([data-pos='center']) .panel h2 {
-    display: flex;
-    align-items: center;
-    min-height: 2.25rem;
-    margin-top: 0;
-    padding-left: 3rem;
-}
-
 @media (min-width: 40.01rem) {
     .mapa:not(.estrecho) {
         display: flex;
         flex-direction: column;
-        padding: 1.25rem 3vw 1.5rem;
-    }
-
-    .volver {
-        top: 1.25rem;
-        left: 3vw;
     }
 }
 

@@ -12,9 +12,6 @@
 }
 
 .lamina {
-    border: 1px solid var(--color-line);
-    border-radius: 10px;
-    background: color-mix(in oklch, var(--color-surface) 70%, transparent);
     overflow: clip;
 }
 
@@ -386,7 +383,6 @@
         position: sticky;
         bottom: 0;
         grid-template-columns: 1fr auto;
-        padding-right: 5.5rem;
         background: var(--color-surface);
     }
 

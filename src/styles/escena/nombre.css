@@ -56,6 +56,14 @@ body {
     transition: stroke 420ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+:root:not([data-entrada], [data-presentando]) :is(.letras > span, .letras.corta) {
+    display: none;
+}
+
+:root:not([data-entrada], [data-presentando]) .letras.larga {
+    display: contents;
+}
+
 .letras > span {
     font-weight: 400;
     opacity: 0.68;
@@ -76,11 +84,11 @@ body {
     vertical-align: baseline;
 }
 
-.rumbo[tabindex='-1'] {
+[data-pos='center'] .rumbo[tabindex='-1'] {
     cursor: default;
 }
 
-[data-pos='center'] .marca-e .perilla {
+#nombre .marca-e .perilla {
     stroke: var(--tono-polvo, var(--color-activo));
 }
 
@@ -93,35 +101,26 @@ body {
     -webkit-user-drag: none;
 }
 
-[data-pos='top'] .rumbo[data-rumbo='top'],
-[data-pos='right'] .rumbo[data-rumbo='right'],
-[data-pos='bottom'] .rumbo[data-rumbo='bottom'],
-[data-pos='left'] .rumbo[data-rumbo='left'] {
-    color: var(--color-activo);
-}
-
-#escena:not([data-pos='center']) .letras > span {
-    display: none;
-}
-
-#escena:not([data-pos='center']) .letras.corta {
-    display: none;
-}
-
-#escena:not([data-pos='center']) .letras.larga {
-    display: contents;
-}
-
 .rumbo:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
 }
 
-[data-pos='center'] #nombre {
-    left: 10vw;
-    top: 50%;
-    transform: translate(0, -50%) rotate(0deg);
-    font-size: clamp(1.125rem, 3.5vw, 2.75rem);
+#nombre {
+    top: 1.25rem;
+    left: 3vw;
+    font-size: 1.6rem;
+}
+
+#nombre nav {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    height: var(--isla-alto);
+}
+
+#nombre .marca {
+    --marca-alto: calc(var(--isla-boton) * 1.048);
 }
 
 .oculto {
@@ -139,41 +138,22 @@ body {
     position: relative;
 }
 
+.rumbo[data-fijo]::before {
+    content: '';
+    position: absolute;
+    bottom: -0.3rem;
+    left: 50%;
+    width: 0.8rem;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--color-activo);
+    transform: translateX(-50%);
+}
+
 .rumbo::after {
     content: '';
     position: absolute;
     inset: -0.45em -0.2em;
-}
-
-.salto {
-    position: absolute;
-    top: calc(100% + 0.75rem);
-    left: 0;
-    padding: 0.5rem 0.9rem;
-    border: 1px solid var(--color-accent);
-    border-radius: 999px;
-    background: var(--color-surface);
-    color: var(--color-accent);
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    white-space: nowrap;
-    clip-path: inset(50%);
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-}
-
-.salto:focus-visible {
-    clip-path: none;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-}
-
-#escena:not([data-pos='center']) .salto {
-    display: none;
 }
 
 .capa {
@@ -216,14 +196,40 @@ body {
     display: none;
 }
 
+:root:is([data-entrada], [data-presentando]) #nombre {
+    font-size: min(2.45rem, 5vw);
+    line-height: var(--isla-alto);
+}
+
+:root:is([data-entrada], [data-presentando]) #nombre nav {
+    display: block;
+}
+
+:root:is([data-entrada], [data-presentando]) #nombre .marca {
+    --marca-alto: 0.91em;
+}
+
 @media (max-width: 40rem) {
-    [data-pos='center'] .letras .quiebre {
+    #nombre {
+        top: max(1rem, env(safe-area-inset-top, 0px));
+        left: max(1rem, env(safe-area-inset-left, 0px));
+    }
+
+    :root:is([data-entrada], [data-presentando]) #nombre {
+        font-size: min(2.45rem, 9.6vw);
+        white-space: nowrap;
+    }
+
+    :root:is([data-entrada], [data-presentando]) .letras.corta {
+        display: none;
+    }
+
+    :root:is([data-entrada], [data-presentando]) .letras.larga {
         display: inline;
     }
 
-    [data-pos='center'] #nombre {
-        font-size: clamp(1.5rem, 8vw, 2.4rem);
-        line-height: 1.45;
+    :root:is([data-entrada], [data-presentando]) .letras.larga .quiebre {
+        display: inline;
     }
 }
 

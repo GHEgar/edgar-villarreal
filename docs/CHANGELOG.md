@@ -5,6 +5,40 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Agregado
+
+- Navegación fija en todas las pantallas, con el nombre de las cuatro secciones. La opción activa va
+  en negritas y con el color del polvo, las demás se atenúan, en celular el menú es una barra inferior, y las curvas, los hexágonos y el viento se deforman alrededor del menú y del logo.
+
+### Cambiado
+
+- El nombre deja el centro de la pantalla: las iniciales EAVP quedan como logo a la izquierda de la
+  navegación y conservan sus funciones en el inicio. Dentro de una sección, el logo o un clic en la
+  opción marcada regresan al inicio. La E nace al centro y viaja a la esquina, ahí se escribe el
+  nombre, con los apellidos en otra línea en celular, se recoge en las iniciales y después aparece el menú. En las curvas de nivel, la opción
+  activa o la letra del logo levantan un cerro debajo. Mantener presionada la V fija el fondo.
+
+- Fondo nuevo de caracteres ASCII: empieza en blanco y el cursor o el dedo lo van tejiendo. Los
+  caracteres cambian al aparecer y se asientan en una tela de dos tonos que cambia con el movimiento.
+- El marco de cada sección queda fijo y el contenido se desplaza por dentro.
+
+### Corregido
+
+- Los fondos con interacción del menú ya no bajan de 60 cuadros por segundo.
+
+### Eliminado
+
+- El agujero negro, la explosión y la vibración de las letras en la carga por permanencia, que
+  tampoco abre ya una sección: el polvo se junta en un remolino que al final se frena y se abre
+  durante 6 s.
+- El doble clic y el doble toque, que disparaban hacia un borde para abrir su sección.
+- Fondos de hexágonos y retícula: la rotación queda en curvas de nivel, viento, calles y ASCII.
+- Píldora de letras de las secciones, botón de regreso y rosa de los vientos: la navegación fija los
+  sustituye.
+- Botones de salto ocultos para teclado.
+
 ## [0.8.0] - 2026-10-26
 
 ### Agregado

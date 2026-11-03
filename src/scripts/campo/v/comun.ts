@@ -20,12 +20,6 @@ export const distV = (x: number, y: number) => Math.min(...BRAZOS.map((b) => dis
 export const anim = (atributo: string, valores: string, dur: number, begin = 0, extra = '') =>
     `<animate attributeName="${atributo}" values="${valores}" dur="${f1(dur)}s" begin="${f1(begin)}s" repeatCount="indefinite"${extra}/>`;
 
-export const hexagono = (x: number, y: number, r: number) =>
-    `M${Array.from({ length: 6 }, (_, k) => {
-        const a = (Math.PI / 3) * k + Math.PI / 6;
-        return `${f1(x + r * Math.cos(a))} ${f1(y + r * Math.sin(a))}`;
-    }).join('L')}Z`;
-
 export const mascaras = (u: string) =>
     `<mask id="mv${u}" maskUnits="userSpaceOnUse" ${CAJA}><path d="${V}" stroke="white" stroke-width="11"/></mask>` +
     `<mask id="ma${u}" maskUnits="userSpaceOnUse" ${CAJA}><path d="${V}" stroke="white" stroke-width="21"/></mask>`;

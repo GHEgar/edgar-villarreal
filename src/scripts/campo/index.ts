@@ -1,7 +1,7 @@
 import { campo } from '../../config/campo';
 import { crearFondos } from '../fondos';
 import { pintarFilo, pintarHalo } from './bordes';
-import { atraer, dispersar, pintarNucleo, soplar, type Carga } from './carga';
+import { aflojar, atraer, soplar, type Calma, type Carga } from './carga';
 import { crearPaleta } from './color';
 import { crearLetras } from './letras';
 import { crearOrigenes } from './origenes';
@@ -41,11 +41,12 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
 
     const enCentro = () => escena.dataset.pos === 'center';
     const letras = crearLetras(nombre);
-    const { temblar, girarP } = letras;
+    const { girarP } = letras;
     const relieve = crearFondos(() => despertar(), enCentro);
-    const carga: Carga = { lado: null, x: 0, y: 0, t0: 0, q: 0, tactil: false };
+    const carga: Carga = { lado: null, x: 0, y: 0, t0: 0, q: 0 };
+    let calma: Calma | null = null;
 
-    const disparar = (t: number, tx: number, ty: number, llave: boolean) => {
+    const disparar = (t: number, tx: number, ty: number) => {
         const o = letras.cajaP() ?? origen.right;
         const dx = tx - o.x;
         const dy = ty - o.y;
@@ -61,7 +62,6 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
             t0: t,
             d: 0,
             v: campo.velocidad,
-            llave,
             ux,
             uy,
             x0: o.x + ux * medio,
@@ -79,7 +79,6 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         const s = lado === 'top' || lado === 'bottom' ? x / w : y / h;
         golpe[lado] += (clamp(s, 0.04, 0.96) - golpe[lado]) * 0.45;
         relieve.impactar(x, y, ahora);
-        if (f.llave) escena.dispatchEvent(new CustomEvent('escena:llegada', { detail: { lado } }));
     };
 
     let anterior = 0;
@@ -127,18 +126,17 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         }
         if (carga.lado && activo) {
             carga.q = Math.min(1, (t - carga.t0) / campo.permanencia);
-            temblar(carga.q);
             atraer(polvo, carga, t, dt, letras.tono());
             if (carga.q >= 1) {
-                const lado = carga.lado;
-                dispersar(polvo, carga, t);
-                relieve.impactar(carga.x, carga.y, t);
+                calma = { x: carga.x, y: carga.y, t0: t, fuerza: 1 };
                 carga.lado = null;
                 carga.q = 0;
                 escena.classList.remove('cargando');
-                temblar(0);
-                escena.dispatchEvent(new CustomEvent('escena:llegada', { detail: { lado, x: carga.x, y: carga.y } }));
             }
+        }
+        if (calma) {
+            if (t - calma.t0 > campo.calma) calma = null;
+            else aflojar(polvo, calma, t, dt);
         }
         if (activo && reduce.matches && apuntado && intensidad > 0.15) {
             brasa[apuntado] = intensidad * 0.7;
@@ -205,9 +203,8 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
             }
         }
         pintarPolvo(ctx, polvo, t, dt, true, c.polvo);
-        if (carga.lado && activo) pintarNucleo(ctx, carga, puntero, estado.oscuro, c.flecha, t, letras.tono());
 
-        const apagado = !carga.lado && LADOS.every((L) => chispa[L] + brasa[L] < 0.004);
+        const apagado = !carga.lado && !calma && LADOS.every((L) => chispa[L] + brasa[L] < 0.004);
         if (flechas.length === 0 && polvo.length === 0 && apagado && !relieve.ocupado(t)) {
             corriendo = false;
             return;
@@ -220,21 +217,20 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         relieve.empezar(ahora);
     });
 
-    escena.addEventListener('campo:tiro', ((e: CustomEvent<{ x: number; y: number; llave: boolean }>) => {
+    escena.addEventListener('campo:tiro', ((e: CustomEvent<{ x: number; y: number }>) => {
         if (reduce.matches) return;
         sincronizar();
         medir();
-        disparar(ahora, e.detail.x, e.detail.y, e.detail.llave);
+        disparar(ahora, e.detail.x, e.detail.y);
         despertar();
     }) as EventListener);
 
-    escena.addEventListener('campo:carga', ((e: CustomEvent<{ lado: Lado | null; x: number; y: number; tactil?: boolean }>) => {
+    escena.addEventListener('campo:carga', ((e: CustomEvent<{ lado: Lado | null; x: number; y: number }>) => {
         sincronizar();
         const { lado, x, y } = e.detail;
-        carga.tactil = !!e.detail.tactil;
+        if (!lado && carga.lado && carga.q > 0.05) calma = { x: carga.x, y: carga.y, t0: ahora, fuerza: carga.q };
         carga.lado = reduce.matches ? null : lado;
         escena.classList.toggle('cargando', !!carga.lado);
-        if (!carga.lado) temblar(0);
         carga.x = x;
         carga.y = y;
         carga.t0 = ahora;
@@ -257,7 +253,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         if (e.detail.silencioso || reduce.matches) return;
         const o = letras.cajaP() ?? origen.right;
         const [ux, uy] = DIRV[lado];
-        disparar(ahora, o.x + ux * 4000, o.y + uy * 4000, false);
+        disparar(ahora, o.x + ux * 4000, o.y + uy * 4000);
     }) as EventListener);
 
     const puntero: [number, number] = [0, 0];

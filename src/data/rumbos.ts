@@ -6,7 +6,7 @@ import brutoP from '../assets/marca/p.svg?raw';
 export const rumbos = [
     { letra: 'E', rumbo: 'left', seccion: 'Trayectoria', corto: 'Trayectoria', glifo: brutoE.trim() },
     { letra: 'A', rumbo: 'top', seccion: 'Proyectos', corto: 'Proyectos', glifo: brutoA.trim() },
-    { letra: 'V', rumbo: 'bottom', seccion: 'Stack tecnológico', corto: 'Stack', glifo: brutoV.trim() },
+    { letra: 'V', rumbo: 'bottom', seccion: 'Tecnologías', corto: 'Tecnologías', glifo: brutoV.trim() },
     { letra: 'P', rumbo: 'right', seccion: 'Quién soy', corto: 'Quién soy', glifo: brutoP.trim() },
 ] as const;
 

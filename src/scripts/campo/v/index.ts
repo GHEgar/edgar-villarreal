@@ -1,19 +1,19 @@
 import type { IdFondo } from '../../fondos/tipos';
 import { algasSueltas } from './algas';
+import { caracteres } from './ascii';
 import { distV, mascaras, V } from './comun';
 import { cargarDatos, type DatosV } from './datos';
 import { cimas } from './relieve';
-import { coordenadas, ecualizador, trafico } from './urbanas';
+import { trafico } from './urbanas';
 
 const conDatos: Partial<Record<IdFondo, (u: string, d: DatosV) => string>> = {
-    panal: (_u, d) => ecualizador(d),
     calles: trafico,
 };
 
 const sinDatos: Partial<Record<IdFondo, (u: string) => string>> = {
     relieve: (u) => cimas(u, (x, y) => distV(x, y) < 5.5),
     viento: () => algasSueltas(),
-    reticula: coordenadas,
+    ascii: () => caracteres(),
 };
 
 const quieta = (svg: string) => svg.replace(/<animate(Motion)?\b[^>]*\/>/g, '');

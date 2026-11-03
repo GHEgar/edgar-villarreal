@@ -1,10 +1,16 @@
 const VIAJE = 2400;
 const INICIALES = 2000;
 const PASO_INICIAL = 260;
-const BARRIDO = 1600;
+const ENTRA_MENU = 480;
+const PASO_MENU = 90;
+const DURA_MENU = 700;
+const BARRIDO = 800;
 const MASCARA = 'linear-gradient(90deg, #000 33%, transparent 66%)';
 const SUAVE = 'cubic-bezier(.22,1,.36,1)';
 const ESPERA_FUENTES = 1200;
+const PAUSA = 350;
+const FUNDIDO = 350;
+const ASENTAR = 800;
 
 const visible = (el: Element) => el.getClientRects().length > 0;
 
@@ -26,6 +32,39 @@ export function iniciarEntrada(escena: HTMLElement) {
 
     const adelantar = () => {
         animaciones.forEach((a) => a.finish());
+    };
+
+    const letraDe = (m: Element) => m.closest<HTMLElement>('.rumbo')?.dataset.letra ?? '';
+
+    const asentar = (marcas: SVGElement[]) => {
+        const desde = new Map(marcas.map((m) => [letraDe(m), m.getBoundingClientRect()]));
+        raiz.setAttribute('data-asentando', '');
+        raiz.removeAttribute('data-presentando');
+        const finales = Array.from(escena.querySelectorAll<SVGElement>('#nombre .larga .marca'));
+        const salidas = finales.map((m) => {
+            const previo = desde.get(letraDe(m));
+            const r = m.getBoundingClientRect();
+            const inicio = previo
+                ? {
+                    transformOrigin: '0 0',
+                    transform: `translate(${previo.left - r.left}px, ${previo.top - r.top}px) scale(${previo.height / r.height})`,
+                }
+                : { transformOrigin: '0 0', opacity: 0, transform: 'none' };
+            return m.animate([inicio, { transformOrigin: '0 0', opacity: 1, transform: 'none' }], {
+                duration: ASENTAR,
+                easing: SUAVE,
+            }).finished;
+        });
+        window.dispatchEvent(new Event('resize'));
+        const menu = Array.from(escena.querySelectorAll<HTMLElement>('.isla-ir')).map((b, i) => b.animate(
+            [
+                { opacity: 0, transform: 'translateY(-.35rem)', filter: 'blur(4px)' },
+                { opacity: 1, transform: 'none', filter: 'blur(0px)' },
+            ],
+            { duration: DURA_MENU, delay: ENTRA_MENU + i * PASO_MENU, easing: SUAVE, fill: 'backwards' }
+        ).finished);
+        window.setTimeout(() => raiz.removeAttribute('data-asentando'), ENTRA_MENU);
+        return Promise.allSettled([...salidas, ...menu]);
     };
 
     fuentes().then(() => {
@@ -90,9 +129,19 @@ export function iniciarEntrada(escena: HTMLElement) {
                 }
             });
             animaciones.push(barrido);
+            animaciones.push(
+                s.animate([{ opacity: 0.68 }, { opacity: 0 }], {
+                    duration: FUNDIDO,
+                    delay: t0 + BARRIDO * 1.8 + PAUSA,
+                    fill: 'forwards',
+                })
+            );
         });
 
-        Promise.allSettled(animaciones.map((a) => a.finished)).then(lista);
+        Promise.allSettled(animaciones.map((a) => a.finished))
+            .then(() => asentar(marcas))
+            .then(lista);
+        raiz.setAttribute('data-presentando', '');
         raiz.removeAttribute('data-entrada');
         escena.dispatchEvent(new CustomEvent('campo:entrada'));
         window.addEventListener('keydown', adelantar, { once: true });

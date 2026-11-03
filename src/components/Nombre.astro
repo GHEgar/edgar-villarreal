@@ -12,7 +12,7 @@ const trozos = (texto: string) =>
 
 <header id="nombre">
     <h1 class="oculto">{nombreLargo}</h1>
-    <nav aria-label="Secciones">
+    <nav aria-label="Iniciales">
         {
             [nombreCorto, nombreLargo].map((texto, indice) => (
                 <span
@@ -39,14 +39,6 @@ const trozos = (texto: string) =>
                         </>
                     ))}
                 </span>
-            ))
-        }
-        <button type="button" class="centro" aria-label="Volver al centro"></button>
-        {
-            Object.entries(SECCION).map(([rumbo, seccion]) => (
-                <button type="button" class="salto" data-rumbo={rumbo}>
-                    Ir a {seccion}
-                </button>
             ))
         }
     </nav>

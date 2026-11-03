@@ -5,6 +5,7 @@ import { iniciarDisparo } from './disparo';
 const UMBRAL_RUEDA = 70;
 const UMBRAL_DESLIZ = 48;
 const QUIETO = 150;
+const SOSTENER = 600;
 
 const TITULO: Record<string, string> = {
     top: 'titulo-proyectos',
@@ -24,15 +25,14 @@ export function iniciarNavegacion(ctx: Contexto) {
     const rumbos = Array.from(escena.querySelectorAll<HTMLElement>('.rumbo'));
 
     const enCentro = () => (escena.dataset.pos ?? 'center') === 'center';
+    let fijo = false;
 
     const rotularCentro = (b: HTMLElement) => {
         const letra = b.dataset.letra ?? '';
-        b.classList.remove('activo');
-        b.removeAttribute('aria-current');
         const etiquetas: Record<string, () => string> = {
             E: () => `Cambiar el color de las partículas a ${ctx.polvoSiguiente()}`,
             A: ctx.etiquetaTema,
-            V: () => `Cambiar el fondo a ${ctx.fondoSiguiente()}`,
+            V: () => `Cambiar el fondo a ${ctx.fondoSiguiente()}. Mantener presionado para ${fijo ? 'soltar' : 'fijar'} el fondo`,
         };
         const etiqueta = etiquetas[letra];
         if (etiqueta) {
@@ -54,16 +54,18 @@ export function iniciarNavegacion(ctx: Contexto) {
                 rotularCentro(b);
                 return;
             }
-            b.removeAttribute('tabindex');
-            b.removeAttribute('aria-hidden');
-            const activo = escena.dataset.pos === r;
-            b.classList.toggle('activo', activo);
-            const letra = b.dataset.letra ?? '';
-            b.setAttribute(
-                'aria-label',
-                activo ? `${letra}: volver al centro` : `${letra}: ir a ${b.dataset.seccion ?? 'la sección'}`
-            );
-            if (activo) b.setAttribute('aria-current', 'location');
+            if (b.dataset.letra === 'E') {
+                b.removeAttribute('tabindex');
+                b.removeAttribute('aria-hidden');
+                b.setAttribute('aria-label', 'Volver al inicio');
+                return;
+            }
+            b.setAttribute('tabindex', '-1');
+            b.setAttribute('aria-hidden', 'true');
+            b.removeAttribute('aria-label');
+        });
+        escena.querySelectorAll<HTMLElement>('.isla-ir').forEach((b) => {
+            if (b.dataset.rumbo === escena.dataset.pos) b.setAttribute('aria-current', 'location');
             else b.removeAttribute('aria-current');
         });
     };
@@ -158,7 +160,7 @@ export function iniciarNavegacion(ctx: Contexto) {
 
     escena.addEventListener('pointerdown', (e) => {
         if (e.pointerType !== 'touch' || !e.isPrimary || !enSeleccion()) return;
-        if ((e.target as Element | null)?.closest('.rumbo, .salto')) return;
+        if ((e.target as Element | null)?.closest('.rumbo')) return;
         desliz = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp };
     });
 
@@ -182,7 +184,7 @@ export function iniciarNavegacion(ctx: Contexto) {
     const programar = () => {
         window.clearInterval(rotacion);
         rotacion = window.setInterval(() => {
-            if (!document.hidden && !escena.classList.contains('cargando')) rotarFondo();
+            if (!fijo && !document.hidden && !escena.classList.contains('cargando')) rotarFondo();
         }, fondos.rotacion * 1000);
     };
     const rotarFondo = (v?: HTMLElement) => {
@@ -206,9 +208,35 @@ export function iniciarNavegacion(ctx: Contexto) {
         ocultar = window.setTimeout(() => rotulo.classList.remove('visible'), 1800);
     };
 
+    let sostenido = false;
+
+    rumbos
+        .filter((b) => b.dataset.letra === 'V')
+        .forEach((boton) => {
+            let reloj: number | undefined;
+            const soltar = () => window.clearTimeout(reloj);
+            boton.addEventListener('pointerdown', () => {
+                if (!enCentro()) return;
+                sostenido = false;
+                reloj = window.setTimeout(() => {
+                    sostenido = true;
+                    fijo = !fijo;
+                    rumbos.forEach((b) => b.dataset.letra === 'V' && b.toggleAttribute('data-fijo', fijo));
+                    anunciar(fijo ? 'Fondo fijo' : 'Fondo en rotación');
+                    rotularRumbos();
+                }, SOSTENER);
+            });
+            for (const evento of ['pointerup', 'pointerleave', 'pointercancel']) boton.addEventListener(evento, soltar);
+            boton.addEventListener('contextmenu', (e) => e.preventDefault());
+        });
+
     rumbos.forEach((boton) => {
         boton.addEventListener('click', (e) => {
             e.stopPropagation();
+            if (sostenido) {
+                sostenido = false;
+                return;
+            }
             if (enCentro()) {
                 if (boton.dataset.letra === 'A') ctx.alternarTema();
                 const r = boton.getBoundingClientRect();
@@ -218,31 +246,15 @@ export function iniciarNavegacion(ctx: Contexto) {
                 rotularRumbos();
                 return;
             }
-            const rumbo = boton.dataset.rumbo;
-            if (!rumbo) return;
-            mover(escena.dataset.pos === rumbo ? 'center' : rumbo);
+            mover('center');
         });
     });
-
-    escena.querySelectorAll<HTMLElement>('#nombre .centro, .volver').forEach((b) =>
-        b.addEventListener('click', (e) => {
-            e.stopPropagation();
-            mover('center');
-        })
-    );
 
     escena.querySelectorAll<HTMLElement>('.isla-ir').forEach((boton) => {
         boton.addEventListener('click', (e) => {
             e.stopPropagation();
             const rumbo = boton.dataset.rumbo;
-            if (rumbo) mover(rumbo);
-        });
-    });
-
-    escena.querySelectorAll<HTMLElement>('.salto').forEach((boton) => {
-        boton.addEventListener('click', () => {
-            const rumbo = boton.dataset.rumbo;
-            if (rumbo) mover(rumbo);
+            if (rumbo) mover(rumbo === escena.dataset.pos ? 'center' : rumbo);
         });
     });
 

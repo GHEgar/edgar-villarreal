@@ -25,6 +25,7 @@ export interface Campo {
     resplandor: number;
     centrado: boolean;
     permanencia: number;
+    calma: number;
     viento: number;
     topePolvo: number;
     colorFlecha: Par;
@@ -76,6 +77,7 @@ export const campo: Campo = {
     resplandor: 0.5,
     centrado: true,
     permanencia: 5,
+    calma: 6,
     viento: 70,
     topePolvo: 5000,
     colorFlecha: { claro: '#3a3d44', oscuro: '#e6e8ee' },

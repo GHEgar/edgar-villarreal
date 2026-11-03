@@ -1,41 +1,13 @@
 ---
-import { rumbos, type Rumbo } from '../data/rumbos';
-
-interface Props {
-    actual: Rumbo;
-    id: string;
-}
-
-const { actual, id } = Astro.props;
-const activo = rumbos.find((r) => r.rumbo === actual);
+import { rumbos } from '../data/rumbos';
 ---
 
-<div class="isla">
+<nav class="isla" aria-label="Secciones">
     {
-        activo && (
-            <h2 id={id} tabindex="-1" class="isla-actual" data-letra={activo.letra}>
-                <span class="isla-letra" set:html={activo.glifo} />
-                <span class="isla-largo">{activo.seccion}</span>
-                {activo.corto !== activo.seccion && (
-                    <span class="isla-corto" aria-hidden="true">
-                        {activo.corto}
-                    </span>
-                )}
-            </h2>
-        )
+        rumbos.map((r) => (
+            <button type="button" class="isla-ir" data-rumbo={r.rumbo} data-texto={r.corto} aria-label={`Ir a ${r.seccion}`}>
+                {r.corto}
+            </button>
+        ))
     }
-    <nav aria-label="Otras secciones">
-        {
-            rumbos
-                .filter((r) => r.rumbo !== actual)
-                .map((r) => (
-                    <button type="button" class="isla-ir" data-rumbo={r.rumbo} data-letra={r.letra} aria-label={`Ir a ${r.seccion}`}>
-                        <span class="isla-letra" set:html={r.glifo} />
-                        <span class="isla-nombre" aria-hidden="true">
-                            {r.seccion}
-                        </span>
-                    </button>
-                ))
-        }
-    </nav>
-</div>
+</nav>

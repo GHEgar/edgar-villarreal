@@ -23,12 +23,15 @@ export interface Tinta {
     tinta: string;
 }
 
-export type IdFondo = 'relieve' | 'panal' | 'viento' | 'calles' | 'reticula';
+export type IdFondo = 'relieve' | 'viento' | 'calles' | 'ascii';
 
 export interface Fondo {
     nombre: string;
     id: IdFondo;
     respira: boolean;
+    empuja?: boolean;
+    retocarBanda?: (l: Lienzo, fuentes: Fuente[]) => void;
+    dormir?: () => void;
     preparar: (l: Lienzo, t: number, fuentes: Fuente[]) => void;
     repintar: (l: Lienzo, t: number, fuentes: Fuente[]) => void;
     actualizar: (l: Lienzo, t: number, fuentes: Fuente[], respiro: boolean, dt: number) => void;

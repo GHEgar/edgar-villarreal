@@ -1,11 +1,12 @@
 import { viento as cfg } from '../../config/fondos';
 import { crearRuido } from './ruido';
 import type { Calor } from './calor';
+import type { Empuje } from './empuje';
 import { gauss, limpiar, type Fondo, type Fuente, type Lienzo, type Tinta } from './tipos';
 
 const TRAMOS = 4;
 
-export function crearViento(tinta: Tinta): Fondo {
+export function crearViento(tinta: Tinta, empuje: Empuje): Fondo {
     const ruido = crearRuido();
     let semillas: Array<[number, number]> = [];
     let trazos: Float32Array[] = [];
@@ -28,28 +29,25 @@ export function crearViento(tinta: Tinta): Fondo {
         return [ux / n, uy / n];
     };
 
-    const dibujar = (l: Lienzo, t: number, fuentes: Fuente[]) => {
+    let bases: Float32Array[] = [];
+
+    const trazar = (l: Lienzo) => {
         const { ctx } = l;
         limpiar(l);
         const camino = new Path2D();
         const puntas = new Path2D();
-        trazos = semillas.map(([sx, sy]) => {
-            const linea = new Float32Array((cfg.pasos + 1) * 2);
-            let x = sx;
-            let y = sy;
-            linea[0] = x;
-            linea[1] = y;
-            camino.moveTo(x, y);
-            for (let k = 1; k <= cfg.pasos; k++) {
-                const [ux, uy] = direccion(x, y, t, fuentes);
-                x += ux * cfg.paso;
-                y += uy * cfg.paso;
-                linea[k * 2] = x;
-                linea[k * 2 + 1] = y;
-                camino.lineTo(x, y);
+        const q: [number, number] = [0, 0];
+        trazos = bases.map((base) => {
+            const linea = new Float32Array(base.length);
+            for (let k = 0; k < base.length; k += 2) {
+                empuje.desplazar(base[k] ?? 0, base[k + 1] ?? 0, q);
+                linea[k] = q[0];
+                linea[k + 1] = q[1];
+                if (k) camino.lineTo(q[0], q[1]);
+                else camino.moveTo(q[0], q[1]);
             }
-            puntas.moveTo(x + 0.9, y);
-            puntas.arc(x, y, 0.9, 0, Math.PI * 2);
+            puntas.moveTo(q[0] + 0.9, q[1]);
+            puntas.arc(q[0], q[1], 0.9, 0, Math.PI * 2);
             return linea;
         });
         ctx.strokeStyle = tinta.linea;
@@ -62,6 +60,26 @@ export function crearViento(tinta: Tinta): Fondo {
         ctx.globalAlpha = cfg.opacidad * 1.6;
         ctx.fill(puntas);
         ctx.globalAlpha = 1;
+        empuje.despejar(ctx);
+    };
+
+    const dibujar = (l: Lienzo, t: number, fuentes: Fuente[]) => {
+        bases = semillas.map(([sx, sy]) => {
+            const base = new Float32Array((cfg.pasos + 1) * 2);
+            let x = sx;
+            let y = sy;
+            base[0] = x;
+            base[1] = y;
+            for (let k = 1; k <= cfg.pasos; k++) {
+                const [ux, uy] = direccion(x, y, t, fuentes);
+                x += ux * cfg.paso;
+                y += uy * cfg.paso;
+                base[k * 2] = x;
+                base[k * 2 + 1] = y;
+            }
+            return base;
+        });
+        trazar(l);
     };
 
     const preparar = (l: Lienzo, t: number, fuentes: Fuente[]) => {
@@ -111,6 +129,8 @@ export function crearViento(tinta: Tinta): Fondo {
     return {
         nombre: 'Viento',
         id: 'viento',
+        empuja: true,
+        retocarBanda: (l) => trazar(l),
         respira: true,
         preparar,
         repintar: dibujar,

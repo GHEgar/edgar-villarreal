@@ -1,11 +1,11 @@
 import { calor as cfgCalor, fuentes as cfg } from '../../config/fondos';
 import type { Rgb } from '../campo/tipos';
+import { crearAscii } from './ascii';
 import { crearCalles } from './calles';
 import { crearCalor } from './calor';
+import { crearEmpuje } from './empuje';
 import { iguales, type Impacto } from './fuentes';
-import { crearPanal } from './panal';
 import { crearRelieve } from './relieve';
-import { crearReticula } from './reticula';
 import type { Fondo, Fuente, Lienzo, Tinta } from './tipos';
 import { crearViento } from './viento';
 
@@ -19,6 +19,7 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const tinta: Tinta = { linea: 'rgb(120,128,140)', acento: 'rgb(59,111,212)', tinta: 'rgb(240,240,245)' };
     const calor = crearCalor();
+    const empuje = crearEmpuje(despertar);
 
     let forzar = false;
     const avisar = () => {
@@ -26,14 +27,13 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
         despertar();
     };
     const fabricas = [
-        () => crearRelieve(tinta),
-        () => crearPanal(tinta),
-        () => crearViento(tinta),
+        () => crearRelieve(tinta, empuje),
+        () => crearViento(tinta, empuje),
         () => crearCalles(tinta, avisar),
-        () => crearReticula(tinta),
+        () => crearAscii(tinta, empuje, despertar, habilitado),
     ];
     const hechos: Array<Fondo | undefined> = [];
-    const obtener = (n: number) => (hechos[n] ??= fabricas[n]?.() ?? crearRelieve(tinta));
+    const obtener = (n: number) => (hechos[n] ??= fabricas[n]?.() ?? crearRelieve(tinta, empuje));
 
     let indice = Math.floor(Math.random() * fabricas.length);
     let fondo = obtener(indice);
@@ -128,9 +128,13 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
         const lista = reunir(t, cabezas);
         calentar(dt, lista);
         quieto = iguales(lista, ultimas);
+        const empujado = empuje.avanzar(dt) && fondo.empuja;
         if (forzar) {
             forzar = false;
             fondo.preparar(lienzo, t, lista);
+        } else if (empujado) {
+            if (fondo.retocarBanda) fondo.retocarBanda(lienzo, lista);
+            else fondo.repintar(lienzo, t, lista);
         } else if (respirar || !quieto || fondo.ocupado?.()) {
             fondo.actualizar(lienzo, t, lista, respirar, dt);
         }
@@ -144,7 +148,7 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
 
     const ocupado = (t: number) => {
         if (inicio < 0) return false;
-        return revelando(t) || ptr.movido || calor.lectura.maximo() > 0.005 || impactos.length > 0 || !quieto || !!fondo.ocupado?.();
+        return revelando(t) || ptr.movido || calor.lectura.maximo() > 0.005 || impactos.length > 0 || !quieto || !!fondo.ocupado?.() || empuje.animando();
     };
 
     const rgb = (c: Rgb) => `rgb(${c[0]},${c[1]},${c[2]})`;
@@ -163,6 +167,7 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
 
     const siguiente = (x: number, y: number, t: number) => {
         indice = (indice + 1) % fabricas.length;
+        fondo.dormir?.();
         fondo = obtener(indice);
         if (lienzo?.w && pctx) {
             pctx.setTransform(1, 0, 0, 1, 0, 0);

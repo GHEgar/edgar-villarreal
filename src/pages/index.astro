@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Isla from '../components/Isla.astro';
 import Nombre from '../components/Nombre.astro';
 import PanelProyectos from '../components/PanelProyectos.astro';
 import PanelQuienSoy from '../components/PanelQuienSoy.astro';
@@ -8,7 +9,6 @@ import PanelTrayectoria from '../components/PanelTrayectoria.astro';
 import { descripcion, titulo } from '../data/perfil';
 import '../styles/escena/nombre.css';
 import '../styles/escena/paneles.css';
-import '../styles/escena/rosa.css';
 import '../styles/escena/secciones.css';
 import '../styles/escena/cielo.css';
 import '../styles/escena/isla.css';
@@ -25,10 +25,8 @@ import '../styles/escena/transiciones.css';
     <div id="escena" data-pos="center">
         <canvas id="campo" aria-hidden="true"></canvas>
         <Nombre />
+        <Isla />
         <p class="capa" aria-live="polite"></p>
-        <button type="button" class="volver" aria-label="Volver al inicio">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" /></svg>
-        </button>
 
         <main id="lienzo">
             <PanelProyectos />

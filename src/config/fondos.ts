@@ -33,16 +33,6 @@ export const relieve = {
     alzaImpacto: 0.14,
 };
 
-export const panal = {
-    lado: 22,
-    escala: 0.0026,
-    clases: 5,
-    opacidadBorde: 0.06,
-    opacidadClase: 0.02,
-    opacidadCalor: 0.26,
-    deriva: 0.015,
-};
-
 export const viento = {
     separacion: 26,
     pasos: 10,
@@ -63,15 +53,15 @@ export const calles = {
     opacidadCalor: 0.5,
 };
 
-export const reticula = {
-    centro: [20.6736, -103.3446] as const,
-    metrosPorPixel: 3,
-    intervalo: 0.005,
-    marcaCada: 2,
-    opacidad: 0.14,
-    opacidadMarca: 0.3,
-    grosor: 0.6,
-    lente: 0.22,
-    opacidadCalor: 0.55,
-    deriva: 0.6,
+export const ascii = {
+    ancho: 9,
+    alto: 15,
+    tamano: 12,
+    radio: 46,
+    cambio: 0.7,
+    opacidad: 0.5,
+    giro: 0.012,
+    pasoFase: 0.15,
+    cerro: 2,
+    holgura: 170,
 };

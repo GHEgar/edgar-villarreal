@@ -1,5 +1,5 @@
 ---
-import Isla from './Isla.astro';
+import { rumbos } from '../data/rumbos';
 import { enlaces, perfil } from '../data/perfil';
 import { marca, simbolos } from '../data/secciones/leyenda';
 import { RETRATO_ALTO, RETRATO_ANCHO, svgRetrato } from '../data/secciones/retrato';
@@ -11,7 +11,7 @@ const dominio = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(
 ---
 
 <section class="panel mapa quien" data-panel="right" aria-labelledby="titulo-quien" tabindex="0">
-    <Isla actual="right" id="titulo-quien" />
+    <h2 id="titulo-quien" tabindex="-1" class="oculto">{rumbos.find((r) => r.rumbo === 'right')?.seccion}</h2>
     <div class="lamina leyenda-hoja">
         <div class="principal">
             <section>

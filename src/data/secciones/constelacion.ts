@@ -1,5 +1,5 @@
 import { proyectos } from '../proyectos';
-import { AMPLIO, curva, MOVIL, radio, REGLA, REGLA_MOVIL, rotulo, type Lienzo, type Punto } from './cielo';
+import { AMPLIO, curva, MOVIL, radio, rotulo, type Lienzo, type Punto } from './cielo';
 import { esc, f1 } from './comun';
 
 export const ANCHO = AMPLIO.ancho;
@@ -78,75 +78,37 @@ function disponer(l: Lienzo, vertical: boolean): Punto[] {
 export const libre = disponer(AMPLIO, false);
 export const libreMovil = disponer(MOVIL, true);
 
-const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const poligono = (lados: number, r: number, giro: number) =>
+    `M${Array.from({ length: lados }, (_, k) => {
+        const a = giro + (k * Math.PI * 2) / lados;
+        return `${f1(Math.cos(a) * r)} ${f1(Math.sin(a) * r)}`;
+    }).join('L')}Z`;
 
-function tramos(clave: (inicio: string) => string, inicio: number, paso: number) {
-    const lista: Array<{ clave: string; desde: number; hasta: number }> = [];
-    porFecha.forEach((i, k) => {
-        const c = clave(proyectos[i]?.inicio ?? '');
-        const ultimo = lista[lista.length - 1];
-        if (ultimo?.clave === c) ultimo.hasta = k;
-        else lista.push({ clave: c, desde: k, hasta: k });
-    });
-    return lista.map((t) => ({ ...t, a: inicio + t.desde * paso, b: inicio + (t.hasta + 1) * paso, mes: MESES[Number(t.clave.slice(5, 7)) - 1] ?? '' }));
-}
-
-function regla(l: Lienzo, vertical: boolean) {
-    const paso = pasoDe(l, vertical);
-    const inicio = vertical ? l.y0 : l.x0;
-    const fin = vertical ? l.y1 : l.x1;
-    const c = vertical ? REGLA_MOVIL : REGLA;
-    const linea = (t: number, desde: number, hasta: number, clase: string) =>
-        `<path class="${clase}" d="${vertical ? `M${f1(desde)} ${f1(t)}H${f1(hasta)}` : `M${f1(t)} ${f1(desde)}V${f1(hasta)}`}"/>`;
-    const texto = (t: number, o: number, clase: string, ancla: string, valor: string) =>
-        `<text x="${f1(vertical ? o : t)}" y="${f1(vertical ? t + 3 : o)}" text-anchor="${ancla}" class="${clase}">${valor}</text>`;
-    const anios = tramos((f) => f.slice(0, 4), inicio, paso)
-        .map((t, k) => {
-            const largo = t.b - t.a;
-            const valor = vertical || largo >= 34 ? t.clave : `’${t.clave.slice(2)}`;
-            const corto = vertical && largo < 30 ? `’${t.clave.slice(2)}` : valor;
-            return (k ? linea(t.a, vertical ? c - 30 : c - 9, vertical ? c + 9 : c + 30, 'corte') : '') +
-                (vertical ? texto((t.a + t.b) / 2, c - 6, 'anio', 'end', corto) : texto((t.a + t.b) / 2, c + 30, 'anio', 'middle', valor));
-        })
-        .join('');
-    const meses = tramos((f) => f.slice(0, 7), inicio, paso)
-        .map((t, k) => {
-            const largo = t.b - t.a;
-            const valor = !vertical && largo >= 70 ? `${t.mes} ${t.clave.slice(0, 4)}` : largo >= (vertical ? 15 : 17) ? t.mes : '';
-            return (k ? linea(t.a, c - 5, c + 5, 'corte menor') : '') +
-                (valor ? (vertical ? texto((t.a + t.b) / 2, c + 7, 'mes', 'start', valor) : texto((t.a + t.b) / 2, c + 16, 'mes', 'middle', valor)) : '');
-        })
-        .join('');
-    const marcas = porFecha.map((i, k) => linea(inicio + (k + 0.5) * paso, c - 4, c + 4, 'marca').replace('<path ', `<path data-i="${i}" `)).join('');
-    const eje = vertical ? `<path class="eje" d="M${c} ${inicio}V${fin}"/>` : `<path class="eje" d="M${inicio} ${c}H${fin}"/>`;
-    return `<g class="regla" aria-hidden="true">${eje}${meses}${anios}${marcas}</g>`;
-}
+const figura = (forma: 'grande' | 'mediano' | 'chico') =>
+    forma === 'grande' ? poligono(6, 8.5, Math.PI / 6) : forma === 'mediano' ? poligono(4, 7.6, Math.PI / 4) : poligono(3, 5.6, -Math.PI / 2);
 
 function cielo(l: Lienzo, vertical: boolean, puntos: Punto[]) {
     const punto = (i: number): Punto => puntos[i] ?? l.centro;
     const enlaces = aristas
-        .map(([a, b, s], k) => {
+        .map(([a, b, s]) => {
             const d = curva(punto(a), punto(b), l.centro);
-            const viajero = vertical
-                ? ''
-                : `<circle class="viajero" data-a="${a}" data-b="${b}" r="1.8"><animateMotion path="${d}" dur="${f1(2.6 + (k % 4) * 0.5)}s" begin="${f1(k * 0.3)}s" repeatCount="indefinite"/></circle>`;
-            return `<path class="arista" data-a="${a}" data-b="${b}" d="${d}" stroke-width="${f1(0.5 + s * 1.4)}"/>${viajero}`;
+            return `<path class="arista" data-a="${a}" data-b="${b}" d="${d}" pathLength="1" stroke-width="${f1(0.5 + s * 1.4)}"/>`;
         })
         .join('');
     const nodos = proyectos
         .map((p, i) => {
             const producto = !p.iconoId;
+            const forma = !producto ? 'chico' : vecinosDe(i).length >= 4 ? 'grande' : 'mediano';
             const [px, py] = punto(i);
             const r = rotulo([px, py], producto, null, l);
-            const guia = vertical ? `M${f1(-radio(producto) - 3)} 0H${f1(REGLA_MOVIL + 6 - px)}` : `M0 ${f1(radio(producto) + 3)}V${f1(REGLA - 6 - py)}`;
-            return `<g class="nodo${producto ? ' producto' : ''}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(p.nombre)}, ${p.inicio.slice(0, 4)}" transform="translate(${f1(px)} ${f1(py)})">` +
+            return `<g class="nodo${producto ? ' producto' : ''} ${forma}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(p.nombre)}, ${p.inicio.slice(0, 4)}" transform="translate(${f1(px)} ${f1(py)})">` +
                 (vertical ? '<circle r="16" class="toque"/>' : '') +
-                (producto ? `<circle r="${radio(true) + 7}" class="halo"/>` : '') +
-                `<path class="guia" d="${guia}"/><circle r="${radio(producto)}" class="cuerpo"/>` +
+                (forma === 'grande' ? `<path d="${poligono(6, radio(true) + 8, Math.PI / 6)}" class="halo"/>` : '') +
+                `<path d="${figura(forma)}" class="cuerpo"/>` +
                 `<text x="${r.x}" y="${r.y}" text-anchor="${r.ancla}" class="${producto ? 'etq-f' : 'etq-t'}">${esc(p.nombre)}</text></g>`;
         })
         .join('');
-    return `${regla(l, vertical)}<g class="enlaces">${enlaces}</g>${nodos}`;
+    return `<g class="enlaces">${enlaces}</g>${nodos}`;
 }
 
 export const svgConstelacion = cielo(AMPLIO, false, libre);

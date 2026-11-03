@@ -9,6 +9,23 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
+- Las secciones se apilan en una sola página y se construyen con scroll: Trayectoria como un carrete
+  de años con los puestos en pila, Proyectos con los nodos llegando de todos lados antes de enlazarse,
+  Tecnologías con el mosaico aterrizando por grupos y Quién soy con el calendario de contribuciones
+  de GitHub, donde cada cuadro muestra sus contribuciones al tocarlo. El menú salta a cada sección.
+  Las secciones dejan ver el fondo, tienen aire entre ellas y las letras del logo funcionan en
+  todas; el mosaico ocupa todo el ancho y resalta su grupo al pasar el cursor.
+- Footer en dos columnas: correos (Gmail y Hotmail, con la dirección y un botón de copiar que se
+  despliegan debajo al pasar el cursor) y enlaces, y colofón con un botón para volver arriba.
+- En Quién soy el nombre completo aparece como título, escribiéndose con el scroll, con la
+  descripción debajo y del mismo ancho.
+- Trayectoria, Proyectos y Tecnologías muestran su título.
+- Los nodos de la constelación se pueden arrastrar, y la constelación ocupa todo el ancho.
+- La constelación distingue proyectos grandes (hexágonos), medianos (cuadrados) y librerías
+  (triángulos), y sus enlaces llevan pulsos en el color del polvo que viajan de nodo en nodo.
+- La P dispara su proyectil con partículas también dentro de las secciones, y la barra de scroll es
+  delgada y del color del polvo.
+- Script `bun run github` para refrescar el calendario de contribuciones (`src/data/github.json`).
 - Navegación fija en todas las pantallas, con el nombre de las cuatro secciones. La opción activa va
   en negritas y con el color del polvo, las demás se atenúan, en celular el menú es una barra inferior, y las curvas, los hexágonos y el viento se deforman alrededor del menú y del logo.
 
@@ -30,6 +47,8 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ### Eliminado
 
+- El perfil de elevación, el territorio, la leyenda con el retrato y la regla de tiempo de la
+  constelación; también la navegación con la rueda, el deslizar y las flechas del teclado.
 - El agujero negro, la explosión y la vibración de las letras en la carga por permanencia, que
   tampoco abre ya una sección: el polvo se junta en un remolino que al final se frena y se abre
   durante 6 s.
@@ -37,6 +56,7 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 - Fondos de hexágonos y retícula: la rotación queda en curvas de nivel, viento, calles y ASCII.
 - Píldora de letras de las secciones, botón de regreso y rosa de los vientos: la navegación fija los
   sustituye.
+- Estilos, símbolos y datos de hexágonos que quedaron sin uso tras rehacer las secciones.
 - Botones de salto ocultos para teclado.
 
 ## [0.8.0] - 2026-10-26

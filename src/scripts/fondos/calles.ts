@@ -90,7 +90,7 @@ export function crearCalles(tinta: Tinta, avisar: () => void): Fondo {
         ctx.fillStyle = tinta.linea;
         ctx.font = '10px "Inter Variable", system-ui, sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText('Guadalajara · © OpenStreetMap', l.w - 12, l.h - 10);
+        ctx.fillText('Guadalajara · © OpenStreetMap', l.w - 12, l.h - (window.matchMedia('(max-width: 40rem)').matches ? 74 : 10));
         ctx.globalAlpha = 1;
     };
 

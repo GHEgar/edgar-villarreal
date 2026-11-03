@@ -7,7 +7,6 @@ export function crearCielo(svg: SVGSVGElement, libre: Punto[], vecinos: number[]
     const CENTRO = lienzo.centro;
     const nodos = Array.from(svg.querySelectorAll<SVGGElement>('.nodo'));
     const aristas = Array.from(svg.querySelectorAll<SVGPathElement>('.arista'));
-    const viajeros = Array.from(svg.querySelectorAll<SVGCircleElement>('.viajero'));
     const marcas = Array.from(svg.querySelectorAll<SVGPathElement>('.regla .marca'));
     const actual: Punto[] = libre.map(([x, y]) => [x, y]);
     let cuadro = 0;
@@ -34,12 +33,7 @@ export function crearCielo(svg: SVGSVGElement, libre: Punto[], vecinos: number[]
         const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const origen = actual.map(([x, y]): Punto => [x, y]);
         const retraso = origen.map(([x, y]) => Math.min(160, Math.hypot(x - CENTRO[0], y - CENTRO[1]) * 0.45));
-        const fin = () => {
-            viajeros.forEach((v) => {
-                v.querySelector('animateMotion')?.setAttribute('path', aristas.find((a) => a.dataset.a === v.dataset.a && a.dataset.b === v.dataset.b)?.getAttribute('d') ?? '');
-            });
-            svg.classList.remove('moviendo');
-        };
+        const fin = () => svg.classList.remove('moviendo');
         if (quieto) {
             destino.forEach((p, i) => (actual[i] = [p[0], p[1]]));
             colocar(centro);
@@ -72,13 +66,23 @@ export function crearCielo(svg: SVGSVGElement, libre: Punto[], vecinos: number[]
         });
     };
 
+    let centroActual: Punto | null = null;
+
     return {
+        arrastrar: (i: number, punto: Punto) => {
+            cancelAnimationFrame(cuadro);
+            actual[i] = punto;
+            libre[i] = [punto[0], punto[1]];
+            colocar(centroActual);
+        },
         juntar: (i: number) => {
             marcar(new Set(vecinos[i] ?? []), i);
+            centroActual = CENTRO;
             mover(juntar(i, vecinos[i] ?? [], libre, lienzo), CENTRO);
         },
         soltar: () => {
             marcar(new Set(), null);
+            centroActual = null;
             mover(libre, null);
         },
     };

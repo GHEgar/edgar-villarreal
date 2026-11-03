@@ -1,10 +1,10 @@
 import { iniciarCampo } from '../campo';
-import { iniciarQuien } from './quien';
 import { crearContexto } from './contexto';
 import { iniciarEntrada } from './entrada';
 import { iniciarNavegacion } from './navegacion';
 import { iniciarSecciones } from './secciones';
 import { iniciarTema } from './tema';
+import { iniciarTramos } from './tramos';
 
 const escena = document.getElementById('escena');
 if (escena) {
@@ -27,7 +27,7 @@ if (escena) {
     ctx.fondoSiguiente = () => campoApi?.fondoSiguiente() ?? '';
     ctx.siguientePolvo = (x, y) => campoApi?.siguientePolvo(x, y) ?? '';
     ctx.polvoSiguiente = () => campoApi?.polvoSiguiente() ?? '';
-    iniciarQuien(ctx);
+    iniciarTramos(ctx);
     iniciarNavegacion(ctx);
     iniciarSecciones(escena);
 }

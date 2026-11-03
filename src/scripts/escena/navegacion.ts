@@ -1,10 +1,7 @@
 import { fuentes as fondos } from '../../config/fondos';
-import { ENTRADA, SALIDA, type Contexto } from './contexto';
+import type { Contexto } from './contexto';
 import { iniciarDisparo } from './disparo';
 
-const UMBRAL_RUEDA = 70;
-const UMBRAL_DESLIZ = 48;
-const QUIETO = 150;
 const SOSTENER = 600;
 
 const TITULO: Record<string, string> = {
@@ -21,10 +18,9 @@ const escribiendo = (objetivo: EventTarget | null) =>
     Boolean(objetivo.closest('input, textarea, select, [contenteditable="true"]'));
 
 export function iniciarNavegacion(ctx: Contexto) {
-    const { escena, enSeleccion } = ctx;
+    const { escena } = ctx;
     const rumbos = Array.from(escena.querySelectorAll<HTMLElement>('.rumbo'));
 
-    const enCentro = () => (escena.dataset.pos ?? 'center') === 'center';
     let fijo = false;
 
     const rotularCentro = (b: HTMLElement) => {
@@ -50,19 +46,7 @@ export function iniciarNavegacion(ctx: Contexto) {
         rumbos.forEach((b) => {
             const r = b.dataset.rumbo;
             if (!r) return;
-            if (enCentro()) {
-                rotularCentro(b);
-                return;
-            }
-            if (b.dataset.letra === 'E') {
-                b.removeAttribute('tabindex');
-                b.removeAttribute('aria-hidden');
-                b.setAttribute('aria-label', 'Volver al inicio');
-                return;
-            }
-            b.setAttribute('tabindex', '-1');
-            b.setAttribute('aria-hidden', 'true');
-            b.removeAttribute('aria-label');
+            rotularCentro(b);
         });
         escena.querySelectorAll<HTMLElement>('.isla-ir').forEach((b) => {
             if (b.dataset.rumbo === escena.dataset.pos) b.setAttribute('aria-current', 'location');
@@ -73,110 +57,12 @@ export function iniciarNavegacion(ctx: Contexto) {
     rotularRumbos();
     document.addEventListener('escena:tema', rotularRumbos);
 
-    const enfocarDestino = (pos: string, previo: string) => {
-        if (pos === 'center') {
-            const letra =
-                rumbos.find((b) => b.dataset.rumbo === previo && visible(b) && !b.hasAttribute('tabindex')) ??
-                rumbos.find((b) => visible(b) && !b.hasAttribute('tabindex'));
-            letra?.focus({ preventScroll: true });
-            return;
-        }
-        document.getElementById(TITULO[pos] ?? '')?.focus({ preventScroll: true });
+    new MutationObserver(rotularRumbos).observe(escena, { attributes: true, attributeFilter: ['data-pos'] });
+
+    const mover = (pos: string) => {
+        ctx.mover(pos);
+        if (pos !== 'center') document.getElementById(TITULO[pos] ?? '')?.focus({ preventScroll: true });
     };
-
-    let bloqueado = false;
-
-    const mover = (pos: string, silencioso = false) => {
-        if (bloqueado || escena.dataset.pos === pos) return false;
-        bloqueado = true;
-        const previo = escena.dataset.pos ?? 'center';
-        escena.dispatchEvent(new CustomEvent('campo:mover', { detail: { pos, silencioso } }));
-        escena.classList.add('cambiando');
-        window.setTimeout(() => {
-            escena.dataset.pos = pos;
-            rotularRumbos();
-            escena.querySelectorAll('.panel').forEach((p) => {
-                p.scrollTop = 0;
-            });
-            enfocarDestino(pos, previo);
-            window.requestAnimationFrame(() => {
-                window.requestAnimationFrame(() => {
-                    escena.classList.remove('cambiando');
-                });
-            });
-        }, SALIDA);
-        window.setTimeout(() => {
-            bloqueado = false;
-        }, SALIDA + ENTRADA);
-        return true;
-    };
-
-    ctx.mover = mover;
-
-    const porVector = (dx: number, dy: number) => {
-        if (Math.abs(dx) > Math.abs(dy)) {
-            mover(dx > 0 ? 'right' : 'left');
-        } else {
-            mover(dy > 0 ? 'bottom' : 'top');
-        }
-    };
-
-    const escala = (e: WheelEvent) => {
-        if (e.deltaMode === 1) return 16;
-        if (e.deltaMode === 2) return window.innerHeight;
-        return 1;
-    };
-
-    let ignorando = false;
-    let accX = 0;
-    let accY = 0;
-    let quieto: number | undefined;
-
-    escena.addEventListener(
-        'wheel',
-        (e) => {
-            if (!enSeleccion() || e.ctrlKey) return;
-            e.preventDefault();
-            const k = escala(e);
-            window.clearTimeout(quieto);
-            quieto = window.setTimeout(() => {
-                accX = 0;
-                accY = 0;
-                ignorando = false;
-            }, QUIETO);
-            if (ignorando) return;
-            accX += e.deltaX * k;
-            accY += e.deltaY * k;
-            if (Math.max(Math.abs(accX), Math.abs(accY)) < UMBRAL_RUEDA) return;
-            porVector(-accX, -accY);
-            accX = 0;
-            accY = 0;
-            ignorando = true;
-        },
-        { passive: false }
-    );
-
-    let desliz: { id: number; x: number; y: number; t: number } | null = null;
-
-    escena.addEventListener('pointerdown', (e) => {
-        if (e.pointerType !== 'touch' || !e.isPrimary || !enSeleccion()) return;
-        if ((e.target as Element | null)?.closest('.rumbo')) return;
-        desliz = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp };
-    });
-
-    escena.addEventListener('pointerup', (e) => {
-        if (!desliz || e.pointerId !== desliz.id) return;
-        const dx = e.clientX - desliz.x;
-        const dy = e.clientY - desliz.y;
-        const rapido = e.timeStamp - desliz.t < 800;
-        desliz = null;
-        if (!rapido || Math.max(Math.abs(dx), Math.abs(dy)) < UMBRAL_DESLIZ) return;
-        porVector(dx, dy);
-    });
-
-    escena.addEventListener('pointercancel', () => {
-        desliz = null;
-    });
 
     iniciarDisparo(ctx);
 
@@ -216,7 +102,6 @@ export function iniciarNavegacion(ctx: Contexto) {
             let reloj: number | undefined;
             const soltar = () => window.clearTimeout(reloj);
             boton.addEventListener('pointerdown', () => {
-                if (!enCentro()) return;
                 sostenido = false;
                 reloj = window.setTimeout(() => {
                     sostenido = true;
@@ -237,16 +122,12 @@ export function iniciarNavegacion(ctx: Contexto) {
                 sostenido = false;
                 return;
             }
-            if (enCentro()) {
-                if (boton.dataset.letra === 'A') ctx.alternarTema();
-                const r = boton.getBoundingClientRect();
-                const [x, y] = [r.left + r.width / 2, r.top + r.height / 2];
-                if (boton.dataset.letra === 'V') rotarFondo(boton);
-                if (boton.dataset.letra === 'E') anunciar(`Partículas · ${ctx.siguientePolvo(x, y)}`);
-                rotularRumbos();
-                return;
-            }
-            mover('center');
+            if (boton.dataset.letra === 'A') ctx.alternarTema();
+            const r = boton.getBoundingClientRect();
+            const [x, y] = [r.left + r.width / 2, r.top + r.height / 2];
+            if (boton.dataset.letra === 'V') rotarFondo(boton);
+            if (boton.dataset.letra === 'E') anunciar(`Partículas · ${ctx.siguientePolvo(x, y)}`);
+            rotularRumbos();
         });
     });
 
@@ -258,19 +139,29 @@ export function iniciarNavegacion(ctx: Contexto) {
         });
     });
 
+    escena.querySelector('.pie-sitio .arriba')?.addEventListener('click', () => mover('center'));
+    escena.querySelectorAll<HTMLButtonElement>('.pie-sitio .copiar').forEach((b) => {
+        const etiqueta = b.querySelector('span');
+        b.addEventListener('click', () => {
+            const correo = b.dataset.correo ?? '';
+            const listo = () => {
+                b.classList.add('copiado');
+                if (etiqueta) etiqueta.textContent = 'Copiado';
+                window.setTimeout(() => {
+                    b.classList.remove('copiado');
+                    if (etiqueta) etiqueta.textContent = 'Copiar';
+                }, 1800);
+            };
+            navigator.clipboard?.writeText(correo).then(listo, () => {
+                const crudo = b.parentElement?.querySelector('.crudo');
+                if (crudo) window.getSelection()?.selectAllChildren(crudo);
+            });
+        });
+    });
+
     window.addEventListener('keydown', (e) => {
-        if (e.altKey || e.ctrlKey || e.metaKey || e.repeat || escribiendo(e.target)) return;
-        const mapa: Record<string, string> = {
-            ArrowUp: 'top',
-            ArrowDown: 'bottom',
-            ArrowLeft: 'left',
-            ArrowRight: 'right',
-            Escape: 'center',
-        };
-        const destino = mapa[e.key];
-        if (!destino) return;
-        if (destino !== 'center' && !enSeleccion()) return;
+        if (e.key !== 'Escape' || e.altKey || e.ctrlKey || e.metaKey || e.repeat || escribiendo(e.target)) return;
         e.preventDefault();
-        mover(destino);
+        mover('center');
     });
 }

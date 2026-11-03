@@ -1,23 +1,18 @@
 ---
 import { rumbos } from '../data/rumbos';
 import { proyectos } from '../data/proyectos';
-import { detalles, teselas } from '../data/secciones/mosaico';
-import { ALTO, ANCHO, svgTerritorio, total, usos } from '../data/secciones/territorio';
-import { stack, stackPlano } from '../data/stack';
+import { detalles, teselas, total } from '../data/secciones/mosaico';
+import { stackPlano } from '../data/stack';
 
 const enStack = new Set(stackPlano.map((s) => s.tec));
 const huerfanas = proyectos.flatMap((p) => p.tecnologias.filter((t) => !enStack.has(t)).map((t) => `${p.nombre}: ${t}`));
 if (huerfanas.length) throw new Error(`Tecnologías fuera del stack: ${huerfanas.join(', ')}`);
-const masUsada = stackPlano.map((s) => s.tec).sort((a, b) => usos(b) - usos(a))[0] ?? '';
 ---
 
-<section class="panel mapa" data-panel="bottom" aria-labelledby="titulo-stack" tabindex="0">
-    <h2 id="titulo-stack" tabindex="-1" class="oculto">{rumbos.find((r) => r.rumbo === 'bottom')?.seccion}</h2>
-    <div class="lamina territorio">
-        <div class="desplazable">
-            <svg viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label="Stack como mapa topográfico: cada grupo es una región y la elevación es el uso" set:html={svgTerritorio} />
-        </div>
-        <ul class="mosaico-stack" aria-label="Stack: cada tesela es una tecnología, más grande entre más proyectos la usan">
+<section class="tramo" data-panel="bottom" aria-labelledby="titulo-stack">
+    <div class="escenario teselado">
+        <h2 id="titulo-stack" tabindex="-1" class="titulo-seccion">{rumbos.find((r) => r.rumbo === 'bottom')?.seccion}</h2>
+        <ul class="mosaico-stack" aria-label="Tecnologías: cada tesela es una tecnología, más grande entre más proyectos la usan">
             {
                 teselas.map((m) => (
                     <li
@@ -64,29 +59,5 @@ const masUsada = stackPlano.map((s) => s.tec).sort((a, b) => usos(b) - usos(a))[
             <ul class="usan"></ul>
         </div>
         <script type="application/json" id="datos-mosaico" set:html={JSON.stringify(detalles)} />
-        <aside class="lateral">
-            <p class="lectura" aria-live="polite" data-total={total}><b id="lectura-stack">{masUsada} · {usos(masUsada)} de {total} proyectos</b></p>
-            <div class="grupos">
-                {
-                    stack.map((g) => (
-                        <section>
-                            <h3>{g.grupo}</h3>
-                            <ul>
-                                {g.items
-                                    .filter((t) => usos(t) > 0)
-                                    .sort((a, b) => usos(b) - usos(a))
-                                    .map((t) => (
-                                        <li data-tec={t} tabindex="0">
-                                            <span>{t}</span>
-                                            <i style={`--uso: ${usos(t) / total}`} />
-                                            <small>{usos(t)}</small>
-                                        </li>
-                                    ))}
-                            </ul>
-                        </section>
-                    ))
-                }
-            </div>
-        </aside>
     </div>
 </section>

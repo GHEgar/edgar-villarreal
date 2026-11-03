@@ -179,9 +179,6 @@ body {
     transform: translate(-50%, 0);
 }
 
-#escena:not([data-pos='center']) .capa {
-    display: none;
-}
 
 .letras .marca-a .neon .relleno {
     fill: currentColor;

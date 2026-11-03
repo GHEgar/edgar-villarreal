@@ -42,7 +42,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
     const enCentro = () => escena.dataset.pos === 'center';
     const letras = crearLetras(nombre);
     const { girarP } = letras;
-    const relieve = crearFondos(() => despertar(), enCentro);
+    const relieve = crearFondos(() => despertar(), () => true);
     const carga: Carga = { lado: null, x: 0, y: 0, t0: 0, q: 0 };
     let calma: Calma | null = null;
 
@@ -167,17 +167,13 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
             f.lado = lado;
 
             const tope = Math.min(d, lim);
-            if (activo) {
-                let n = 0;
-                while (f.pd + paso <= tope && n < 60) {
-                    f.pd += paso;
-                    soltarMota(polvo, f, f.pd, t, letras.tono());
-                    n++;
-                }
-                if (n >= 60) f.pd = tope;
-            } else if (f.pd < tope) {
-                f.pd = tope;
+            let n = 0;
+            while (f.pd + paso <= tope && n < 60) {
+                f.pd += paso;
+                soltarMota(polvo, f, f.pd, t, letras.tono());
+                n++;
             }
+            if (n >= 60) f.pd = tope;
 
             if (d >= lim) {
                 impactar(f, f.x0 + f.ux * lim, f.y0 + f.uy * lim, w, h);
@@ -189,7 +185,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
             const y = f.y0 + f.uy * d;
             cabezas.push([x, y]);
 
-            if (activo) pintarFlecha(ctx, trazo, x, y, Math.atan2(f.uy, f.ux), c.flecha);
+            pintarFlecha(ctx, trazo, x, y, Math.atan2(f.uy, f.ux), c.flecha);
         }
         flechas.length = vivas;
 

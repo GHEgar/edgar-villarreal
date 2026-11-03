@@ -2,7 +2,6 @@ export interface DatosV {
     mayor: string;
     menor: string;
     trafico: string[];
-    hex: Array<[number, number, number, number]>;
 }
 
 let promesa: Promise<DatosV> | null = null;

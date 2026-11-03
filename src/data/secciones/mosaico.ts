@@ -1,6 +1,8 @@
 import { proyectos } from '../proyectos';
 import { icono, stack } from '../stack';
-import { usos } from './territorio';
+
+export const usos = (t: string) => proyectos.filter((p) => p.tecnologias.includes(t)).length;
+export const total = proyectos.length;
 
 const luz = (hex: string) => {
     const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);

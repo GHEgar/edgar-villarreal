@@ -1,0 +1,35 @@
+---
+import { trayectoria } from '../data/perfil';
+import { rumbos } from '../data/rumbos';
+
+const hoy = new Date().getFullYear();
+const puestos = trayectoria
+    .map((t) => {
+        const [a = '', b = ''] = t.periodo.split('—').map((s) => s.trim());
+        return { ...t, desde: Number(a), hasta: b === 'hoy' ? null : Number(b) };
+    })
+    .sort((a, b) => a.desde - b.desde || (a.hasta ?? hoy + 1) - (b.hasta ?? hoy + 1));
+const primero = (puestos[0]?.desde ?? hoy) - 1;
+const anios = Array.from({ length: Math.floor((hoy + 2 - primero) / 2) + 1 }, (_, k) => primero + k * 2);
+---
+
+<section class="tramo largo" data-panel="left" aria-labelledby="titulo-trayectoria" data-desde={primero + 0.5} data-hasta={hoy + 0.85}>
+    <div class="escenario carrete">
+        <h2 id="titulo-trayectoria" tabindex="-1" class="titulo-seccion">{rumbos.find((r) => r.rumbo === 'left')?.seccion}</h2>
+        <div class="anios-fondo" aria-hidden="true">
+            {anios.map((a) => <span data-anio={a}>{a}</span>)}
+        </div>
+        <ol class="pila">
+            {
+                puestos.map((p) => (
+                    <li data-desde={p.desde} data-hasta={p.hasta ?? ''}>
+                        <b>{p.rol}</b>
+                        <span>
+                            {p.periodo} · {p.lugar}
+                        </span>
+                    </li>
+                ))
+            }
+        </ol>
+    </div>
+</section>

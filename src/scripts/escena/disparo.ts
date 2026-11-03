@@ -9,7 +9,7 @@ const letraP = (objetivo: EventTarget | null) =>
 const interactivo = (objetivo: EventTarget | null) =>
     objetivo instanceof Element &&
     !letraP(objetivo) &&
-    Boolean(objetivo.closest('button, a, input, textarea, select, .panel, .isla'));
+    Boolean(objetivo.closest('button, a, input, textarea, select, .tramo, .isla'));
 
 const ladoFuera = (x: number, y: number) => {
     const w = window.innerWidth;
@@ -39,7 +39,7 @@ export function iniciarDisparo(ctx: Contexto) {
 
     escena.addEventListener('pointerdown', (e) => {
         soltar();
-        if (!e.isPrimary || e.button !== 0 || !enCentro() || interactivo(e.target)) return;
+        if (!e.isPrimary || e.button !== 0 || (!enCentro() && !letraP(e.target)) || interactivo(e.target)) return;
         pulsado = { id: e.pointerId, x: e.clientX, y: e.clientY };
     });
 
@@ -47,8 +47,8 @@ export function iniciarDisparo(ctx: Contexto) {
         if (!pulsado || e.pointerId !== pulsado.id) return;
         const movido = Math.hypot(e.clientX - pulsado.x, e.clientY - pulsado.y);
         pulsado = null;
-        if (movido > TOQUE || !enCentro()) return;
         const p = letraP(e.target);
+        if (movido > TOQUE || (!enCentro() && !p)) return;
         const caja = p?.getBoundingClientRect();
         const x = caja ? window.innerWidth + 200 : e.clientX;
         const y = caja ? caja.top + caja.height / 2 : e.clientY;

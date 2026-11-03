@@ -1,7 +1,3 @@
-.cambiando .panel {
-    opacity: 0;
-}
-
 ::view-transition-old(root),
 ::view-transition-new(root) {
     animation: none;
@@ -42,25 +38,12 @@
         transition-duration: 1ms;
     }
 
-    .panel {
-        transition-duration: 1ms;
-        filter: none;
-    }
-
     .rumbo,
-    .titulo,
-    .vista-previa,
-    .tec-chip,
-    .chip,
     .cuadro,
     .cuadro svg,
     .enlaces a,
     .cerrar {
         transition-duration: 1ms;
-    }
-
-    .tarjeta:hover .vista-previa {
-        transform: none;
     }
 }
 

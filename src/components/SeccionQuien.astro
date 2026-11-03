@@ -1,0 +1,46 @@
+---
+import github from '../data/github.json';
+import { nombreLargo, perfil } from '../data/perfil';
+import { rumbos } from '../data/rumbos';
+
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const inicio = new Date(`${github.inicio}T12:00:00Z`);
+const desfase = inicio.getUTCDay();
+const semanas = Math.ceil((github.dias.length + desfase) / 7);
+const fecha = (i: number) => {
+    const d = new Date(inicio);
+    d.setUTCDate(d.getUTCDate() + i);
+    return d;
+};
+const meses = github.dias
+    .map((_, i) => ({ i, d: fecha(i) }))
+    .filter(({ i, d }) => d.getUTCDate() === 1 || i === 0)
+    .map(({ i, d }) => ({ s: Math.floor((i + desfase) / 7), m: MESES[d.getUTCMonth()] ?? '' }));
+const activos = github.dias.filter(([, n]) => n > 0).length;
+const letras = nombreLargo.split('').map((c, i) => ({ c, inicial: c !== ' ' && (i === 0 || nombreLargo[i - 1] === ' ') }));
+---
+
+<section class="tramo" data-panel="right" aria-labelledby="titulo-quien">
+    <h2 id="titulo-quien" tabindex="-1" class="oculto">{rumbos.find((r) => r.rumbo === 'right')?.seccion}</h2>
+    <div class="escenario quien">
+        <header class="encabezado-quien">
+            <p class="nombre-titulo" aria-hidden="true">{letras.map((l) => <span class={l.inicial ? 'inicial' : undefined}>{l.c}</span>)}</p>
+            <p class="nota">{perfil.entrada}</p>
+        </header>
+        <figure class="calendario" style={`--semanas: ${semanas}`} aria-label={`${github.total} contribuciones en GitHub en el último año, ${activos} días con actividad`}>
+            <div class="meses" aria-hidden="true">
+                {meses.map((m) => <span style={`--s: ${m.s + 1}`}>{m.m}</span>)}
+            </div>
+            <p class="dato-dia" aria-live="polite" hidden></p>
+            <div class="dias" aria-hidden="true">
+                {github.dias.map(([nivel], i) => <i class={`n${nivel}`} style={`--s: ${Math.floor((i + desfase) / 7) + 1}; --d: ${((i + desfase) % 7) + 1}`} />)}
+            </div>
+        </figure>
+        <div class="cifras" aria-hidden="true" data-inicio={github.inicio} data-total={github.total}>
+            <div class="dia"><b class="fecha"></b><small class="cuenta"></small></div>
+            <div><b class="total">{github.total.toLocaleString('es-MX')}</b><small>contribuciones en el último año</small></div>
+            <div><b class="activos">{activos}</b><small>días con actividad</small></div>
+        </div>
+        <script type="application/json" id="datos-github" set:html={JSON.stringify(github.dias)} />
+    </div>
+</section>

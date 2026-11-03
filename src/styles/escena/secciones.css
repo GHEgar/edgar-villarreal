@@ -3,10 +3,6 @@
     --tono: var(--tono-polvo, #8a919b);
 }
 
-.mapa.estrecho {
-    --ancho-max: 52rem;
-}
-
 .mapa h2 {
     margin: 0 0 1rem;
 }
@@ -28,12 +24,6 @@
     height: auto;
 }
 
-.mapa .etq {
-    font: 500 10px var(--font-sans);
-    letter-spacing: 0.06em;
-    fill: var(--color-muted);
-}
-
 .mapa .etq-f {
     font: 600 12.5px var(--font-display);
     fill: var(--color-ink);
@@ -44,127 +34,13 @@
     fill: var(--color-muted);
 }
 
-.perfil .banda {
-    stroke: var(--color-ink);
-    stroke-width: 0.5;
-    opacity: 0.25;
-}
-
-.perfil .maestra {
-    stroke: var(--color-ink);
-    stroke-width: 1.1;
-    opacity: 0.4;
-}
-
-.perfil .cima {
-    fill: var(--tono);
-    opacity: 0.45;
-}
-
-.perfil .ruta {
-    fill: none;
-    stroke: var(--color-ink);
-    stroke-width: 2.2;
-    stroke-linejoin: round;
-}
-
-.perfil .eje,
-.perfil .asta {
-    stroke: var(--color-ink);
-    stroke-width: 1;
-}
-
-.perfil .inicio {
-    fill: var(--tono);
-    stroke: var(--color-surface);
-    stroke-width: 0.8;
-    cursor: help;
-}
-
-.perfil .inicio:hover {
-    r: 4px;
-}
-
-.perfil .pie {
-    fill: var(--color-ink);
-}
-
-.perfil .caminante,
-.perfil .hoy {
-    fill: var(--tono);
-}
-
-.hito {
-    cursor: pointer;
-}
-
-.hito .bandera {
-    fill: var(--color-ink);
-    transition: fill 200ms ease;
-}
-
-.hito:hover .bandera,
-.hito.activo .bandera {
-    fill: var(--tono);
-}
-
-.hito:hover .etq-f,
-.hito.activo .etq-f {
-    fill: var(--tono);
-}
-
-.hito:focus,
-.nodo:focus,
-.cota:focus {
+.nodo:focus {
     outline: none;
-}
-
-.hito:focus-visible .bandera {
-    fill: var(--color-accent);
-}
-
-.tarjeta-hito {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 0.25rem 1rem;
-    align-items: baseline;
-    padding: 0.9rem 1.1rem;
-    border-top: 1px solid var(--color-line);
-}
-
-.tarjeta-hito .per {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: var(--tono);
-    font-variant-numeric: tabular-nums;
-}
-
-.tarjeta-hito .rol {
-    font: 600 1.05rem var(--font-display);
-}
-
-.tarjeta-hito .dur {
-    font-size: 0.75rem;
-    color: var(--color-muted);
-}
-
-.tarjeta-hito .lug {
-    grid-column: 2 / 4;
-    font-size: 0.85rem;
-    color: var(--color-muted);
 }
 
 .constelacion {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
-}
-
-.cielo .orbitas {
-    fill: none;
-    stroke: var(--color-ink);
-    stroke-width: 0.6;
-    opacity: 0.3;
 }
 
 .cielo .arista {
@@ -179,20 +55,7 @@
     opacity: 0.95;
 }
 
-.cielo .viajero {
-    fill: var(--tono);
-    opacity: 0.5;
-}
-
-.cielo .viajero.activo {
-    opacity: 1;
-}
-
 .cielo.eligiendo .arista:not(.activa) {
-    opacity: 0.12;
-}
-
-.cielo.eligiendo .viajero:not(.activo) {
     opacity: 0.12;
 }
 
@@ -340,14 +203,9 @@
     overflow: hidden;
 }
 
-.sendero,
 .cielo-movil,
 .asa {
     display: none;
-}
-
-.sendero .etq-f {
-    font-size: 10.5px;
 }
 
 .cielo-movil .toque {
@@ -371,32 +229,8 @@
         display: none;
     }
 
-    .sendero,
     .cielo-movil {
         display: block;
-        width: 100%;
-        height: auto;
-    }
-
-
-    .tarjeta-hito {
-        position: sticky;
-        bottom: 0;
-        grid-template-columns: 1fr auto;
-        background: var(--color-surface);
-    }
-
-    .tarjeta-hito .rol,
-    .tarjeta-hito .lug {
-        grid-column: 1 / -1;
-    }
-
-    [data-panel='top'] {
-        padding-bottom: 30dvh;
-    }
-
-    [data-panel='left'] {
-        padding-bottom: 0;
     }
 
     .constelacion .fichas {

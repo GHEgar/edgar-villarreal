@@ -22,6 +22,7 @@
         "iconos": "node scripts/iconos.mjs",
         "calles": "node scripts/calles.mjs",
         "v-nativa": "node scripts/v-nativa.mjs",
+        "github": "node scripts/github.mjs",
         "lint": "eslint ."
     },
     "dependencies": {

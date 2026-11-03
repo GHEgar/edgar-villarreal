@@ -123,40 +123,6 @@
     --h: 200;
 }
 
-.visor {
-    --v: var(--tono);
-    position: absolute;
-    z-index: 2;
-    pointer-events: none;
-    background:
-        linear-gradient(var(--v) 0 0) top left / 16px 3px no-repeat,
-        linear-gradient(var(--v) 0 0) top left / 3px 16px no-repeat,
-        linear-gradient(var(--v) 0 0) top right / 16px 3px no-repeat,
-        linear-gradient(var(--v) 0 0) top right / 3px 16px no-repeat,
-        linear-gradient(var(--v) 0 0) bottom left / 16px 3px no-repeat,
-        linear-gradient(var(--v) 0 0) bottom left / 3px 16px no-repeat,
-        linear-gradient(var(--v) 0 0) bottom right / 16px 3px no-repeat,
-        linear-gradient(var(--v) 0 0) bottom right / 3px 16px no-repeat;
-}
-
-.visor[hidden] {
-    display: none;
-}
-
-.visor::after {
-    content: attr(data-rotulo);
-    position: absolute;
-    bottom: 100%;
-    left: 0;
-    padding: 0.1rem 0.35rem;
-    background: var(--v);
-    color: var(--color-surface);
-    font: 600 0.6rem/1.4 ui-monospace, monospace;
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-    text-transform: uppercase;
-}
-
 .tesela.elegida {
     z-index: 1;
     outline: 2.5px solid var(--marca, var(--tono));

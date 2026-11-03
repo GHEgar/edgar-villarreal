@@ -1,0 +1,63 @@
+---
+import { enlaces, nombreCorto } from '../data/perfil';
+import { copy, mail, renderIcon } from 'tesela';
+import { marca } from '../data/secciones/leyenda';
+
+const correos = [
+    { nombre: 'Gmail', dir: 'rabe.edgar.gp@gmail.com', icono: `<svg viewBox="0 0 24 24" aria-hidden="true">${marca('Gmail')}</svg>` },
+    { nombre: 'Hotmail', dir: 'rabe_edgar@hotmail.com', icono: renderIcon(mail, { size: 24, stroke: 1.75 }) },
+];
+const copiar = renderIcon(copy, { size: 16, stroke: 1.75 });
+const hoy = new Date();
+const actualizado = new Intl.DateTimeFormat('es-MX', { month: 'long', year: 'numeric' }).format(hoy);
+---
+
+<footer class="pie-sitio">
+    <section class="escribeme" aria-labelledby="titulo-pie">
+        <h2 id="titulo-pie">Escríbeme</h2>
+        <ul class="correos">
+            {
+                correos.map((c) => (
+                    <li class="correo">
+                        <a class="cuenta" href={`mailto:${c.dir}`}>
+                            <Fragment set:html={c.icono} />
+                            <span>{c.nombre}</span>
+                        </a>
+                        <div class="revela">
+                            <div>
+                                <a class="crudo" href={`mailto:${c.dir}`} tabindex="-1">{c.dir}</a>
+                                <button type="button" class="copiar" data-correo={c.dir} aria-label={`Copiar ${c.dir}`}>
+                                    <Fragment set:html={copiar} />
+                                    <span>Copiar</span>
+                                </button>
+                            </div>
+                        </div>
+                    </li>
+                ))
+            }
+        </ul>
+        <ul class="fuentes">
+            {
+                enlaces.map((e) => (
+                    <li>
+                        <a href={e.url} target="_blank" rel="noopener me">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" set:html={marca(e.nombre)} />
+                            <span>{e.nombre}</span>
+                        </a>
+                    </li>
+                ))
+            }
+        </ul>
+    </section>
+    <section class="colofon" aria-label="Colofón">
+        <ul>
+            <li>Hecho con Astro</li>
+            <li>Tipografía: rotulo</li>
+            <li>Íconos: tesela</li>
+            <li>Datos: OpenStreetMap · GitHub</li>
+            <li>Actualizado: {actualizado}</li>
+            <li>© {hoy.getFullYear()} {nombreCorto}</li>
+        </ul>
+        <button type="button" class="arriba">↑ Volver arriba</button>
+    </section>
+</footer>

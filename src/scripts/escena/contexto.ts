@@ -1,6 +1,3 @@
-export const SALIDA = 260;
-export const ENTRADA = 260;
-
 export const suave = (): ScrollBehavior =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 

@@ -35,26 +35,11 @@ const vias = (lista) => lista.map(decodificar).filter((p) => p.some(([x, y]) => 
 const trazo = (p) => `M${p.map(([x, y]) => `${x} ${y}`).join('L')}`;
 const mayores = vias(datos.mayores);
 const menores = vias(datos.menores);
-const puntos = [...mayores, ...menores].flat();
-
-const celdas = [];
-for (let j = 0; j < 10; j++) {
-    for (let i = 0; i < 10; i++) {
-        const x = 14 + i * 8.2 + (j % 2 ? 4.1 : 0);
-        const y = 17 + j * 7.1;
-        if (distV(x, y) >= 7.2) continue;
-        const n = puntos.filter(([px, py]) => Math.hypot(px - x, py - y) < 4.6).length;
-        celdas.push({ x: f1(x), y: f1(y), n, t: f1(x < 50 ? (y - 15) / 70 : 1 + (85 - y) / 70) });
-    }
-}
-const max = Math.max(...celdas.map((c) => c.n), 1);
-
 const salida = {
     mayor: mayores.map(trazo).join(''),
     menor: menores.map(trazo).join(''),
     trafico: mayores.filter((p) => p.length > 3 && p.some(([x, y]) => distV(x, y) < 5)).slice(0, 7).map(trazo),
-    hex: celdas.map((c) => [c.x, c.y, Math.min(4, Math.floor((c.n / max) * 5)), c.t]),
 };
 
 await writeFile(destino, JSON.stringify(salida));
-console.warn('v-nativa.json', salida.trafico.length, 'rutas', salida.hex.length, 'celdas');
+console.warn('v-nativa.json', salida.trafico.length, 'rutas');

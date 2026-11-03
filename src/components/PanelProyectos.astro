@@ -18,61 +18,63 @@ const comunes = (i: number) => {
 };
 ---
 
-<section class="panel mapa" data-panel="top" aria-labelledby="titulo-proyectos">
+<section class="tramo" data-panel="top" aria-labelledby="titulo-proyectos">
     <svg class="simbolos" aria-hidden="true" focusable="false" set:html={simbolos} />
-    <h2 id="titulo-proyectos" tabindex="-1" class="oculto">{rumbos.find((r) => r.rumbo === 'top')?.seccion}</h2>
-    <div class="lamina constelacion">
-        <div class="desplazable">
-            <svg class="cielo" viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label={`Constelación de ${proyectos.length} proyectos con ${aristas.length} enlaces`} set:html={svgConstelacion} />
-        </div>
-        <svg class="cielo cielo-movil" viewBox={`0 0 ${MOVIL_ANCHO} ${MOVIL_ALTO}`} role="img" aria-label={`Constelación de ${proyectos.length} proyectos`} set:html={svgConstelacionMovil} />
-        <div class="fichas" aria-live="polite">
-            <button type="button" class="asa" aria-label="Subir la ficha" aria-expanded="false"></button>
-            {
-                proyectos.map((p, i) => {
-                    const compartidas = comunes(i);
-                    return (
-                        <article class="ficha" data-i={i} hidden>
-                            <span class="serie">{p.iconoId ? 'Librería abierta' : 'Producto'} · {p.inicio.slice(0, 4)}</span>
-                            <h3>
-                                {p.iconoId && (
-                                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <use href={`#${p.iconoId}`} />
-                                    </svg>
+    <div class="escenario mapa">
+        <h2 id="titulo-proyectos" tabindex="-1" class="titulo-seccion">{rumbos.find((r) => r.rumbo === 'top')?.seccion}</h2>
+        <div class="lamina constelacion">
+            <div class="desplazable">
+                <svg class="cielo" viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label={`Constelación de ${proyectos.length} proyectos con ${aristas.length} enlaces`} set:html={svgConstelacion} />
+            </div>
+            <svg class="cielo cielo-movil" viewBox={`0 0 ${MOVIL_ANCHO} ${MOVIL_ALTO}`} role="img" aria-label={`Constelación de ${proyectos.length} proyectos`} set:html={svgConstelacionMovil} />
+            <div class="fichas" aria-live="polite">
+                <button type="button" class="asa" aria-label="Subir la ficha" aria-expanded="false"></button>
+                {
+                    proyectos.map((p, i) => {
+                        const compartidas = comunes(i);
+                        return (
+                            <article class="ficha" data-i={i} hidden>
+                                <span class="serie">{p.iconoId ? 'Librería abierta' : 'Producto'} · {p.inicio.slice(0, 4)}</span>
+                                <h3>
+                                    {p.iconoId && (
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <use href={`#${p.iconoId}`} />
+                                        </svg>
+                                    )}
+                                    {p.nombre}
+                                </h3>
+                                <p class="descripcion">{p.descripcion}</p>
+                                {p.medio && <img class="medio" src={p.medio} alt={`Vista de ${p.nombre}`} loading="lazy" decoding="async" />}
+                                {(p.demo || p.codigo) && (
+                                    <ul class="enlaces">
+                                        {p.demo && (
+                                            <li>
+                                                <a href={p.demo} target="_blank" rel="noopener">
+                                                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-demo" /></svg>
+                                                    Demo
+                                                </a>
+                                            </li>
+                                        )}
+                                        {p.codigo && (
+                                            <li>
+                                                <a href={p.codigo} target="_blank" rel="noopener">
+                                                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-codigo" /></svg>
+                                                    Código
+                                                </a>
+                                            </li>
+                                        )}
+                                    </ul>
                                 )}
-                                {p.nombre}
-                            </h3>
-                            <p class="descripcion">{p.descripcion}</p>
-                            {p.medio && <img class="medio" src={p.medio} alt={`Vista de ${p.nombre}`} loading="lazy" decoding="async" />}
-                            {(p.demo || p.codigo) && (
-                                <ul class="enlaces">
-                                    {p.demo && (
-                                        <li>
-                                            <a href={p.demo} target="_blank" rel="noopener">
-                                                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-demo" /></svg>
-                                                Demo
-                                            </a>
-                                        </li>
-                                    )}
-                                    {p.codigo && (
-                                        <li>
-                                            <a href={p.codigo} target="_blank" rel="noopener">
-                                                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-codigo" /></svg>
-                                                Código
-                                            </a>
-                                        </li>
-                                    )}
+                                <ul class="chips">
+                                    {p.tecnologias.map((t) => (
+                                        <li class={compartidas.has(t) ? 'comun' : undefined}>{t}</li>
+                                    ))}
                                 </ul>
-                            )}
-                            <ul class="chips">
-                                {p.tecnologias.map((t) => (
-                                    <li class={compartidas.has(t) ? 'comun' : undefined}>{t}</li>
-                                ))}
-                            </ul>
-                        </article>
-                    );
-                })
-            }
+                            </article>
+                        );
+                    })
+                }
+            </div>
         </div>
     </div>
     <script type="application/json" id="datos-constelacion" set:html={JSON.stringify(relacion.map((r) => r.vecinos))} />

@@ -2,10 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import Isla from '../components/Isla.astro';
 import Nombre from '../components/Nombre.astro';
+import Pie from '../components/Pie.astro';
 import PanelProyectos from '../components/PanelProyectos.astro';
-import PanelQuienSoy from '../components/PanelQuienSoy.astro';
 import PanelStack from '../components/PanelStack.astro';
-import PanelTrayectoria from '../components/PanelTrayectoria.astro';
+import SeccionQuien from '../components/SeccionQuien.astro';
+import SeccionTrayectoria from '../components/SeccionTrayectoria.astro';
 import { descripcion, titulo } from '../data/perfil';
 import '../styles/escena/nombre.css';
 import '../styles/escena/paneles.css';
@@ -13,11 +14,9 @@ import '../styles/escena/secciones.css';
 import '../styles/escena/cielo.css';
 import '../styles/escena/isla.css';
 import '../styles/escena/leyenda.css';
-import '../styles/escena/territorio.css';
 import '../styles/escena/mosaico.css';
 import '../styles/escena/escritorio.css';
-import '../styles/escena/quien.css';
-import '../styles/escena/retrato.css';
+import '../styles/escena/tramos.css';
 import '../styles/escena/transiciones.css';
 ---
 
@@ -28,11 +27,13 @@ import '../styles/escena/transiciones.css';
         <Isla />
         <p class="capa" aria-live="polite"></p>
 
-        <main id="lienzo">
+        <main id="lienzo" tabindex="-1">
+            <div class="portada"></div>
+            <SeccionTrayectoria />
             <PanelProyectos />
             <PanelStack />
-            <PanelTrayectoria />
-            <PanelQuienSoy />
+            <SeccionQuien />
+            <Pie />
         </main>
     </div>
 </Layout>

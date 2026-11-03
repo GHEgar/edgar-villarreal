@@ -14,15 +14,15 @@ export interface Lienzo {
 }
 
 export const AMPLIO: Lienzo = {
-    ancho: 780,
+    ancho: 1200,
     alto: 560,
     x0: 40,
-    x1: 740,
+    x1: 1160,
     y0: 46,
-    y1: 470,
-    centro: [390, 258],
-    rx: 250,
-    ry: 180,
+    y1: 500,
+    centro: [600, 270],
+    rx: 330,
+    ry: 190,
     holgura: 60,
 };
 
@@ -38,9 +38,6 @@ export const MOVIL: Lienzo = {
     ry: 250,
     holgura: 34,
 };
-
-export const REGLA = 506;
-export const REGLA_MOVIL = 38;
 
 const f1 = (n: number) => n.toFixed(1);
 

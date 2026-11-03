@@ -1,15 +1,7 @@
 import { AMPLIO, MOVIL, type Punto } from '../../data/secciones/cielo';
 import { crearCielo } from './cielo';
 import { iniciarMosaico } from './mosaico';
-import { iniciarRecorrido } from './recorrido';
-import { iniciarRelieve } from './relieve';
-
-interface Hito {
-    periodo: string;
-    rol: string;
-    lugar: string;
-    duracion: string;
-}
+import { iniciarPulsos } from './pulsos';
 
 const leer = <T>(escena: HTMLElement, id: string, vacio: T): T => {
     try {
@@ -33,26 +25,6 @@ const activar = (raiz: Element, selector: string, alElegir: (el: HTMLElement) =>
     });
 };
 
-function iniciarTrayectoria(escena: HTMLElement) {
-    const perfiles = Array.from(escena.querySelectorAll<SVGSVGElement>('.perfil'));
-    const tarjeta = escena.querySelector<HTMLElement>('.tarjeta-hito');
-    const hitos = leer<Hito[]>(escena, 'datos-hitos', []);
-    if (!perfiles.length || !tarjeta) return;
-    const campos = ['per', 'rol', 'dur', 'lug'] as const;
-    const elegir = (i: number) => {
-        const h = hitos[i];
-        if (!h) return;
-        const valores = { per: h.periodo, rol: h.rol, dur: h.duracion, lug: h.lugar };
-        for (const c of campos) {
-            const el = tarjeta.querySelector(`.${c}`);
-            if (el) el.textContent = valores[c];
-        }
-        perfiles.forEach((p) => p.querySelectorAll('.hito').forEach((g) => g.classList.toggle('activo', Number((g as HTMLElement).dataset.i) === i)));
-    };
-    perfiles.forEach((p) => activar(p, '.hito', (g) => elegir(Number(g.dataset.i))));
-    elegir(hitos.length - 1);
-}
-
 function iniciarConstelacion(escena: HTMLElement) {
     const cielos = Array.from(escena.querySelectorAll<SVGSVGElement>('.cielo'));
     const vecinos = leer<number[][]>(escena, 'datos-constelacion', []);
@@ -71,9 +43,9 @@ function iniciarConstelacion(escena: HTMLElement) {
         const cerca = new Set(i === null ? [] : [i, ...(vecinos[i] ?? [])]);
         cielos.forEach((c) => {
             c.classList.toggle('eligiendo', i !== null);
-            c.querySelectorAll<SVGElement>('.arista, .viajero').forEach((el) => {
+            c.querySelectorAll<SVGElement>('.arista').forEach((el) => {
                 const toca = i !== null && (Number(el.dataset.a) === i || Number(el.dataset.b) === i);
-                el.classList.toggle(el.classList.contains('arista') ? 'activa' : 'activo', toca);
+                el.classList.toggle('activa', toca);
             });
             c.querySelectorAll<SVGGElement>('.nodo').forEach((g) => {
                 const j = Number(g.dataset.i);
@@ -101,7 +73,42 @@ function iniciarConstelacion(escena: HTMLElement) {
             if (!(e.target as Element | null)?.closest('.nodo') && elegido !== null) elegir(null);
         })
     );
-    cielos.forEach((cielo) => activar(cielo, '.nodo', (g) => elegir(Number(g.dataset.i))));
+    let arrastrado = false;
+    cielos.forEach((cielo, k) => {
+        let toma: { i: number; x: number; y: number; id: number } | null = null;
+        const aSvg = (e: PointerEvent): Punto => {
+            const m = cielo.getScreenCTM()?.inverse();
+            const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);
+            return [p.x, p.y];
+        };
+        cielo.addEventListener('pointerdown', (e) => {
+            const g = (e.target as Element | null)?.closest<SVGGElement>('.nodo');
+            if (!g || cielo.classList.contains('armando')) return;
+            toma = { i: Number(g.dataset.i), x: e.clientX, y: e.clientY, id: e.pointerId };
+            arrastrado = false;
+        });
+        cielo.addEventListener('pointermove', (e) => {
+            if (!toma || e.pointerId !== toma.id) return;
+            if (!arrastrado && Math.hypot(e.clientX - toma.x, e.clientY - toma.y) < 5) return;
+            if (!arrastrado) cielo.setPointerCapture(e.pointerId);
+            arrastrado = true;
+            cielo.classList.add('arrastrando');
+            animados[k]?.arrastrar(toma.i, aSvg(e));
+        });
+        const soltar = () => {
+            toma = null;
+            cielo.classList.remove('arrastrando');
+        };
+        cielo.addEventListener('pointerup', soltar);
+        cielo.addEventListener('pointercancel', soltar);
+        activar(cielo, '.nodo', (g) => {
+            if (arrastrado) {
+                arrastrado = false;
+                return;
+            }
+            elegir(Number(g.dataset.i));
+        });
+    });
     const levantar = (alta: boolean) => {
         hoja?.classList.toggle('alta', alta);
         asa?.setAttribute('aria-expanded', String(alta));
@@ -115,35 +122,11 @@ function iniciarConstelacion(escena: HTMLElement) {
     mostrar(null);
 }
 
-function iniciarTerritorio(escena: HTMLElement) {
-    const lamina = escena.querySelector<HTMLElement>('.territorio');
-    const lectura = escena.querySelector<HTMLElement>('#lectura-stack');
-    const total = escena.querySelector<HTMLElement>('.territorio .lectura')?.dataset.total ?? '';
-    if (!lamina || !lectura) return;
-    const leerCota = (e: Event) => {
-        const el = (e.target as Element | null)?.closest<HTMLElement | SVGGElement>('.cota, [data-tec]');
-        const tec = el?.dataset.tec;
-        if (!tec) return;
-        lamina.querySelectorAll('.activa').forEach((c) => c.classList.remove('activa'));
-        lamina.querySelectorAll<HTMLElement | SVGGElement>(`[data-tec="${CSS.escape(tec)}"]`).forEach((c) => c.classList.add('activa'));
-        const g = lamina.querySelector<SVGGElement>(`.cota[data-tec="${CSS.escape(tec)}"]`);
-        lectura.textContent = `${tec} · ${g?.dataset.u ?? 0} de ${total} proyectos`;
-    };
-    activar(lamina.querySelector('.grupos') ?? lamina, '[data-tec]', (li) => {
-        lamina.dispatchEvent(new CustomEvent('cota', { detail: li.dataset.tec ?? '' }));
-    });
-    lamina.addEventListener('pointerover', leerCota);
-    lamina.addEventListener('focusin', leerCota);
-}
-
 export function iniciarSecciones(escena: HTMLElement) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         escena.querySelectorAll('.mapa animate, .mapa animateMotion').forEach((a) => a.remove());
     }
-    iniciarTrayectoria(escena);
     iniciarConstelacion(escena);
-    iniciarTerritorio(escena);
-    const mosaico = iniciarMosaico(escena);
-    if (mosaico) iniciarRecorrido(escena, mosaico);
-    iniciarRelieve(escena);
+    iniciarPulsos(escena);
+    iniciarMosaico(escena);
 }

@@ -17,7 +17,7 @@
 }
 
 .portada {
-    height: 62%;
+    height: 100%;
 }
 
 .tramo {
@@ -52,26 +52,63 @@
     letter-spacing: -0.01em;
 }
 
-.nombre-titulo span {
-    opacity: 0;
-    transition: opacity 180ms ease;
+.nombre-titulo .palabra {
+    white-space: nowrap;
 }
 
-.nombre-titulo span.visible {
+.nombre-titulo .palabra > span {
+    position: relative;
+    opacity: 0;
+}
+
+.nombre-titulo .palabra > .visible {
     opacity: 1;
+}
+
+.nota .pendiente {
+    opacity: 0;
+}
+
+.nota .escrito.carro::after {
+    content: '';
+    display: inline-block;
+    width: 0.08em;
+    height: 1em;
+    margin-right: -0.08em;
+    background: var(--tono-polvo, var(--color-activo));
+    vertical-align: -0.12em;
+    animation: carro 900ms steps(1) infinite;
+}
+
+.nombre-titulo .carro::after {
+    content: '';
+    position: absolute;
+    top: 0.12em;
+    left: 100%;
+    width: 0.07em;
+    height: 0.95em;
+    margin-left: 0.04em;
+    background: var(--tono-polvo, var(--color-activo));
+    animation: carro 900ms steps(1) infinite;
+}
+
+@keyframes carro {
+    50% {
+        opacity: 0;
+    }
 }
 
 .pie-sitio {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 2rem 4rem;
-    margin-top: calc(var(--vista) * 0.8);
-    padding: 3rem 10vw calc(var(--pie) + 3rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 3rem;
+    margin-top: calc(var(--vista) * 1.1);
+    padding: 5rem 10vw calc(var(--pie) + 7rem);
 }
 
 .pie-sitio h2 {
-    margin: 0 0 1rem;
-    font: 500 clamp(2rem, 5vw, 3.6rem) / 1 var(--font-display);
+    margin: 0 0 1.25rem;
+    font: 500 clamp(1.6rem, 3vw, 2.4rem) / 1 var(--font-display);
 }
 
 .pie-sitio ul {
@@ -83,7 +120,6 @@
 .pie-sitio .correos {
     display: grid;
     gap: 0.6rem;
-    margin-bottom: 1.5rem;
 }
 
 .pie-sitio .correo {
@@ -116,15 +152,14 @@
 
 .pie-sitio .revela > div {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.4rem 0.75rem;
+    gap: 0.6rem;
     min-height: 0;
-    padding-left: calc(var(--icono-correo) + 0.6rem);
+    padding: 0.2rem 0 0.2rem calc(var(--icono-correo) + 0.6rem);
     overflow: hidden;
 }
 
-.pie-sitio .correo:is(:hover, :focus-within) .revela {
+.pie-sitio li:is(:hover, :focus-within) > .revela {
     grid-template-rows: 1fr;
     opacity: 1;
 }
@@ -133,24 +168,62 @@
     color: var(--color-muted);
     font-size: 0.95rem;
     text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.pie-sitio .fuentes li {
+    --icono-correo: 1.4rem;
+}
+
+.pie-sitio .fuentes .crudo {
+    display: block;
+    font-size: 0.8rem;
 }
 
 .pie-sitio .copiar {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.25rem 0.55rem;
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0;
     border: 1px solid var(--color-line);
-    border-radius: 999px;
-    background: none;
+    border-radius: 50%;
+    background: var(--color-surface);
     color: var(--color-ink);
-    font: 500 0.8rem var(--font-sans);
     cursor: pointer;
+    transition:
+        color 160ms ease,
+        border-color 160ms ease;
+}
+
+.pie-sitio .copiar:hover {
+    border-color: var(--color-ink);
 }
 
 .pie-sitio .copiar svg {
     width: 1rem;
     height: 1rem;
+}
+
+.pie-sitio .copiar span {
+    position: absolute;
+    left: calc(100% + 0.4rem);
+    bottom: 100%;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    background: var(--color-ink);
+    color: var(--color-surface);
+    font: 500 0.7rem var(--font-sans);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease;
+}
+
+.pie-sitio .copiar.copiado span {
+    opacity: 1;
 }
 
 .pie-sitio .copiar.copiado {
@@ -159,6 +232,10 @@
 }
 
 @media (hover: none) {
+    .pie-sitio .fuentes .crudo {
+        display: none;
+    }
+
     .pie-sitio .revela {
         grid-template-rows: 1fr;
         opacity: 1;
@@ -166,7 +243,12 @@
 }
 
 .cielo .nodo {
+    cursor: grab;
     touch-action: none;
+}
+
+.cielo.armando .nodo {
+    cursor: default;
 }
 
 .cielo.arrastrando,
@@ -175,14 +257,17 @@
 }
 
 .pie-sitio .fuentes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem 1.4rem;
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+}
+
+.pie-sitio .fuentes > li > a {
+    width: fit-content;
 }
 
 .pie-sitio .colofon {
     display: grid;
-    align-content: end;
+    align-content: space-between;
     gap: 1.2rem;
     font-size: 0.85rem;
     line-height: 1.7;
@@ -224,6 +309,7 @@
 .carrete .anios-fondo span {
     position: absolute;
     bottom: 0;
+    left: 0;
     color: var(--color-ink);
     opacity: 0.08;
 }
@@ -303,6 +389,7 @@
 }
 
 .teselado .mosaico-stack {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(var(--columnas, 18), minmax(0, 1fr));
     grid-auto-flow: dense;
@@ -320,7 +407,7 @@
     padding: 1.5rem 1vw;
 }
 
-.quien > :not(.calendario) {
+.quien > * {
     margin-inline: 9vw;
 }
 
@@ -341,12 +428,98 @@
 
 .calendario {
     position: relative;
-    width: 100%;
-    margin: 0;
+    margin-block: 0;
 }
 
 .calendario .dias i {
     cursor: pointer;
+}
+
+.calendario .recorrer {
+    --asa: 2.6rem;
+    position: relative;
+    margin-top: 0.5rem;
+    opacity: 0.45;
+    transition: opacity 200ms ease;
+}
+
+.calendario:hover .recorrer,
+.calendario .recorrer:focus-within {
+    opacity: 1;
+}
+
+.calendario .asa-recorrido {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--x, 1) * (100% - var(--asa)));
+    display: flex;
+    justify-content: center;
+    width: var(--asa);
+    color: var(--tono-polvo, var(--color-activo));
+    translate: 0 -50%;
+    pointer-events: none;
+}
+
+.calendario .asa-recorrido svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    margin-inline: -0.2rem;
+    transition: translate 200ms ease;
+}
+
+.calendario .recorrer:hover .asa-recorrido svg:first-child,
+.calendario .recorrido.tomado + .asa-recorrido svg:first-child {
+    translate: -0.2rem 0;
+}
+
+.calendario .recorrer:hover .asa-recorrido svg:last-child,
+.calendario .recorrido.tomado + .asa-recorrido svg:last-child {
+    translate: 0.2rem 0;
+}
+
+.calendario .recorrido {
+    display: block;
+    width: 100%;
+    height: 1.4rem;
+    margin: 0;
+    background: none;
+    appearance: none;
+    cursor: ew-resize;
+}
+
+.calendario .recorrido.tomado {
+    cursor: grabbing;
+}
+
+.calendario .recorrido::-webkit-slider-runnable-track {
+    height: 1px;
+    background: var(--color-line);
+}
+
+.calendario .recorrido::-moz-range-track {
+    height: 1px;
+    background: var(--color-line);
+}
+
+.calendario .recorrido::-webkit-slider-thumb {
+    width: var(--asa);
+    height: 1.4rem;
+    margin-top: -0.7rem;
+    border: 0;
+    background: transparent;
+    appearance: none;
+}
+
+.calendario .recorrido::-moz-range-thumb {
+    width: var(--asa);
+    height: 1.4rem;
+    border: 0;
+    background: transparent;
+}
+
+.calendario .recorrido:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
 }
 
 .calendario .dias i.elegido {
@@ -501,6 +674,29 @@
     .mosaico-stack:has(.g7:hover) .tesela:not(.g7) {
         opacity: 0.4;
     }
+
+    .teselado .mosaico-stack .tesela {
+        cursor: grab;
+    }
+
+    .teselado .mosaico-stack.acomodando .tesela:not(.cero) {
+        opacity: 1;
+    }
+
+    .teselado .mosaico-stack.acomodando .tesela {
+        cursor: grabbing;
+    }
+
+    .teselado .mosaico-stack .tesela.arrastrada {
+        z-index: 3;
+        scale: 1.12;
+        box-shadow: 0 12px 28px oklch(0 0 0 / 0.3);
+        transition: none;
+    }
+
+    .teselado .mosaico-stack .tesela.arrastrada::after {
+        opacity: 0;
+    }
 }
 
 @media (max-width: 40rem) {
@@ -509,8 +705,12 @@
         padding-inline: 1.25rem;
     }
 
-    .quien > :not(.calendario) {
+    .quien > * {
         margin-inline: 0.75rem;
+    }
+
+    .pie-sitio .fuentes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .titulo-seccion,
@@ -569,5 +769,10 @@
     .calendario .dias i,
     .carrete .pila b {
         transition: none;
+    }
+
+    .nombre-titulo .carro::after,
+    .nota .escrito.carro::after {
+        animation: none;
     }
 }

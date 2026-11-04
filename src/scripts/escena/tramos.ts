@@ -1,22 +1,12 @@
+import { calendario } from './calendario';
 import { suave as desplazamiento, type Contexto } from './contexto';
-
-type Pintor = { pintar: (p: number) => void; medir?: () => void };
-
-const tramo = (p: number, a: number, b: number) => Math.max(0, Math.min(1, (p - a) / (b - a)));
-const suave = (t: number) => t * t * (3 - 2 * t);
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const rebote = (t: number) => (t <= 0 ? 0 : 1 + 2.6 * (t - 1) ** 3 + 1.6 * (t - 1) ** 2);
-const azar = (texto: string) => {
-    let h = 2166136261;
-    for (const c of texto) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
-    return (h >>> 0) / 4294967296;
-};
+import { azar, lerp, rebote, suave, tramo, type Pintor } from './curvas';
 
 function carrete(t: HTMLElement): Pintor {
     const desde = Number(t.dataset.desde);
     let hasta = Number(t.dataset.hasta);
-    const fondo = t.querySelector<HTMLElement>('.anios-fondo');
     const anios = Array.from(t.querySelectorAll<HTMLElement>('.anios-fondo span'));
+    const pila = t.querySelector<HTMLElement>('.pila');
     const puestos = Array.from(t.querySelectorAll<HTMLElement>('.pila li')).map((li) => ({
         li,
         desde: Number(li.dataset.desde),
@@ -24,18 +14,29 @@ function carrete(t: HTMLElement): Pintor {
     }));
     let paso = 120;
     let ancho = 800;
+    let borde = 80;
+    let anchos: number[] = [];
     let altos = new Map<HTMLElement, number>();
+    let arranque = 0;
     const medir = () => {
         ancho = t.clientWidth;
-        paso = ((anios[0]?.offsetWidth ?? 200) * 1.25) / 2;
+        arranque = pila?.offsetTop ?? 0;
+        borde = pila?.offsetLeft ?? ancho * 0.1;
+        anchos = anios.map((s) => s.offsetWidth);
+        paso = ((anchos[0] ?? 200) * 1.25) / 2;
         altos = new Map(puestos.map((q) => [q.li, q.li.offsetHeight + 18]));
-        anios.forEach((s) => (s.style.left = `${(Number(s.dataset.anio) - desde) * paso}px`));
         const ultimo = anios[anios.length - 1];
-        if (ultimo) hasta = Math.max(Number(t.dataset.hasta), Number(ultimo.dataset.anio) + (ancho * 0.62 + ultimo.offsetWidth) / paso + 0.2);
+        if (ultimo) hasta = Math.max(Number(t.dataset.hasta), Number(ultimo.dataset.anio) + (ancho * 0.62 - borde) / paso + 0.4);
     };
-    const pintar = (p: number) => {
-        const ahora = lerp(desde, hasta, p);
-        if (fondo) fondo.style.translate = `${ancho * 0.62 - (ahora - desde) * paso}px 0`;
+    const pintar = (_p: number, entrada: number) => {
+        const ahora = lerp(desde, hasta, tramo(entrada, arranque, t.offsetHeight));
+        const natural = anios.map((s) => ancho * 0.62 - (ahora - Number(s.dataset.anio)) * paso);
+        anios.forEach((s, i) => {
+            const x = natural[i] ?? 0;
+            const siguiente = natural[i + 1];
+            const tope = siguiente === undefined ? Infinity : siguiente - (anchos[i] ?? 0) - paso * 0.2;
+            s.style.translate = `${Math.min(Math.max(x, borde), tope).toFixed(1)}px 0`;
+        });
         const llegados = puestos.filter((q) => ahora >= q.desde - 0.3).reverse();
         puestos.forEach((q) => {
             const v = suave(tramo(ahora, q.desde - 0.3, q.desde + 0.4));
@@ -64,8 +65,12 @@ function constelacion(t: HTMLElement): Pintor {
     }
     const aristas = Array.from(t.querySelectorAll<SVGPathElement>('.cielo .arista'));
     const cielos = Array.from(t.querySelectorAll<SVGSVGElement>('.cielo'));
+    const lamina = t.querySelector<HTMLElement>('.lamina');
+    let arranque = 0;
+    const medir = () => (arranque = (lamina?.offsetTop ?? 0) + window.innerHeight * 0.05);
     let listo = false;
-    const pintar = (p: number) => {
+    const pintar = (_p: number, entrada: number) => {
+        const p = tramo(entrada, arranque, t.offsetHeight);
         if (p >= 1 && listo) return;
         listo = p >= 1;
         cielos.forEach((c) => c.classList.toggle('armando', !listo));
@@ -81,7 +86,7 @@ function constelacion(t: HTMLElement): Pintor {
             a.style.strokeDashoffset = listo ? '' : String(1 - v);
         });
     };
-    return { pintar };
+    return { pintar, medir };
 }
 
 function teselado(t: HTMLElement): Pintor {
@@ -94,100 +99,29 @@ function teselado(t: HTMLElement): Pintor {
     const escenario = t.querySelector<HTMLElement>('.escenario') ?? t;
     let ancho = 600;
     let alto = 400;
+    let arranque = 0;
+    let llegada = 1;
     const medir = () => {
         ancho = escenario.clientWidth;
         alto = escenario.clientHeight;
+        llegada = alto + (t.offsetHeight - alto) * 0.9;
         if (!lista) return;
         const libre = alto - (escenario.querySelector<HTMLElement>('.titulo-seccion')?.offsetHeight ?? 0) - 24;
         let columnas = window.matchMedia('(max-width: 40rem)').matches ? 12 : 18;
         lista.style.setProperty('--columnas', String(columnas));
         while (lista.offsetHeight > libre && columnas < 48) lista.style.setProperty('--columnas', String(++columnas));
+        arranque = lista.offsetTop + alto * 0.08;
     };
-    const pintar = (p: number) =>
+    const pintar = (_p: number, entrada: number) => {
+        const q0 = tramo(entrada, arranque, llegada);
         teselas.forEach((q) => {
-            const v = suave(tramo(p, 0.08 + (q.grupo / 8) * 0.66, 0.08 + (q.grupo / 8) * 0.66 + 0.26));
+            if (q.el.classList.contains('arrastrada')) return;
+            const v = suave(tramo(q0, (q.grupo / 8) * 0.7, (q.grupo / 8) * 0.7 + 0.3));
             q.el.style.translate = v >= 1 ? '' : `${((1 - v) * q.x * ancho * 0.8).toFixed(1)}px ${((1 - v) * q.y * alto * 0.8).toFixed(1)}px`;
             q.el.style.scale = v >= 1 ? '' : lerp(q.s, 1, v).toFixed(2);
             q.el.style.opacity = v >= 1 ? '' : v.toFixed(2);
         });
-    return { pintar, medir };
-}
-
-function calendario(t: HTMLElement): Pintor {
-    const cifras = t.querySelector<HTMLElement>('.cifras');
-    const nombre = Array.from(t.querySelectorAll<HTMLElement>('.nombre-titulo span'));
-    const resto = nombre.filter((s) => !s.classList.contains('inicial'));
-    const fecha = t.querySelector<HTMLElement>('.fecha');
-    const cuenta = t.querySelector<HTMLElement>('.cuenta');
-    const total = t.querySelector<HTMLElement>('.total');
-    const activos = t.querySelector<HTMLElement>('.activos');
-    let dias: Array<[number, number]> = [];
-    try {
-        dias = JSON.parse(t.querySelector('#datos-github')?.textContent ?? '[]') as Array<[number, number]>;
-    } catch {
-        dias = [];
-    }
-    const inicio = new Date(`${cifras?.dataset.inicio ?? '2025-01-01'}T12:00:00`);
-    const celdas = Array.from(t.querySelectorAll<HTMLElement>('.dias i')).map((el, i) => {
-        const a = azar(`c${i}`) * Math.PI * 2;
-        return { el, s: Number(el.style.getPropertyValue('--s')) - 1, a, giro: (azar(`g${i}`) - 0.5) * 540, pintada: false };
-    });
-    const semanas = Math.max(1, ...celdas.map((c) => c.s + 1));
-    let radio = 900;
-    const medir = () => (radio = Math.max(window.innerWidth, window.innerHeight) * 0.9);
-    const formato = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
-    const pintar = (p: number) => {
-        const escritas = Math.round(tramo(p, 0.02, 0.2) * resto.length);
-        resto.forEach((s, k) => s.classList.toggle('escrita', k < escritas));
-        nombre.forEach((s) => s.classList.toggle('visible', s.classList.contains('inicial') || s.classList.contains('escrita')));
-        const gris = tramo(p, 0, 0.62) * (semanas + 2);
-        const color = tramo(p, 0.18, 0.9) * (semanas + 2);
-        const k = Math.floor(tramo(p, 0.18, 0.9) * dias.length);
-        let suma = 0;
-        let conDatos = 0;
-        celdas.forEach((c, i) => {
-            const g = suave(Math.max(0, Math.min(1, (gris - c.s) / 2)));
-            c.el.style.translate = g >= 1 ? '' : `${(Math.cos(c.a) * radio * (1 - g)).toFixed(1)}px ${(Math.sin(c.a) * radio * (1 - g)).toFixed(1)}px`;
-            c.el.style.rotate = g >= 1 ? '' : `${(c.giro * (1 - g)).toFixed(0)}deg`;
-            c.el.style.opacity = g > 0 ? '' : '0';
-            const pinta = color - c.s > 0;
-            if (pinta !== c.pintada) {
-                c.pintada = pinta;
-                c.el.classList.toggle('pintado', pinta);
-            }
-            if (i < k) {
-                suma += dias[i]?.[1] ?? 0;
-                if ((dias[i]?.[1] ?? 0) > 0) conDatos++;
-            }
-        });
-        const j = Math.max(0, Math.min(dias.length - 1, k - 1));
-        const d = new Date(inicio);
-        d.setDate(d.getDate() + j);
-        if (fecha) fecha.textContent = formato.format(d);
-        if (cuenta) cuenta.textContent = `${dias[j]?.[1] === 1 ? '1 contribución' : `${dias[j]?.[1] ?? 0} contribuciones`} ese día`;
-        const fin = p >= 0.9;
-        if (total) total.textContent = (fin ? Number(cifras?.dataset.total ?? suma) : suma).toLocaleString('es-MX');
-        if (activos) activos.textContent = String(fin ? dias.filter(([, n]) => n > 0).length : conDatos);
     };
-    const dato = t.querySelector<HTMLElement>('.dato-dia');
-    const rejilla = t.querySelector<HTMLElement>('.dias');
-    const corta = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'short', year: 'numeric' });
-    rejilla?.addEventListener('click', (e) => {
-        const i = celdas.findIndex((c) => c.el === e.target);
-        const celda = celdas[i];
-        if (!dato || !celda || !rejilla.parentElement) return;
-        const d = new Date(inicio);
-        d.setDate(d.getDate() + i);
-        const n = dias[i]?.[1] ?? 0;
-        dato.textContent = `${n === 1 ? '1 contribución' : `${n} contribuciones`} · ${corta.format(d)}`;
-        const caja = celda.el.getBoundingClientRect();
-        const base = rejilla.parentElement.getBoundingClientRect();
-        dato.hidden = false;
-        const medio = dato.offsetWidth / 2;
-        dato.style.left = `${Math.max(medio, Math.min(base.width - medio, caja.left + caja.width / 2 - base.left))}px`;
-        dato.style.top = `${caja.top - base.top}px`;
-        celdas.forEach((c) => c.el.classList.toggle('elegido', c === celda));
-    });
     return { pintar, medir };
 }
 
@@ -218,7 +152,7 @@ export function iniciarTramos(ctx: Contexto) {
         const y = lienzo.scrollTop;
         const alto = lienzo.clientHeight;
         tramos.forEach(({ t, pintor }) => {
-            if (todos || (y + alto > t.offsetTop && y < t.offsetTop + t.offsetHeight)) pintor?.pintar(progreso(t));
+            if (todos || (y + alto > t.offsetTop && y < t.offsetTop + t.offsetHeight)) pintor?.pintar(progreso(t), reducido.matches ? Infinity : y + alto - t.offsetTop);
         });
         let pos = 'center';
         if (y > portada.offsetHeight * 0.5) {

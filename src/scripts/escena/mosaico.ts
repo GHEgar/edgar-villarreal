@@ -1,3 +1,5 @@
+import { iniciarAcomodo } from './acomodo';
+
 interface Detalle {
     grupo: string;
     u: number;
@@ -26,6 +28,7 @@ export function iniciarMosaico(escena: HTMLElement): Mosaico | null {
         return null;
     }
     const teselas = Array.from(mosaico.querySelectorAll<HTMLElement>('.tesela'));
+    iniciarAcomodo(mosaico);
     const total = Number(ficha.querySelector('.uso span')?.textContent?.match(/\d+/)?.[0] ?? 0);
     const quieto = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let abierta: HTMLElement | null = null;

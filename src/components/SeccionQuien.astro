@@ -2,6 +2,7 @@
 import github from '../data/github.json';
 import { nombreLargo, perfil } from '../data/perfil';
 import { rumbos } from '../data/rumbos';
+import { chevronLeft, chevronRight, renderIcon } from 'tesela';
 
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const inicio = new Date(`${github.inicio}T12:00:00Z`);
@@ -17,15 +18,25 @@ const meses = github.dias
     .filter(({ i, d }) => d.getUTCDate() === 1 || i === 0)
     .map(({ i, d }) => ({ s: Math.floor((i + desfase) / 7), m: MESES[d.getUTCMonth()] ?? '' }));
 const activos = github.dias.filter(([, n]) => n > 0).length;
-const letras = nombreLargo.split('').map((c, i) => ({ c, inicial: c !== ' ' && (i === 0 || nombreLargo[i - 1] === ' ') }));
+const palabras = nombreLargo.split(' ');
+const flecha = (icono: typeof chevronLeft) => renderIcon(icono, { size: 16, stroke: 2.25 });
 ---
 
 <section class="tramo" data-panel="right" aria-labelledby="titulo-quien">
     <h2 id="titulo-quien" tabindex="-1" class="oculto">{rumbos.find((r) => r.rumbo === 'right')?.seccion}</h2>
     <div class="escenario quien">
         <header class="encabezado-quien">
-            <p class="nombre-titulo" aria-hidden="true">{letras.map((l) => <span class={l.inicial ? 'inicial' : undefined}>{l.c}</span>)}</p>
-            <p class="nota">{perfil.entrada}</p>
+            <p class="nombre-titulo" aria-hidden="true">
+                {
+                    palabras.map((w, k) => (
+                        <>
+                            {k > 0 && ' '}
+                            <span class="palabra">{w.split('').map((c, i) => <span class={i === 0 ? 'inicial' : undefined}>{c}</span>)}</span>
+                        </>
+                    ))
+                }
+            </p>
+            <p class="nota" data-texto={perfil.entrada}><span class="escrito"></span><span class="pendiente">{perfil.entrada}</span></p>
         </header>
         <figure class="calendario" style={`--semanas: ${semanas}`} aria-label={`${github.total} contribuciones en GitHub en el último año, ${activos} días con actividad`}>
             <div class="meses" aria-hidden="true">
@@ -34,6 +45,10 @@ const letras = nombreLargo.split('').map((c, i) => ({ c, inicial: c !== ' ' && (
             <p class="dato-dia" aria-live="polite" hidden></p>
             <div class="dias" aria-hidden="true">
                 {github.dias.map(([nivel], i) => <i class={`n${nivel}`} style={`--s: ${Math.floor((i + desfase) / 7) + 1}; --d: ${((i + desfase) % 7) + 1}`} />)}
+            </div>
+            <div class="recorrer">
+                <input type="range" class="recorrido" min="0" max={github.dias.length} value={github.dias.length} step="1" aria-label="Recorrer el año de contribuciones" />
+                <span class="asa-recorrido" aria-hidden="true" set:html={flecha(chevronLeft) + flecha(chevronRight)} />
             </div>
         </figure>
         <div class="cifras" aria-hidden="true" data-inicio={github.inicio} data-total={github.total}>

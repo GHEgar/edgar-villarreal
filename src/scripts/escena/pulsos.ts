@@ -1,4 +1,4 @@
-const MAXIMO = 7;
+const MAXIMO = 28;
 const DURACION = 900;
 const DESTELLO = 520;
 
@@ -71,7 +71,7 @@ export function iniciarPulsos(escena: HTMLElement) {
                 }
             }
             programar();
-        }, 350 + Math.random() * 1300);
+        }, 90 + Math.random() * 325);
     };
     programar();
 }

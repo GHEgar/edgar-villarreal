@@ -143,7 +143,7 @@ export function iniciarNavegacion(ctx: Contexto) {
     escena.querySelectorAll<HTMLButtonElement>('.pie-sitio .copiar').forEach((b) => {
         const etiqueta = b.querySelector('span');
         b.addEventListener('click', () => {
-            const correo = b.dataset.correo ?? '';
+            const texto = b.dataset.copia ?? '';
             const listo = () => {
                 b.classList.add('copiado');
                 if (etiqueta) etiqueta.textContent = 'Copiado';
@@ -152,7 +152,7 @@ export function iniciarNavegacion(ctx: Contexto) {
                     if (etiqueta) etiqueta.textContent = 'Copiar';
                 }, 1800);
             };
-            navigator.clipboard?.writeText(correo).then(listo, () => {
+            navigator.clipboard?.writeText(texto).then(listo, () => {
                 const crudo = b.parentElement?.querySelector('.crudo');
                 if (crudo) window.getSelection()?.selectAllChildren(crudo);
             });

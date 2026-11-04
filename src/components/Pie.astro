@@ -26,7 +26,7 @@ const actualizado = new Intl.DateTimeFormat('es-MX', { month: 'long', year: 'num
                         <div class="revela">
                             <div>
                                 <a class="crudo" href={`mailto:${c.dir}`} tabindex="-1">{c.dir}</a>
-                                <button type="button" class="copiar" data-correo={c.dir} aria-label={`Copiar ${c.dir}`}>
+                                <button type="button" class="copiar" data-copia={c.dir} aria-label={`Copiar ${c.dir}`}>
                                     <Fragment set:html={copiar} />
                                     <span>Copiar</span>
                                 </button>
@@ -36,6 +36,9 @@ const actualizado = new Intl.DateTimeFormat('es-MX', { month: 'long', year: 'num
                 ))
             }
         </ul>
+    </section>
+    <section class="redes" aria-labelledby="titulo-redes">
+        <h2 id="titulo-redes">Redes</h2>
         <ul class="fuentes">
             {
                 enlaces.map((e) => (
@@ -44,6 +47,15 @@ const actualizado = new Intl.DateTimeFormat('es-MX', { month: 'long', year: 'num
                             <svg viewBox="0 0 24 24" aria-hidden="true" set:html={marca(e.nombre)} />
                             <span>{e.nombre}</span>
                         </a>
+                        <div class="revela">
+                            <div>
+                                <a class="crudo" href={e.url} target="_blank" rel="noopener me" tabindex="-1">{e.url}</a>
+                                <button type="button" class="copiar" data-copia={e.url} aria-label={`Copiar ${e.url}`}>
+                                    <Fragment set:html={copiar} />
+                                    <span>Copiar</span>
+                                </button>
+                            </div>
+                        </div>
                     </li>
                 ))
             }

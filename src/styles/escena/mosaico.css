@@ -123,6 +123,28 @@
     --h: 200;
 }
 
+.g8 {
+    --h: 16;
+}
+
+.tesela .distintivo {
+    position: absolute;
+    top: 12%;
+    right: 12%;
+    width: max(5px, 12%);
+    aspect-ratio: 1;
+    background: var(--color-activo);
+}
+
+.tesela .distintivo.plugin {
+    border-radius: 50%;
+}
+
+.tesela .distintivo.skill {
+    rotate: 45deg;
+    scale: 0.85;
+}
+
 .tesela.elegida {
     z-index: 1;
     outline: 2.5px solid var(--marca, var(--tono));

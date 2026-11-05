@@ -16,11 +16,11 @@ if (huerfanas.length) throw new Error(`Tecnologías fuera del stack: ${huerfanas
             {
                 teselas.map((m) => (
                     <li
-                        class:list={['tesela', `t${m.tam}`, `g${m.grupo}`, m.u ? null : 'cero', m.contraste]}
+                        class:list={['tesela', `t${m.tam}`, `g${m.grupo}`, m.u || m.ia ? null : 'cero', m.contraste]}
                         style={m.color ? `--marca: ${m.color}` : undefined}
                         data-tec={m.t}
                         tabindex="0"
-                        aria-label={`${m.t}, ${m.u} de ${total} proyectos`}
+                        aria-label={m.ia ? `${m.t}, ${m.distintivo ?? 'herramienta'} de IA` : `${m.t}, ${m.u} de ${total} proyectos`}
                     >
                         {m.path ? (
                             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -31,6 +31,7 @@ if (huerfanas.length) throw new Error(`Tecnologías fuera del stack: ${huerfanas
                                 {m.monograma}
                             </span>
                         )}
+                        {m.distintivo && <i class:list={['distintivo', m.distintivo.toLowerCase()]} aria-hidden="true" />}
                         {m.primera && (
                             <small class="grupo" aria-hidden="true">
                                 {m.nombreGrupo}

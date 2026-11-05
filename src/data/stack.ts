@@ -123,6 +123,25 @@ export const stack = [
             'systemd',
         ],
     },
+    {
+        grupo: 'IA',
+        items: [
+            'Claude Code',
+            'garita',
+            'ponytail',
+            'Context7',
+            'anatomy',
+            'find-skills',
+        ],
+    },
 ];
+
+export const distintivos: Record<string, { tipo: 'plugin' | 'MCP' | 'skill'; sigla: string }> = {
+    garita: { tipo: 'plugin', sigla: 'Ga' },
+    ponytail: { tipo: 'plugin', sigla: 'Pt' },
+    Context7: { tipo: 'MCP', sigla: 'C7' },
+    anatomy: { tipo: 'skill', sigla: 'An' },
+    'find-skills': { tipo: 'skill', sigla: 'Fs' },
+};
 
 export const stackPlano = stack.flatMap((b) => b.items.map((tec) => ({ tec, grupo: b.grupo })));

@@ -106,6 +106,7 @@ function teselado(t: HTMLElement): Pintor {
         const nombre = el.dataset.tec ?? '';
         return { el, grupo, x: azar(`x${nombre}`) - 0.5, y: azar(`y${nombre}`) - 0.5, s: 1.3 + azar(`s${nombre}`) * 0.7 };
     });
+    const grupos = Math.max(1, ...teselas.map((q) => q.grupo + 1));
     const lista = t.querySelector<HTMLElement>('.mosaico-stack');
     const escenario = t.querySelector<HTMLElement>('.escenario') ?? t;
     let ancho = 600;
@@ -127,7 +128,7 @@ function teselado(t: HTMLElement): Pintor {
         const q0 = tramo(entrada, arranque, llegada);
         teselas.forEach((q) => {
             if (q.el.classList.contains('arrastrada')) return;
-            const v = suave(tramo(q0, (q.grupo / 8) * 0.7, (q.grupo / 8) * 0.7 + 0.3));
+            const v = suave(tramo(q0, (q.grupo / grupos) * 0.7, (q.grupo / grupos) * 0.7 + 0.3));
             q.el.style.translate = v >= 1 ? '' : `${((1 - v) * q.x * ancho * 0.8).toFixed(1)}px ${((1 - v) * q.y * alto * 0.8).toFixed(1)}px`;
             q.el.style.scale = v >= 1 ? '' : lerp(q.s, 1, v).toFixed(2);
             q.el.style.opacity = v >= 1 ? '' : v.toFixed(2);

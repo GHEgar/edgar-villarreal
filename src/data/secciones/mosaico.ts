@@ -1,5 +1,5 @@
 import { proyectos } from '../proyectos';
-import { icono, stack } from '../stack';
+import { distintivos, icono, stack } from '../stack';
 
 export const usos = (t: string) => proyectos.filter((p) => p.tecnologias.includes(t)).length;
 export const total = proyectos.length;
@@ -21,17 +21,19 @@ export const teselas = stack.flatMap((g, grupo) =>
                 t,
                 grupo,
                 nombreGrupo: g.grupo,
+                ia: g.grupo === 'IA',
+                distintivo: distintivos[t]?.tipo ?? null,
                 primera: k === 0,
                 u: usos(t),
                 tam: tamano(usos(t)),
                 path: ic?.path ?? null,
                 color: ic ? `#${ic.hex}` : null,
                 contraste: l < 0.25 ? 'oscuro' : l > 0.85 ? 'claro' : null,
-                monograma: t.replace(/[^A-Za-z0-9]/g, '').slice(0, 3),
+                monograma: distintivos[t]?.sigla ?? t.replace(/[^A-Za-z0-9]/g, '').slice(0, 3),
             };
         })
 );
 
 export const detalles = Object.fromEntries(
-    teselas.map((m) => [m.t, { grupo: m.nombreGrupo, u: m.u, usan: proyectos.filter((p) => p.tecnologias.includes(m.t)).map((p) => p.nombre) }])
+    teselas.map((m) => [m.t, { grupo: m.distintivo ? `${m.nombreGrupo} · ${m.distintivo}` : m.nombreGrupo, u: m.u, usan: proyectos.filter((p) => p.tecnologias.includes(m.t)).map((p) => p.nombre) }])
 );

@@ -16,6 +16,17 @@
     background: var(--tono-polvo, var(--color-activo));
 }
 
+.progreso {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    height: 3px;
+    background: var(--tono-polvo, var(--color-activo));
+    transform-origin: left;
+    scale: 0 1;
+    pointer-events: none;
+}
+
 .portada {
     height: 100%;
 }

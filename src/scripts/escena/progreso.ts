@@ -15,6 +15,7 @@ const ESTIRON = 90;
 const ALCANCE = 22;
 const DESPEGUE = 30;
 const RIGIDEZ = 45;
+const DECISION = 6;
 
 export function iniciarProgreso(lienzo: HTMLElement, barra: HTMLCanvasElement) {
     const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -29,6 +30,10 @@ export function iniciarProgreso(lienzo: HTMLElement, barra: HTMLCanvasElement) {
     let impulso = 0;
     let agarre: number | null = null;
     let arrastro = false;
+    let eje: 'x' | 'y' | null = null;
+    let inicio = [0, 0];
+    let desfase = 0;
+    let ancla = 0;
     let sobre = false;
     let cuenta: [number, number] | null = null;
 
@@ -62,6 +67,7 @@ export function iniciarProgreso(lienzo: HTMLElement, barra: HTMLCanvasElement) {
         const lobulos = 1 + Math.max(0, Math.min(1, (p - CURVA) / TRANSICION));
         const amarre = Math.max(1, Math.min(AMARRE, largo / 2));
         const ax = largo - COLGADO;
+        ancla = ax;
         const despegue = largo > COLGADO * 2 ? DESPEGUE * (1 - Math.exp(-tiro / RIGIDEZ)) : 0;
         const jalada = (px: number) => despegue * (px <= ax ? Math.pow(px / ax, 1.6) : 1 - (0.35 * (px - ax)) / COLGADO);
         const altura = (px: number) => {
@@ -116,8 +122,10 @@ export function iniciarProgreso(lienzo: HTMLElement, barra: HTMLCanvasElement) {
         if (agarre === null) return;
         agarre = null;
         raiz.classList.remove('jalando');
+        const jalon = eje === 'y' && tiro > JALON;
+        eje = null;
         if (!reducido.matches) empuje = Math.max(empuje, tiro / ESTIRON);
-        if (tiro > JALON) lienzo.scrollTo({ top: 0, behavior: suave() });
+        if (jalon) lienzo.scrollTo({ top: 0, behavior: suave() });
         window.setTimeout(() => (arrastro = false));
         pedir();
     };
@@ -126,6 +134,9 @@ export function iniciarProgreso(lienzo: HTMLElement, barra: HTMLCanvasElement) {
         if (!toca(e.clientX, e.clientY)) return;
         e.preventDefault();
         agarre = e.clientY - tiro;
+        inicio = [e.clientX, e.clientY];
+        desfase = e.clientX - ancla;
+        eje = null;
         arrastro = true;
         raiz.classList.add('jalando');
         pedir();
@@ -139,8 +150,21 @@ export function iniciarProgreso(lienzo: HTMLElement, barra: HTMLCanvasElement) {
             pedir();
             return;
         }
-        tiro = Math.max(0, Math.min(ESTIRON, e.clientY - agarre));
-        impulso = 0;
+        if (!eje) {
+            const dx = e.clientX - (inicio[0] ?? 0);
+            const dy = e.clientY - (inicio[1] ?? 0);
+            if (Math.max(Math.abs(dx), Math.abs(dy)) < DECISION) return;
+            eje = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        }
+        if (eje === 'y') {
+            tiro = Math.max(0, Math.min(ESTIRON, e.clientY - agarre));
+            impulso = 0;
+            return;
+        }
+        const ancho = barra.clientWidth;
+        const total = lienzo.scrollHeight - lienzo.clientHeight;
+        const p = (e.clientX - desfase + COLGADO) / ancho;
+        lienzo.scrollTop = Math.max((COLGADO * 2 + 1) / ancho, Math.min(1, p)) * total;
     });
     window.addEventListener('pointerup', soltar);
     window.addEventListener('pointercancel', soltar);

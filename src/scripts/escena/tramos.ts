@@ -3,8 +3,8 @@ import { suave as desplazamiento, type Contexto } from './contexto';
 import { azar, lerp, rebote, suave, tramo, type Pintor } from './curvas';
 
 function carrete(t: HTMLElement): Pintor {
-    const desde = Number(t.dataset.desde);
     let hasta = Number(t.dataset.hasta);
+    const fondo = t.querySelector<HTMLElement>('.anios-fondo');
     const anios = Array.from(t.querySelectorAll<HTMLElement>('.anios-fondo span'));
     const pila = t.querySelector<HTMLElement>('.pila');
     const puestos = Array.from(t.querySelectorAll<HTMLElement>('.pila li')).map((li) => ({
@@ -12,15 +12,21 @@ function carrete(t: HTMLElement): Pintor {
         desde: Number(li.dataset.desde),
         hasta: li.dataset.hasta ? Number(li.dataset.hasta) : Infinity,
     }));
+    const desde = Math.max(Number(t.dataset.desde), Math.min(...puestos.map((q) => q.desde)) - 0.3);
     let paso = 120;
     let ancho = 800;
     let borde = 80;
     let anchos: number[] = [];
     let altos = new Map<HTMLElement, number>();
     let arranque = 0;
+    let piso = 0;
+    let techo = 0;
     const medir = () => {
         ancho = t.clientWidth;
-        arranque = pila?.offsetTop ?? 0;
+        if (fondo) fondo.style.translate = '';
+        piso = fondo ? fondo.offsetTop + fondo.offsetHeight : 0;
+        techo = Math.min(piso, (pila?.offsetTop ?? 0) + (pila?.querySelector('li')?.offsetHeight ?? 0) + (fondo?.offsetHeight ?? 0) + 24);
+        arranque = (pila?.offsetTop ?? 0) + (pila?.querySelector('li')?.offsetHeight ?? 0) * 0.5;
         borde = pila?.offsetLeft ?? ancho * 0.1;
         anchos = anios.map((s) => s.offsetWidth);
         paso = ((anchos[0] ?? 200) * 1.25) / 2;
@@ -30,6 +36,11 @@ function carrete(t: HTMLElement): Pintor {
     };
     const pintar = (_p: number, entrada: number) => {
         const ahora = lerp(desde, hasta, tramo(entrada, arranque, t.offsetHeight));
+        if (fondo) {
+            const v = suave(tramo(ahora, desde, desde + 0.7));
+            fondo.style.translate = `0 ${(Math.min(piso, Math.max(techo, entrada - 16)) - piso).toFixed(1)}px`;
+            fondo.style.opacity = v >= 1 ? '' : v.toFixed(2);
+        }
         const natural = anios.map((s) => ancho * 0.62 - (ahora - Number(s.dataset.anio)) * paso);
         anios.forEach((s, i) => {
             const x = natural[i] ?? 0;
@@ -61,9 +72,10 @@ function constelacion(t: HTMLElement): Pintor {
     });
     for (const svg of new Set(nodos.map((n) => n.g.ownerSVGElement))) {
         const propios = nodos.filter((n) => n.g.ownerSVGElement === svg).sort((a, b) => a.orden - b.orden);
-        propios.forEach((n, k) => (n.t0 = (k / propios.length) * 0.68));
+        propios.forEach((n, k) => (n.t0 = (k / propios.length) * 0.7));
     }
-    const aristas = Array.from(t.querySelectorAll<SVGPathElement>('.cielo .arista'));
+    const llegada = (a: SVGPathElement, i: string | undefined) => (nodos.find((n) => n.g.ownerSVGElement === a.ownerSVGElement && n.g.dataset.i === i)?.t0 ?? 0) + 0.1;
+    const aristas = Array.from(t.querySelectorAll<SVGPathElement>('.cielo .arista')).map((a) => ({ a, t0: Math.max(llegada(a, a.dataset.a), llegada(a, a.dataset.b)) }));
     const cielos = Array.from(t.querySelectorAll<SVGSVGElement>('.cielo'));
     const lamina = t.querySelector<HTMLElement>('.lamina');
     let arranque = 0;
@@ -79,9 +91,8 @@ function constelacion(t: HTMLElement): Pintor {
             n.g.style.translate = listo ? '' : `${((1 - k) * n.dx).toFixed(1)}px ${((1 - k) * n.dy).toFixed(1)}px`;
             n.g.style.opacity = listo || k > 0 ? '' : '0';
         });
-        const e = tramo(p, 0.8, 1);
-        aristas.forEach((a, i) => {
-            const v = suave(tramo(e, (i / aristas.length) * 0.6, (i / aristas.length) * 0.6 + 0.4));
+        aristas.forEach(({ a, t0 }) => {
+            const v = suave(tramo(p, t0, t0 + 0.12));
             a.style.strokeDasharray = listo ? '' : '1';
             a.style.strokeDashoffset = listo ? '' : String(1 - v);
         });

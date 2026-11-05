@@ -64,43 +64,55 @@ export function calendario(t: HTMLElement): Pintor {
     const texto = nota?.dataset.texto ?? '';
     const escrito = nota?.querySelector<HTMLElement>('.escrito');
     const pendiente = nota?.querySelector<HTMLElement>('.pendiente');
-    const largo = orden.length + texto.length;
     const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let escritas = 0;
-    let objetivo = 0;
-    let reloj = 0;
+    let enNombre = 0;
+    let enNota = 0;
     let parpadeo = 0;
-    const mostrarLetras = () => {
-        const enNombre = escritas <= orden.length;
+    const cerrar = () => {
+        window.clearTimeout(parpadeo);
+        if (enNombre === orden.length && enNota === texto.length) parpadeo = window.setTimeout(() => t.querySelectorAll('.carro').forEach((s) => s.classList.remove('carro')), 2600);
+    };
+    const teclado = (largo: number, salto: number, espera: (n: number) => number, mostrar: (n: number) => void) => {
+        let n = 0;
+        let meta = 0;
+        let reloj = 0;
+        const teclear = () => {
+            reloj = 0;
+            if (n === meta) return;
+            const borra = meta < n;
+            n = quieto.matches ? meta : borra ? Math.max(meta, n - salto) : Math.min(meta, n + salto);
+            mostrar(n);
+            cerrar();
+            reloj = window.setTimeout(teclear, borra ? 16 : espera(n));
+        };
+        return (activo: boolean) => {
+            meta = activo ? largo : 0;
+            if (!reloj) teclear();
+        };
+    };
+    const tituloNombre = teclado(orden.length, 1, (n) => (n <= iniciales.length ? 170 : 45 + Math.random() * 70), (n) => {
+        enNombre = n;
         orden.forEach((s, k) => {
-            s.classList.toggle('visible', k < escritas);
-            s.classList.toggle('carro', enNombre && k === escritas - 1 && escritas > 0);
+            s.classList.toggle('visible', k < n);
+            s.classList.toggle('carro', k === n - 1);
         });
-        const n = Math.max(0, escritas - orden.length);
+    });
+    const descripcion = teclado(texto.length, 4, () => 10, (n) => {
+        enNota = n;
         if (escrito) {
             escrito.textContent = texto.slice(0, n);
-            escrito.classList.toggle('carro', !enNombre);
+            escrito.classList.toggle('carro', n > 0 && n < texto.length);
         }
         if (pendiente) pendiente.textContent = texto.slice(n);
-        window.clearTimeout(parpadeo);
-        if (escritas === largo) parpadeo = window.setTimeout(() => t.querySelectorAll('.carro').forEach((s) => s.classList.remove('carro')), 2600);
-    };
-    const teclear = () => {
-        reloj = 0;
-        if (escritas === objetivo) return;
-        const borra = objetivo < escritas;
-        const salto = escritas >= orden.length ? 4 : 1;
-        escritas = quieto.matches ? objetivo : borra ? Math.max(objetivo, escritas - salto) : Math.min(objetivo, escritas + salto);
-        mostrarLetras();
-        const espera = borra ? 16 : escritas <= iniciales.length ? 170 : escritas <= orden.length ? 45 + Math.random() * 70 : 10;
-        reloj = window.setTimeout(teclear, espera);
-    };
+    });
+    let escribiendo: boolean | null = null;
 
     const pintar = (p: number, entrada: number) => {
-        const meta = entrada > aparece ? largo : 0;
-        if (meta !== objetivo) {
-            objetivo = meta;
-            if (!reloj) teclear();
+        const activo = entrada > aparece;
+        if (activo !== escribiendo) {
+            escribiendo = activo;
+            tituloNombre(activo);
+            descripcion(activo);
         }
         const gris = tramo(p, 0, 0.62) * (semanas + 2);
         celdas.forEach((c) => {

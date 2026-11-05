@@ -7,6 +7,13 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+## [0.9.1] - 2026-11-05
+
+### Agregado
+
+- La cuenta de la cadena funciona como scrollbar: arrastrarla a la derecha baja y a la izquierda
+  sube, con la cuerda vibrando según la velocidad. El jalón hacia abajo sigue regresando al inicio.
+
 ## [0.9.0] - 2026-11-05
 
 ### Agregado

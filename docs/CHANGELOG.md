@@ -7,6 +7,8 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+## [0.9.0] - 2026-11-05
+
 ### Agregado
 
 - Las secciones se apilan en una sola página y se construyen con scroll: Trayectoria como un carrete
@@ -15,16 +17,26 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
   de GitHub, donde cada cuadro muestra sus contribuciones al tocarlo. El menú salta a cada sección.
   Las secciones dejan ver el fondo, tienen aire entre ellas y las letras del logo funcionan en
   todas; el mosaico ocupa todo el ancho y resalta su grupo al pasar el cursor.
-- Footer en dos columnas: correos (Gmail y Hotmail, con la dirección y un botón de copiar que se
-  despliegan debajo al pasar el cursor) y enlaces, y colofón con un botón para volver arriba.
-- En Quién soy el nombre completo aparece como título, escribiéndose con el scroll, con la
-  descripción debajo y del mismo ancho.
+- Footer en tres columnas: Escríbeme (Gmail y Hotmail), Redes (con la URL completa al pasar el
+  cursor) y colofón con un botón para volver arriba. Cada dirección lleva un botón redondo de copiar.
+- En Quién soy el nombre completo y la descripción se escriben a la vez con máquina de escribir, cada
+  uno con su ritmo, y el calendario tiene un deslizador con flechas para recorrer el año a mano.
+- Las secciones empiezan a animar en cuanto su contenido asoma por abajo. En Trayectoria los años
+  aparecen con el primer puesto y se quedan fijos en el margen hasta que el siguiente los empuja; en
+  Proyectos cada enlace se traza en cuanto llegan sus dos nodos; con mouse, las teselas del mosaico
+  se reacomodan arrastrándolas.
+- Grupo IA en Tecnologías: Claude Code, garita, ponytail, Context7, anatomy y find-skills, con un
+  distintivo de plugin, MCP o skill en la esquina.
+- Barra de progreso arriba de la pantalla, en el color de contraste del tema: vibra como una cuerda
+  según la velocidad del scroll, en C al principio y en S después del 30 %. De su punta cuelga una
+  cadena con una cuenta del color del polvo; al jalarla, la cuerda se despega del borde con
+  resistencia y, si el jalón es largo, la página regresa al inicio.
 - Trayectoria, Proyectos y Tecnologías muestran su título.
 - Los nodos de la constelación se pueden arrastrar, y la constelación ocupa todo el ancho.
 - La constelación distingue proyectos grandes (hexágonos), medianos (cuadrados) y librerías
-  (triángulos), y sus enlaces llevan pulsos en el color del polvo que viajan de nodo en nodo.
-- La P dispara su proyectil con partículas también dentro de las secciones, y la barra de scroll es
-  delgada y del color del polvo.
+  (triángulos), y sus enlaces llevan pulsos en el color del polvo que viajan de nodo en nodo desde
+  que se traza el primero.
+- La P dispara su proyectil con partículas también dentro de las secciones.
 - Script `bun run github` para refrescar el calendario de contribuciones (`src/data/github.json`).
 - Navegación fija en todas las pantallas, con el nombre de las cuatro secciones. La opción activa va
   en negritas y con el color del polvo, las demás se atenúan, en celular el menú es una barra inferior, y las curvas, los hexágonos y el viento se deforman alrededor del menú y del logo.
@@ -58,6 +70,7 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
   sustituye.
 - Estilos, símbolos y datos de hexágonos que quedaron sin uso tras rehacer las secciones.
 - Botones de salto ocultos para teclado.
+- La barra de scroll: la barra de progreso la sustituye.
 
 ## [0.8.0] - 2026-10-26
 

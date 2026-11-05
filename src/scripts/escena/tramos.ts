@@ -95,6 +95,7 @@ function constelacion(t: HTMLElement): Pintor {
             const v = suave(tramo(p, t0, t0 + 0.12));
             a.style.strokeDasharray = listo ? '' : '1';
             a.style.strokeDashoffset = listo ? '' : String(1 - v);
+            a.classList.toggle('tendida', listo || v >= 1);
         });
     };
     return { pintar, medir };

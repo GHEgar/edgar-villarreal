@@ -15,11 +15,15 @@ export function iniciarPulsos(escena: HTMLElement) {
     let reloj: number | undefined;
 
     const visible = () => cielos.find((c) => c.getClientRects().length > 0 && c.getBoundingClientRect().width > 0);
+    const enVista = (c: SVGSVGElement) => {
+        const caja = c.getBoundingClientRect();
+        return caja.bottom > 0 && caja.top < window.innerHeight;
+    };
     const activo = (c: SVGSVGElement) =>
-        escena.dataset.pos === 'top' && !document.hidden && !reduce.matches && !c.classList.contains('armando') && !c.classList.contains('moviendo');
+        (escena.dataset.pos === 'top' || (c.classList.contains('armando') && enVista(c))) && !document.hidden && !reduce.matches && !c.classList.contains('moviendo');
 
     const aristasDe = (c: SVGSVGElement): Arista[] =>
-        Array.from(c.querySelectorAll<SVGPathElement>('.arista')).map((el) => ({ el, a: Number(el.dataset.a), b: Number(el.dataset.b) }));
+        Array.from(c.querySelectorAll<SVGPathElement>('.arista.tendida')).map((el) => ({ el, a: Number(el.dataset.a), b: Number(el.dataset.b) }));
 
     const destellar = (c: SVGSVGElement, i: number) => {
         const nodo = c.querySelector<SVGGElement>(`.nodo[data-i="${i}"]`);
@@ -28,9 +32,10 @@ export function iniciarPulsos(escena: HTMLElement) {
         window.setTimeout(() => nodo.classList.remove('recibe'), DESTELLO);
     };
 
-    const enviar = (c: SVGSVGElement, aristas: Arista[], desde: number, previa: Arista | null, saltos: number) => {
-        const salidas = aristas.filter((x) => (x.a === desde || x.b === desde) && x !== previa);
-        const opciones = salidas.length ? salidas : previa ? [previa] : [];
+    const enviar = (c: SVGSVGElement, desde: number, previa: Arista | null, saltos: number) => {
+        const tendidas = aristasDe(c).filter((x) => x.a === desde || x.b === desde);
+        const salidas = tendidas.filter((x) => x.el !== previa?.el);
+        const opciones = salidas.length ? salidas : tendidas;
         const ruta = opciones[Math.floor(Math.random() * opciones.length)];
         if (!ruta || vivos >= MAXIMO) return;
         const hacia = ruta.a === desde ? ruta.b : ruta.a;
@@ -53,8 +58,8 @@ export function iniciarPulsos(escena: HTMLElement) {
             destellar(c, hacia);
             if (!activo(c) || saltos <= 0) return;
             const azar = Math.random();
-            if (azar < 0.5) window.setTimeout(() => enviar(c, aristas, hacia, ruta, saltos - 1), 80 + Math.random() * 220);
-            else if (azar < 0.72) window.setTimeout(() => enviar(c, aristas, hacia, null, 0), 140 + Math.random() * 260);
+            if (azar < 0.5) window.setTimeout(() => enviar(c, hacia, ruta, saltos - 1), 80 + Math.random() * 220);
+            else if (azar < 0.72) window.setTimeout(() => enviar(c, hacia, null, 0), 140 + Math.random() * 260);
         };
     };
 
@@ -67,7 +72,7 @@ export function iniciarPulsos(escena: HTMLElement) {
                 const inicio = aristas[Math.floor(Math.random() * aristas.length)];
                 if (inicio) {
                     destellar(c, inicio.a);
-                    enviar(c, aristas, inicio.a, null, 1 + Math.floor(Math.random() * 4));
+                    enviar(c, inicio.a, null, 1 + Math.floor(Math.random() * 4));
                 }
             }
             programar();

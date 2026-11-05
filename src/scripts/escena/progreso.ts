@@ -1,0 +1,166 @@
+import { suave } from './contexto';
+
+const TOPE = 3;
+const GROSOR = 4;
+const AMPLITUD = 6;
+const PASO = 4;
+const CURVA = 0.3;
+const TRANSICION = 0.12;
+const AMARRE = 60;
+const COLGADO = 28;
+const HILO = 18;
+const CUENTA = 4;
+const JALON = 46;
+const ESTIRON = 90;
+const ALCANCE = 22;
+const DESPEGUE = 30;
+const RIGIDEZ = 45;
+
+export function iniciarProgreso(lienzo: HTMLElement, barra: HTMLCanvasElement) {
+    const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const raiz = document.documentElement;
+    const ctx = barra.getContext('2d');
+    if (!ctx) return;
+    let previa = lienzo.scrollTop;
+    let antes = performance.now();
+    let empuje = 0;
+    let cuadro = 0;
+    let tiro = 0;
+    let impulso = 0;
+    let agarre: number | null = null;
+    let arrastro = false;
+    let sobre = false;
+    let cuenta: [number, number] | null = null;
+
+    const ajustar = () => {
+        const dpr = window.devicePixelRatio || 1;
+        barra.width = Math.round(barra.clientWidth * dpr);
+        barra.height = Math.round(barra.clientHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const pintar = (ahora: number) => {
+        const total = lienzo.scrollHeight - lienzo.clientHeight;
+        const y = lienzo.scrollTop;
+        const velocidad = (Math.abs(y - previa) / lienzo.clientHeight / Math.max(ahora - antes, 1)) * 1000;
+        const meta = reducido.matches ? 0 : Math.min(1, velocidad / TOPE);
+        empuje += (meta - empuje) * (meta > empuje ? 0.35 : 0.04);
+        if (empuje < 0.01) empuje = 0;
+        previa = y;
+        antes = ahora;
+        if (agarre === null) {
+            impulso = (impulso - tiro * 0.22) * 0.8;
+            tiro += impulso;
+            if (Math.abs(tiro) < 0.1 && Math.abs(impulso) < 0.05) tiro = impulso = 0;
+        }
+
+        const ancho = barra.clientWidth;
+        const p = total > 0 ? Math.min(1, y / total) : 0;
+        const largo = p * ancho;
+        const a = AMPLITUD * empuje;
+        const fase = ahora * 0.05;
+        const lobulos = 1 + Math.max(0, Math.min(1, (p - CURVA) / TRANSICION));
+        const amarre = Math.max(1, Math.min(AMARRE, largo / 2));
+        const ax = largo - COLGADO;
+        const despegue = largo > COLGADO * 2 ? DESPEGUE * (1 - Math.exp(-tiro / RIGIDEZ)) : 0;
+        const jalada = (px: number) => despegue * (px <= ax ? Math.pow(px / ax, 1.6) : 1 - (0.35 * (px - ax)) / COLGADO);
+        const altura = (px: number) => {
+            const u = px / largo;
+            const onda = 0.75 * Math.sin(lobulos * Math.PI * u) * Math.sin(fase) + 0.25 * Math.sin((lobulos + 1) * Math.PI * u) * Math.sin(2.1 * fase);
+            const r = Math.min(1, px / amarre, (largo - px) / amarre);
+            return GROSOR / 2 + a * (1 + onda) * r * r * (3 - 2 * r) + jalada(px);
+        };
+        const estilo = getComputedStyle(barra);
+        ctx.clearRect(0, 0, ancho, barra.clientHeight);
+        ctx.strokeStyle = estilo.color;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (largo > 0) {
+            ctx.beginPath();
+            for (let x = 0; x <= largo + PASO; x += PASO) {
+                const px = Math.min(x, largo);
+                if (x) ctx.lineTo(px, altura(px));
+                else ctx.moveTo(px, altura(px));
+            }
+            ctx.lineWidth = GROSOR;
+            ctx.stroke();
+        }
+        cuenta = null;
+        if (largo > COLGADO * 2) {
+            const ay = altura(ax);
+            const cx = ax + (reducido.matches ? 0 : Math.sin(ahora * 0.006) * empuje * 10);
+            const cy = ay - despegue + HILO + tiro;
+            ctx.beginPath();
+            ctx.moveTo(ax, ay);
+            ctx.quadraticCurveTo(ax, (ay + cy) / 2, cx, cy);
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(cx, cy, agarre !== null || sobre ? CUENTA + 1.5 : CUENTA, 0, Math.PI * 2);
+            ctx.fillStyle = estilo.outlineColor;
+            ctx.fill();
+            cuenta = [cx, cy];
+        }
+        cuadro = empuje > 0 || agarre !== null || tiro !== 0 ? window.requestAnimationFrame(pintar) : 0;
+    };
+
+    const pedir = () => {
+        if (cuadro) return;
+        antes = performance.now();
+        cuadro = window.requestAnimationFrame(pintar);
+    };
+
+    const toca = (x: number, y: number) => cuenta !== null && Math.hypot(x - cuenta[0], y - cuenta[1]) < ALCANCE;
+
+    const soltar = () => {
+        if (agarre === null) return;
+        agarre = null;
+        raiz.classList.remove('jalando');
+        if (!reducido.matches) empuje = Math.max(empuje, tiro / ESTIRON);
+        if (tiro > JALON) lienzo.scrollTo({ top: 0, behavior: suave() });
+        window.setTimeout(() => (arrastro = false));
+        pedir();
+    };
+
+    window.addEventListener('pointerdown', (e) => {
+        if (!toca(e.clientX, e.clientY)) return;
+        e.preventDefault();
+        agarre = e.clientY - tiro;
+        arrastro = true;
+        raiz.classList.add('jalando');
+        pedir();
+    }, { capture: true });
+    window.addEventListener('pointermove', (e) => {
+        if (agarre === null) {
+            const ahora = toca(e.clientX, e.clientY);
+            if (ahora === sobre) return;
+            sobre = ahora;
+            raiz.classList.toggle('sobre-cuenta', sobre);
+            pedir();
+            return;
+        }
+        tiro = Math.max(0, Math.min(ESTIRON, e.clientY - agarre));
+        impulso = 0;
+    });
+    window.addEventListener('pointerup', soltar);
+    window.addEventListener('pointercancel', soltar);
+    window.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        if (t && toca(t.clientX, t.clientY)) e.preventDefault();
+    }, { passive: false });
+    window.addEventListener('click', (e) => {
+        if (!arrastro) return;
+        e.preventDefault();
+        e.stopPropagation();
+    }, { capture: true });
+
+    lienzo.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', () => {
+        ajustar();
+        pedir();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', pedir);
+    new MutationObserver(pedir).observe(raiz, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
+    ajustar();
+    pedir();
+}

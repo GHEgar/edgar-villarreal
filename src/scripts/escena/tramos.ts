@@ -1,4 +1,5 @@
 import { calendario } from './calendario';
+import { iniciarProgreso } from './progreso';
 import { suave as desplazamiento, type Contexto } from './contexto';
 import { azar, lerp, rebote, suave, tramo, type Pintor } from './curvas';
 
@@ -149,8 +150,9 @@ export function iniciarTramos(ctx: Contexto) {
     const { escena } = ctx;
     const lienzo = document.getElementById('lienzo');
     const portada = lienzo?.querySelector<HTMLElement>('.portada');
-    const barra = escena.querySelector<HTMLElement>('.progreso');
     if (!lienzo || !portada) return;
+    const barra = escena.querySelector<HTMLCanvasElement>('canvas.progreso');
+    if (barra) iniciarProgreso(lienzo, barra);
     const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
     const tramos = Array.from(lienzo.querySelectorAll<HTMLElement>('.tramo')).map((t) => ({ t, pintor: FABRICAS[t.dataset.panel ?? '']?.(t) }));
     let cuadro = 0;
@@ -165,8 +167,6 @@ export function iniciarTramos(ctx: Contexto) {
         cuadro = 0;
         const y = lienzo.scrollTop;
         const alto = lienzo.clientHeight;
-        const total = lienzo.scrollHeight - alto;
-        if (barra) barra.style.scale = `${total > 0 ? Math.min(1, y / total).toFixed(4) : 0} 1`;
         tramos.forEach(({ t, pintor }) => {
             if (todos || (y + alto > t.offsetTop && y < t.offsetTop + t.offsetHeight)) pintor?.pintar(progreso(t), reducido.matches ? Infinity : y + alto - t.offsetTop);
         });

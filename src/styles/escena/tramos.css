@@ -3,28 +3,33 @@
     z-index: 1;
     overflow-y: auto;
     overscroll-behavior: contain;
-    scrollbar-color: var(--tono-polvo, var(--color-activo)) transparent;
-    scrollbar-width: thin;
+    scrollbar-width: none;
 }
 
 #lienzo::-webkit-scrollbar {
-    width: 4px;
-}
-
-#lienzo::-webkit-scrollbar-thumb {
-    border-radius: 2px;
-    background: var(--tono-polvo, var(--color-activo));
+    display: none;
 }
 
 .progreso {
     position: fixed;
     inset: 0 0 auto;
     z-index: 10;
-    height: 3px;
-    background: var(--tono-polvo, var(--color-activo));
-    transform-origin: left;
-    scale: 0 1;
+    width: 100%;
+    height: 120px;
+    color: var(--color-contra);
+    outline-color: var(--tono-polvo, var(--color-activo));
     pointer-events: none;
+}
+
+:root.sobre-cuenta,
+:root.sobre-cuenta * {
+    cursor: grab !important;
+}
+
+:root.jalando,
+:root.jalando * {
+    cursor: grabbing !important;
+    user-select: none;
 }
 
 .portada {

@@ -1,4 +1,4 @@
-import { azar, suave, tramo, type Pintor } from './curvas';
+import { azar, golpe, iman, lerp, tramo, type Pintor } from './curvas';
 
 export function calendario(t: HTMLElement): Pintor {
     const cifras = t.querySelector<HTMLElement>('.cifras');
@@ -20,13 +20,13 @@ export function calendario(t: HTMLElement): Pintor {
     const inicio = new Date(`${cifras?.dataset.inicio ?? '2025-01-01'}T12:00:00`);
     const celdas = Array.from(t.querySelectorAll<HTMLElement>('.dias i')).map((el, i) => {
         const a = azar(`c${i}`) * Math.PI * 2;
-        return { el, s: Number(el.style.getPropertyValue('--s')) - 1, a, giro: (azar(`g${i}`) - 0.5) * 540, pintada: false };
+        return { el, s: Number(el.style.getPropertyValue('--s')) - 1, a, d: 0.35 + azar(`d${i}`) * 0.65, giro: (azar(`g${i}`) - 0.5) * 240, pintada: false };
     });
     const semanas = Math.max(1, ...celdas.map((c) => c.s + 1));
     let radio = 900;
     let aparece = 0;
     const medir = () => {
-        radio = Math.max(window.innerWidth, window.innerHeight) * 0.9;
+        radio = Math.min(window.innerWidth, window.innerHeight) * 0.5;
         aparece = (cabeza?.offsetTop ?? 0) + (cabeza?.offsetHeight ?? 0) * 0.3;
     };
     const formato = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -116,10 +116,13 @@ export function calendario(t: HTMLElement): Pintor {
         }
         const gris = tramo(p, 0, 0.62) * (semanas + 2);
         celdas.forEach((c) => {
-            const g = suave(Math.max(0, Math.min(1, (gris - c.s) / 2)));
-            c.el.style.translate = g >= 1 ? '' : `${(Math.cos(c.a) * radio * (1 - g)).toFixed(1)}px ${(Math.sin(c.a) * radio * (1 - g)).toFixed(1)}px`;
+            const v = Math.max(0, Math.min(1, (gris - c.s) / 2));
+            const g = iman(v);
+            const lejos = radio * c.d * (1 - g);
+            c.el.style.translate = g >= 1 ? '' : `${(Math.cos(c.a) * lejos).toFixed(1)}px ${(Math.sin(c.a) * lejos).toFixed(1)}px`;
             c.el.style.rotate = g >= 1 ? '' : `${(c.giro * (1 - g)).toFixed(0)}deg`;
-            c.el.style.opacity = g > 0 ? '' : '0';
+            c.el.style.scale = golpe(v) > 0 ? (1 + golpe(v) * 0.4).toFixed(2) : '';
+            c.el.style.opacity = g >= 1 ? '' : lerp(0.35, 1, g).toFixed(2);
         });
         if (p !== ultimo) manual = null;
         ultimo = p;

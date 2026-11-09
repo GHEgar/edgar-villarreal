@@ -2,15 +2,19 @@ import { calendario } from './calendario';
 import { crearIman } from './iman';
 import { iniciarProgreso } from './progreso';
 import { crearPagina, suave as desplazamiento, type Contexto } from './contexto';
-import { azar, largo, lerp, rebote, suave, tramo, type Pintor } from './curvas';
+import { azar, golpe, iman as atraer, largo, lerp, suave, tramo, type Pintor } from './curvas';
 
 function carrete(t: HTMLElement): Pintor {
     let hasta = Number(t.dataset.hasta);
     const fondo = t.querySelector<HTMLElement>('.anios-fondo');
     const anios = Array.from(t.querySelectorAll<HTMLElement>('.anios-fondo span'));
     const pila = t.querySelector<HTMLElement>('.pila');
-    const puestos = Array.from(t.querySelectorAll<HTMLElement>('.pila li')).map((li) => ({
+    const lis = Array.from(t.querySelectorAll<HTMLElement>('.pila li'));
+    const puestos = lis.map((li, i) => ({
         li,
+        dx: 0.2 + azar(`px${i}`) * 0.8,
+        x: 0,
+        y: 0,
         desde: Number(li.dataset.desde),
         hasta: li.dataset.hasta ? Number(li.dataset.hasta) : Infinity,
     }));
@@ -24,9 +28,11 @@ function carrete(t: HTMLElement): Pintor {
     let piso = 0;
     let techo = 0;
     let fin = 1;
+    let alto = 600;
     const medir = () => {
         fin = largo(t);
         ancho = t.clientWidth;
+        alto = t.querySelector<HTMLElement>('.escenario')?.clientHeight ?? alto;
         if (fondo) fondo.style.translate = '';
         piso = fondo ? fondo.offsetTop + fondo.offsetHeight : 0;
         techo = Math.min(piso, (pila?.offsetTop ?? 0) + (pila?.querySelector('li')?.offsetHeight ?? 0) + (fondo?.offsetHeight ?? 0) + 24);
@@ -35,6 +41,14 @@ function carrete(t: HTMLElement): Pintor {
         anchos = anios.map((s) => s.offsetWidth);
         paso = ((anchos[0] ?? 200) * 1.25) / 2;
         altos = new Map(puestos.map((q) => [q.li, q.li.offsetHeight + 18]));
+        const tope = pila?.offsetTop ?? 0;
+        const total = puestos.reduce((s, q) => s + (altos.get(q.li) ?? 64), 0);
+        let y = Math.max(alto * 0.3, alto * 0.9 - total) - tope;
+        puestos.forEach((q) => {
+            q.x = q.dx * Math.max(0, Math.min(ancho * 0.4, ancho - borde - q.li.offsetWidth - 16));
+            q.y = y;
+            y += altos.get(q.li) ?? 64;
+        });
         const ultimo = anios[anios.length - 1];
         if (ultimo) hasta = Math.max(Number(t.dataset.hasta), Number(ultimo.dataset.anio) + (ancho * 0.62 - borde) / paso + 0.4);
     };
@@ -54,12 +68,14 @@ function carrete(t: HTMLElement): Pintor {
         });
         const llegados = puestos.filter((q) => ahora >= q.desde - 0.3).reverse();
         puestos.forEach((q) => {
-            const v = suave(tramo(ahora, q.desde - 0.3, q.desde + 0.4));
-            const k = llegados.indexOf(q);
-            const arriba = llegados.slice(0, Math.max(0, k)).reduce((s, x) => s + (altos.get(x.li) ?? 64), 0);
+            const v = tramo(ahora, q.desde - 0.3, q.desde + 0.4);
+            const k = atraer(v);
+            const i = llegados.indexOf(q);
+            const arriba = llegados.slice(0, Math.max(0, i)).reduce((s, x) => s + (altos.get(x.li) ?? 64), 0);
             const vigente = ahora >= q.desde && ahora <= q.hasta;
-            q.li.style.translate = `0 ${lerp(-(altos.get(q.li) ?? 64) * 1.5, arriba, v).toFixed(1)}px`;
-            q.li.style.opacity = String(v * (vigente ? 1 : 0.45));
+            q.li.style.translate = k >= 1 ? `0 ${arriba.toFixed(1)}px` : `${((1 - k) * q.x).toFixed(1)}px ${lerp(q.y, arriba, k).toFixed(1)}px`;
+            q.li.style.scale = golpe(v) > 0 ? (1 + golpe(v) * 0.05).toFixed(3) : '';
+            q.li.style.opacity = String(lerp(0.3, 1, k) * (vigente ? 1 : 0.45));
             q.li.classList.toggle('vigente', vigente);
         });
     };
@@ -70,7 +86,7 @@ function constelacion(t: HTMLElement): Pintor {
     const nodos = Array.from(t.querySelectorAll<SVGGElement>('.cielo .nodo')).map((g) => {
         const svg = g.ownerSVGElement;
         const caja = svg?.viewBox.baseVal;
-        const r = Math.max(caja?.width ?? 800, caja?.height ?? 600) * 0.85;
+        const r = Math.min(caja?.width ?? 800, caja?.height ?? 600) * (0.2 + azar(`r${g.dataset.i}`) * 0.25);
         const a = azar(`${g.dataset.i}${svg?.classList.contains('cielo-movil') ? 'm' : 'a'}`) * Math.PI * 2;
         return { g, dx: Math.cos(a) * r, dy: Math.sin(a) * r, t0: 0, orden: azar(`t${g.dataset.i}`) };
     });
@@ -95,9 +111,11 @@ function constelacion(t: HTMLElement): Pintor {
         listo = p >= 1;
         cielos.forEach((c) => c.classList.toggle('armando', !listo));
         nodos.forEach((n) => {
-            const k = rebote(tramo(p, n.t0, n.t0 + 0.1));
+            const v = tramo(p, n.t0, n.t0 + 0.16);
+            const k = atraer(v);
             n.g.style.translate = listo ? '' : `${((1 - k) * n.dx).toFixed(1)}px ${((1 - k) * n.dy).toFixed(1)}px`;
-            n.g.style.opacity = listo || k > 0 ? '' : '0';
+            n.g.style.opacity = listo ? '' : lerp(0.35, 1, k).toFixed(2);
+            n.g.classList.toggle('pega', !listo && golpe(v) > 0);
         });
         aristas.forEach(({ a, t0 }) => {
             const v = suave(tramo(p, t0, t0 + 0.12));
@@ -149,12 +167,13 @@ function teselado(t: HTMLElement): Pintor {
         const pos = new Map(teselas.map((q) => [q.el, [q.el.offsetLeft, q.el.offsetTop] as const]));
         teselas.forEach((q) => {
             if (q.el.classList.contains('arrastrada')) return;
-            const v = suave(tramo(q0, q.t0, q.t0 + 0.3));
+            const t1 = tramo(q0, q.t0, q.t0 + 0.3);
+            const v = atraer(t1);
             const [x, y] = pos.get(q.el) ?? [0, 0];
             const [px, py] = pos.get(q.pareja) ?? [x, y];
             q.el.style.translate = v >= 1 ? '' : `${((1 - v) * (px - x)).toFixed(1)}px ${((1 - v) * (py - y)).toFixed(1)}px`;
-            q.el.style.scale = v > 0 && v < 1 ? (1 + Math.sin(v * Math.PI) * 0.06).toFixed(3) : '';
-            q.el.style.zIndex = v > 0 && v < 1 ? '1' : '';
+            q.el.style.scale = golpe(t1) > 0 ? (1 + golpe(t1) * 0.1).toFixed(3) : '';
+            q.el.style.zIndex = t1 > 0 && t1 < 1 ? '1' : '';
             if (q.ia) q.el.classList.toggle('pegada', v >= 1);
         });
     };

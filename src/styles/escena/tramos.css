@@ -406,7 +406,7 @@
         stroke 400ms ease;
 }
 
-.cielo .nodo.recibe .cuerpo {
+.cielo .nodo:is(.recibe, .pega) .cuerpo {
     fill: var(--tono-polvo, var(--color-activo));
     stroke: var(--tono-polvo, var(--color-activo));
     transition-duration: 80ms;

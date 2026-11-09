@@ -21,7 +21,11 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
   un poco más grandes, y el © y «Volver arriba» en las esquinas inferiores.
 - Tecnologías arranca con el mosaico revuelto y cada tesela se acomoda con el scroll. Claude Code es
   tesela grande y las de IA llegan al final a pegarse a su placa.
-- Las teselas de un mismo tamaño miden siempre lo mismo, sin importar su ícono.
+- Las teselas de un mismo tamaño miden siempre lo mismo, sin importar su ícono, y las de IA
+  conservan la misma separación que las demás.
+- Todas las secciones se arman como imán: las piezas se ven dispersas desde el principio y la rueda
+  las atrae a su lugar, acelerando al acercarse y con un golpe al pegarse. Trayectoria con los
+  puestos, Proyectos con los nodos y Quién soy con los cuadros del calendario.
 - Cada sección se queda quieta un tramo de scroll después de terminar su animación.
 - Menos espacio entre Quién soy y el footer.
 

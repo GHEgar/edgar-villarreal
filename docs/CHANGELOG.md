@@ -23,7 +23,7 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
   tesela grande y las de IA llegan al final a pegarse a su placa.
 - Las teselas de un mismo tamaño miden siempre lo mismo, sin importar su ícono.
 - Cada sección se queda quieta un tramo de scroll después de terminar su animación.
-- La barra de progreso termina antes de los botones de la cabecera.
+- Menos espacio entre Quién soy y el footer.
 
 ## [0.10.0] - 2026-11-09
 

@@ -17,8 +17,8 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ### Cambiado
 
-- El footer pasa a ser la sección de contacto: ocupa la pantalla, con los correos al frente, redes y
-  colofón a un lado y una línea final con el © y «Volver arriba».
+- El footer pasa a ser la sección de contacto: ocupa la pantalla con sus tres columnas, los correos
+  un poco más grandes, y el © y «Volver arriba» en las esquinas inferiores.
 - Tecnologías arranca con el mosaico revuelto y cada tesela se acomoda con el scroll. Claude Code es
   tesela grande y las de IA llegan al final a pegarse a su placa.
 - Las teselas de un mismo tamaño miden siempre lo mismo, sin importar su ícono.

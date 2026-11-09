@@ -34,41 +34,39 @@ const actualizado = new Intl.DateTimeFormat('es-MX', { month: 'long', year: 'num
             }
         </ul>
     </section>
-    <div class="lado">
-        <section class="redes" aria-labelledby="titulo-redes">
-            <h2 id="titulo-redes">Redes</h2>
-            <ul class="fuentes">
-                {
-                    enlaces.map((e) => (
-                        <li>
-                            <a href={e.url} target="_blank" rel="noopener me">
-                                <svg viewBox="0 0 24 24" aria-hidden="true" set:html={marca(e.nombre)} />
-                                <span>{e.nombre}</span>
-                            </a>
-                            <div class="revela">
-                                <div>
-                                    <a class="crudo" href={e.url} target="_blank" rel="noopener me" tabindex="-1">{e.url}</a>
-                                    <button type="button" class="copiar" data-copia={e.url} aria-label={`Copiar ${e.url}`}>
-                                        <Fragment set:html={copiar} />
-                                        <span>Copiar</span>
-                                    </button>
-                                </div>
+    <section class="redes" aria-labelledby="titulo-redes">
+        <h2 id="titulo-redes">Redes</h2>
+        <ul class="fuentes">
+            {
+                enlaces.map((e) => (
+                    <li>
+                        <a href={e.url} target="_blank" rel="noopener me">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" set:html={marca(e.nombre)} />
+                            <span>{e.nombre}</span>
+                        </a>
+                        <div class="revela">
+                            <div>
+                                <a class="crudo" href={e.url} target="_blank" rel="noopener me" tabindex="-1">{e.url}</a>
+                                <button type="button" class="copiar" data-copia={e.url} aria-label={`Copiar ${e.url}`}>
+                                    <Fragment set:html={copiar} />
+                                    <span>Copiar</span>
+                                </button>
                             </div>
-                        </li>
-                    ))
-                }
-            </ul>
-        </section>
-        <section class="colofon" aria-label="Colofón">
-            <ul>
-                <li>Hecho con Astro</li>
-                <li>Tipografía: rotulo</li>
-                <li>Íconos: tesela</li>
-                <li>Datos: OpenStreetMap · GitHub</li>
-                <li>Actualizado: {actualizado}</li>
-            </ul>
-        </section>
-    </div>
+                        </div>
+                    </li>
+                ))
+            }
+        </ul>
+    </section>
+    <section class="colofon" aria-label="Colofón">
+        <ul>
+            <li>Hecho con Astro</li>
+            <li>Tipografía: rotulo</li>
+            <li>Íconos: tesela</li>
+            <li>Datos: OpenStreetMap · GitHub</li>
+            <li>Actualizado: {actualizado}</li>
+        </ul>
+    </section>
     <div class="linea">
         <span>© {hoy.getFullYear()} {nombreCorto}</span>
         <button type="button" class="arriba">↑ Volver arriba</button>

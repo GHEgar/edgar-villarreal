@@ -1,8 +1,5 @@
 import { proyectos } from '../proyectos';
-import { cube, renderIcon } from 'tesela';
 import { herramientas, icono, POLO, stack } from '../stack';
-
-const TRAZOS = { cube };
 
 export const usos = (t: string) => proyectos.filter((p) => p.tecnologias.includes(t)).length;
 export const total = proyectos.length;
@@ -27,7 +24,6 @@ const ordenadas = stack.flatMap((g, grupo) =>
                 ia: g.grupo === 'IA',
                 tipo: herramientas[t]?.tipo ?? null,
                 polo: t === POLO,
-                trazo: herramientas[t]?.trazo ? renderIcon(TRAZOS[herramientas[t].trazo], { size: 24, stroke: 1.75 }) : null,
                 logo: herramientas[t]?.logo ?? null,
                 logoOscuro: herramientas[t]?.oscuro ?? null,
                 invertir: herramientas[t]?.invertir ?? false,
@@ -37,7 +33,7 @@ const ordenadas = stack.flatMap((g, grupo) =>
                 path: ic?.path ?? null,
                 color: ic ? `#${ic.hex}` : null,
                 contraste: l < 0.25 ? 'oscuro' : l > 0.85 ? 'claro' : null,
-                monograma: t.replace(/[^A-Za-z0-9]/g, '').slice(0, 3),
+                monograma: herramientas[t]?.sigla ?? t.replace(/[^A-Za-z0-9]/g, '').slice(0, 3),
             };
         })
 );

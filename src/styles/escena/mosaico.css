@@ -127,17 +127,6 @@
     --h: 16;
 }
 
-.tesela .trazo {
-    display: grid;
-    width: 100%;
-    height: 100%;
-    color: var(--tono-polvo, var(--color-activo));
-}
-
-.tesela .trazo svg {
-    fill: none;
-}
-
 .detalle-tesela .logo .logo-ia,
 .tesela .logo-ia {
     display: grid;

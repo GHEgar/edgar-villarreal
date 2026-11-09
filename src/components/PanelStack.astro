@@ -34,8 +34,6 @@ if (huerfanas.length) throw new Error(`Tecnologías fuera del stack: ${huerfanas
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path d={m.path} />
                             </svg>
-                        ) : m.trazo ? (
-                            <span class="trazo" aria-hidden="true" set:html={m.trazo} />
                         ) : (
                             <span class="monograma" aria-hidden="true">
                                 {m.monograma}

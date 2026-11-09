@@ -141,14 +141,14 @@ export interface Herramienta {
     logo?: string;
     oscuro?: string;
     invertir?: boolean;
-    trazo?: 'cube';
+    sigla?: string;
 }
 
 export const herramientas: Record<string, Herramienta> = {
     garita: { tipo: 'plugin', logo: 'garita', oscuro: 'garita-oscuro' },
     ponytail: { tipo: 'plugin', logo: 'ponytail' },
     Context7: { tipo: 'MCP', logo: 'context7', invertir: true },
-    anatomy: { tipo: 'skill', trazo: 'cube' },
+    anatomy: { tipo: 'skill', sigla: 'A' },
     'find-skills': { tipo: 'skill', logo: 'skills', invertir: true },
 };
 

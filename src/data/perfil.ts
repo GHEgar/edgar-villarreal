@@ -19,39 +19,40 @@ export const trayectoria = [
         rol: 'Coordinador de representaciones visuales',
         lugar: 'Instituto de Información Estadística y Geográfica de Jalisco (IIEG)',
         detalle:
-            'Coordiné la plataforma de mapas del instituto: el visor web, la publicación de capas en GeoServer sobre PostGIS y los entornos en Docker. Llevé la forma en que se muestran los datos estadísticos y geográficos, y saqué como librerías abiertas las piezas que se repetían entre proyectos.',
-        claves: ['OpenLayers', 'MapLibre', 'GeoServer', 'PostGIS', 'Docker'],
+            'Coordiné el ecosistema de mapas y sistemas del instituto: el visor Mapalab, la API central mariachi, el servidor de capas Sextante sobre GeoServer y la base de datos, el almacenamiento y el monitoreo que los sostienen. También llevé sistemas internos como la Intranet, SIEEJ, Vine y el manual de estilo MEL, y saqué como librerías abiertas las piezas que se repetían entre proyectos.',
+        claves: ['OpenLayers', 'React', 'FastAPI', 'GeoServer', 'PostGIS', 'Docker'],
     },
     {
         periodo: '2026 — hoy',
         rol: 'Forward Deployed Engineer',
         lugar: 'Visor geoespacial comercial · proyecto independiente',
         detalle:
-            'Llevo un visor geoespacial comercial hasta los datos y la infraestructura de cada cliente: integro sus fuentes, ajusto el despliegue y convierto lo que piden en funciones del producto.',
-        claves: ['React', 'TypeScript', 'MapLibre', 'FastAPI'],
+            'Llevo un visor geoespacial comercial hasta los datos y la infraestructura de cada cliente: MapaEngine, un stack de mapas configurable que se adapta a cada caso, y MapaMex, consulta cartográfica sobre datos abiertos de México. Integro sus fuentes, ajusto el despliegue y convierto lo que piden en funciones del producto.',
+        claves: ['OpenLayers', 'React', 'FastAPI', 'PostGIS', 'GeoServer', 'Docker'],
     },
     {
         periodo: '2020 — 2024',
         rol: 'Desarrollador Front-End',
         lugar: 'Administración de Unidad de Apoyo',
         detalle:
-            'Desarrollé interfaces web para sistemas internos: formularios, tablas y tableros con React, conectados a servicios que también ayudé a mantener.',
-        claves: ['React', 'JavaScript', 'CSS'],
+            'Desarrollé las interfaces del Registro Estatal de Personas Desaparecidas: la captura y unificación de registros para el personal y, después, la versión pública donde las familias consultan cédulas. Trabajé con React y MUI sobre servicios en Django y PostgreSQL, desplegados con Docker y Nginx.',
+        claves: ['React', 'MUI', 'Django', 'PostgreSQL', 'Docker'],
     },
     {
         periodo: '2015 — 2022',
         rol: 'Ingeniería en Informática',
         lugar: 'Universidad de Guadalajara, CUCEI',
         detalle:
-            'Formación en ingeniería de software, bases de datos, redes y sistemas operativos. Ahí empecé a programar en serio y a interesarme por los datos geográficos.',
-        claves: ['Software', 'Bases de datos', 'Redes'],
+            'Ingeniería en el Centro Universitario de Ciencias Exactas e Ingenierías: programación, bases de datos, redes y sistemas operativos. La cerré ya trabajando como desarrollador.',
+        claves: ['Programación', 'Bases de datos', 'Redes', 'Sistemas operativos'],
     },
     {
         periodo: '2007 — 2011',
         rol: 'Técnico Profesional en Informática',
         lugar: 'Universidad de Guadalajara, Preparatoria Técnica No. 10',
-        detalle: 'Bachillerato técnico: mantenimiento de equipo, redes y mis primeros programas.',
-        claves: ['Soporte', 'Redes', 'Programación'],
+        detalle:
+            'Bachillerato técnico en informática: soporte y mantenimiento de equipo, redes locales y los primeros pasos en programación. De aquí cuento mis años en informática.',
+        claves: ['Soporte técnico', 'Redes', 'Programación'],
     },
 ];
 

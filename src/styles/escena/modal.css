@@ -1,0 +1,97 @@
+.cerrar-modal {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    cursor: pointer;
+}
+
+.cerrar-modal svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+@media (min-width: 40.01rem) {
+    .fichas .cerrar-modal {
+        display: none;
+    }
+}
+
+@media (max-width: 40rem) {
+    .modal {
+        --h: 260;
+        position: fixed;
+        z-index: 5;
+        top: auto;
+        right: 0.75rem;
+        bottom: calc(var(--pie) + 0.75rem);
+        left: 0.75rem;
+        width: auto;
+        display: grid;
+        gap: 0.9rem;
+        max-height: calc(100svh - var(--cabecera) - var(--pie) - 1.5rem);
+        padding: 1.1rem 1.1rem 1.2rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border: 1px solid color-mix(in oklch, var(--marca, var(--color-ink)) 30%, var(--color-line));
+        border-radius: 22px;
+        background: oklch(0.24 0.02 var(--h));
+        box-shadow: 0 18px 48px -12px rgb(0 0 0 / 0.45);
+        transform-origin: 0 0;
+    }
+
+    :root[data-theme='light'] .modal {
+        background: oklch(0.975 0.018 var(--h));
+    }
+
+    .modal[hidden] {
+        display: none;
+    }
+}
+
+.modal.entrando :is(.ficha, .pila-detalle):not([hidden]) > * {
+    animation: subir 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(160ms + var(--k, 0) * 55ms);
+}
+
+.modal.entrando :is(.ficha, .pila-detalle):not([hidden]) > :nth-child(2) {
+    --k: 1;
+}
+
+.modal.entrando :is(.ficha, .pila-detalle):not([hidden]) > :nth-child(3) {
+    --k: 2;
+}
+
+.modal.entrando :is(.ficha, .pila-detalle):not([hidden]) > :nth-child(4) {
+    --k: 3;
+}
+
+.modal.entrando :is(.ficha, .pila-detalle):not([hidden]) > :nth-child(n + 5) {
+    --k: 4;
+}
+
+@keyframes subir {
+    from {
+        transform: translateY(0.6rem);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal.entrando * {
+        animation: none;
+    }
+}

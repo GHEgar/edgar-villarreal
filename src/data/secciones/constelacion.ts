@@ -54,9 +54,9 @@ function disponer(l: Lienzo, vertical: boolean): Punto[] {
     porFecha.forEach((i, k) => {
         const t = (vertical ? l.y0 : l.x0) + (k + 0.5) * paso;
         const r = azar(proyectos[i]?.nombre ?? '');
-        libre[i] = vertical ? [l.x0 + r * (l.x1 - l.x0 - 60), t] : [t, l.y0 + r * (l.y1 - l.y0)];
+        libre[i] = vertical ? [l.x0 + r * (l.x1 - l.x0 - 70), t] : [t, l.y0 + r * (l.y1 - l.y0)];
     });
-    const [eje, otro, cerca, minimo, desde, hasta] = vertical ? [1, 0, 14, 84, l.x0, l.x1 - 60] : [0, 1, 74, 24, l.y0, l.y1];
+    const [eje, otro, cerca, minimo, desde, hasta] = vertical ? [1, 0, 22, 104, l.x0, l.x1 - 70] : [0, 1, 74, 24, l.y0, l.y1];
     for (let vuelta = 0; vuelta < 120; vuelta++) {
         for (let a = 0; a < libre.length; a++) {
             for (let b = a + 1; b < libre.length; b++) {

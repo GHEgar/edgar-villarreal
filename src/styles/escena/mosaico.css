@@ -156,33 +156,6 @@
     transition: opacity 300ms ease;
 }
 
-.detalle-tesela {
-    --h: 260;
-    position: fixed;
-    z-index: 5;
-    right: 0.75rem;
-    bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
-    left: 0.75rem;
-    display: grid;
-    gap: 0.9rem;
-    max-height: 68dvh;
-    padding: 1.1rem 1.1rem 1.2rem;
-    overflow-y: auto;
-    border: 1px solid color-mix(in oklch, var(--marca, var(--color-ink)) 30%, var(--color-line));
-    border-radius: 22px;
-    background: oklch(0.24 0.02 var(--h));
-    box-shadow: 0 18px 48px -12px rgb(0 0 0 / 0.45);
-    transform-origin: 0 0;
-}
-
-:root[data-theme='light'] .detalle-tesela {
-    background: oklch(0.975 0.018 var(--h));
-}
-
-.detalle-tesela[hidden] {
-    display: none;
-}
-
 .detalle-tesela .cabeza {
     display: flex;
     gap: 0.9rem;
@@ -271,31 +244,6 @@
     font-size: 0.8rem;
 }
 
-.cerrar-detalle {
-    position: absolute;
-    top: 0.8rem;
-    right: 0.8rem;
-    display: grid;
-    place-items: center;
-    width: 2.2rem;
-    height: 2.2rem;
-    padding: 0;
-    border: 1px solid var(--color-line);
-    border-radius: 50%;
-    background: var(--color-surface);
-    color: var(--color-ink);
-    cursor: pointer;
-}
-
-.cerrar-detalle svg {
-    width: 1rem;
-    height: 1rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-}
-
 .detalle-tesela.entrando .logo {
     animation: brinco 700ms cubic-bezier(0.34, 1.56, 0.64, 1) 160ms both;
 }
@@ -316,13 +264,6 @@
 @keyframes brinco {
     from {
         transform: scale(0.3) rotate(-14deg);
-        opacity: 0;
-    }
-}
-
-@keyframes subir {
-    from {
-        transform: translateY(0.6rem);
         opacity: 0;
     }
 }

@@ -8,6 +8,7 @@ import { crearOrigenes } from './origenes';
 import { pintarFlecha, pintarPolvo, soltarMota } from './particulas';
 import { DIRV, GLIFOS, LADOS, alcance, clamp } from './tipos';
 import type { Colores, Flecha, Lado, Mota } from './tipos';
+import { altoEstable } from '../pantalla';
 
 export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nombre: HTMLElement) {
     const ctx = lienzo.getContext('2d');
@@ -104,7 +105,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         ahora = t;
 
         const w = window.innerWidth;
-        const h = window.innerHeight;
+        const h = altoEstable();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         if (lienzo.width !== Math.round(w * dpr) || lienzo.height !== Math.round(h * dpr)) {
             lienzo.width = Math.round(w * dpr);

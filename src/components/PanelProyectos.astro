@@ -27,8 +27,10 @@ const comunes = (i: number) => {
                 <svg class="cielo" viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label={`Constelación de ${proyectos.length} proyectos con ${aristas.length} enlaces`} set:html={svgConstelacion} />
             </div>
             <svg class="cielo cielo-movil" viewBox={`0 0 ${MOVIL_ANCHO} ${MOVIL_ALTO}`} role="img" aria-label={`Constelación de ${proyectos.length} proyectos`} set:html={svgConstelacionMovil} />
-            <div class="fichas" aria-live="polite">
-                <button type="button" class="asa" aria-label="Subir la ficha" aria-expanded="false"></button>
+            <div class="fichas modal" aria-live="polite">
+                <button type="button" class="cerrar-modal" aria-label="Cerrar ficha">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </button>
                 {
                     proyectos.map((p, i) => {
                         const compartidas = comunes(i);

@@ -1,7 +1,9 @@
 import { AMPLIO, MOVIL, type Punto } from '../../data/secciones/cielo';
 import { crearCielo } from './cielo';
+import { flotante, nacer, recoger } from './modal';
 import { iniciarMosaico } from './mosaico';
 import { iniciarPulsos } from './pulsos';
+import { iniciarTrayectoria } from './trayectoria';
 
 const leer = <T>(escena: HTMLElement, id: string, vacio: T): T => {
     try {
@@ -30,7 +32,6 @@ function iniciarConstelacion(escena: HTMLElement) {
     const vecinos = leer<number[][]>(escena, 'datos-constelacion', []);
     const fichas = Array.from(escena.querySelectorAll<HTMLElement>('.ficha'));
     const hoja = escena.querySelector<HTMLElement>('.fichas');
-    const asa = hoja?.querySelector<HTMLButtonElement>('.asa');
     if (!cielos.length) return;
     const libre = leer<{ amplio: Punto[]; movil: Punto[] }>(escena, 'datos-cielo', { amplio: [], movil: [] });
     const animados = cielos.map((c) => {
@@ -39,7 +40,14 @@ function iniciarConstelacion(escena: HTMLElement) {
         return puntos.length ? crearCielo(c, puntos, vecinos, movil ? MOVIL : AMPLIO) : null;
     });
     let elegido: number | null = null;
-    const mostrar = (i: number | null) => {
+    const nodoDe = (i: number) => escena.querySelector(`.cielo-movil .nodo[data-i="${i}"]`);
+    const ver = (i: number | null) => {
+        fichas.forEach((f) => {
+            f.hidden = Number(f.dataset.i) !== (i ?? -1);
+        });
+        if (hoja) hoja.scrollTop = 0;
+    };
+    const mostrar = (i: number | null, previo: number | null = null) => {
         const cerca = new Set(i === null ? [] : [i, ...(vecinos[i] ?? [])]);
         cielos.forEach((c) => {
             c.classList.toggle('eligiendo', i !== null);
@@ -55,14 +63,23 @@ function iniciarConstelacion(escena: HTMLElement) {
                 else g.removeAttribute('aria-pressed');
             });
         });
-        fichas.forEach((f) => {
-            f.hidden = Number(f.dataset.i) !== (i ?? -1);
-        });
-        if (hoja) hoja.scrollTop = 0;
+        if (!hoja || !flotante(hoja)) {
+            ver(i);
+            return;
+        }
+        if (i === null) {
+            if (previo !== null) recoger(hoja, nodoDe(previo), () => {
+                if (elegido === null) ver(null);
+            });
+            return;
+        }
+        ver(i);
+        nacer(hoja, nodoDe(i), previo !== null);
     };
     const elegir = (i: number | null) => {
+        const previo = elegido;
         elegido = i === elegido ? null : i;
-        mostrar(elegido);
+        mostrar(elegido, previo);
         animados.forEach((c) => {
             if (elegido === null) c?.soltar();
             else c?.juntar(elegido);
@@ -109,16 +126,10 @@ function iniciarConstelacion(escena: HTMLElement) {
             elegir(Number(g.dataset.i));
         });
     });
-    const levantar = (alta: boolean) => {
-        hoja?.classList.toggle('alta', alta);
-        asa?.setAttribute('aria-expanded', String(alta));
-        asa?.setAttribute('aria-label', alta ? 'Bajar la ficha' : 'Subir la ficha');
-    };
-    asa?.addEventListener('click', () => levantar(!hoja?.classList.contains('alta')));
-    hoja?.addEventListener('click', (e) => {
-        const t = e.target as Element | null;
-        if (asa && !hoja.classList.contains('alta') && t?.closest('.ficha') && !t.closest('a') && getComputedStyle(asa).display !== 'none') levantar(true);
-    });
+    hoja?.querySelector('.cerrar-modal')?.addEventListener('click', () => elegir(null));
+    new MutationObserver(() => {
+        if (escena.dataset.pos !== 'top' && elegido !== null) elegir(null);
+    }).observe(escena, { attributes: true, attributeFilter: ['data-pos'] });
     mostrar(null);
 }
 
@@ -129,4 +140,5 @@ export function iniciarSecciones(escena: HTMLElement) {
     iniciarConstelacion(escena);
     iniciarPulsos(escena);
     iniciarMosaico(escena);
+    iniciarTrayectoria(escena);
 }

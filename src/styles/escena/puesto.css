@@ -1,0 +1,114 @@
+.carrete .puesto {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.carrete .puesto b {
+    text-decoration: underline 1px transparent;
+    text-underline-offset: 0.2em;
+    transition:
+        color 300ms ease,
+        text-decoration-color 200ms ease;
+}
+
+.carrete .puesto[aria-expanded='true'] b,
+.carrete .puesto:focus-visible b {
+    text-decoration-color: currentColor;
+}
+
+@media (hover: hover) {
+    .carrete .puesto:hover b {
+        text-decoration-color: currentColor;
+    }
+}
+
+.carrete .puesto:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+.carrete:has(.puesto[aria-expanded='true']) .pila li:not(:has([aria-expanded='true'])) {
+    filter: opacity(0.55);
+}
+
+.detalle-puesto {
+    position: absolute;
+    top: calc(clamp(1rem, 4vh, 2rem) + clamp(1.8rem, 3.6vw, 3rem) * 1.1 + clamp(1.5rem, 5vh, 2.5rem));
+    right: 6vw;
+    z-index: 2;
+    width: min(26rem, 36vw);
+    max-height: 70%;
+    padding: 1.25rem 1.25rem 1.4rem;
+    overflow-y: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 22px;
+    background: oklch(0.24 0.02 260);
+    box-shadow: 0 18px 48px -12px rgb(0 0 0 / 0.45);
+    transform-origin: 0 0;
+}
+
+:root[data-theme='light'] .detalle-puesto {
+    background: oklch(0.975 0.018 260);
+}
+
+.detalle-puesto[hidden] {
+    display: none;
+}
+
+.pila-detalle {
+    display: grid;
+    gap: 0.55rem;
+}
+
+.pila-detalle[hidden] {
+    display: none;
+}
+
+.pila-detalle .serie {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tono-polvo, var(--color-activo));
+}
+
+.pila-detalle h3 {
+    margin: 0;
+    padding-right: 2.75rem;
+    font: 600 1.4rem/1.15 var(--font-display);
+}
+
+.pila-detalle .lugar {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+
+.pila-detalle p {
+    margin: 0.25rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.pila-detalle .claves {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pila-detalle .claves li {
+    padding: 0.2rem 0.65rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-surface);
+    font-size: 0.78rem;
+}

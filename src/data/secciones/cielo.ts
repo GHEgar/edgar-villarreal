@@ -29,12 +29,12 @@ export const AMPLIO: Lienzo = {
 export const MOVIL: Lienzo = {
     ancho: 400,
     alto: 660,
-    x0: 74,
+    x0: 22,
     x1: 384,
     y0: 28,
     y1: 632,
-    centro: [228, 330],
-    rx: 118,
+    centro: [200, 330],
+    rx: 140,
     ry: 250,
     holgura: 34,
 };

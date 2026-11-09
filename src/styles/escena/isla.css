@@ -78,10 +78,6 @@
     opacity: 0;
 }
 
-#lienzo {
-    inset: var(--cabecera) 0 var(--pie);
-}
-
 @media (max-width: 40rem) {
     :root {
         --cabecera: calc(max(1rem, env(safe-area-inset-top, 0px)) + var(--isla-alto) + 0.5rem);

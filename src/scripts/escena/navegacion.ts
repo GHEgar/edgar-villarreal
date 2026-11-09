@@ -139,7 +139,9 @@ export function iniciarNavegacion(ctx: Contexto) {
         });
     });
 
-    escena.querySelector('.pie-sitio .arriba')?.addEventListener('click', () => mover('center'));
+    escena.querySelector('.pie-sitio .arriba')?.addEventListener('click', () => {
+        if (!ctx.jalarCuerda()) mover('center');
+    });
     escena.querySelectorAll<HTMLButtonElement>('.pie-sitio .copiar').forEach((b) => {
         const etiqueta = b.querySelector('span');
         b.addEventListener('click', () => {

@@ -1,4 +1,5 @@
 import { iniciarCampo } from '../campo';
+import { iniciarColorNavegador } from './color-navegador';
 import { crearContexto } from './contexto';
 import { iniciarEntrada } from './entrada';
 import { iniciarNavegacion } from './navegacion';
@@ -21,6 +22,7 @@ if (escena) {
     iniciarEntrada(escena);
     const ctx = crearContexto(escena);
     const tema = iniciarTema(campoApi);
+    iniciarColorNavegador();
     ctx.alternarTema = tema.alternar;
     ctx.etiquetaTema = tema.etiqueta;
     ctx.siguienteFondo = (x, y) => campoApi?.siguienteFondo(x, y) ?? '';

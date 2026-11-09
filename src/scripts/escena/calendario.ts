@@ -152,9 +152,11 @@ export function calendario(t: HTMLElement): Pintor {
         const caja = celda.el.getBoundingClientRect();
         const base = rejilla.parentElement.getBoundingClientRect();
         dato.hidden = false;
+        const lado = rejilla.offsetHeight > rejilla.offsetWidth;
+        dato.classList.toggle('lado', lado);
         const medio = dato.offsetWidth / 2;
-        dato.style.left = `${Math.max(medio, Math.min(base.width - medio, caja.left + caja.width / 2 - base.left))}px`;
-        dato.style.top = `${caja.top - base.top}px`;
+        dato.style.left = lado ? `${caja.left - base.left}px` : `${Math.max(medio, Math.min(base.width - medio, caja.left + caja.width / 2 - base.left))}px`;
+        dato.style.top = `${caja.top - base.top + (lado ? caja.height / 2 : 0)}px`;
         celdas.forEach((c) => c.el.classList.toggle('elegido', c === celda));
     });
     return { pintar, medir };

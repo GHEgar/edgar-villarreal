@@ -1,6 +1,6 @@
 import { calendario } from './calendario';
 import { iniciarProgreso } from './progreso';
-import { suave as desplazamiento, type Contexto } from './contexto';
+import { crearPagina, suave as desplazamiento, type Contexto } from './contexto';
 import { azar, lerp, rebote, suave, tramo, type Pintor } from './curvas';
 
 function carrete(t: HTMLElement): Pintor {
@@ -151,22 +151,38 @@ export function iniciarTramos(ctx: Contexto) {
     const lienzo = document.getElementById('lienzo');
     const portada = lienzo?.querySelector<HTMLElement>('.portada');
     if (!lienzo || !portada) return;
+    const pagina = crearPagina(lienzo);
     const barra = escena.querySelector<HTMLCanvasElement>('canvas.progreso');
-    if (barra) iniciarProgreso(lienzo, barra);
+    const cuerda = barra ? iniciarProgreso(pagina, barra) : null;
+    if (cuerda) ctx.jalarCuerda = cuerda.jalar;
     const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
     const tramos = Array.from(lienzo.querySelectorAll<HTMLElement>('.tramo')).map((t) => ({ t, pintor: FABRICAS[t.dataset.panel ?? '']?.(t) }));
+    const recortables = Array.from(lienzo.querySelectorAll<HTMLElement>('.escenario, .pie-sitio'));
     let cuadro = 0;
+    let cabecera = 0;
+    let pie = 0;
 
     const progreso = (t: HTMLElement) => {
         if (reducido.matches) return 1;
-        const recorrido = t.offsetHeight - lienzo.clientHeight;
-        return recorrido > 0 ? Math.max(0, Math.min(1, (lienzo.scrollTop - t.offsetTop) / recorrido)) : 1;
+        const recorrido = t.offsetHeight - pagina.alto();
+        return recorrido > 0 ? Math.max(0, Math.min(1, (pagina.y() - t.offsetTop) / recorrido)) : 1;
+    };
+
+    const recortar = () => {
+        const fondo = window.innerHeight - pie;
+        recortables.forEach((el) => {
+            const r = el.getBoundingClientRect();
+            const arriba = Math.max(0, cabecera - r.top);
+            const abajo = Math.max(0, r.bottom - fondo);
+            el.style.clipPath = arriba > 0.5 || abajo > 0.5 ? `inset(${arriba.toFixed(1)}px 0 ${abajo.toFixed(1)}px)` : '';
+        });
     };
 
     const actualizar = (todos = false) => {
         cuadro = 0;
-        const y = lienzo.scrollTop;
-        const alto = lienzo.clientHeight;
+        const y = pagina.y();
+        const alto = pagina.alto();
+        recortar();
         tramos.forEach(({ t, pintor }) => {
             if (todos || (y + alto > t.offsetTop && y < t.offsetTop + t.offsetHeight)) pintor?.pintar(progreso(t), reducido.matches ? Infinity : y + alto - t.offsetTop);
         });
@@ -183,11 +199,13 @@ export function iniciarTramos(ctx: Contexto) {
     };
 
     const medir = () => {
+        cabecera = lienzo.offsetTop;
+        pie = parseFloat(getComputedStyle(lienzo).paddingBottom) || 0;
         tramos.forEach(({ pintor }) => pintor?.medir?.());
         actualizar(true);
     };
 
-    lienzo.addEventListener('scroll', () => {
+    window.addEventListener('scroll', () => {
         cuadro ||= window.requestAnimationFrame(() => actualizar());
     }, { passive: true });
     window.addEventListener('resize', medir);
@@ -196,8 +214,8 @@ export function iniciarTramos(ctx: Contexto) {
 
     ctx.mover = (pos: string) => {
         const destino = tramos.find(({ t }) => t.dataset.panel === pos)?.t;
-        const top = pos === 'center' || !destino ? 0 : destino.offsetTop + destino.offsetHeight - lienzo.clientHeight;
-        lienzo.scrollTo({ top, behavior: desplazamiento() });
+        const top = pos === 'center' || !destino ? 0 : destino.offsetTop + destino.offsetHeight - pagina.alto();
+        pagina.ir(top, desplazamiento());
         return true;
     };
 }

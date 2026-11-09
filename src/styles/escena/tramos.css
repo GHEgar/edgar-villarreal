@@ -1,13 +1,10 @@
 #lienzo {
-    position: fixed;
+    --vista: calc(100svh - var(--cabecera) - var(--pie));
+    position: relative;
     z-index: 1;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: none;
-}
-
-#lienzo::-webkit-scrollbar {
-    display: none;
+    display: block;
+    margin-top: var(--cabecera);
+    padding-bottom: var(--pie);
 }
 
 .progreso {
@@ -33,11 +30,10 @@
 }
 
 .portada {
-    height: 100%;
+    height: var(--vista);
 }
 
 .tramo {
-    --vista: calc(100svh - var(--cabecera) - var(--pie));
     position: relative;
     height: calc(var(--vista) * 3);
     margin-top: calc(var(--vista) * 0.5);
@@ -308,7 +304,7 @@
 
 .escenario {
     position: sticky;
-    top: 0;
+    top: var(--cabecera);
     box-sizing: border-box;
     height: var(--vista);
     overflow: clip;
@@ -727,6 +723,15 @@
 
     .pie-sitio .fuentes {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pie-sitio .correos {
+        grid-template-columns: repeat(2, max-content);
+        gap: 0.6rem 2rem;
+    }
+
+    .pie-sitio .revela {
+        display: none;
     }
 
     .titulo-seccion,

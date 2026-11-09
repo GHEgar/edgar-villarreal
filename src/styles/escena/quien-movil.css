@@ -1,0 +1,90 @@
+@media (max-width: 40rem) {
+    .escenario.quien {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto minmax(0, 1fr);
+        align-content: stretch;
+        gap: 1rem 0.75rem;
+        padding: 1rem 0.75rem;
+    }
+
+    .escenario.quien > * {
+        margin-inline: 0;
+    }
+
+    .quien .encabezado-quien {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .quien .nombre-titulo {
+        font-size: 1.55rem;
+    }
+
+    .quien .nota {
+        font-size: 0.84rem;
+        line-height: 1.5;
+    }
+
+    .quien .cifras {
+        grid-column: 1;
+        grid-row: 2;
+        align-self: end;
+        display: grid;
+        gap: 0.9rem;
+    }
+
+    .quien .cifras b {
+        font-size: 2rem;
+    }
+
+    .quien .cifras .fecha {
+        font-size: 1.15rem;
+    }
+
+    .quien .calendario {
+        --celda: max(6px, calc((var(--vista) - 2rem) / var(--semanas, 53) - 2px));
+        grid-column: 2;
+        grid-row: 1 / -1;
+        display: grid;
+        grid-template-columns: auto auto;
+        align-content: center;
+        gap: 0 0.35rem;
+    }
+
+    .quien .calendario .meses,
+    .quien .calendario .dias {
+        grid-template-columns: none;
+        grid-auto-rows: var(--celda);
+        gap: 2px;
+    }
+
+    .quien .calendario .meses {
+        height: auto;
+        font-size: 0.6rem;
+    }
+
+    .quien .calendario .meses span,
+    .quien .calendario .meses span:nth-child(even) {
+        grid-column: 1;
+        grid-row: var(--s);
+        line-height: var(--celda);
+        visibility: visible;
+    }
+
+    .quien .calendario .dias {
+        grid-template-columns: repeat(7, var(--celda));
+    }
+
+    .quien .calendario .dias i {
+        grid-row: var(--s);
+        grid-column: var(--d);
+    }
+
+    .quien .calendario .recorrer {
+        display: none;
+    }
+
+    .dato-dia.lado {
+        translate: calc(-100% - 8px) -50%;
+    }
+}

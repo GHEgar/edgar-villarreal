@@ -21,15 +21,37 @@ const anios = Array.from({ length: Math.floor((hoy + 2 - primero) / 2) + 1 }, (_
         </div>
         <ol class="pila">
             {
-                puestos.map((p) => (
+                puestos.map((p, i) => (
                     <li data-desde={p.desde} data-hasta={p.hasta ?? ''}>
-                        <b>{p.rol}</b>
-                        <span>
-                            {p.periodo} · {p.lugar}
-                        </span>
+                        <button type="button" class="puesto" data-i={i} aria-expanded="false" aria-controls="detalle-puesto">
+                            <b>{p.rol}</b>
+                            <span>
+                                {p.periodo} · {p.lugar}
+                            </span>
+                        </button>
                     </li>
                 ))
             }
         </ol>
+        <div id="detalle-puesto" class="detalle-puesto modal" aria-live="polite" hidden>
+            <button type="button" class="cerrar-modal" aria-label="Cerrar descripción">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+            {
+                puestos.map((p, i) => (
+                    <article class="pila-detalle" data-i={i} hidden>
+                        <span class="serie">{p.periodo}</span>
+                        <h3>{p.rol}</h3>
+                        <span class="lugar">{p.lugar}</span>
+                        <p>{p.detalle}</p>
+                        <ul class="claves">
+                            {p.claves.map((c) => (
+                                <li>{c}</li>
+                            ))}
+                        </ul>
+                    </article>
+                ))
+            }
+        </div>
     </div>
 </section>

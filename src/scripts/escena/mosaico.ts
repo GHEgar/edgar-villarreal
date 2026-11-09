@@ -1,4 +1,5 @@
 import { iniciarAcomodo } from './acomodo';
+import { nacer, quieto, recoger } from './modal';
 
 interface Detalle {
     grupo: string;
@@ -8,29 +9,20 @@ interface Detalle {
 
 const SALTO = 'cubic-bezier(0.34, 1.4, 0.5, 1)';
 const SUAVE = 'cubic-bezier(0.22, 1, 0.36, 1)';
-const SECO = 'steps(6, jump-end)';
 
-export interface Mosaico {
-    teselas: HTMLElement[];
-    abrir: (t: HTMLElement, cine?: boolean) => void;
-    cerrar: (cine?: boolean) => void;
-    abierta: () => HTMLElement | null;
-}
-
-export function iniciarMosaico(escena: HTMLElement): Mosaico | null {
+export function iniciarMosaico(escena: HTMLElement) {
     const mosaico = escena.querySelector<HTMLElement>('.mosaico-stack');
     const ficha = escena.querySelector<HTMLElement>('.detalle-tesela');
-    if (!mosaico || !ficha) return null;
+    if (!mosaico || !ficha) return;
     let datos: Record<string, Detalle> = {};
     try {
         datos = JSON.parse(escena.querySelector('#datos-mosaico')?.textContent ?? '{}') as Record<string, Detalle>;
     } catch {
-        return null;
+        return;
     }
     const teselas = Array.from(mosaico.querySelectorAll<HTMLElement>('.tesela'));
     iniciarAcomodo(mosaico);
     const total = Number(ficha.querySelector('.uso span')?.textContent?.match(/\d+/)?.[0] ?? 0);
-    const quieto = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let abierta: HTMLElement | null = null;
     let cuenta = 0;
 
@@ -91,67 +83,25 @@ export function iniciarMosaico(escena: HTMLElement): Mosaico | null {
         contar(d.u);
     };
 
-    const desde = (t: HTMLElement) => {
-        const a = t.getBoundingClientRect();
-        const b = ficha.getBoundingClientRect();
-        const s = Math.max(a.width / b.width, 0.05);
-        return `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${s}, ${Math.max(a.height / b.height, 0.05)})`;
-    };
-
-    const abrir = (t: HTMLElement, cine = false) => {
+    const abrir = (t: HTMLElement) => {
         teselas.forEach((x) => x.classList.toggle('elegida', x === t));
         llenar(t);
         const cambio = abierta !== null;
         abierta = t;
         ficha.hidden = false;
-        ficha.classList.remove('entrando');
-        void ficha.offsetWidth;
-        ficha.classList.add('entrando');
-        if (quieto()) return;
-        if (cine) {
-            ficha.animate(
-                [
-                    { clipPath: 'inset(0 0 100% 0)', transform: 'translateX(-10px)' },
-                    { clipPath: 'inset(0 0 40% 0)', transform: 'translateX(8px)' },
-                    { clipPath: 'inset(0 0 0 0)', transform: 'translateX(-4px)' },
-                    { clipPath: 'inset(0 0 0 0)', transform: 'none' },
-                ],
-                { duration: 420, easing: SECO }
-            );
-            return;
-        }
-        onda(t);
-        if (cambio) {
-            ficha.animate([{ transform: 'scale(0.96)' }, { transform: 'none' }], { duration: 420, easing: SALTO });
-            return;
-        }
-        ficha.animate([{ transform: desde(t), borderRadius: '8px', opacity: 0.6 }, { transform: 'none', borderRadius: '22px', opacity: 1 }], {
-            duration: 620,
-            easing: SALTO,
-            fill: 'backwards',
-        });
+        if (!quieto()) onda(t);
+        nacer(ficha, t, cambio);
     };
 
-    const cerrar = (cine = false) => {
+    const cerrar = () => {
         const t = abierta;
         if (!t) return;
         abierta = null;
         t.classList.remove('elegida');
-        const fin = () => {
-            if (abierta) return;
-            ficha.hidden = true;
-            ficha.classList.remove('entrando');
-        };
-        if (quieto()) {
-            fin();
-            return;
-        }
-        if (cine) {
-            ficha.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(50% 0 50% 0)' }], { duration: 160, easing: 'steps(3, jump-end)' }).finished.then(fin, fin);
-            return;
-        }
-        ficha.animate([{ transform: 'none', opacity: 1 }, { transform: desde(t), opacity: 0 }], { duration: 380, easing: SUAVE }).finished.then(fin, fin);
-        t.animate([{ transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 480, delay: 260, easing: SALTO });
+        recoger(ficha, t, () => {
+            if (!abierta) ficha.hidden = true;
+        });
+        if (!quieto()) t.animate([{ transform: 'scale(1.18)' }, { transform: 'scale(1)' }], { duration: 480, delay: 260, easing: SALTO });
     };
 
     teselas.forEach((t) => {
@@ -168,7 +118,7 @@ export function iniciarMosaico(escena: HTMLElement): Mosaico | null {
         });
     });
     ficha.addEventListener('click', (e) => e.stopPropagation());
-    ficha.querySelector('.cerrar-detalle')?.addEventListener('click', () => cerrar());
+    ficha.querySelector('.cerrar-modal')?.addEventListener('click', () => cerrar());
     escena.addEventListener('click', () => {
         if (abierta) cerrar();
     });
@@ -182,5 +132,4 @@ export function iniciarMosaico(escena: HTMLElement): Mosaico | null {
         if (escena.dataset.pos !== 'bottom' && abierta) cerrar();
     }).observe(escena, { attributes: true, attributeFilter: ['data-pos'] });
 
-    return { teselas, abrir, cerrar, abierta: () => abierta };
 }

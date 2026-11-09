@@ -7,6 +7,29 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+## [0.10.0] - 2026-11-09
+
+### Agregado
+
+- Cada puesto de Trayectoria se selecciona y abre una ficha con el detalle de la etapa y sus
+  tecnologías clave.
+- Las herramientas de IA de Tecnologías empiezan dispersas y se abren paso entre las teselas hasta
+  pegarse como una placa imantada alrededor de Claude Code, con los logos originales de cada una.
+- «Volver arriba» jala la cuerda de la barra de progreso antes de subir.
+- La barra de Chrome toma el color del polvo, o el de la superficie del tema si no hay polvo.
+
+### Cambiado
+
+- En celular la página se desplaza en el documento para que el navegador esconda su barra de
+  direcciones, y el fondo no se regenera cuando la barra aparece o se oculta.
+- Las fichas de Proyectos y Tecnologías comparten un mismo modal: en celular es una tarjeta sobre el
+  menú, con botón de cerrar, y se cierra al cambiar de sección.
+- Proyectos se reparte mejor en celular, y la animación del nombre deja más aire entre nombres y
+  apellidos.
+- En celular, el calendario de Quién soy es vertical y ocupa todo el alto de la sección.
+- En celular el footer quita los botones de copiar y el correo explícito, y pone Gmail y Hotmail
+  en una fila.
+
 ## [0.9.1] - 2026-11-05
 
 ### Agregado

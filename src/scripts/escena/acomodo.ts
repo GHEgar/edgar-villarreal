@@ -17,7 +17,11 @@ export function iniciarAcomodo(mosaico: HTMLElement) {
     const mover = (el: HTMLElement, destino: HTMLElement) => {
         const teselas = Array.from(mosaico.children) as HTMLElement[];
         const antes = new Map(teselas.map((t) => [t, t.getBoundingClientRect()]));
-        if (teselas.indexOf(el) < teselas.indexOf(destino)) destino.after(el);
+        if (el.style.gridColumn) {
+            if (['t1', 't2', 't3'].find((c) => el.classList.contains(c)) !== ['t1', 't2', 't3'].find((c) => destino.classList.contains(c))) return;
+            [el.style.gridColumn, destino.style.gridColumn] = [destino.style.gridColumn, el.style.gridColumn];
+            [el.style.gridRow, destino.style.gridRow] = [destino.style.gridRow, el.style.gridRow];
+        } else if (teselas.indexOf(el) < teselas.indexOf(destino)) destino.after(el);
         else destino.before(el);
         if (quieto()) return;
         teselas.forEach((t) => {
@@ -66,6 +70,7 @@ export function iniciarAcomodo(mosaico: HTMLElement) {
         el.style.translate = '';
         if (!quieto()) el.animate([{ translate: `${traslado[0]}px ${traslado[1]}px` }, { translate: '0px 0px' }], { duration: 320, easing: SUAVE });
         window.setTimeout(() => (arrastrando = false));
+        mosaico.dispatchEvent(new CustomEvent('mosaico:acomodado'));
     };
     mosaico.addEventListener('pointerup', soltar);
     mosaico.addEventListener('pointercancel', soltar);

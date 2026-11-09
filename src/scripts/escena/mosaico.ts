@@ -64,7 +64,7 @@ export function iniciarMosaico(escena: HTMLElement) {
         ficha.style.setProperty('--h', estilo.getPropertyValue('--h'));
         ficha.style.setProperty('--marca', estilo.color);
         const logo = ficha.querySelector<HTMLElement>('.logo');
-        if (logo) logo.innerHTML = t.querySelector('svg, .monograma')?.outerHTML ?? '';
+        if (logo) logo.innerHTML = t.querySelector('.logo-ia, svg, .monograma')?.outerHTML ?? '';
         const nombre = ficha.querySelector('h3');
         if (nombre) nombre.textContent = tec;
         const grupo = ficha.querySelector('.grupo-detalle');

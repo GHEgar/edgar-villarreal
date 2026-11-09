@@ -127,22 +127,84 @@
     --h: 16;
 }
 
-.tesela .distintivo {
+.tesela .trazo {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    color: var(--tono-polvo, var(--color-activo));
+}
+
+.tesela .trazo svg {
+    fill: none;
+}
+
+.detalle-tesela .logo .logo-ia,
+.tesela .logo-ia {
+    display: grid;
+    width: 100%;
+    height: 100%;
+}
+
+.detalle-tesela .logo .logo-ia img,
+.tesela .logo-ia img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.logo-ia .solo-oscuro,
+:root[data-theme='dark'] .logo-ia .solo-claro {
+    display: none;
+}
+
+:root[data-theme='dark'] .logo-ia .solo-oscuro {
+    display: block;
+}
+
+:root[data-theme='dark'] .logo-ia.invertir img {
+    filter: invert(1);
+}
+
+.teselado .mosaico-stack {
+    --hueco: 4px;
+}
+
+.tesela.ia {
+    transition:
+        border-radius 300ms ease,
+        box-shadow 300ms ease,
+        background 300ms ease;
+}
+
+.tesela.ia.pegada {
+    border-radius: 2px;
+    background: oklch(0.34 0.06 var(--h));
+    box-shadow: 0 0 0 calc(var(--hueco, 3px) / 2) oklch(0.34 0.06 var(--h));
+}
+
+:root[data-theme='light'] .tesela.ia.pegada {
+    background: oklch(0.9 0.05 var(--h));
+    box-shadow: 0 0 0 calc(var(--hueco, 3px) / 2) oklch(0.9 0.05 var(--h));
+}
+
+.tesela.polo.atrae::before {
+    content: '';
     position: absolute;
-    top: 12%;
-    right: 12%;
-    width: max(5px, 12%);
-    aspect-ratio: 1;
-    background: var(--color-activo);
+    inset: 0;
+    border-radius: inherit;
+    animation: polo 1.4s ease-out infinite;
+    pointer-events: none;
 }
 
-.tesela .distintivo.plugin {
-    border-radius: 50%;
-}
+@keyframes polo {
+    from {
+        box-shadow: 0 0 0 0 color-mix(in oklch, var(--tono-polvo, var(--color-activo)) 55%, transparent);
+    }
 
-.tesela .distintivo.skill {
-    rotate: 45deg;
-    scale: 0.85;
+    to {
+        box-shadow: 0 0 0 14px transparent;
+    }
 }
 
 .tesela.elegida {
@@ -281,6 +343,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .tesela.polo.atrae::before {
+        animation: none;
+    }
+
     .tesela,
     .mosaico-stack:has(.elegida) .tesela {
         transition-duration: 1ms;
@@ -288,5 +354,11 @@
 
     .detalle-tesela.entrando :is(.logo, h3, .grupo-detalle, .uso, .barra i, .usan li) {
         animation: none;
+    }
+}
+
+@media (max-width: 40rem) {
+    .teselado .mosaico-stack {
+        --hueco: 3px;
     }
 }

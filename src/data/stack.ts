@@ -136,12 +136,22 @@ export const stack = [
     },
 ];
 
-export const distintivos: Record<string, { tipo: 'plugin' | 'MCP' | 'skill'; sigla: string }> = {
-    garita: { tipo: 'plugin', sigla: 'Ga' },
-    ponytail: { tipo: 'plugin', sigla: 'Pt' },
-    Context7: { tipo: 'MCP', sigla: 'C7' },
-    anatomy: { tipo: 'skill', sigla: 'An' },
-    'find-skills': { tipo: 'skill', sigla: 'Fs' },
+export interface Herramienta {
+    tipo: 'plugin' | 'MCP' | 'skill';
+    logo?: string;
+    oscuro?: string;
+    invertir?: boolean;
+    trazo?: 'cube';
+}
+
+export const herramientas: Record<string, Herramienta> = {
+    garita: { tipo: 'plugin', logo: 'garita', oscuro: 'garita-oscuro' },
+    ponytail: { tipo: 'plugin', logo: 'ponytail' },
+    Context7: { tipo: 'MCP', logo: 'context7', invertir: true },
+    anatomy: { tipo: 'skill', trazo: 'cube' },
+    'find-skills': { tipo: 'skill', logo: 'skills', invertir: true },
 };
+
+export const POLO = 'Claude Code';
 
 export const stackPlano = stack.flatMap((b) => b.items.map((tec) => ({ tec, grupo: b.grupo })));

@@ -1,4 +1,5 @@
 import { calendario } from './calendario';
+import { crearIman } from './iman';
 import { iniciarProgreso } from './progreso';
 import { crearPagina, suave as desplazamiento, type Contexto } from './contexto';
 import { azar, lerp, rebote, suave, tramo, type Pintor } from './curvas';
@@ -110,6 +111,7 @@ function teselado(t: HTMLElement): Pintor {
     });
     const grupos = Math.max(1, ...teselas.map((q) => q.grupo + 1));
     const lista = t.querySelector<HTMLElement>('.mosaico-stack');
+    const iman = lista ? crearIman(lista) : null;
     const escenario = t.querySelector<HTMLElement>('.escenario') ?? t;
     let ancho = 600;
     let alto = 400;
@@ -123,7 +125,9 @@ function teselado(t: HTMLElement): Pintor {
         const libre = alto - (escenario.querySelector<HTMLElement>('.titulo-seccion')?.offsetHeight ?? 0) - 24;
         let columnas = window.matchMedia('(max-width: 40rem)').matches ? 12 : 18;
         lista.style.setProperty('--columnas', String(columnas));
+        iman?.soltar();
         while (lista.offsetHeight > libre && columnas < 48) lista.style.setProperty('--columnas', String(++columnas));
+        iman?.rehacer();
         arranque = lista.offsetTop + alto * 0.08;
     };
     const pintar = (_p: number, entrada: number) => {
@@ -135,6 +139,7 @@ function teselado(t: HTMLElement): Pintor {
             q.el.style.scale = v >= 1 ? '' : lerp(q.s, 1, v).toFixed(2);
             q.el.style.opacity = v >= 1 ? '' : v.toFixed(2);
         });
+        if (q0 >= 1) iman?.arrancar();
     };
     return { pintar, medir };
 }

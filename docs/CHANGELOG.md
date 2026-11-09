@@ -7,6 +7,8 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+## [0.11.0] - 2026-11-09
+
 ### Agregado
 
 - Botones de Contacto y PDF a la derecha de la cabecera. Contacto baja al footer; PDF descarga un

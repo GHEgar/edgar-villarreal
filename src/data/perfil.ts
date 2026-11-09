@@ -17,7 +17,24 @@ export const enlaces = [
     { nombre: 'Scilit', url: 'https://www.scilit.com/scholars/019f2a1a709571068b8917ed035c4db4' },
 ];
 
-export const trayectoria = [
+export const ubicacion = 'Guadalajara, Jalisco, México';
+export const idiomas = [{ idioma: 'Español', nivel: 'nativo' }];
+
+export const cv = {
+    resumen:
+        'Desarrollador full-stack especializado en sistemas geoespaciales. Construyo de extremo a extremo: el modelo de datos, los servicios de mapas y la interfaz que usa la gente, con React y TypeScript, Python y FastAPI, y PostGIS y GeoServer. Autor de librerías abiertas de mapas, interfaz y tipografía publicadas en npm y PyPI.',
+    destacados: ['tukun', 'Mapalab', 'tesela', 'cartela', 'rotulo'],
+};
+
+export const trayectoria: {
+    periodo: string;
+    rol: string;
+    lugar: string;
+    detalle: string;
+    claves: string[];
+    logros?: string[];
+    formacion?: boolean;
+}[] = [
     {
         periodo: '2025 — 2026',
         rol: 'Coordinador de representaciones visuales',
@@ -25,6 +42,11 @@ export const trayectoria = [
         detalle:
             'Coordiné el ecosistema de mapas y sistemas del instituto: el visor Mapalab, la API central mariachi, el servidor de capas Sextante sobre GeoServer y la base de datos, el almacenamiento y el monitoreo que los sostienen. También llevé sistemas internos como la Intranet, SIEEJ, Vine y el manual de estilo MEL, y saqué como librerías abiertas las piezas que se repetían entre proyectos.',
         claves: ['OpenLayers', 'React', 'FastAPI', 'GeoServer', 'PostGIS', 'Docker'],
+        logros: [
+            'Coordiné el visor Mapalab, la API central mariachi y el servidor de capas Sextante sobre GeoServer, con la base de datos, el almacenamiento y el monitoreo que los sostienen.',
+            'Llevé los sistemas internos del instituto: Intranet, SIEEJ, Vine y el manual de estilo MEL.',
+            'Extraje las piezas que se repetían entre proyectos como librerías abiertas publicadas en npm y PyPI.',
+        ],
     },
     {
         periodo: '2026 — hoy',
@@ -33,6 +55,11 @@ export const trayectoria = [
         detalle:
             'Llevo un visor geoespacial comercial hasta los datos y la infraestructura de cada cliente: MapaEngine, un stack de mapas configurable que se adapta a cada caso, y MapaMex, consulta cartográfica sobre datos abiertos de México. Integro sus fuentes, ajusto el despliegue y convierto lo que piden en funciones del producto.',
         claves: ['OpenLayers', 'React', 'FastAPI', 'PostGIS', 'GeoServer', 'Docker'],
+        logros: [
+            'Adapto MapaEngine, un stack de mapas configurable, a los datos y la infraestructura de cada cliente.',
+            'Desarrollo MapaMex, consulta cartográfica sobre datos abiertos de México.',
+            'Convierto lo que piden los clientes en funciones del producto.',
+        ],
     },
     {
         periodo: '2020 — 2024',
@@ -41,6 +68,10 @@ export const trayectoria = [
         detalle:
             'Desarrollé las interfaces del Registro Estatal de Personas Desaparecidas: la captura y unificación de registros para el personal y, después, la versión pública donde las familias consultan cédulas. Trabajé con React y MUI sobre servicios en Django y PostgreSQL, desplegados con Docker y Nginx.',
         claves: ['React', 'MUI', 'Django', 'PostgreSQL', 'Docker'],
+        logros: [
+            'Construí la captura y unificación de registros del Registro Estatal de Personas Desaparecidas para el personal.',
+            'Desarrollé la versión pública donde las familias consultan cédulas.',
+        ],
     },
     {
         periodo: '2015 — 2022',
@@ -49,6 +80,7 @@ export const trayectoria = [
         detalle:
             'Ingeniería en el Centro Universitario de Ciencias Exactas e Ingenierías: programación, bases de datos, redes y sistemas operativos. La cerré ya trabajando como desarrollador.',
         claves: ['Programación', 'Bases de datos', 'Redes', 'Sistemas operativos'],
+        formacion: true,
     },
     {
         periodo: '2007 — 2011',
@@ -57,6 +89,7 @@ export const trayectoria = [
         detalle:
             'Bachillerato técnico en informática: soporte y mantenimiento de equipo, redes locales y los primeros pasos en programación. De aquí cuento mis años en informática.',
         claves: ['Soporte técnico', 'Redes', 'Programación'],
+        formacion: true,
     },
 ];
 

@@ -5,6 +5,7 @@ export interface Bloque {
     antes?: number;
     sangria?: number;
     tenue?: boolean;
+    regla?: boolean;
 }
 
 const ANCHO = 595.28;
@@ -55,6 +56,10 @@ export function crearPdf(bloques: Bloque[], meta: { titulo: string; autor: strin
         const x = MARGEN + (b.sangria ?? 0);
         const alto = tam * 1.4;
         y -= b.antes ?? 0;
+        if (b.regla) {
+            paginas[paginas.length - 1]?.push(`0.82 G 0.6 w ${MARGEN} ${y.toFixed(2)} m ${(ANCHO - MARGEN).toFixed(2)} ${y.toFixed(2)} l S`);
+            return;
+        }
         partir(b.texto, tam, negrita, ANCHO - MARGEN - x).forEach((linea) => {
             if (y - alto < MARGEN) {
                 paginas.push([]);

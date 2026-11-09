@@ -9,9 +9,10 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
-- Botones de Contacto y PDF a la derecha de la cabecera. Contacto baja al footer; PDF descarga el
-  CV en texto simple, generado en el build con todo el contenido del sitio, y sus letras caen al
-  pulsarlo.
+- Botones de Contacto y PDF a la derecha de la cabecera. Contacto baja al footer; PDF descarga un
+  CV de dos páginas en texto simple (perfil, experiencia con logros, proyectos destacados,
+  tecnologías, formación e idiomas), generado en el build, y sus letras caen al pulsarlo.
+- `llms.txt` con todo el contenido del sitio en texto plano para agentes y buscadores.
 - La versión del sitio aparece tenue abajo a la derecha, solo en el inicio.
 
 ### Cambiado

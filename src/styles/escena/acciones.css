@@ -35,6 +35,7 @@
 
 .accion.pdf span {
     display: inline-block;
+    text-box: trim-both cap alphabetic;
 }
 
 .accion::after {

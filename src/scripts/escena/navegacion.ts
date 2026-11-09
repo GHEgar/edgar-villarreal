@@ -1,5 +1,6 @@
 import { fuentes as fondos } from '../../config/fondos';
 import type { Contexto } from './contexto';
+import { iniciarAcciones } from './acciones';
 import { iniciarDisparo } from './disparo';
 
 const SOSTENER = 600;
@@ -139,6 +140,7 @@ export function iniciarNavegacion(ctx: Contexto) {
         });
     });
 
+    iniciarAcciones(escena);
     escena.querySelector('.pie-sitio .arriba')?.addEventListener('click', () => {
         if (!ctx.jalarCuerda()) mover('center');
     });

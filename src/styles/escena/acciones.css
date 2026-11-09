@@ -1,0 +1,154 @@
+.acciones-cabecera {
+    position: fixed;
+    z-index: 11;
+    top: calc(var(--cabecera) / 2);
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    translate: 0 -50%;
+    transition: opacity 400ms ease;
+}
+
+.accion {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: color 200ms ease;
+}
+
+.accion svg {
+    width: 1.35rem;
+    height: 1.35rem;
+}
+
+.accion.pdf {
+    display: flex;
+    justify-content: center;
+    font: 700 0.82rem / 1 var(--font-display);
+    letter-spacing: 0.04em;
+}
+
+.accion.pdf span {
+    display: inline-block;
+}
+
+.accion::after {
+    content: '';
+    position: absolute;
+    bottom: 0.2rem;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: var(--tono-polvo, var(--color-activo));
+    scale: 0;
+    transition: scale 200ms ease;
+}
+
+.accion:is(:hover, :focus-visible) {
+    color: var(--tono-polvo, var(--color-activo));
+}
+
+.accion:is(:hover, :focus-visible)::after {
+    scale: 1;
+}
+
+.accion:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+    border-radius: 6px;
+}
+
+.accion.pdf.bajando span {
+    animation: letra-baja 620ms cubic-bezier(0.34, 1.4, 0.5, 1) both;
+}
+
+.accion.pdf.bajando span:nth-child(2) {
+    animation-delay: 70ms;
+}
+
+.accion.pdf.bajando span:nth-child(3) {
+    animation-delay: 140ms;
+}
+
+.accion.pdf.bajando::after {
+    scale: 1;
+    animation: gota 700ms 120ms cubic-bezier(0.55, 0, 0.45, 1) both;
+}
+
+@keyframes letra-baja {
+    35% {
+        translate: 0 0.5em;
+        opacity: 0.35;
+    }
+
+    65% {
+        translate: 0 -0.15em;
+        opacity: 1;
+    }
+}
+
+@keyframes gota {
+    0% {
+        height: 4px;
+        translate: 0 -0.6rem;
+    }
+
+    45% {
+        height: 0.7rem;
+        translate: 0 0;
+    }
+
+    100% {
+        height: 4px;
+        translate: 0 0.9rem;
+        opacity: 0;
+    }
+}
+
+.version {
+    position: fixed;
+    z-index: 2;
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    bottom: 1.75rem;
+    font: 500 0.68rem / 1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    letter-spacing: 0.02em;
+    color: var(--color-muted);
+    opacity: 0.6;
+    pointer-events: none;
+    transition: opacity 400ms ease;
+}
+
+#escena:not([data-pos='center']) .version,
+:root:is([data-entrada], [data-presentando]) :is(.version, .acciones-cabecera) {
+    opacity: 0;
+}
+
+:root:is([data-entrada], [data-presentando]) .acciones-cabecera {
+    pointer-events: none;
+}
+
+@media (max-width: 40rem) {
+    .acciones-cabecera {
+        top: calc(max(1rem, env(safe-area-inset-top, 0px)) + var(--isla-alto) / 2);
+        right: max(0.5rem, env(safe-area-inset-right, 0px));
+        gap: 0;
+    }
+
+    .version {
+        bottom: calc(var(--pie) + 2.4rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .accion.pdf.bajando span,
+    .accion.pdf.bajando::after {
+        animation: none;
+    }
+}

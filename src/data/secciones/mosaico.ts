@@ -29,7 +29,7 @@ const ordenadas = stack.flatMap((g, grupo) =>
                 invertir: herramientas[t]?.invertir ?? false,
                 primera: k === 0,
                 u: usos(t),
-                tam: tamano(usos(t)),
+                tam: t === POLO ? 3 : tamano(usos(t)),
                 path: ic?.path ?? null,
                 color: ic ? `#${ic.hex}` : null,
                 contraste: l < 0.25 ? 'oscuro' : l > 0.85 ? 'claro' : null,

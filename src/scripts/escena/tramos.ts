@@ -2,7 +2,7 @@ import { calendario } from './calendario';
 import { crearIman } from './iman';
 import { iniciarProgreso } from './progreso';
 import { crearPagina, suave as desplazamiento, type Contexto } from './contexto';
-import { azar, lerp, rebote, suave, tramo, type Pintor } from './curvas';
+import { azar, largo, lerp, rebote, suave, tramo, type Pintor } from './curvas';
 
 function carrete(t: HTMLElement): Pintor {
     let hasta = Number(t.dataset.hasta);
@@ -23,7 +23,9 @@ function carrete(t: HTMLElement): Pintor {
     let arranque = 0;
     let piso = 0;
     let techo = 0;
+    let fin = 1;
     const medir = () => {
+        fin = largo(t);
         ancho = t.clientWidth;
         if (fondo) fondo.style.translate = '';
         piso = fondo ? fondo.offsetTop + fondo.offsetHeight : 0;
@@ -37,7 +39,7 @@ function carrete(t: HTMLElement): Pintor {
         if (ultimo) hasta = Math.max(Number(t.dataset.hasta), Number(ultimo.dataset.anio) + (ancho * 0.62 - borde) / paso + 0.4);
     };
     const pintar = (_p: number, entrada: number) => {
-        const ahora = lerp(desde, hasta, tramo(entrada, arranque, t.offsetHeight));
+        const ahora = lerp(desde, hasta, tramo(entrada, arranque, fin));
         if (fondo) {
             const v = suave(tramo(ahora, desde, desde + 0.7));
             fondo.style.translate = `0 ${(Math.min(piso, Math.max(techo, entrada - 16)) - piso).toFixed(1)}px`;
@@ -81,10 +83,14 @@ function constelacion(t: HTMLElement): Pintor {
     const cielos = Array.from(t.querySelectorAll<SVGSVGElement>('.cielo'));
     const lamina = t.querySelector<HTMLElement>('.lamina');
     let arranque = 0;
-    const medir = () => (arranque = (lamina?.offsetTop ?? 0) + window.innerHeight * 0.05);
+    let fin = 1;
+    const medir = () => {
+        fin = largo(t);
+        arranque = (lamina?.offsetTop ?? 0) + window.innerHeight * 0.05;
+    };
     let listo = false;
     const pintar = (_p: number, entrada: number) => {
-        const p = tramo(entrada, arranque, t.offsetHeight);
+        const p = tramo(entrada, arranque, fin);
         if (p >= 1 && listo) return;
         listo = p >= 1;
         cielos.forEach((c) => c.classList.toggle('armando', !listo));
@@ -104,42 +110,53 @@ function constelacion(t: HTMLElement): Pintor {
 }
 
 function teselado(t: HTMLElement): Pintor {
-    const teselas = Array.from(t.querySelectorAll<HTMLElement>('.tesela')).map((el) => {
-        const grupo = Number([...el.classList].find((c) => /^g\d$/.test(c))?.slice(1) ?? 0);
-        const nombre = el.dataset.tec ?? '';
-        return { el, grupo, x: azar(`x${nombre}`) - 0.5, y: azar(`y${nombre}`) - 0.5, s: 1.3 + azar(`s${nombre}`) * 0.7 };
-    });
-    const grupos = Math.max(1, ...teselas.map((q) => q.grupo + 1));
     const lista = t.querySelector<HTMLElement>('.mosaico-stack');
     const iman = lista ? crearIman(lista) : null;
     const escenario = t.querySelector<HTMLElement>('.escenario') ?? t;
-    let ancho = 600;
-    let alto = 400;
+    const teselas = Array.from(t.querySelectorAll<HTMLElement>('.tesela')).map((el) => ({ el, ia: el.classList.contains('ia') && !el.classList.contains('polo'), pareja: el, t0: 0 }));
     let arranque = 0;
     let llegada = 1;
+    let listo = false;
+    const barajar = () => {
+        ['t1', 't2', 't3'].forEach((s) => {
+            const grupo = teselas.filter((q) => q.el.classList.contains(s));
+            const destinos = [...grupo].sort((a, b) => azar(`b${a.el.dataset.tec}`) - azar(`b${b.el.dataset.tec}`));
+            grupo.forEach((q, k) => (q.pareja = destinos[k]?.el ?? q.el));
+        });
+        const polo = lista?.querySelector<HTMLElement>('.polo');
+        const lejos = (el: HTMLElement) => Math.hypot(el.offsetLeft - (polo?.offsetLeft ?? 0), el.offsetTop - (polo?.offsetTop ?? 0));
+        const ias = teselas.filter((q) => q.ia).sort((a, b) => lejos(a.el) - lejos(b.el));
+        teselas.forEach((q) => (q.t0 = q.ia ? 0.45 + (ias.indexOf(q) / Math.max(1, ias.length)) * 0.25 : azar(`d${q.el.dataset.tec}`) * 0.45));
+    };
     const medir = () => {
-        ancho = escenario.clientWidth;
-        alto = escenario.clientHeight;
-        llegada = alto + (t.offsetHeight - alto) * 0.9;
+        const alto = escenario.clientHeight;
+        llegada = largo(t) * 0.92;
+        listo = false;
         if (!lista) return;
         const libre = alto - (escenario.querySelector<HTMLElement>('.titulo-seccion')?.offsetHeight ?? 0) - 24;
         let columnas = window.matchMedia('(max-width: 40rem)').matches ? 12 : 18;
         lista.style.setProperty('--columnas', String(columnas));
         iman?.soltar();
         while (lista.offsetHeight > libre && columnas < 48) lista.style.setProperty('--columnas', String(++columnas));
-        iman?.rehacer();
+        iman?.ordenar();
+        barajar();
         arranque = lista.offsetTop + alto * 0.08;
     };
     const pintar = (_p: number, entrada: number) => {
         const q0 = tramo(entrada, arranque, llegada);
+        if (q0 >= 1 && listo) return;
+        listo = q0 >= 1;
+        const pos = new Map(teselas.map((q) => [q.el, [q.el.offsetLeft, q.el.offsetTop] as const]));
         teselas.forEach((q) => {
             if (q.el.classList.contains('arrastrada')) return;
-            const v = suave(tramo(q0, (q.grupo / grupos) * 0.7, (q.grupo / grupos) * 0.7 + 0.3));
-            q.el.style.translate = v >= 1 ? '' : `${((1 - v) * q.x * ancho * 0.8).toFixed(1)}px ${((1 - v) * q.y * alto * 0.8).toFixed(1)}px`;
-            q.el.style.scale = v >= 1 ? '' : lerp(q.s, 1, v).toFixed(2);
-            q.el.style.opacity = v >= 1 ? '' : v.toFixed(2);
+            const v = suave(tramo(q0, q.t0, q.t0 + 0.3));
+            const [x, y] = pos.get(q.el) ?? [0, 0];
+            const [px, py] = pos.get(q.pareja) ?? [x, y];
+            q.el.style.translate = v >= 1 ? '' : `${((1 - v) * (px - x)).toFixed(1)}px ${((1 - v) * (py - y)).toFixed(1)}px`;
+            q.el.style.scale = v > 0 && v < 1 ? (1 + Math.sin(v * Math.PI) * 0.06).toFixed(3) : '';
+            q.el.style.zIndex = v > 0 && v < 1 ? '1' : '';
+            if (q.ia) q.el.classList.toggle('pegada', v >= 1);
         });
-        if (q0 >= 1) iman?.arrancar();
     };
     return { pintar, medir };
 }
@@ -164,12 +181,13 @@ export function iniciarTramos(ctx: Contexto) {
     const tramos = Array.from(lienzo.querySelectorAll<HTMLElement>('.tramo')).map((t) => ({ t, pintor: FABRICAS[t.dataset.panel ?? '']?.(t) }));
     const recortables = Array.from(lienzo.querySelectorAll<HTMLElement>('.escenario, .pie-sitio'));
     let cuadro = 0;
+    let largos = new Map<HTMLElement, number>();
     let cabecera = 0;
     let pie = 0;
 
     const progreso = (t: HTMLElement) => {
         if (reducido.matches) return 1;
-        const recorrido = t.offsetHeight - pagina.alto();
+        const recorrido = (largos.get(t) ?? t.offsetHeight) - pagina.alto();
         return recorrido > 0 ? Math.max(0, Math.min(1, (pagina.y() - t.offsetTop) / recorrido)) : 1;
     };
 
@@ -206,6 +224,7 @@ export function iniciarTramos(ctx: Contexto) {
     const medir = () => {
         cabecera = lienzo.offsetTop;
         pie = parseFloat(getComputedStyle(lienzo).paddingBottom) || 0;
+        largos = new Map(tramos.map(({ t }) => [t, largo(t)]));
         tramos.forEach(({ pintor }) => pintor?.medir?.());
         actualizar(true);
     };
@@ -219,7 +238,7 @@ export function iniciarTramos(ctx: Contexto) {
 
     ctx.mover = (pos: string) => {
         const destino = tramos.find(({ t }) => t.dataset.panel === pos)?.t;
-        const top = pos === 'center' || !destino ? 0 : destino.offsetTop + destino.offsetHeight - pagina.alto();
+        const top = pos === 'center' || !destino ? 0 : destino.offsetTop + (largos.get(destino) ?? destino.offsetHeight) - pagina.alto();
         pagina.ir(top, desplazamiento());
         return true;
     };

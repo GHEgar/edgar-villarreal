@@ -5,20 +5,14 @@ interface Celda {
     s: number;
 }
 
-const SALTO = 'cubic-bezier(0.34, 1.5, 0.5, 1)';
-const PULSO = 200;
-
 const tamano = (el: HTMLElement) => (el.classList.contains('t3') ? 3 : el.classList.contains('t2') ? 2 : 1);
 const ocupa = (q: Celda) => Array.from({ length: q.s * q.s }, (_, k): [number, number] => [q.c + (k % q.s), q.f + Math.floor(k / q.s)]);
 const lejania = (a: Celda, b: Celda) => Math.abs(a.c - b.c) + Math.abs(a.f - b.f);
 
 export function crearIman(lista: HTMLElement) {
-    const quieto = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const teselas = () => Array.from(lista.querySelectorAll<HTMLElement>('.tesela'));
     const polo = lista.querySelector<HTMLElement>('.tesela.polo');
     let celdas: Celda[] = [];
-    let encendido = false;
-    let reloj = 0;
 
     const ubicar = (q: Celda) => {
         q.el.style.gridColumn = `${q.c + 1} / span ${q.s}`;
@@ -48,23 +42,16 @@ export function crearIman(lista: HTMLElement) {
     const distancia = (c: number, f: number, p = placa()) => Math.min(...p.map(([x, y]) => Math.abs(x - c) + Math.abs(y - f)));
     const sueltas = () => celdas.filter((q) => q.el.classList.contains('ia') && !q.el.classList.contains('pegada'));
 
-    const pegar = (el: HTMLElement, animar: boolean) => {
-        el.classList.add('pegada');
-        if (!animar || quieto()) return;
-        el.animate([{ transform: 'scale(1.12)' }, { transform: 'scale(0.96)' }, { transform: 'none' }], { duration: 360, easing: SALTO });
-        lista.querySelectorAll('.pegada').forEach((p, k) => p.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(1.18)' }, { filter: 'brightness(1)' }], { duration: 420, delay: k * 40 }));
-    };
-
-    const pegadas = (animar: boolean) => {
+    const pegadas = () => {
         let cambio = true;
         while (cambio) {
             cambio = false;
             const p = placa();
-            sueltas().forEach((q) => {
-                if (cambio || distancia(q.c, q.f, p) !== 1) return;
-                pegar(q.el, animar);
+            const q = sueltas().find((x) => distancia(x.c, x.f, p) === 1);
+            if (q) {
+                q.el.classList.add('pegada');
                 cambio = true;
-            });
+            }
         }
     };
 
@@ -83,88 +70,38 @@ export function crearIman(lista: HTMLElement) {
         return true;
     };
 
-    const deslizar = (cambio: () => void) => {
-        const antes = new Map(celdas.map((q) => [q.el, q.el.getBoundingClientRect()]));
-        cambio();
-        if (quieto()) return;
-        celdas.forEach(({ el }) => {
-            const a = antes.get(el);
-            if (!a) return;
-            const b = el.getBoundingClientRect();
-            const dx = a.left - b.left;
-            const dy = a.top - b.top;
-            if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
-            const ia = el.classList.contains('ia');
-            el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], {
-                duration: ia ? 300 : 420,
-                easing: ia ? 'cubic-bezier(0.5, 0, 0.2, 1)' : 'cubic-bezier(0.22, 1, 0.36, 1)',
-            });
-        });
-    };
-
     const cercana = () => {
         const p = placa();
         return sueltas().sort((a, b) => distancia(a.c, a.f, p) - distancia(b.c, b.f, p))[0];
     };
 
-    const avanzar = () => {
-        reloj = 0;
-        pegadas(true);
-        const q = cercana();
-        polo?.classList.toggle('atrae', Boolean(q));
-        if (!q) return;
-        let movio = false;
-        deslizar(() => (movio = mover(q)));
-        if (movio) reloj = window.setTimeout(avanzar, PULSO);
-    };
-
-    const completar = () => {
-        pegadas(false);
-        for (let k = 0; k < 400; k++) {
-            const q = cercana();
-            if (!q || !mover(q)) break;
-            pegadas(false);
-        }
-        polo?.classList.remove('atrae');
-    };
-
-    const arrancar = () => {
-        if (encendido || !polo) return;
-        encendido = true;
-        polo.classList.add('pegada');
-        fijar();
-        if (quieto()) completar();
-        else avanzar();
-    };
-
     const soltar = () => {
-        window.clearTimeout(reloj);
-        reloj = 0;
         teselas().forEach((el) => {
             el.style.gridColumn = '';
             el.style.gridRow = '';
-            if (el !== polo) el.classList.remove('pegada');
+            el.classList.remove('pegada');
         });
         celdas = [];
     };
 
-    const rehacer = () => {
-        if (!encendido) return;
+    const ordenar = () => {
         soltar();
+        if (!polo) return;
+        polo.classList.add('pegada');
         fijar();
-        completar();
+        pegadas();
+        for (let k = 0; k < 400; k++) {
+            const q = cercana();
+            if (!q || !mover(q)) break;
+            pegadas();
+        }
     };
 
-    const revisar = () => {
-        if (!encendido) return;
+    lista.addEventListener('mosaico:acomodado', () => {
+        if (!celdas.length) return;
         leer();
-        teselas().forEach((el) => {
-            if (el !== polo) el.classList.remove('pegada');
-        });
-        pegadas(false);
-        if (!reloj) reloj = window.setTimeout(avanzar, PULSO * 2);
-    };
-
-    lista.addEventListener('mosaico:acomodado', revisar);
-    return { arrancar, soltar, rehacer };
+        teselas().forEach((el) => el !== polo && el.classList.remove('pegada'));
+        pegadas();
+    });
+    return { ordenar, soltar };
 }

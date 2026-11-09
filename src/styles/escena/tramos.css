@@ -9,9 +9,9 @@
 
 .progreso {
     position: fixed;
-    inset: 0 0 auto;
+    inset: 0 auto auto 0;
     z-index: 10;
-    width: 100%;
+    width: calc(100% - 6.5rem - env(safe-area-inset-right, 0px));
     height: 120px;
     color: var(--color-contra);
     outline-color: var(--tono-polvo, var(--color-activo));
@@ -34,8 +34,9 @@
 }
 
 .tramo {
+    --reposo: 0.9;
     position: relative;
-    height: calc(var(--vista) * 3);
+    height: calc(var(--vista) * (3 + var(--reposo)));
     margin-top: calc(var(--vista) * 0.5);
 }
 
@@ -44,7 +45,7 @@
 }
 
 .tramo.largo {
-    height: calc(var(--vista) * 4);
+    height: calc(var(--vista) * (4 + var(--reposo)));
 }
 
 .titulo-seccion {
@@ -112,10 +113,53 @@
 
 .pie-sitio {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem 3rem;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    gap: 2.5rem 4rem;
+    box-sizing: border-box;
+    min-height: var(--vista);
     margin-top: calc(var(--vista) * 1.1);
-    padding: 5rem 10vw calc(var(--pie) + 7rem);
+    padding: 3rem 10vw 1.75rem;
+}
+
+.pie-sitio .lado {
+    display: grid;
+    gap: 2.5rem;
+}
+
+.pie-sitio .linea {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--color-line);
+    font-size: 0.85rem;
+    color: var(--color-muted);
+}
+
+.pie-sitio .escribeme h2 {
+    margin-bottom: 1.75rem;
+}
+
+.pie-sitio .escribeme .correos {
+    gap: 1rem;
+}
+
+.pie-sitio .escribeme .correo {
+    --icono-correo: clamp(2rem, 3.4vw, 2.8rem);
+}
+
+.pie-sitio .escribeme .cuenta {
+    gap: 0.9rem;
+    font-size: clamp(1.6rem, 3.6vw, 2.8rem);
+    letter-spacing: -0.01em;
+}
+
+.pie-sitio .escribeme .revela > div {
+    padding-left: calc(var(--icono-correo) + 0.9rem);
 }
 
 .pie-sitio h2 {
@@ -714,7 +758,14 @@
 @media (max-width: 40rem) {
     .pie-sitio {
         grid-template-columns: 1fr;
-        padding-inline: 1.25rem;
+        grid-template-rows: none;
+        align-content: space-between;
+        gap: 2rem;
+        padding: 2rem 1.25rem 1.25rem;
+    }
+
+    .pie-sitio .escribeme .cuenta {
+        font-size: 1.5rem;
     }
 
     .quien > * {

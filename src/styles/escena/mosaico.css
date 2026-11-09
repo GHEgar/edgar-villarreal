@@ -18,6 +18,7 @@
 .tesela {
     --h: 260;
     position: relative;
+    contain: size;
     display: grid;
     place-items: center;
     aspect-ratio: 1;
@@ -177,25 +178,6 @@
     box-shadow: 0 0 0 calc(var(--hueco, 3px) / 2) oklch(0.9 0.05 var(--h));
 }
 
-.tesela.polo.atrae::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    animation: polo 1.4s ease-out infinite;
-    pointer-events: none;
-}
-
-@keyframes polo {
-    from {
-        box-shadow: 0 0 0 0 color-mix(in oklch, var(--tono-polvo, var(--color-activo)) 55%, transparent);
-    }
-
-    to {
-        box-shadow: 0 0 0 14px transparent;
-    }
-}
-
 .tesela.elegida {
     z-index: 1;
     outline: 2.5px solid var(--marca, var(--tono));
@@ -332,10 +314,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .tesela.polo.atrae::before {
-        animation: none;
-    }
-
     .tesela,
     .mosaico-stack:has(.elegida) .tesela {
         transition-duration: 1ms;

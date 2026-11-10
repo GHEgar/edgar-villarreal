@@ -7,10 +7,13 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+## [0.11.2] - 2026-11-10
+
 ### Cambiado
 
 - La barra de en medio del favicon toma el tono de polvo elegido; con Gris queda como estaba.
 - El título de la pestaña dice «Desarrollador de Software» en lugar de «Sistemas geoespaciales».
+- En el banner al compartir la E es más grande y en tinta, y eavp.win va sin el punto azul.
 
 ## [0.11.1] - 2026-11-10
 

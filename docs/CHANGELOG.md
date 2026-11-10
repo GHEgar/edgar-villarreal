@@ -7,6 +7,14 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+## [0.11.4] - 2026-11-10
+
+### Cambiado
+
+- El título de las tarjetas al compartir es solo «Desarrollador de Software»: el nombre ya va en el
+  banner.
+- La descripción empieza por «Mapas web con…» para no repetir el rol del título.
+
 ## [0.11.3] - 2026-11-10
 
 ### Cambiado

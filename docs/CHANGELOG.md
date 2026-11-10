@@ -7,6 +7,18 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+## [0.11.1] - 2026-11-10
+
+### Cambiado
+
+- Banner al compartir nuevo: nombre en Rotulo sobre curvas de nivel en tema claro, «Desarrollador de
+  Software» y la E con la barra de en medio en rojo tinto, con todo el texto abajo y el relieve desvanecido hacia él; pesa 90 KB.
+- El texto alternativo del banner dice «Desarrollador de Software».
+
+### Corregido
+
+- Los íconos de contacto y PDF se separan del borde y entre sí.
+
 ## [0.11.0] - 2026-11-09
 
 ### Agregado

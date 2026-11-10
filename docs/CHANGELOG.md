@@ -7,6 +7,11 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Cambiado
+
+- La barra de en medio del favicon toma el tono de polvo elegido; con Gris queda como estaba.
+- El título de la pestaña dice «Desarrollador de Software» en lugar de «Sistemas geoespaciales».
+
 ## [0.11.1] - 2026-11-10
 
 ### Cambiado

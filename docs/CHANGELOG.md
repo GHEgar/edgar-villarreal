@@ -7,6 +7,13 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+## [0.11.3] - 2026-11-10
+
+### Cambiado
+
+- `og:site_name` es el dominio y no el nombre, para que las tarjetas de Telegram no lo repitan tres
+  veces.
+
 ## [0.11.2] - 2026-11-10
 
 ### Cambiado

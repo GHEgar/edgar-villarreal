@@ -2,10 +2,10 @@
     position: fixed;
     z-index: 11;
     top: calc(var(--cabecera) / 2);
-    right: max(1rem, env(safe-area-inset-right, 0px));
+    right: max(2rem, env(safe-area-inset-right, 0px));
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 1rem;
     translate: 0 -50%;
     transition: opacity 400ms ease;
 }
@@ -138,8 +138,8 @@
 @media (max-width: 40rem) {
     .acciones-cabecera {
         top: calc(max(1rem, env(safe-area-inset-top, 0px)) + var(--isla-alto) / 2);
-        right: max(0.5rem, env(safe-area-inset-right, 0px));
-        gap: 0;
+        right: max(1rem, env(safe-area-inset-right, 0px));
+        gap: 0.5rem;
     }
 
     .version {

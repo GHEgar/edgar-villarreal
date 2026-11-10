@@ -4,7 +4,7 @@ export const rol = 'Desarrollador Full-Stack · Sistemas geoespaciales';
 export const rolBanner = 'Desarrollador de Software';
 export const titulo = 'Edgar Villarreal — Desarrollador de Software';
 export const descripcion =
-    'Desarrollador de software en sistemas geoespaciales: OpenLayers, MapLibre, PostGIS y GeoServer. Autor de librerías abiertas como tesela, rotulo y cartela.';
+    'Mapas web con OpenLayers, MapLibre, PostGIS y GeoServer. Autor de librerías abiertas como tesela, rotulo y cartela.';
 export const correos = [
     { nombre: 'Gmail', dir: 'rabe.edgar.gp@gmail.com' },
     { nombre: 'Hotmail', dir: 'rabe_edgar@hotmail.com' },

@@ -72,7 +72,7 @@ export const piezasEn: Record<string, [string, string, string]> = {
     db: ['Database', 'PostgreSQL + PostGIS', 'Central database with a hot replica, connection pooling and versioned migrations.'],
     s3: ['Objects', 'S3-compatible', 'Files, rasters and attachments in versioned object storage.'],
     respaldo: ['Backups', 'off-site', 'Encrypted, incremental copies of database and objects, with tested restores.'],
-    alertas: ['Chats', 'WhatsApp · Telegram · Discord', 'On-call channels: they receive observability alerts by webhook. The flow goes one way.'],
+    alertas: ['Alerts', 'WhatsApp · Telegram · Discord', 'On-call channels: they receive observability alerts by webhook. The flow goes one way.'],
     'vm-borde': ['Edge', 'DMZ', 'The only thing exposed to the internet: behind the WAF, with nothing else installed.'],
     'vm-apps': ['Frontends', 'stateless', 'Static and containerized frontends, with no state of their own.'],
     'vm-servicios': ['Services', 'API and jobs', 'API, MCP server and the job queue that offloads them.'],

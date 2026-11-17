@@ -92,6 +92,9 @@ const comunes = (i: number) => {
             </div>
             <p class="leyenda-vm"><span><span class="marco-vm"></span>{eco.textos.leyenda[0]}</span><span><span class="punto exterior"></span>{eco.textos.leyenda[1]}</span><span><span class="punto cerrada"></span>{eco.textos.leyenda[2]}</span></p>
             <div class="eco-panel" aria-live="polite">
+                <button type="button" class="cerrar-modal cerrar-eco" aria-label={t.cerrarDetalle}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </button>
                 <article class="eco-ficha" data-id="">
                     <span class="serie">{eco.textos.serie}</span>
                     <h3>{eco.textos.titulo}</h3>

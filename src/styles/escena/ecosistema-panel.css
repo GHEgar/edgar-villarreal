@@ -122,9 +122,19 @@
         scrollbar-width: thin;
         animation: asoma 700ms cubic-bezier(0.22, 1, 0.36, 1) 500ms backwards;
     }
+
+    .lamina.constelacion[data-vista='ecosistema'] .eco-panel {
+        position: relative;
+        padding-right: 3.25rem;
+    }
+
+    .mapa:not(.estrecho) > .lamina.constelacion.sin-panel[data-vista='ecosistema'] {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
-.lamina.constelacion[data-vista='ecosistema'] .fichas {
+.lamina.constelacion[data-vista='ecosistema'] .fichas,
+.lamina.constelacion.sin-panel[data-vista='ecosistema'] .eco-panel {
     display: none;
 }
 
@@ -162,6 +172,7 @@
         border-radius: 0.75rem;
         background: color-mix(in oklch, var(--color-surface) 92%, transparent);
         overflow-y: auto;
+        padding-right: 3.25rem;
         backdrop-filter: blur(6px);
     }
 

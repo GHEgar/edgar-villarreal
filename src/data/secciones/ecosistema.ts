@@ -44,7 +44,7 @@ export const componentes: Componente[] = [
     de('db', 'Base de datos', 'PostgreSQL + PostGIS', 'datos', 'Base central con réplica en caliente, pool de conexiones y migraciones versionadas.', ['PostgreSQL', 'PostGIS', 'pgbouncer']),
     de('s3', 'Objetos', 'compatible S3', 'datos', 'Archivos, rásters y adjuntos en almacenamiento de objetos con versiones.', ['S3', 'MinIO']),
     de('respaldo', 'Respaldos', 'fuera de sitio', 'datos', 'Copias cifradas e incrementales de base y objetos, con restauración probada.', ['restic', 'S3', 'cron'], true),
-    de('alertas', 'Chats', 'WhatsApp · Telegram · Discord', 'externo', 'Canales de guardia: reciben por webhook las alertas de observabilidad. El flujo va en un solo sentido.', ['WhatsApp', 'Telegram', 'Discord', 'Webhooks']),
+    de('alertas', 'Alertas', 'WhatsApp · Telegram · Discord', 'externo', 'Canales de guardia: reciben por webhook las alertas de observabilidad. El flujo va en un solo sentido.', ['WhatsApp', 'Telegram', 'Discord', 'Webhooks']),
 ];
 
 export interface Maquina extends Omit<Componente, 'capa'> {
@@ -85,19 +85,20 @@ export const relaciones: Array<[string, string, string]> = [
     ['runner', 'visor', 'despliega'],
     ['runner', 'panel', 'despliega'],
     ['runner', 'api', 'despliega'],
+    ['runner', 'mcp', 'despliega'],
     ['web', 'api', 'consulta'],
     ['visor', 'api', 'consulta'],
     ['visor', 'mapas', 'consume capas'],
     ['panel', 'api', 'administra'],
     ['mcp', 'api', 'consulta'],
     ['mcp', 'mapas', 'consume capas'],
-    ['gateway', 'qgis', 'expone'],
     ['qgis', 'mapas', 'consume capas'],
     ['qgis', 'sso', 'autentica'],
     ['intranet', 'api', 'consulta'],
     ['asistencias', 'api', 'consulta'],
     ['visor', 'sso', 'autentica'],
     ['panel', 'sso', 'autentica'],
+    ['mcp', 'sso', 'autentica'],
     ['api', 'sso', 'valida tokens'],
     ['intranet', 'sso', 'autentica'],
     ['asistencias', 'sso', 'autentica'],
@@ -113,6 +114,7 @@ export const relaciones: Array<[string, string, string]> = [
     ['obs', 'gateway', 'vigila'],
     ['obs', 'api', 'vigila'],
     ['obs', 'mapas', 'vigila'],
+    ['obs', 'sso', 'vigila'],
     ['obs', 'db', 'vigila'],
     ['obs', 'alertas', 'avisa'],
     ...aloja.map(([a, b]): [string, string, string] => [a, b, 'aloja']),
@@ -202,10 +204,10 @@ function plano(p: Plano, movil: boolean, L: Local) {
             `<text class="vm-etq" x="${f1(x + 10)}" y="${f1(y + t)}">${esc(m.rol.toUpperCase())}<tspan class="vm-detalle" dx="6">${esc(m.detalle)}</tspan></text>` +
             `<g class="puerta" transform="translate(${f1(x + w - 16)} ${f1(y)})">${puerta}</g></g>`;
     }).join('');
-    const tramos = relaciones.filter(([, , tipo]) => tipo !== 'aloja').map(([a, b, tipo]) => {
+    const tramos = relaciones.filter(([, , tipo]) => tipo !== 'aloja').map(([a, b, tipo], k) => {
         const una = tipo === 'avisa';
         const d = trazo(punto(a), punto(b));
-        return `<path class="eco-arista${una ? ' unidireccional' : ''}"${una ? ` marker-end="url(#flecha-${pre})"` : ''} data-a="${a}" data-b="${b}" d="${d}" pathLength="1"/>` +
+        return `<path class="eco-arista${una ? ' unidireccional' : ''}"${una ? ` marker-end="url(#flecha-${pre})"` : ''} data-a="${a}" data-b="${b}" d="${d}" pathLength="1" style="--k:${k}"/>` +
             `<path class="paquete" data-a="${a}" data-b="${b}" d="${d}" pathLength="1"/>`;
     }).join('');
     const nodos = L.componentes.map((c, i) => {

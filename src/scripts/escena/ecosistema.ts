@@ -84,7 +84,10 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
 
     const poner = (vista: Vista) => {
         if (lamina.dataset.vista === vista) return;
-        if (vista === 'ecosistema') alSalir();
+        if (vista === 'ecosistema') {
+            alSalir();
+            presentar();
+        }
         rotular(vista);
         voltear(botones, () => {
             lamina.dataset.vista = vista;
@@ -107,7 +110,26 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
 
     const elegir = (id: string | null) => {
         fijo = id === fijo ? null : id;
+        if (fijo !== null) lamina.classList.remove('sin-panel');
         resaltar(fijo);
+    };
+
+    lamina.querySelector('.cerrar-eco')?.addEventListener('click', () => {
+        fijo = null;
+        resaltar(null);
+        lamina.classList.add('sin-panel');
+    });
+
+    let presentado = false;
+    const presentar = () => {
+        if (presentado || quieto()) return;
+        presentado = true;
+        ecos.forEach((svg) => svg.classList.add('presentando'));
+        window.setTimeout(() => ecos.forEach((svg) => {
+            svg.classList.remove('presentando');
+            svg.classList.add('dispersando');
+        }), 4200);
+        window.setTimeout(() => ecos.forEach((svg) => svg.classList.remove('dispersando')), 6400);
     };
 
     ecos.forEach((svg) => {

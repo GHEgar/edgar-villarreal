@@ -1,5 +1,6 @@
 import { AMPLIO, MOVIL, type Punto } from '../../data/secciones/cielo';
 import { crearCielo } from './cielo';
+import { iniciarEcosistema } from './ecosistema';
 import { flotante, nacer, recoger } from './modal';
 import { iniciarMosaico } from './mosaico';
 import { iniciarPulsos } from './pulsos';
@@ -32,7 +33,7 @@ function iniciarConstelacion(escena: HTMLElement) {
     const vecinos = leer<number[][]>(escena, 'datos-constelacion', []);
     const fichas = Array.from(escena.querySelectorAll<HTMLElement>('.ficha'));
     const hoja = escena.querySelector<HTMLElement>('.fichas');
-    if (!cielos.length) return;
+    if (!cielos.length) return () => {};
     const libre = leer<{ amplio: Punto[]; movil: Punto[] }>(escena, 'datos-cielo', { amplio: [], movil: [] });
     const animados = cielos.map((c) => {
         const movil = c.classList.contains('cielo-movil');
@@ -131,13 +132,16 @@ function iniciarConstelacion(escena: HTMLElement) {
         if (escena.dataset.pos !== 'top' && elegido !== null) elegir(null);
     }).observe(escena, { attributes: true, attributeFilter: ['data-pos'] });
     mostrar(null);
+    return () => {
+        if (elegido !== null) elegir(null);
+    };
 }
 
 export function iniciarSecciones(escena: HTMLElement) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         escena.querySelectorAll('.mapa animate, .mapa animateMotion').forEach((a) => a.remove());
     }
-    iniciarConstelacion(escena);
+    iniciarEcosistema(escena, iniciarConstelacion(escena));
     iniciarPulsos(escena);
     iniciarMosaico(escena);
     iniciarTrayectoria(escena);

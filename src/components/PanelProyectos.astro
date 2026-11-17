@@ -5,10 +5,12 @@ import { folder, play, renderIcon } from 'tesela';
 import { proyectosDe } from '../data/proyectos';
 import { ALTO, ANCHO, aristas, libre, libreMovil, MOVIL_ALTO, MOVIL_ANCHO, svgConstelacion, svgConstelacionMovil, vecinosDe } from '../data/secciones/constelacion';
 import { simbolo } from '../data/simbolo';
+import { ECO, ecosistemaDe } from '../data/secciones/ecosistema';
 
 const idioma = idiomaDe(Astro.url);
 const t = ui[idioma];
 const proyectos = proyectosDe(idioma);
+const eco = ecosistemaDe(idioma);
 const simbolos = [
     simbolo('i-demo', renderIcon(play, { size: 18, stroke: 1.75 })),
     simbolo('i-codigo', renderIcon(folder, { size: 18, stroke: 1.75 })),
@@ -25,12 +27,19 @@ const comunes = (i: number) => {
 <section class="tramo" data-panel="top" aria-labelledby="titulo-proyectos">
     <svg class="simbolos" aria-hidden="true" focusable="false" set:html={simbolos} />
     <div class="escenario mapa">
-        <h2 id="titulo-proyectos" tabindex="-1" class="titulo-seccion">{seccionDe(idioma, 'top')}</h2>
-        <div class="lamina constelacion">
+        <h2 id="titulo-proyectos" tabindex="-1" class="titulo-seccion vistas">
+            <button type="button" data-vista="proyectos" aria-pressed="true">{seccionDe(idioma, 'top')}</button>
+            <button type="button" data-vista="ecosistema" aria-pressed="false">{t.ecosistema}</button>
+        </h2>
+        <div class="lamina constelacion" data-vista="proyectos">
             <div class="desplazable">
                 <svg class="cielo" viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label={t.constelacion(proyectos.length, aristas.length)} set:html={svgConstelacion} />
+                <svg class="eco eco-bajo" viewBox={`0 ${ECO.y0} ${ECO.ancho} ${ECO.alto}`} aria-hidden="true" set:html={eco.svg.bajo} />
+                <svg class="eco" viewBox={`0 ${ECO.y0} ${ECO.ancho} ${ECO.alto}`} role="img" aria-label={eco.textos.aria(eco.componentes.length)} inert set:html={eco.svg.principal} />
             </div>
             <svg class="cielo cielo-movil" viewBox={`0 0 ${MOVIL_ANCHO} ${MOVIL_ALTO}`} role="img" aria-label={t.constelacionMovil(proyectos.length)} set:html={svgConstelacionMovil} />
+            <svg class="eco eco-movil eco-bajo" viewBox={`0 ${ECO.movilY0} ${ECO.movilAncho} ${ECO.movilAlto}`} aria-hidden="true" set:html={eco.svgMovil.bajo} />
+            <svg class="eco eco-movil" viewBox={`0 ${ECO.movilY0} ${ECO.movilAncho} ${ECO.movilAlto}`} role="img" aria-label={eco.textos.aria(eco.componentes.length)} inert set:html={eco.svgMovil.principal} />
             <div class="fichas modal" aria-live="polite">
                 <button type="button" class="cerrar-modal" aria-label={t.cerrarFicha}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
@@ -79,6 +88,37 @@ const comunes = (i: number) => {
                             </article>
                         );
                     })
+                }
+            </div>
+            <p class="leyenda-vm"><span><span class="marco-vm"></span>{eco.textos.leyenda[0]}</span><span><span class="punto exterior"></span>{eco.textos.leyenda[1]}</span><span><span class="punto cerrada"></span>{eco.textos.leyenda[2]}</span></p>
+            <div class="eco-panel" aria-live="polite">
+                <article class="eco-ficha" data-id="">
+                    <span class="serie">{eco.textos.serie}</span>
+                    <h3>{eco.textos.titulo}</h3>
+                    <p class="descripcion">{eco.textos.intro(eco.componentes.length, eco.maquinas.length)}</p>
+                    <p class="pista">{eco.textos.pista}</p>
+                </article>
+                {
+                    eco.fichas.map((c) => (
+                        <article class="eco-ficha" data-id={c.id} hidden>
+                            <span class="serie">{c.serie}</span>
+                            <h3>{c.rol}</h3>
+                            <span class="repo">{c.detalle}</span>
+                            <p class="descripcion">{c.descripcion}</p>
+                            <ul class="conexiones">
+                                {(eco.vecinos[c.id] ?? []).map((v) => (
+                                    <li>
+                                        <span class="flecha">{v.sale ? '→' : '←'}</span>
+                                        {eco.rolDe(v.id)}
+                                        <span class="tipo">{v.tipo}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <ul class="chips">
+                                {c.tecnologias.map((t) => <li>{t}</li>)}
+                            </ul>
+                        </article>
+                    ))
                 }
             </div>
         </div>

@@ -1,0 +1,185 @@
+.titulo-seccion.vistas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.6em;
+    align-items: baseline;
+}
+
+.vistas button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: default;
+    transform-origin: left bottom;
+}
+
+.vistas button[aria-pressed='false'] {
+    order: 2;
+    color: var(--color-muted);
+    font-size: 0.38em;
+    text-decoration: underline dotted 1px;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+    transition: color 200ms ease;
+}
+
+.vistas button[aria-pressed='false']::before {
+    margin-right: 0.35em;
+    content: '⇄';
+}
+
+.vistas button[aria-pressed='false']:hover {
+    color: var(--tono);
+}
+
+.vistas button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+.eco-ficha {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+}
+
+.eco-ficha .serie {
+    color: var(--tono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.eco-ficha h3 {
+    margin: 0;
+    font: 600 1.35rem/1.1 var(--font-display);
+}
+
+.eco-ficha .repo {
+    color: var(--color-muted);
+    font: 500 0.8rem var(--font-display);
+}
+
+.eco-ficha p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+}
+
+.eco-ficha .pista {
+    color: var(--color-ink);
+}
+
+.eco-ficha .conexiones {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8rem;
+}
+
+.eco-ficha .flecha {
+    margin-right: 0.4rem;
+    color: var(--tono);
+}
+
+.eco-ficha .tipo {
+    margin-left: 0.4rem;
+    color: var(--color-muted);
+}
+
+.eco-ficha .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-muted);
+    font-size: 0.7rem;
+}
+
+@media (min-width: 40.01rem) {
+    .mapa:not(.estrecho) > .lamina.constelacion[data-vista='ecosistema'] {
+        grid-template-columns: minmax(0, 1fr) minmax(16rem, 21rem);
+    }
+
+    .lamina.constelacion[data-vista='ecosistema'] .eco-panel {
+        display: grid;
+        grid-row: 1;
+        grid-column: 2;
+        align-content: start;
+        gap: 1.25rem;
+        min-height: 0;
+        padding: 1.25rem 1.25rem 6.5rem;
+        border-left: 1px solid var(--color-line);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        animation: asoma 700ms cubic-bezier(0.22, 1, 0.36, 1) 500ms backwards;
+    }
+}
+
+.lamina.constelacion[data-vista='ecosistema'] .fichas {
+    display: none;
+}
+
+@keyframes asoma {
+    from {
+        translate: 1.5rem 0;
+        opacity: 0;
+    }
+}
+
+@media (max-width: 40rem) {
+    .lamina > .eco-movil {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        height: 100%;
+        margin: 0 auto;
+    }
+
+    .eco-movil .etq-f {
+        font-size: 10px;
+    }
+
+    .eco-movil .etq-t {
+        font-size: 8.5px;
+    }
+
+    .lamina.constelacion[data-vista='ecosistema'] .eco-panel {
+        position: absolute;
+        inset: auto 0.75rem 0.75rem;
+        display: grid;
+        max-height: 45%;
+        padding: 0.9rem 1rem;
+        border: 1px solid var(--color-line);
+        border-radius: 0.75rem;
+        background: color-mix(in oklch, var(--color-surface) 92%, transparent);
+        overflow-y: auto;
+        backdrop-filter: blur(6px);
+    }
+
+    .lamina.constelacion[data-vista='ecosistema'] .eco-ficha[data-id=''] {
+        display: none;
+    }
+
+    .lamina.constelacion[data-vista='ecosistema'] .eco-panel:not(:has(.eco-ficha:not([hidden], [data-id='']))) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lamina *,
+    .lamina::after,
+    .vistas::before {
+        transition-duration: 1ms !important;
+        transition-delay: 0ms !important;
+        animation: none !important;
+    }
+}

@@ -1,0 +1,345 @@
+.eco .vm rect {
+    fill: var(--tono);
+    fill-opacity: 0;
+    stroke: var(--color-ink);
+    stroke-width: 1;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0.45;
+    transition:
+        stroke-dashoffset 200ms ease,
+        fill-opacity 200ms ease,
+        opacity 200ms ease,
+        stroke 200ms ease;
+}
+
+.eco .vm.interna rect {
+    stroke-dasharray: 0.006 0.006;
+    stroke-dashoffset: 0;
+    stroke-opacity: 0;
+}
+
+.eco .vm-etq {
+    fill: var(--color-muted);
+    font: 600 9.5px var(--font-display);
+    letter-spacing: 0.12em;
+    opacity: 0;
+    transition: opacity 200ms ease;
+}
+
+.eco .vm-detalle {
+    font: 400 9px var(--font-sans);
+    letter-spacing: 0;
+}
+
+.eco-movil .vm-etq {
+    font-size: 8px;
+}
+
+.eco-movil .vm-detalle {
+    display: none;
+}
+
+.eco .vm {
+    cursor: pointer;
+    outline: none;
+}
+
+.lamina[data-vista='ecosistema'] .eco .vm rect {
+    fill-opacity: 0.05;
+    stroke-dashoffset: 0;
+    animation: trazar 1100ms cubic-bezier(0.65, 0, 0.35, 1) calc(1300ms + var(--k) * 90ms) backwards;
+}
+
+.lamina[data-vista='ecosistema'] .eco .vm.interna rect {
+    stroke-opacity: 1;
+    animation-name: aparecer;
+}
+
+@keyframes trazar {
+    from {
+        fill-opacity: 0;
+        stroke-dashoffset: 1;
+    }
+}
+
+@keyframes aparecer {
+    from {
+        fill-opacity: 0;
+        stroke-opacity: 0;
+    }
+}
+
+.lamina[data-vista='ecosistema'] .eco .vm-etq {
+    opacity: 1;
+    transition-delay: calc(1700ms + var(--k) * 90ms);
+}
+
+.eco .vm:is(:hover, :focus-visible, .activo) rect {
+    stroke: var(--tono);
+    fill-opacity: 0.12;
+    opacity: 1;
+}
+
+.eco .vm.activo .vm-etq {
+    fill: var(--tono);
+}
+
+.eco.eligiendo .vm:not(.cerca, .activo) {
+    opacity: 0.35;
+}
+
+.isla-ir.rotando {
+    animation: rotar 520ms cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+@keyframes rotar {
+    from {
+        opacity: 0;
+        translate: 0 0.6em;
+    }
+}
+
+.eco .puerta {
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 400ms ease;
+}
+
+.lamina[data-vista='ecosistema'] .eco .puerta {
+    opacity: 1;
+    transition-delay: calc(2100ms + var(--k) * 90ms);
+}
+
+.eco .exterior .puerta circle:not(.aura) {
+    fill: var(--tono-polvo, var(--color-activo));
+}
+
+.eco .exterior .puerta .aura {
+    fill: var(--tono-polvo, var(--color-activo));
+    opacity: 0.25;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: latido 5s ease-in-out infinite;
+}
+
+.eco .exterior .puerta .flecha {
+    fill: none;
+    stroke: var(--tono-polvo, var(--color-activo));
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.eco .exterior rect {
+    stroke: var(--tono-polvo, var(--color-activo));
+}
+
+.eco .cerrada .puerta circle {
+    fill: var(--color-surface);
+    stroke: var(--color-muted);
+    stroke-width: 1.2;
+}
+
+@keyframes latido {
+    50% {
+        scale: 1.7;
+        opacity: 0;
+    }
+}
+
+.leyenda-vm {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 1rem;
+    display: flex;
+    gap: 0.9rem;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.68rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms ease;
+}
+
+.lamina[data-vista='ecosistema'] .leyenda-vm {
+    opacity: 0.8;
+    transition: opacity 600ms ease 2400ms;
+}
+
+.leyenda-vm > span {
+    white-space: nowrap;
+}
+
+.leyenda-vm .punto {
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-right: 0.35rem;
+    border-radius: 50%;
+}
+
+.leyenda-vm .punto.exterior {
+    background: var(--tono-polvo, var(--color-activo));
+    box-shadow: 0 0 5px var(--tono-polvo, var(--color-activo));
+}
+
+.leyenda-vm .punto.cerrada {
+    border: 1.2px solid var(--color-muted);
+}
+
+.eco .etq-t {
+    font-size: 8px;
+}
+
+.eco-movil .etq-t {
+    font-size: 6.5px;
+}
+
+.eco .vm-etq {
+    font-size: 7px;
+}
+
+.eco .vm-detalle {
+    font-size: 6.5px;
+}
+
+.eco-movil .vm-etq {
+    font-size: 6px;
+}
+
+.eco-nodo[data-id='actions'] .cuerpo {
+    stroke-dasharray: 3 2;
+}
+
+.eco .exterior .puerta :is(.envio, .recibo) {
+    fill: var(--tono-polvo, var(--color-activo));
+    opacity: 0;
+}
+
+.lamina[data-vista='ecosistema'] .eco .exterior .puerta .envio {
+    animation: envio 4.6s cubic-bezier(0.45, 0, 0.55, 1) calc(2.4s + var(--k) * 0.4s) infinite;
+}
+
+.lamina[data-vista='ecosistema'] .eco .exterior .puerta .recibo {
+    animation: recibo 4.6s cubic-bezier(0.45, 0, 0.55, 1) calc(4.7s + var(--k) * 0.4s) infinite;
+}
+
+@keyframes envio {
+    from {
+        translate: 0 0;
+        opacity: 1;
+    }
+
+    to {
+        translate: 0 -20px;
+        opacity: 0;
+    }
+}
+
+@keyframes recibo {
+    from {
+        translate: 0 -20px;
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    to {
+        translate: 0 0;
+        opacity: 0.6;
+    }
+}
+
+.leyenda-vm .marco-vm {
+    display: inline-block;
+    width: 0.9rem;
+    height: 0.6rem;
+    margin-right: 0.35rem;
+    border: 1px solid var(--color-muted);
+    border-radius: 2px;
+    vertical-align: -0.05rem;
+}
+
+.eco .eco-arista.unidireccional {
+    stroke-dasharray: 0.005 0.009;
+    stroke-dashoffset: 0;
+}
+
+.eco .punta {
+    fill: var(--color-ink);
+}
+
+.eco .waf path {
+    fill: none;
+    stroke: var(--color-muted);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.eco .waf .palomita {
+    stroke: var(--tono-polvo, var(--color-activo));
+}
+
+.eco .waf-etq {
+    fill: var(--tono-polvo, var(--color-activo));
+    opacity: 0.7;
+}
+
+.eco .externo .cuerpo {
+    stroke-dasharray: 3 2;
+}
+
+.eco .waf {
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+
+.lamina[data-vista='ecosistema'] .eco .waf {
+    opacity: 0.85;
+    transition: opacity 800ms ease 400ms;
+}
+
+.eco .capa-etq {
+    pointer-events: none;
+}
+
+.eco .waf-zona {
+    fill: transparent;
+    stroke: none;
+    cursor: help;
+}
+
+.eco .waf:focus {
+    outline: none;
+}
+
+.eco .waf-tip {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease, translate 200ms ease;
+    translate: 0 -4px;
+}
+
+.eco .waf:is(:hover, :focus-visible) .waf-tip {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.eco .waf-tip rect {
+    fill: var(--color-surface);
+    stroke: var(--color-line);
+}
+
+.eco .waf-tip text {
+    fill: var(--color-muted);
+    font: 400 9px var(--font-sans);
+}
+
+.eco .waf-tip .waf-tip-titulo {
+    fill: var(--color-ink);
+    font: 600 10px var(--font-display);
+}

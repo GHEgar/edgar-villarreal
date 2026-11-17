@@ -5,13 +5,16 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [0.12.0] - 2026-11-17
 
 ### Agregado
 
 - Sitio en dos idiomas: inglés por defecto en `/` y español en `/es/`, con `hreflang` y `og:locale`
   por idioma.
 - Botón de idioma junto a Contacto: «MX» lleva al español y «US» al inglés.
+- Vista Ecosistema en Proyectos: arquitectura de referencia en cuatro capas y diez máquinas virtuales,
+  con enlaces que aparecen al tocar un componente o una máquina, nodos arrastrables y vidrio
+  esmerilado sobre cada máquina.
 
 ### Cambiado
 

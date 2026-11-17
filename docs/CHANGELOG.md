@@ -7,6 +7,23 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Agregado
+
+- Sitio en dos idiomas: inglés por defecto en `/` y español en `/es/`, con `hreflang` y `og:locale`
+  por idioma.
+- Botón de idioma junto a Contacto: «MX» lleva al español y «US» al inglés.
+
+### Cambiado
+
+- Rol, resumen, trayectoria, idiomas y «Quién soy» reescritos a partir del CV: Ingeniero Full-Stack
+  y Forward Deployed Engineer, consultor independiente desde 2026.
+- El CV descargable es el PDF del CV en inglés en lugar del generado en el build.
+- `/llms.txt` y la página 404 pasan a inglés.
+
+### Eliminado
+
+- El generador de PDF propio (`src/lib/pdf.ts`) y su ruta.
+
 ## [0.11.4] - 2026-11-10
 
 ### Cambiado

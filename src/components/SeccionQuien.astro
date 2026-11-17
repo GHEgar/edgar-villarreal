@@ -1,10 +1,14 @@
 ---
 import github from '../data/github.json';
-import { nombreLargo, perfil } from '../data/perfil';
-import { rumbos } from '../data/rumbos';
+import { idiomaDe, ui } from '../data/idioma';
+import { nombreLargo, perfilDe } from '../data/perfil';
+import { seccionDe } from '../data/rumbos';
 import { chevronLeft, chevronRight, renderIcon } from 'tesela';
 
-const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const idioma = idiomaDe(Astro.url);
+const t = ui[idioma];
+const perfil = perfilDe(idioma);
+const MESES = t.meses;
 const inicio = new Date(`${github.inicio}T12:00:00Z`);
 const desfase = inicio.getUTCDay();
 const semanas = Math.ceil((github.dias.length + desfase) / 7);
@@ -23,7 +27,7 @@ const flecha = (icono: typeof chevronLeft) => renderIcon(icono, { size: 16, stro
 ---
 
 <section class="tramo" data-panel="right" aria-labelledby="titulo-quien">
-    <h2 id="titulo-quien" tabindex="-1" class="oculto">{rumbos.find((r) => r.rumbo === 'right')?.seccion}</h2>
+    <h2 id="titulo-quien" tabindex="-1" class="oculto">{seccionDe(idioma, 'right')}</h2>
     <div class="escenario quien">
         <header class="encabezado-quien">
             <p class="nombre-titulo" aria-hidden="true">
@@ -38,7 +42,7 @@ const flecha = (icono: typeof chevronLeft) => renderIcon(icono, { size: 16, stro
             </p>
             <p class="nota" data-texto={perfil.entrada}><span class="escrito"></span><span class="pendiente">{perfil.entrada}</span></p>
         </header>
-        <figure class="calendario" style={`--semanas: ${semanas}`} aria-label={`${github.total} contribuciones en GitHub en el último año, ${activos} días con actividad`}>
+        <figure class="calendario" style={`--semanas: ${semanas}`} aria-label={t.calendario(github.total, activos)}>
             <div class="meses" aria-hidden="true">
                 {meses.map((m) => <span style={`--s: ${m.s + 1}`}>{m.m}</span>)}
             </div>
@@ -47,14 +51,14 @@ const flecha = (icono: typeof chevronLeft) => renderIcon(icono, { size: 16, stro
                 {github.dias.map(([nivel], i) => <i class={`n${nivel}`} style={`--s: ${Math.floor((i + desfase) / 7) + 1}; --d: ${((i + desfase) % 7) + 1}`} />)}
             </div>
             <div class="recorrer">
-                <input type="range" class="recorrido" min="0" max={github.dias.length} value={github.dias.length} step="1" aria-label="Recorrer el año de contribuciones" />
+                <input type="range" class="recorrido" min="0" max={github.dias.length} value={github.dias.length} step="1" aria-label={t.recorrer} />
                 <span class="asa-recorrido" aria-hidden="true" set:html={flecha(chevronLeft) + flecha(chevronRight)} />
             </div>
         </figure>
         <div class="cifras" aria-hidden="true" data-inicio={github.inicio} data-total={github.total}>
             <div class="dia"><b class="fecha"></b><small class="cuenta"></small></div>
-            <div><b class="total">{github.total.toLocaleString('es-MX')}</b><small>contribuciones en el último año</small></div>
-            <div><b class="activos">{activos}</b><small>días con actividad</small></div>
+            <div><b class="total">{github.total.toLocaleString(t.lang)}</b><small>{t.contribuciones}</small></div>
+            <div><b class="activos">{activos}</b><small>{t.diasActivos}</small></div>
         </div>
         <script type="application/json" id="datos-github" set:html={JSON.stringify(github.dias)} />
     </div>

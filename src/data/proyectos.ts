@@ -1,9 +1,12 @@
 import { librerias } from './librerias';
+import type { Idioma } from './idioma';
 import { medioDe } from './medios';
+import { descripcionesEn } from './proyectos-en';
 
 export interface Proyecto {
     nombre: string;
     descripcion: string;
+    en?: string;
     tecnologias: string[];
     inicio: string;
     usa?: string[];
@@ -129,6 +132,7 @@ const propios: Proyecto[] = [
         codigo: 'https://github.com/iieg-oficial/mapalab',
         descripcion:
             'Visor de mapas institucional: catálogo de capas, series de tiempo, tabla de atributos, impresión, vista 3D y widget embebible.',
+        en: 'Institutional map viewer: layer catalog, time series, attribute table, printing, 3D view and embeddable widget.',
         tecnologias: [
             'React', 'JavaScript', 'Vite', 'Tailwind CSS', 'OpenLayers', 'MapLibre', 'Three.js', 'H3', 'Vitest', 'ESLint',
             'Python', 'FastAPI', 'Pydantic', 'SQLAlchemy', 'PostgreSQL', 'PostGIS', 'GeoServer', 'Docker', 'Nginx', 'Make', 'Git',
@@ -211,3 +215,6 @@ export const proyectos: Proyecto[] = [
     ...propios.map((p) => ({ ...p, medio: medioDe(p.nombre.toLowerCase()) })),
     ...librerias,
 ];
+
+export const proyectosDe = (idioma: Idioma): Proyecto[] =>
+    idioma === 'es' ? proyectos : proyectos.map((p) => ({ ...p, descripcion: p.en ?? descripcionesEn[p.nombre] ?? p.descripcion }));

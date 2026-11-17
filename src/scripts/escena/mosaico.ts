@@ -1,4 +1,5 @@
 import { iniciarAcomodo } from './acomodo';
+import { tr } from './idioma';
 import { nacer, quieto, recoger } from './modal';
 
 interface Detalle {
@@ -68,7 +69,7 @@ export function iniciarMosaico(escena: HTMLElement) {
         const nombre = ficha.querySelector('h3');
         if (nombre) nombre.textContent = tec;
         const grupo = ficha.querySelector('.grupo-detalle');
-        if (grupo) grupo.textContent = d.u ? d.grupo : `${d.grupo} · por explorar`;
+        if (grupo) grupo.textContent = d.u ? d.grupo : `${d.grupo} · ${tr('por explorar')}`;
         ficha.style.setProperty('--uso', String(total ? d.u / total : 0));
         const lista = ficha.querySelector('.usan');
         if (lista) {

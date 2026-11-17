@@ -1,10 +1,14 @@
 ---
-import { rumbos } from '../data/rumbos';
+import { idiomaDe, ui } from '../data/idioma';
+import { seccionDe } from '../data/rumbos';
 import { folder, play, renderIcon } from 'tesela';
-import { proyectos } from '../data/proyectos';
+import { proyectosDe } from '../data/proyectos';
 import { ALTO, ANCHO, aristas, libre, libreMovil, MOVIL_ALTO, MOVIL_ANCHO, svgConstelacion, svgConstelacionMovil, vecinosDe } from '../data/secciones/constelacion';
 import { simbolo } from '../data/simbolo';
 
+const idioma = idiomaDe(Astro.url);
+const t = ui[idioma];
+const proyectos = proyectosDe(idioma);
 const simbolos = [
     simbolo('i-demo', renderIcon(play, { size: 18, stroke: 1.75 })),
     simbolo('i-codigo', renderIcon(folder, { size: 18, stroke: 1.75 })),
@@ -21,14 +25,14 @@ const comunes = (i: number) => {
 <section class="tramo" data-panel="top" aria-labelledby="titulo-proyectos">
     <svg class="simbolos" aria-hidden="true" focusable="false" set:html={simbolos} />
     <div class="escenario mapa">
-        <h2 id="titulo-proyectos" tabindex="-1" class="titulo-seccion">{rumbos.find((r) => r.rumbo === 'top')?.seccion}</h2>
+        <h2 id="titulo-proyectos" tabindex="-1" class="titulo-seccion">{seccionDe(idioma, 'top')}</h2>
         <div class="lamina constelacion">
             <div class="desplazable">
-                <svg class="cielo" viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label={`Constelación de ${proyectos.length} proyectos con ${aristas.length} enlaces`} set:html={svgConstelacion} />
+                <svg class="cielo" viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label={t.constelacion(proyectos.length, aristas.length)} set:html={svgConstelacion} />
             </div>
-            <svg class="cielo cielo-movil" viewBox={`0 0 ${MOVIL_ANCHO} ${MOVIL_ALTO}`} role="img" aria-label={`Constelación de ${proyectos.length} proyectos`} set:html={svgConstelacionMovil} />
+            <svg class="cielo cielo-movil" viewBox={`0 0 ${MOVIL_ANCHO} ${MOVIL_ALTO}`} role="img" aria-label={t.constelacionMovil(proyectos.length)} set:html={svgConstelacionMovil} />
             <div class="fichas modal" aria-live="polite">
-                <button type="button" class="cerrar-modal" aria-label="Cerrar ficha">
+                <button type="button" class="cerrar-modal" aria-label={t.cerrarFicha}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
                 </button>
                 {
@@ -36,7 +40,7 @@ const comunes = (i: number) => {
                         const compartidas = comunes(i);
                         return (
                             <article class="ficha" data-i={i} hidden>
-                                <span class="serie">{p.iconoId ? 'Librería abierta' : 'Producto'} · {p.inicio.slice(0, 4)}</span>
+                                <span class="serie">{p.iconoId ? t.libreria : t.producto} · {p.inicio.slice(0, 4)}</span>
                                 <h3>
                                     {p.iconoId && (
                                         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -46,7 +50,7 @@ const comunes = (i: number) => {
                                     {p.nombre}
                                 </h3>
                                 <p class="descripcion">{p.descripcion}</p>
-                                {p.medio && <img class="medio" src={p.medio} alt={`Vista de ${p.nombre}`} loading="lazy" decoding="async" />}
+                                {p.medio && <img class="medio" src={p.medio} alt={`${t.vistaDe} ${p.nombre}`} loading="lazy" decoding="async" />}
                                 {(p.demo || p.codigo) && (
                                     <ul class="enlaces">
                                         {p.demo && (
@@ -61,7 +65,7 @@ const comunes = (i: number) => {
                                             <li>
                                                 <a href={p.codigo} target="_blank" rel="noopener">
                                                     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-codigo" /></svg>
-                                                    Código
+                                                    {t.codigo}
                                                 </a>
                                             </li>
                                         )}

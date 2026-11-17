@@ -1,40 +1,43 @@
-import { correos, cv, descripcion, enlaces, nombreLargo, perfil, rol, trayectoria, ubicacion } from '../data/perfil';
-import { proyectos } from '../data/proyectos';
+import { grupoDe } from '../data/idioma';
+import { correos, enlaces, nombreLargo, perfilDe } from '../data/perfil';
+import { proyectosDe } from '../data/proyectos';
 import { stack } from '../data/stack';
 import { version } from '../../package.json';
 
 export function GET() {
+    const { descripcion, entrada, principios, resumen, rol, trayectoria, ubicacion } = perfilDe('en');
+    const proyectos = proyectosDe('en');
     const lineas = [
         `# ${nombreLargo}`,
         '',
         `> ${rol}. ${descripcion}`,
         '',
-        `${cv.resumen} Vive en ${ubicacion}. Sitio: https://eavp.win (versión ${version}). CV en PDF: https://eavp.win/edgar-villarreal-cv.pdf`,
+        `${resumen} Based in ${ubicacion}. Site: https://eavp.win (version ${version}), in Spanish at https://eavp.win/es/. CV as PDF: https://eavp.win/edgar-villarreal-cv.pdf`,
         '',
-        '## Contacto',
+        '## Contact',
         '',
         ...correos.map((c) => `- ${c.nombre}: ${c.dir}`),
         ...enlaces.map((e) => `- [${e.nombre}](${e.url})`),
         '',
-        '## Quién soy',
+        '## About',
         '',
-        perfil.entrada,
+        entrada,
         '',
-        ...perfil.principios.map((p) => `- **${p.titulo}.** ${p.texto}`),
+        ...principios.map((p) => `- **${p.titulo}.** ${p.texto}`),
         '',
-        '## Trayectoria',
+        '## Experience',
         '',
-        ...trayectoria.flatMap((t) => [`### ${t.rol} (${t.periodo})`, '', `${t.lugar}.`, '', t.detalle, '', `Claves: ${t.claves.join(', ')}.`, '']),
-        '## Tecnologías',
+        ...trayectoria.flatMap((t) => [`### ${t.rol} (${t.periodo})`, '', `${t.lugar}.`, '', t.detalle, '', `Keys: ${t.claves.join(', ')}.`, '']),
+        '## Stack',
         '',
-        ...stack.map((g) => `- ${g.grupo}: ${g.items.join(', ')}`),
+        ...stack.map((g) => `- ${grupoDe('en', g.grupo)}: ${g.items.join(', ')}`),
         '',
-        '## Proyectos',
+        '## Projects',
         '',
         ...proyectos.map((p) => {
             const url = p.demo ?? p.codigo;
             const nombre = url ? `[${p.nombre}](${url})` : p.nombre;
-            return `- ${nombre} (desde ${p.inicio}): ${p.descripcion} Tecnologías: ${p.tecnologias.join(', ')}.`;
+            return `- ${nombre} (since ${p.inicio}): ${p.descripcion} Technologies: ${p.tecnologias.join(', ')}.`;
         }),
         '',
     ];

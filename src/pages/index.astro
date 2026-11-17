@@ -8,7 +8,8 @@ import PanelProyectos from '../components/PanelProyectos.astro';
 import PanelStack from '../components/PanelStack.astro';
 import SeccionQuien from '../components/SeccionQuien.astro';
 import SeccionTrayectoria from '../components/SeccionTrayectoria.astro';
-import { descripcion, titulo } from '../data/perfil';
+import { idiomaDe } from '../data/idioma';
+import { perfilDe } from '../data/perfil';
 import '../styles/escena/nombre.css';
 import '../styles/escena/paneles.css';
 import '../styles/escena/secciones.css';
@@ -23,6 +24,8 @@ import '../styles/escena/tramos.css';
 import '../styles/escena/quien-movil.css';
 import '../styles/escena/acciones.css';
 import '../styles/escena/transiciones.css';
+
+const { descripcion, titulo } = perfilDe(idiomaDe(Astro.url));
 ---
 
 <Layout title={titulo} description={descripcion}>

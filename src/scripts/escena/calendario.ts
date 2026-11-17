@@ -1,3 +1,4 @@
+import { contribuciones, enIngles, lang } from './idioma';
 import { azar, golpe, iman, lerp, tramo, type Pintor } from './curvas';
 
 export function calendario(t: HTMLElement): Pintor {
@@ -29,7 +30,7 @@ export function calendario(t: HTMLElement): Pintor {
         radio = Math.min(window.innerWidth, window.innerHeight) * 0.5;
         aparece = (cabeza?.offsetTop ?? 0) + (cabeza?.offsetHeight ?? 0) * 0.3;
     };
-    const formato = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+    const formato = new Intl.DateTimeFormat(lang(), { day: 'numeric', month: 'long', year: 'numeric' });
     let manual: number | null = null;
     let ultimo = -1;
 
@@ -51,9 +52,9 @@ export function calendario(t: HTMLElement): Pintor {
         const d = new Date(inicio);
         d.setDate(d.getDate() + j);
         if (fecha) fecha.textContent = formato.format(d);
-        if (cuenta) cuenta.textContent = `${dias[j]?.[1] === 1 ? '1 contribución' : `${dias[j]?.[1] ?? 0} contribuciones`} ese día`;
+        if (cuenta) cuenta.textContent = `${contribuciones(dias[j]?.[1] ?? 0)} ${enIngles() ? 'that day' : 'ese día'}`;
         const fin = k >= dias.length;
-        if (total) total.textContent = (fin ? Number(cifras?.dataset.total ?? suma) : suma).toLocaleString('es-MX');
+        if (total) total.textContent = (fin ? Number(cifras?.dataset.total ?? suma) : suma).toLocaleString(lang());
         if (activos) activos.textContent = String(conDatos);
         if (recorrido && manual === null) recorrido.value = String(k);
         recorrido?.parentElement?.style.setProperty('--x', String(Number(recorrido.value) / Math.max(1, dias.length)));
@@ -143,7 +144,7 @@ export function calendario(t: HTMLElement): Pintor {
 
     const dato = t.querySelector<HTMLElement>('.dato-dia');
     const rejilla = t.querySelector<HTMLElement>('.dias');
-    const corta = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'short', year: 'numeric' });
+    const corta = new Intl.DateTimeFormat(lang(), { day: 'numeric', month: 'short', year: 'numeric' });
     rejilla?.addEventListener('click', (e) => {
         const i = celdas.findIndex((c) => c.el === e.target);
         const celda = celdas[i];
@@ -151,7 +152,7 @@ export function calendario(t: HTMLElement): Pintor {
         const d = new Date(inicio);
         d.setDate(d.getDate() + i);
         const n = dias[i]?.[1] ?? 0;
-        dato.textContent = `${n === 1 ? '1 contribución' : `${n} contribuciones`} · ${corta.format(d)}`;
+        dato.textContent = `${contribuciones(n)} · ${corta.format(d)}`;
         const caja = celda.el.getBoundingClientRect();
         const base = rejilla.parentElement.getBoundingClientRect();
         dato.hidden = false;

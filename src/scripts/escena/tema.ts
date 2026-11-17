@@ -1,3 +1,5 @@
+import { tr } from './idioma';
+
 const guardar = (tema: 'light' | 'dark') => {
     try {
         window.localStorage.setItem('tema', tema);
@@ -12,7 +14,7 @@ export function iniciarTema(campoApi: { leerPaleta: () => void } | undefined) {
 
     const temaActual = () => (raiz.dataset.theme === 'light' ? 'light' : 'dark');
 
-    const etiqueta = () => (temaActual() === 'light' ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
+    const etiqueta = () => tr(temaActual() === 'light' ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
 
     const aplicar = (tema: 'light' | 'dark') => {
         raiz.dataset.theme = tema;

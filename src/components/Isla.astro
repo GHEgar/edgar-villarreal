@@ -1,11 +1,16 @@
 ---
-import { rumbos } from '../data/rumbos';
+import { idiomaDe, ui } from '../data/idioma';
+import { rumbosDe } from '../data/rumbos';
+
+const idioma = idiomaDe(Astro.url);
+const t = ui[idioma];
+const rumbos = rumbosDe(idioma);
 ---
 
-<nav class="isla" aria-label="Secciones">
+<nav class="isla" aria-label={t.secciones}>
     {
         rumbos.map((r) => (
-            <button type="button" class="isla-ir" data-rumbo={r.rumbo} data-texto={r.corto} aria-label={`Ir a ${r.seccion}`}>
+            <button type="button" class="isla-ir" data-rumbo={r.rumbo} data-texto={r.corto} aria-label={`${t.irA} ${r.seccion}`}>
                 {r.corto}
             </button>
         ))

@@ -1,5 +1,6 @@
 import { fuentes as fondos } from '../../config/fondos';
 import type { Contexto } from './contexto';
+import { enIngles, tr } from './idioma';
 import { iniciarAcciones } from './acciones';
 import { iniciarDisparo } from './disparo';
 
@@ -27,9 +28,12 @@ export function iniciarNavegacion(ctx: Contexto) {
     const rotularCentro = (b: HTMLElement) => {
         const letra = b.dataset.letra ?? '';
         const etiquetas: Record<string, () => string> = {
-            E: () => `Cambiar el color de las partículas a ${ctx.polvoSiguiente()}`,
+            E: () => (enIngles() ? `Change the particle color to ${tr(ctx.polvoSiguiente())}` : `Cambiar el color de las partículas a ${ctx.polvoSiguiente()}`),
             A: ctx.etiquetaTema,
-            V: () => `Cambiar el fondo a ${ctx.fondoSiguiente()}. Mantener presionado para ${fijo ? 'soltar' : 'fijar'} el fondo`,
+            V: () =>
+                enIngles()
+                    ? `Change the background to ${tr(ctx.fondoSiguiente())}. Press and hold to ${fijo ? 'release' : 'pin'} the background`
+                    : `Cambiar el fondo a ${ctx.fondoSiguiente()}. Mantener presionado para ${fijo ? 'soltar' : 'fijar'} el fondo`,
         };
         const etiqueta = etiquetas[letra];
         if (etiqueta) {
@@ -89,7 +93,7 @@ export function iniciarNavegacion(ctx: Contexto) {
     let ocultar: number | undefined;
     const anunciar = (nombre: string) => {
         if (!rotulo || !nombre) return;
-        rotulo.textContent = nombre;
+        rotulo.textContent = nombre.split(' · ').map(tr).join(' · ');
         rotulo.classList.add('visible');
         window.clearTimeout(ocultar);
         ocultar = window.setTimeout(() => rotulo.classList.remove('visible'), 1800);
@@ -150,10 +154,10 @@ export function iniciarNavegacion(ctx: Contexto) {
             const texto = b.dataset.copia ?? '';
             const listo = () => {
                 b.classList.add('copiado');
-                if (etiqueta) etiqueta.textContent = 'Copiado';
+                if (etiqueta) etiqueta.textContent = tr('Copiado');
                 window.setTimeout(() => {
                     b.classList.remove('copiado');
-                    if (etiqueta) etiqueta.textContent = 'Copiar';
+                    if (etiqueta) etiqueta.textContent = tr('Copiar');
                 }, 1800);
             };
             navigator.clipboard?.writeText(texto).then(listo, () => {

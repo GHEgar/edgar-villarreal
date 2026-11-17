@@ -1,9 +1,13 @@
 ---
-import { rumbos } from '../data/rumbos';
+import { grupoDe, idiomaDe, ui } from '../data/idioma';
+import { seccionDe } from '../data/rumbos';
 import { proyectos } from '../data/proyectos';
 import { detalles, teselas, total } from '../data/secciones/mosaico';
 import { stackPlano } from '../data/stack';
 
+const idioma = idiomaDe(Astro.url);
+const t = ui[idioma];
+const detallesIdioma = Object.fromEntries(Object.entries(detalles).map(([k, d]) => [k, { ...d, grupo: grupoDe(idioma, d.grupo) }]));
 const logos = import.meta.glob<string>('../assets/ia/*.svg', { eager: true, query: '?url', import: 'default' });
 const logo = (nombre: string | null) => (nombre ? logos[`../assets/ia/${nombre}.svg`] : undefined);
 
@@ -14,8 +18,8 @@ if (huerfanas.length) throw new Error(`Tecnologías fuera del stack: ${huerfanas
 
 <section class="tramo" data-panel="bottom" aria-labelledby="titulo-stack">
     <div class="escenario teselado">
-        <h2 id="titulo-stack" tabindex="-1" class="titulo-seccion">{rumbos.find((r) => r.rumbo === 'bottom')?.seccion}</h2>
-        <ul class="mosaico-stack" aria-label="Tecnologías: cada tesela es una tecnología, más grande entre más proyectos la usan">
+        <h2 id="titulo-stack" tabindex="-1" class="titulo-seccion">{seccionDe(idioma, 'bottom')}</h2>
+        <ul class="mosaico-stack" aria-label={t.mosaico}>
             {
                 teselas.map((m) => (
                     <li
@@ -23,7 +27,7 @@ if (huerfanas.length) throw new Error(`Tecnologías fuera del stack: ${huerfanas
                         style={m.color ? `--marca: ${m.color}` : undefined}
                         data-tec={m.t}
                         tabindex="0"
-                        aria-label={m.ia ? `${m.t}, ${m.tipo ?? 'herramienta'} de IA` : `${m.t}, ${m.u} de ${total} proyectos`}
+                        aria-label={m.ia ? `${m.t}, ${t.deIa(m.tipo ?? t.herramienta)}` : `${m.t}, ${t.deProyectos(m.u, total)}`}
                     >
                         {m.logo ? (
                             <span class:list={['logo-ia', m.invertir && 'invertir']} aria-hidden="true">
@@ -41,7 +45,7 @@ if (huerfanas.length) throw new Error(`Tecnologías fuera del stack: ${huerfanas
                         )}
                         {m.primera && (
                             <small class="grupo" aria-hidden="true">
-                                {m.nombreGrupo}
+                                {grupoDe(idioma, m.nombreGrupo)}
                             </small>
                         )}
                     </li>
@@ -49,7 +53,7 @@ if (huerfanas.length) throw new Error(`Tecnologías fuera del stack: ${huerfanas
             }
         </ul>
         <div class="detalle-tesela modal" role="dialog" aria-labelledby="detalle-nombre" hidden>
-            <button type="button" class="cerrar-modal" aria-label="Cerrar detalle">
+            <button type="button" class="cerrar-modal" aria-label={t.cerrarDetalle}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
             <div class="cabeza">
@@ -61,11 +65,11 @@ if (huerfanas.length) throw new Error(`Tecnologías fuera del stack: ${huerfanas
             </div>
             <div class="uso">
                 <b class="cifra">0</b>
-                <span>de {total} proyectos</span>
+                <span>{t.deTotal(total)}</span>
                 <span class="barra" aria-hidden="true"><i></i></span>
             </div>
             <ul class="usan"></ul>
         </div>
-        <script type="application/json" id="datos-mosaico" set:html={JSON.stringify(detalles)} />
+        <script type="application/json" id="datos-mosaico" set:html={JSON.stringify(detallesIdioma)} />
     </div>
 </section>

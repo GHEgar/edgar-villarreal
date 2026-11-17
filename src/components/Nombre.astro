@@ -1,6 +1,11 @@
 ---
 import { nombreCorto, nombreLargo } from '../data/perfil';
-import { rumbos } from '../data/rumbos';
+import { idiomaDe, ui } from '../data/idioma';
+import { rumbosDe } from '../data/rumbos';
+
+const idioma = idiomaDe(Astro.url);
+const txt = ui[idioma];
+const rumbos = rumbosDe(idioma);
 
 const GLIFO: Record<string, string> = Object.fromEntries(rumbos.map((r) => [r.letra, r.glifo]));
 const RUMBO: Record<string, string> = Object.fromEntries(rumbos.map((r) => [r.letra, r.rumbo]));
@@ -12,7 +17,7 @@ const trozos = (texto: string) =>
 
 <header id="nombre">
     <h1 class="oculto">{nombreLargo}</h1>
-    <nav aria-label="Iniciales">
+    <nav aria-label={txt.iniciales}>
         {
             [nombreCorto, nombreLargo].map((texto, indice) => (
                 <span
@@ -28,7 +33,7 @@ const trozos = (texto: string) =>
                                 data-rumbo={RUMBO[t.inicial]}
                                 data-letra={t.inicial}
                                 data-seccion={SECCION[RUMBO[t.inicial]!]}
-                                aria-label={`${t.inicial}: ir a ${SECCION[RUMBO[t.inicial]!]}`}
+                                aria-label={`${t.inicial}: ${txt.irAMin} ${SECCION[RUMBO[t.inicial]!]}`}
                                 set:html={GLIFO[t.inicial]}
                             />
                             <span aria-hidden="true">

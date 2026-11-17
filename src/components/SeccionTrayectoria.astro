@@ -1,12 +1,17 @@
 ---
-import { trayectoria } from '../data/perfil';
-import { rumbos } from '../data/rumbos';
+import { idiomaDe, ui } from '../data/idioma';
+import { perfilDe } from '../data/perfil';
+import { seccionDe } from '../data/rumbos';
+
+const idioma = idiomaDe(Astro.url);
+const t = ui[idioma];
+const { trayectoria } = perfilDe(idioma);
 
 const hoy = new Date().getFullYear();
 const puestos = trayectoria
     .map((t) => {
         const [a = '', b = ''] = t.periodo.split('—').map((s) => s.trim());
-        return { ...t, desde: Number(a), hasta: b === 'hoy' ? null : Number(b) };
+        return { ...t, desde: Number(a), hasta: Number.isNaN(Number(b)) ? null : Number(b) };
     })
     .sort((a, b) => a.desde - b.desde || (a.hasta ?? hoy + 1) - (b.hasta ?? hoy + 1));
 const primero = (puestos[0]?.desde ?? hoy) - 1;
@@ -15,7 +20,7 @@ const anios = Array.from({ length: Math.floor((hoy + 2 - primero) / 2) + 1 }, (_
 
 <section class="tramo largo" data-panel="left" aria-labelledby="titulo-trayectoria" data-desde={primero + 0.5} data-hasta={hoy + 0.85}>
     <div class="escenario carrete">
-        <h2 id="titulo-trayectoria" tabindex="-1" class="titulo-seccion">{rumbos.find((r) => r.rumbo === 'left')?.seccion}</h2>
+        <h2 id="titulo-trayectoria" tabindex="-1" class="titulo-seccion">{seccionDe(idioma, 'left')}</h2>
         <div class="anios-fondo" aria-hidden="true">
             {anios.map((a) => <span data-anio={a}>{a}</span>)}
         </div>
@@ -34,7 +39,7 @@ const anios = Array.from({ length: Math.floor((hoy + 2 - primero) / 2) + 1 }, (_
             }
         </ol>
         <div id="detalle-puesto" class="detalle-puesto modal" aria-live="polite" hidden>
-            <button type="button" class="cerrar-modal" aria-label="Cerrar descripción">
+            <button type="button" class="cerrar-modal" aria-label={t.cerrarDescripcion}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
             {

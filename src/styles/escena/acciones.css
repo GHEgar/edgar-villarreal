@@ -26,14 +26,14 @@
     height: 1.35rem;
 }
 
-.accion.letras {
+.accion.siglas {
     display: flex;
     justify-content: center;
     font: 700 0.82rem / 1 var(--font-display);
     letter-spacing: 0.04em;
 }
 
-.accion.letras span {
+.accion.siglas span {
     display: inline-block;
     text-box: trim-both cap alphabetic;
 }

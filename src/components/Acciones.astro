@@ -10,10 +10,10 @@ const t = ui[idiomaDe(Astro.url)];
     <a class="accion ir-contacto" href="#contacto" aria-label={t.irContacto} title={t.contacto}>
         <Fragment set:html={renderIcon(mail, { size: 24, stroke: 1.75 })} />
     </a>
-    <a class="accion letras idioma" href={t.cambiar.ruta} hreflang={t.cambiar.hreflang} aria-label={t.cambiar.etiqueta} title={t.cambiar.etiqueta}>
+    <a class="accion siglas idioma" href={t.cambiar.ruta} hreflang={t.cambiar.hreflang} aria-label={t.cambiar.etiqueta} title={t.cambiar.etiqueta}>
         {t.cambiar.texto.split('').map((c) => <span>{c}</span>)}
     </a>
-    <a class="accion letras pdf" href="/edgar-villarreal-cv.pdf" download="edgar-villarreal-cv.pdf" aria-label={t.descargarCv} title={t.cvPdf}>
+    <a class="accion siglas pdf" href="/edgar-villarreal-cv.pdf" download="edgar-villarreal-cv.pdf" aria-label={t.descargarCv} title={t.cvPdf}>
         <span>P</span><span>D</span><span>F</span>
     </a>
 </div>

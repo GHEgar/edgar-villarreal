@@ -5,6 +5,24 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.13.0] - 2026-11-17
+
+### Agregado
+
+- Botón para cerrar el panel de información del Ecosistema.
+- Al entrar al Ecosistema se dibujan todos los enlaces y luego se disipan hasta quedar solo los del
+  componente o la máquina en foco.
+
+### Cambiado
+
+- Arquitectura de referencia más consistente: QGIS consume capas sin que el gateway lo exponga, el
+  runner despliega el MCP, el MCP se autentica y el monitoreo vigila la identidad.
+- El nodo de chats pasa a llamarse Alertas.
+
+### Corregido
+
+- Las siglas MX/US y PDF del encabezado no se veían por chocar con los estilos del logo.
+
 ## [0.12.0] - 2026-11-17
 
 ### Agregado

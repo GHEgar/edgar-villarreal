@@ -90,7 +90,7 @@ const comunes = (i: number) => {
                     })
                 }
             </div>
-            <p class="leyenda-vm"><span><span class="marco-vm"></span>{eco.textos.leyenda[0]}</span><span><span class="punto exterior"></span>{eco.textos.leyenda[1]}</span><span><span class="punto cerrada"></span>{eco.textos.leyenda[2]}</span></p>
+            <p class="leyenda-vm"><span><span class="marco-vm"></span>{eco.textos.leyenda[0]}</span><span><svg class="icono-puerta" viewBox="-5 -16 10 32" aria-hidden="true"><path d="M0 -5V-14M-3 -11L0 -14L3 -11M0 5V14M-3 11L0 14L3 11" /><circle r="2.2" /></svg>{eco.textos.leyenda[1]}</span><span><svg class="icono-puerta" viewBox="-5 -16 10 32" aria-hidden="true"><path d="M0 -5V-14M-3 -11L0 -14L3 -11" /><circle r="2.2" /></svg>{eco.textos.leyenda[2]}</span><span><span class="punto cerrada"></span>{eco.textos.leyenda[3]}</span></p>
             <div class="eco-panel" aria-live="polite">
                 <button type="button" class="cerrar-modal cerrar-eco" aria-label={t.cerrarDetalle}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
@@ -108,6 +108,12 @@ const comunes = (i: number) => {
                             <h3>{c.rol}</h3>
                             <span class="repo">{c.detalle}</span>
                             <p class="descripcion">{c.descripcion}</p>
+                            {'specs' in c && c.specs.length > 0 && (
+                                <dl class="specs">
+                                    <dt>{eco.textos.specs}</dt>
+                                    <dd>{c.specs.map((x) => <span>{x}</span>)}</dd>
+                                </dl>
+                            )}
                             <ul class="conexiones">
                                 {(eco.vecinos[c.id] ?? []).map((v) => (
                                     <li>

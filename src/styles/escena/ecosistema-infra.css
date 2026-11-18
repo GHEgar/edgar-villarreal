@@ -152,8 +152,10 @@
     position: absolute;
     bottom: 0.75rem;
     left: 1rem;
+    right: 1rem;
     display: flex;
-    gap: 0.9rem;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.9rem;
     margin: 0;
     color: var(--color-muted);
     font-size: 0.68rem;
@@ -179,9 +181,22 @@
     border-radius: 50%;
 }
 
-.leyenda-vm .punto.exterior {
-    background: var(--tono-polvo, var(--color-activo));
-    box-shadow: 0 0 5px var(--tono-polvo, var(--color-activo));
+.leyenda-vm .icono-puerta {
+    display: inline-block;
+    width: 0.36rem;
+    height: 1.1rem;
+    margin-right: 0.35rem;
+    vertical-align: -0.35rem;
+    fill: none;
+    stroke: var(--tono-polvo, var(--color-activo));
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.leyenda-vm .icono-puerta circle {
+    fill: var(--tono-polvo, var(--color-activo));
+    stroke: none;
 }
 
 .leyenda-vm .punto.cerrada {
@@ -212,17 +227,36 @@
     stroke-dasharray: 3 2;
 }
 
-.eco .exterior .puerta :is(.envio, .recibo) {
+.eco .exterior .puerta.abierta .aura {
+    animation: none;
+}
+
+.lamina[data-vista='ecosistema'] .eco .puerta.abierta .sube {
+    animation: flujo 5.2s ease-in-out calc(2.4s + var(--k) * 0.3s) infinite;
+}
+
+.lamina[data-vista='ecosistema'] .eco .puerta.abierta .baja {
+    animation: flujo 5.2s ease-in-out calc(5s + var(--k) * 0.3s) infinite;
+}
+
+@keyframes flujo {
+    0%,
+    100% {
+        opacity: 0.45;
+    }
+
+    25% {
+        opacity: 1;
+    }
+}
+
+.eco .exterior .puerta .envio {
     fill: var(--tono-polvo, var(--color-activo));
     opacity: 0;
 }
 
 .lamina[data-vista='ecosistema'] .eco .exterior .puerta .envio {
     animation: envio 4.6s cubic-bezier(0.45, 0, 0.55, 1) calc(2.4s + var(--k) * 0.4s) infinite;
-}
-
-.lamina[data-vista='ecosistema'] .eco .exterior .puerta .recibo {
-    animation: recibo 4.6s cubic-bezier(0.45, 0, 0.55, 1) calc(4.7s + var(--k) * 0.4s) infinite;
 }
 
 @keyframes envio {
@@ -234,22 +268,6 @@
     to {
         translate: 0 -20px;
         opacity: 0;
-    }
-}
-
-@keyframes recibo {
-    from {
-        translate: 0 -20px;
-        opacity: 0;
-    }
-
-    30% {
-        opacity: 1;
-    }
-
-    to {
-        translate: 0 0;
-        opacity: 0.6;
     }
 }
 

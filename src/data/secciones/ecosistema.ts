@@ -1,157 +1,46 @@
 import type { Idioma } from '../idioma';
 import { esc, f1 } from './comun';
 import { capasEn, piezasEn, textosEco, verbosEn } from './ecosistema-textos';
+import { avenida } from './avenida';
 import { caja, trazo, type Punto } from './trazo';
-
-type Capa = 'entrada' | 'aplicaciones' | 'plataforma' | 'datos' | 'externo';
-
-export interface Componente {
-    id: string;
-    rol: string;
-    detalle: string;
-    capa: Capa;
-    interna?: boolean;
-    descripcion: string;
-    tecnologias: string[];
-}
-
-const de = (id: string, rol: string, detalle: string, capa: Capa, descripcion: string, tecnologias: string[], interna = false): Componente =>
-    ({ id, rol, detalle, capa, descripcion, tecnologias, interna });
-
-export const capas: Array<{ id: Exclude<Capa, 'externo'>; nombre: string }> = [
-    { id: 'entrada', nombre: 'Entrada' },
-    { id: 'aplicaciones', nombre: 'Aplicaciones' },
-    { id: 'plataforma', nombre: 'Plataforma' },
-    { id: 'datos', nombre: 'Datos' },
-];
-
-export const componentes: Componente[] = [
-    de('gateway', 'Gateway', 'proxy inverso · TLS', 'entrada', 'Única puerta pública: termina TLS, enruta por dominio y prefijo, limita peticiones y pone cada servicio en mantenimiento.', ['Nginx', 'TLS', 'Docker']),
-    de('ci', 'CI/CD', 'pipeline', 'entrada', 'Cada push corre pruebas, construye imágenes y publica una versión etiquetada lista para desplegar.', ['GitHub Actions', 'Docker', 'Make']),
-    de('runner', 'Runner', 'autoalojado', 'entrada', 'Runner propio dentro de la red interna: abre la conexión hacia la CI y pide trabajo, sin puertos abiertos.', ['GitHub Actions', 'Docker', 'Debian'], true),
-    de('web', 'Sitio público', 'estático', 'aplicaciones', 'Sitio institucional generado en estático: el contenido llega del panel y se publica en cada cambio.', ['Astro', 'TypeScript', 'Nginx']),
-    de('visor', 'Visor de mapas', 'OpenLayers · 3D', 'aplicaciones', 'Catálogo de capas, series de tiempo, tabla de atributos, impresión, vista 3D y widget embebible.', ['React', 'OpenLayers', 'MapLibre', 'TypeScript']),
-    de('panel', 'Panel', 'administración', 'aplicaciones', 'Back-office único: usuarios, permisos, catálogos y contenido de todos los sistemas.', ['React', 'TypeScript']),
-    de('qgis', 'QGIS', 'complemento', 'aplicaciones', 'Complemento de escritorio: lleva el catálogo de capas directo a QGIS, con la misma sesión que el visor.', ['Python', 'PyQt', 'QGIS']),
-    de('api', 'API', 'REST', 'aplicaciones', 'Lógica de negocio y acceso a datos detrás de un solo contrato versionado.', ['Python', 'FastAPI', 'SQLAlchemy']),
-    de('mcp', 'MCP', 'agentes de IA', 'aplicaciones', 'Servidor Model Context Protocol: los asistentes de IA consultan catálogo, capas y datos con las mismas reglas que una persona.', ['Python', 'FastAPI', 'Model Context Protocol']),
-    de('intranet', 'Intranet', 'personal', 'aplicaciones', 'Directorio, calendario, documentos y estado de los servicios para el personal.', ['React', 'FastAPI'], true),
-    de('asistencias', 'Asistencias', 'incidencias', 'aplicaciones', 'Asistencias e incidencias del personal, con reportes en Excel y PDF.', ['Python', 'FastAPI', 'React'], true),
-    de('sso', 'Identidad', 'OIDC · SSO', 'plataforma', 'Inicio de sesión único: autenticación OIDC, sesiones y roles para todos los sistemas.', ['OpenID Connect', 'Keycloak', 'PostgreSQL']),
-    de('mapas', 'Mapas', 'WMS · WFS · teselas', 'plataforma', 'Servidor OGC con caché de teselas: publica capas vectoriales y ráster.', ['GeoServer', 'GeoWebCache', 'Java']),
-    de('cola', 'Caché y colas', 'Redis', 'plataforma', 'Caché de respuestas y cola de trabajos en segundo plano: reportes, importaciones y correos.', ['Redis', 'Python']),
-    de('obs', 'Observabilidad', 'métricas · logs', 'plataforma', 'Métricas, logs centralizados, chequeos de salud y alertas cuando algo falla.', ['Prometheus', 'Grafana', 'Loki']),
-    de('db', 'Base de datos', 'PostgreSQL + PostGIS', 'datos', 'Base central con réplica en caliente, pool de conexiones y migraciones versionadas.', ['PostgreSQL', 'PostGIS', 'pgbouncer']),
-    de('s3', 'Objetos', 'compatible S3', 'datos', 'Archivos, rásters y adjuntos en almacenamiento de objetos con versiones.', ['S3', 'MinIO']),
-    de('respaldo', 'Respaldos', 'fuera de sitio', 'datos', 'Copias cifradas e incrementales de base y objetos, con restauración probada.', ['restic', 'S3', 'cron'], true),
-    de('alertas', 'Alertas', 'WhatsApp · Telegram · Discord', 'externo', 'Canales de guardia: reciben por webhook las alertas de observabilidad. El flujo va en un solo sentido.', ['WhatsApp', 'Telegram', 'Discord', 'Webhooks']),
-];
-
-export interface Maquina extends Omit<Componente, 'capa'> {
-    miembros: string[];
-    exterior: boolean;
-}
-
-const vm = (id: string, rol: string, detalle: string, miembros: string[], descripcion: string, tecnologias: string[], interna = false): Maquina =>
-    ({ id, rol, detalle, miembros, descripcion, tecnologias, interna, exterior: EXTERIOR.has(id) });
-
-const EXTERIOR = new Set(['vm-borde', 'runner', 'obs', 'respaldo']);
-
-export const maquinas: Maquina[] = [
-    vm('vm-borde', 'Borde', 'DMZ', ['gateway'], 'Lo único expuesto a internet: detrás del WAF y sin nada más instalado.', ['Debian', 'Docker', 'Nginx']),
-    vm('vm-apps', 'Frontends', 'sin estado', ['web', 'visor', 'panel'], 'Frontends estáticos y servidos por contenedor, sin estado propio.', ['Debian', 'Docker']),
-    vm('vm-servicios', 'Servicios', 'API y trabajos', ['api', 'mcp', 'cola'], 'API, servidor MCP y la cola de trabajos que los descarga.', ['Debian', 'Docker']),
-    vm('vm-identidad', 'Identidad', 'aislada', ['sso'], 'El proveedor de identidad vive solo: es la pieza que más se protege.', ['Debian', 'Docker']),
-    vm('vm-mapas', 'Mapas', 'JVM', ['mapas'], 'Máquina dedicada al servidor de mapas, con memoria reservada para la caché de teselas.', ['Debian', 'Docker', 'Java']),
-    vm('vm-obs', 'Monitoreo', 'fuera de banda', ['obs'], 'Observa a las demás desde fuera: si una máquina cae, el monitoreo sigue en pie.', ['Debian', 'Docker']),
-    vm('vm-datos', 'Datos', 'red sin salida', ['db'], 'Base de datos en una red sin salida: solo entra quien la necesita.', ['Debian', 'PostgreSQL']),
-    vm('vm-objetos', 'Objetos', 'almacenamiento', ['s3'], 'Almacenamiento de objetos con discos propios.', ['Debian', 'MinIO']),
-    vm('vm-respaldo', 'Respaldo', 'otro sitio', ['respaldo'], 'Copias en otro sitio físico: sobreviven a la pérdida del principal.', ['Debian', 'restic']),
-    vm('vm-interna', 'Red interna', 'NAT · DNS y TLS locales', ['intranet', 'asistencias', 'runner'], 'Máquinas detrás de una NAT con DNS y certificados locales. Nada sale a internet salvo el runner, que consulta a la CI.', ['Proxmox', 'Docker', 'DNS', 'TLS'], true),
-];
-
-const aloja = maquinas.flatMap((m) => m.miembros.map((c): [string, string] => [m.id, c]));
-
-export const relaciones: Array<[string, string, string]> = [
-    ['gateway', 'web', 'expone'],
-    ['gateway', 'visor', 'expone'],
-    ['gateway', 'panel', 'expone'],
-    ['gateway', 'api', 'expone'],
-    ['gateway', 'mcp', 'expone'],
-    ['gateway', 'mapas', 'expone'],
-    ['gateway', 'sso', 'expone'],
-    ['runner', 'ci', 'pide trabajo'],
-    ['runner', 'web', 'despliega'],
-    ['runner', 'visor', 'despliega'],
-    ['runner', 'panel', 'despliega'],
-    ['runner', 'api', 'despliega'],
-    ['runner', 'mcp', 'despliega'],
-    ['web', 'api', 'consulta'],
-    ['visor', 'api', 'consulta'],
-    ['visor', 'mapas', 'consume capas'],
-    ['panel', 'api', 'administra'],
-    ['mcp', 'api', 'consulta'],
-    ['mcp', 'mapas', 'consume capas'],
-    ['qgis', 'mapas', 'consume capas'],
-    ['qgis', 'sso', 'autentica'],
-    ['intranet', 'api', 'consulta'],
-    ['asistencias', 'api', 'consulta'],
-    ['visor', 'sso', 'autentica'],
-    ['panel', 'sso', 'autentica'],
-    ['mcp', 'sso', 'autentica'],
-    ['api', 'sso', 'valida tokens'],
-    ['intranet', 'sso', 'autentica'],
-    ['asistencias', 'sso', 'autentica'],
-    ['mapas', 'sso', 'autentica'],
-    ['api', 'cola', 'encola'],
-    ['api', 'db', 'consulta'],
-    ['api', 's3', 'guarda'],
-    ['mapas', 'db', 'consulta'],
-    ['mapas', 's3', 'lee rásters'],
-    ['sso', 'db', 'guarda sesiones'],
-    ['respaldo', 'db', 'respalda'],
-    ['respaldo', 's3', 'respalda'],
-    ['obs', 'gateway', 'vigila'],
-    ['obs', 'api', 'vigila'],
-    ['obs', 'mapas', 'vigila'],
-    ['obs', 'sso', 'vigila'],
-    ['obs', 'db', 'vigila'],
-    ['obs', 'alertas', 'avisa'],
-    ...aloja.map(([a, b]): [string, string, string] => [a, b, 'aloja']),
-];
+import { capas, componentes, EXTERIOR, maquinas, relaciones, UNIDIRECCIONAL, type Capa, type Componente, type Maquina } from './ecosistema-piezas';
 
 interface Plano {
     capas: boolean;
+    corredores: number[];
     pad: [number, number, number, number];
     puntos: Record<string, Punto>;
 }
 
 const AMPLIO: Plano = {
     capas: true,
+    corredores: [125, 262, 400],
     pad: [55, 40, 55, 52],
     puntos: {
-        gateway: [600, 60], ci: [790, 60], runner: [1085, 60],
+        bastion: [230, 60], cdn: [430, 60], gateway: [600, 60], ci: [720, 60], registro: [840, 60], staging: [960, 60], runner: [1085, 60],
         web: [190, 190], visor: [310, 190], panel: [430, 190], api: [560, 190], mcp: [690, 190], qgis: [825, 190], intranet: [960, 190], asistencias: [1100, 190],
-        mapas: [220, 330], cola: [625, 330], sso: [850, 330], obs: [1060, 330],
-        db: [220, 460], s3: [500, 460], respaldo: [780, 460], alertas: [955, 400],
+        mapas: [220, 330], secretos: [400, 330], cola: [625, 330], sso: [850, 330], obs: [1060, 330], smtp: [955, 400],
+        db: [220, 460], replica: [360, 460], s3: [500, 460], respaldo: [780, 460], alertas: [1130, 400],
     },
 };
 
 const MOVIL: Plano = {
     capas: false,
+    corredores: [118, 213, 300, 385, 473],
     pad: [40, 30, 40, 40],
     puntos: {
-        qgis: [45, 55], gateway: [160, 55], ci: [265, 55], alertas: [350, 55],
-        web: [45, 160], visor: [115, 160], panel: [185, 160], api: [280, 160], mcp: [345, 160],
-        intranet: [45, 265], asistencias: [120, 265], runner: [195, 265], cola: [310, 265],
-        mapas: [60, 360], sso: [190, 360], obs: [330, 360],
-        db: [60, 450], s3: [190, 450], respaldo: [330, 450],
+        bastion: [43, 70], cdn: [125, 70], gateway: [210, 70], ci: [295, 70], registro: [365, 70],
+        web: [45, 165], visor: [115, 165], panel: [185, 165], api: [280, 165], mcp: [345, 165],
+        intranet: [45, 260], asistencias: [120, 260], smtp: [215, 260], cola: [310, 260],
+        runner: [45, 340], staging: [120, 340], qgis: [215, 340], alertas: [315, 340],
+        mapas: [50, 430], secretos: [145, 430], sso: [240, 430], obs: [340, 430],
+        db: [50, 515], replica: [145, 515], s3: [240, 515], respaldo: [340, 515],
     },
 };
 
 const BANDAS: Record<Exclude<Capa, 'externo'>, number> = { entrada: 60, aplicaciones: 190, plataforma: 330, datos: 460 };
 
-export const ECO = { y0: -14, ancho: 1200, alto: 550, movilY0: -12, movilAncho: 400, movilAlto: 500 };
+export const ECO = { y0: -14, ancho: 1200, alto: 550, movilY0: -12, movilAncho: 400, movilAlto: 600 };
 
 const poligono = (lados: number, r: number, giro: number) =>
     `M${Array.from({ length: lados }, (_, k) => {
@@ -167,7 +56,10 @@ const figura = (c: Componente) => {
 };
 
 const SALIDA = '<circle r="7" class="aura"/><path d="M0 0V-13M-3 -10L0 -13L3 -10" class="flecha"/>' +
-    '<circle r="1.6" class="envio"/><circle r="1.6" class="recibo"/><circle r="3" class="nucleo"/>';
+    '<circle r="1.6" class="envio"/><circle r="3" class="nucleo"/>';
+
+const ABIERTA = '<circle r="7" class="aura"/><path d="M0 -5V-14M-3 -11L0 -14L3 -11" class="flecha sube"/>' +
+    '<path d="M0 3V12M-3 9L0 12L3 9" class="flecha baja"/><circle r="3" class="nucleo"/>';
 
 const escudo = (x: number, y: number, [titulo, l1, l2, aria]: string[]) => `<g class="waf" tabindex="0" role="note" aria-label="${aria}">` +
     `<rect x="${x - 10}" y="${y - 10}" width="130" height="20" class="waf-zona"/>` +
@@ -197,19 +89,21 @@ function plano(p: Plano, movil: boolean, L: Local) {
     const cajas = L.maquinas.map((m, i) => {
         const [x, y, w, h] = caja(m.miembros.map(punto), p.pad);
         const t = movil ? 12 : 16;
-        const puerta = m.exterior ? SALIDA : '<circle r="2.6"/>';
+        const puerta = m.entrante ? ABIERTA : m.exterior ? SALIDA : '<circle r="2.6"/>';
         return `<g class="vm${m.interna ? ' interna' : ''} ${m.exterior ? 'exterior' : 'cerrada'}" data-id="${m.id}" data-miembros="${m.miembros.join(' ')}" data-pad="${p.pad.join(' ')}" tabindex="0" role="button" ` +
             `aria-label="${esc(m.rol)}: ${m.miembros.map(L.rolDe).join(', ')}" style="--k:${i}">` +
             `<rect id="${pre}-vm-${m.id}" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="10" pathLength="1"/>` +
             `<text class="vm-etq" x="${f1(x + 10)}" y="${f1(y + t)}">${esc(m.rol.toUpperCase())}<tspan class="vm-detalle" dx="6">${esc(m.detalle)}</tspan></text>` +
-            `<g class="puerta" transform="translate(${f1(x + w - 16)} ${f1(y)})">${puerta}</g></g>`;
+            `<g class="puerta${m.entrante ? ' abierta' : ''}" transform="translate(${f1(x + w - 16)} ${f1(y)})">${puerta}</g></g>`;
     }).join('');
     const tramos = relaciones.filter(([, , tipo]) => tipo !== 'aloja').map(([a, b, tipo], k) => {
-        const una = tipo === 'avisa';
+        const una = UNIDIRECCIONAL.has(tipo);
         const d = trazo(punto(a), punto(b));
         return `<path class="eco-arista${una ? ' unidireccional' : ''}"${una ? ` marker-end="url(#flecha-${pre})"` : ''} data-a="${a}" data-b="${b}" d="${d}" pathLength="1" style="--k:${k}"/>` +
             `<path class="paquete" data-a="${a}" data-b="${b}" d="${d}" pathLength="1"/>`;
     }).join('');
+    const avenidas = relaciones.filter(([, , tipo]) => tipo !== 'aloja')
+        .map(([a, b], k) => `<path class="avenida" d="${avenida(punto(a), punto(b), p.corredores)}" pathLength="1" style="--k:${k}"/>`).join('');
     const nodos = L.componentes.map((c, i) => {
         const [x, y] = punto(c.id);
         const k = Math.max(nivel(c.capa), 3) * 4 + (i % 7);
@@ -224,7 +118,7 @@ function plano(p: Plano, movil: boolean, L: Local) {
     const marcador = `<defs><marker id="flecha-${pre}" viewBox="0 0 8 8" refX="${movil ? 17.5 : 15}" refY="4" markerWidth="${movil ? 5 : 7}" markerHeight="${movil ? 5 : 7}" markerUnits="userSpaceOnUse" orient="auto">` +
         `<path d="M0 0L8 4L0 8Z" class="punta"/></marker>`;
     const waf = p.capas ? escudo(30, BANDAS.entrada - 15.5, L.waf) : escudo(22, 14, L.waf);
-    const principal = `${marcador}</defs><g class="cajas">${cajas}</g><g class="enlaces">${tramos}</g>${nodos}${waf}`;
+    const principal = `${marcador}</defs><g class="cajas">${cajas}</g><g class="avenidas">${avenidas}</g><g class="enlaces">${tramos}</g>${nodos}${waf}`;
     return { principal, bajo: bandas };
 }
 
@@ -260,7 +154,7 @@ function armar(idioma: Idioma) {
         ])),
         fichas: piezas.map((c) => ({
             ...c,
-            serie: 'capa' in c ? `${nombreCapa(c.capa)}${c.interna ? T.interna : ''}` : T.infra(c.exterior),
+            serie: 'capa' in c ? `${nombreCapa(c.capa)}${c.interna ? T.interna : ''}` : T.infra(c.entrante ? 2 : c.exterior ? 1 : 0),
         })),
         svg: plano(AMPLIO, false, L),
         svgMovil: plano(MOVIL, true, L),

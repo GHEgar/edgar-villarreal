@@ -44,6 +44,29 @@
     align-content: start;
 }
 
+.eco-ficha .specs {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0;
+}
+
+.eco-ficha .specs dt {
+    color: var(--color-muted);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.eco-ficha .specs dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.9rem;
+    margin: 0;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.78rem;
+}
+
 .eco-ficha .serie {
     color: var(--tono);
     font-size: 0.65rem;

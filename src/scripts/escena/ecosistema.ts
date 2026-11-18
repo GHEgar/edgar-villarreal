@@ -4,6 +4,17 @@ type Vista = 'proyectos' | 'ecosistema';
 
 const quieto = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const CLAVE = 'vista-proyectos';
+
+const recordar = (vista?: Vista): Vista | null => {
+    try {
+        if (vista) window.sessionStorage.setItem(CLAVE, vista);
+        return window.sessionStorage.getItem(CLAVE) === 'ecosistema' ? 'ecosistema' : null;
+    } catch {
+        return null;
+    }
+};
+
 function voltear(botones: HTMLButtonElement[], cambiar: () => void) {
     const antes = botones.map((b) => b.getBoundingClientRect());
     cambiar();
@@ -82,21 +93,25 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
         });
     };
 
-    const poner = (vista: Vista) => {
+    const poner = (vista: Vista, inmediato = false) => {
         if (lamina.dataset.vista === vista) return;
+        recordar(vista);
         if (vista === 'ecosistema') {
             alSalir();
             presentar();
         }
         rotular(vista);
-        voltear(botones, () => {
+        const cambiar = () => {
             lamina.dataset.vista = vista;
             botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vista === vista)));
-        });
+        };
+        if (inmediato) cambiar();
+        else voltear(botones, cambiar);
         cielos.forEach((s) => s.toggleAttribute('inert', vista !== 'proyectos'));
         todas.forEach((s) => s.toggleAttribute('inert', vista !== 'ecosistema'));
         fijo = null;
         resaltar(null);
+        if (inmediato) return;
         lamina.style.setProperty('--ancho-barrido', `${lamina.clientWidth}px`);
         lamina.classList.remove('barrido');
         void lamina.offsetWidth;
@@ -153,6 +168,8 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
             elegir(g.dataset.id ?? null);
         });
     });
+
+    if (recordar()) poner('ecosistema', true);
 
     new MutationObserver(() => {
         if (escena.dataset.pos !== 'top' && fijo !== null) elegir(null);

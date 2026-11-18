@@ -5,6 +5,22 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.14.0] - 2026-11-18
+
+### Agregado
+
+- Ecosistema con bastión y VPN, CDN, registro de imágenes, staging, bóveda de secretos, réplica en
+  caliente y correo transaccional.
+- Íconos que distinguen las máquinas que reciben tráfico de internet de las que solo salen.
+- Especificaciones recomendadas al consultar cada máquina.
+- El primer despliegue de enlaces se traza por avenidas compartidas.
+- Al recargar se conserva la vista elegida entre Proyectos y Ecosistema.
+
+### Cambiado
+
+- Alertas y Correo reubicados entre las capas de plataforma y datos; diagrama móvil más compacto.
+- Título de la sección con espacios iguales y sin subrayado en la vista secundaria.
+
 ## [0.13.0] - 2026-11-17
 
 ### Agregado

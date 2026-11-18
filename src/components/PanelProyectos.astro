@@ -24,7 +24,7 @@ const comunes = (i: number) => {
 };
 ---
 
-<section class="tramo" data-panel="top" aria-labelledby="titulo-proyectos">
+<section class="tramo etapas" data-panel="top" data-etapas="proyectos ecosistema" aria-labelledby="titulo-proyectos">
     <svg class="simbolos" aria-hidden="true" focusable="false" set:html={simbolos} />
     <div class="escenario mapa">
         <h2 id="titulo-proyectos" tabindex="-1" class="titulo-seccion vistas">
@@ -90,7 +90,7 @@ const comunes = (i: number) => {
                     })
                 }
             </div>
-            <p class="leyenda-vm"><span><span class="marco-vm"></span>{eco.textos.leyenda[0]}</span><span><svg class="icono-puerta" viewBox="-5 -16 10 32" aria-hidden="true"><path d="M0 -5V-14M-3 -11L0 -14L3 -11M0 5V14M-3 11L0 14L3 11" /><circle r="2.2" /></svg>{eco.textos.leyenda[1]}</span><span><svg class="icono-puerta" viewBox="-5 -16 10 32" aria-hidden="true"><path d="M0 -5V-14M-3 -11L0 -14L3 -11" /><circle r="2.2" /></svg>{eco.textos.leyenda[2]}</span><span><span class="punto cerrada"></span>{eco.textos.leyenda[3]}</span></p>
+            <p class="leyenda-vm"><span><span class="marco-vm"></span>{eco.textos.leyenda[0]}</span><span><svg class="icono-puerta" viewBox="-5 -16 10 32" aria-hidden="true"><path d="M0 -5V-14M-3 -11L0 -14L3 -11M0 5V14M-3 11L0 14L3 11" /><circle r="2.2" /></svg>{eco.textos.leyenda[1]}</span><span><svg class="icono-puerta" viewBox="-5 -16 10 32" aria-hidden="true"><path d="M0 -5V-14M-3 -11L0 -14L3 -11" /><circle r="2.2" /></svg>{eco.textos.leyenda[2]}</span><span><span class="punto cerrada"></span>{eco.textos.leyenda[3]}</span><button type="button" class="ver-todas" aria-pressed="false"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 2H6Q8 2 8 4V8Q8 10 10 10H15M1 6H15M1 10H4Q6 10 6 8V4Q6 2 8 2H15" /></svg>{eco.textos.todas}</button></p>
             <div class="eco-panel" aria-live="polite">
                 <button type="button" class="cerrar-modal cerrar-eco" aria-label={t.cerrarDetalle}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>

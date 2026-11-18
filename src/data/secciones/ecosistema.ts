@@ -102,8 +102,13 @@ function plano(p: Plano, movil: boolean, L: Local) {
         return `<path class="eco-arista${una ? ' unidireccional' : ''}"${una ? ` marker-end="url(#flecha-${pre})"` : ''} data-a="${a}" data-b="${b}" d="${d}" pathLength="1" style="--k:${k}"/>` +
             `<path class="paquete" data-a="${a}" data-b="${b}" d="${d}" pathLength="1"/>`;
     }).join('');
+    const [x0, y0, ancho, alto] = movil ? [0, ECO.movilY0, ECO.movilAncho, ECO.movilAlto] : [0, ECO.y0, ECO.ancho, ECO.alto];
+    const malla = {
+        x0, y0: Math.floor(y0 / 5) * 5, ancho, alto: alto + 5, corredores: p.corredores,
+        obstaculos: L.maquinas.map((m) => caja(m.miembros.map(punto), p.pad)),
+    };
     const avenidas = relaciones.filter(([, , tipo]) => tipo !== 'aloja')
-        .map(([a, b], k) => `<path class="avenida" d="${avenida(punto(a), punto(b), p.corredores)}" pathLength="1" style="--k:${k}"/>`).join('');
+        .map(([a, b], k) => `<path class="avenida" d="${avenida(punto(a), punto(b), malla)}" pathLength="1" style="--k:${k}"/>`).join('');
     const nodos = L.componentes.map((c, i) => {
         const [x, y] = punto(c.id);
         const k = Math.max(nivel(c.capa), 3) * 4 + (i % 7);

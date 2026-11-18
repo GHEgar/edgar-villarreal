@@ -1,6 +1,7 @@
 import { iniciarCampo } from '../campo';
 import { iniciarColorNavegador } from './color-navegador';
 import { crearContexto } from './contexto';
+import { iniciarEnlace } from './enlace';
 import { iniciarEntrada } from './entrada';
 import { iniciarNavegacion } from './navegacion';
 import { iniciarSecciones } from './secciones';
@@ -32,4 +33,5 @@ if (escena) {
     iniciarTramos(ctx);
     iniciarNavegacion(ctx);
     iniciarSecciones(escena);
+    iniciarEnlace(ctx);
 }

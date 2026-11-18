@@ -44,6 +44,10 @@
     margin-top: 0;
 }
 
+.tramo.etapas {
+    height: calc(var(--vista) * (4 + var(--reposo)));
+}
+
 .tramo.largo {
     height: calc(var(--vista) * (4 + var(--reposo)));
 }

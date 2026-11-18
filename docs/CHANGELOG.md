@@ -5,6 +5,22 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.15.0] - 2026-11-18
+
+### Agregado
+
+- Enlaces directos por sección con `#`, en inglés y español; el cambio de idioma conserva la
+  sección.
+- Configuración por URL: `theme`, `bg` y `particles`.
+- El Ecosistema es una etapa del recorrido: al seguir bajando desde Proyectos se pasa a él.
+- Botón para ver todas las conexiones del Ecosistema.
+
+### Cambiado
+
+- Las avenidas de enlaces esquivan las máquinas que no son origen ni destino.
+- Sin preferencia guardada, el tema sigue al del sistema.
+- La vista elegida se recuerda por la URL en lugar del almacenamiento de sesión.
+
 ## [0.14.0] - 2026-11-18
 
 ### Agregado

@@ -199,6 +199,41 @@
     stroke: none;
 }
 
+.leyenda-vm .ver-todas {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+    padding: 0.1rem 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--color-muted) 45%, transparent);
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: color 200ms ease, border-color 200ms ease;
+}
+
+.leyenda-vm .ver-todas svg {
+    width: 0.9rem;
+    height: 0.7rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+}
+
+.leyenda-vm .ver-todas:hover,
+.leyenda-vm .ver-todas[aria-pressed='true'] {
+    border-color: var(--tono);
+    color: var(--tono);
+}
+
+.leyenda-vm .ver-todas:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
 .leyenda-vm .punto.cerrada {
     border: 1.2px solid var(--color-muted);
 }

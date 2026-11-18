@@ -4,6 +4,8 @@ import { iniciarProgreso } from './progreso';
 import { crearPagina, suave as desplazamiento, type Contexto } from './contexto';
 import { azar, golpe, iman as atraer, largo, lerp, suave, tramo, type Pintor } from './curvas';
 
+const extra = (t: HTMLElement) => (t.dataset.etapas ? (document.querySelector<HTMLElement>('.portada')?.offsetHeight ?? window.innerHeight) : 0);
+
 function carrete(t: HTMLElement): Pintor {
     let hasta = Number(t.dataset.hasta);
     const fondo = t.querySelector<HTMLElement>('.anios-fondo');
@@ -101,7 +103,7 @@ function constelacion(t: HTMLElement): Pintor {
     let arranque = 0;
     let fin = 1;
     const medir = () => {
-        fin = largo(t);
+        fin = largo(t) - extra(t);
         arranque = (lamina?.offsetTop ?? 0) + window.innerHeight * 0.05;
     };
     let listo = false;
@@ -234,11 +236,36 @@ export function iniciarTramos(ctx: Contexto) {
             const distancia = (t: HTMLElement) => Math.max(0, t.offsetTop - centro, centro - t.offsetTop - t.offsetHeight);
             pos = [...tramos].sort((a, b) => distancia(a.t) - distancia(b.t))[0]?.t.dataset.panel ?? 'center';
         }
+        if (!reducido.matches) etapas(y, alto);
         if (escena.dataset.pos !== pos) {
             escena.dataset.pos = pos;
             escena.dispatchEvent(new CustomEvent('campo:mover', { detail: { pos, silencioso: true } }));
         }
     };
+
+    const finDe = (t: HTMLElement, etapa: string) =>
+        t.offsetTop + (largos.get(t) ?? t.offsetHeight) - pagina.alto() - (etapa === (t.dataset.etapas ?? '').split(' ')[1] ? 0 : extra(t));
+
+    function etapas(y: number, alto: number) {
+        tramos.forEach(({ t }) => {
+            const [primera, segunda] = (t.dataset.etapas ?? '').split(' ');
+            if (!primera || !segunda) return;
+            const corte = t.offsetTop + (largos.get(t) ?? t.offsetHeight) - alto - extra(t) / 2;
+            const etapa = y >= corte ? segunda : primera;
+            if (t.dataset.etapa === etapa) return;
+            const inicial = t.dataset.etapa === undefined;
+            t.dataset.etapa = etapa;
+            if (!inicial || etapa === segunda) escena.dispatchEvent(new CustomEvent('vista:poner', { detail: { vista: etapa, inmediato: inicial } }));
+        });
+    }
+
+    escena.addEventListener('vista:ir', (e) => {
+        const vista = (e as CustomEvent<string>).detail;
+        const t = tramos.find(({ t }) => (t.dataset.etapas ?? '').split(' ').includes(vista))?.t;
+        if (!t || reducido.matches) return;
+        e.preventDefault();
+        pagina.ir(finDe(t, vista), desplazamiento());
+    });
 
     const medir = () => {
         cabecera = lienzo.offsetTop;
@@ -255,10 +282,11 @@ export function iniciarTramos(ctx: Contexto) {
     document.fonts?.ready.then(medir);
     medir();
 
-    ctx.mover = (pos: string) => {
-        const destino = tramos.find(({ t }) => t.dataset.panel === pos)?.t;
-        const top = pos === 'center' || !destino ? 0 : destino.offsetTop + (largos.get(destino) ?? destino.offsetHeight) - pagina.alto();
-        pagina.ir(top, desplazamiento());
+    ctx.mover = (pos: string, silencioso = false) => {
+        const etapa = tramos.find(({ t }) => (t.dataset.etapas ?? '').split(' ')[1] === pos)?.t;
+        const destino = etapa ?? tramos.find(({ t }) => t.dataset.panel === pos)?.t;
+        const top = pos === 'center' || !destino ? 0 : finDe(destino, etapa ? pos : '');
+        pagina.ir(top, silencioso ? 'auto' : desplazamiento());
         return true;
     };
 }

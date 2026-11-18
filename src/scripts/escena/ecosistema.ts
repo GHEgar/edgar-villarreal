@@ -4,17 +4,6 @@ type Vista = 'proyectos' | 'ecosistema';
 
 const quieto = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const CLAVE = 'vista-proyectos';
-
-const recordar = (vista?: Vista): Vista | null => {
-    try {
-        if (vista) window.sessionStorage.setItem(CLAVE, vista);
-        return window.sessionStorage.getItem(CLAVE) === 'ecosistema' ? 'ecosistema' : null;
-    } catch {
-        return null;
-    }
-};
-
 function voltear(botones: HTMLButtonElement[], cambiar: () => void) {
     const antes = botones.map((b) => b.getBoundingClientRect());
     cambiar();
@@ -95,7 +84,6 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
 
     const poner = (vista: Vista, inmediato = false) => {
         if (lamina.dataset.vista === vista) return;
-        recordar(vista);
         if (vista === 'ecosistema') {
             alSalir();
             presentar();
@@ -121,7 +109,10 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
     lamina.addEventListener('animationend', (e) => {
         if (e.animationName === 'barrer') lamina.classList.remove('barrido');
     });
-    botones.forEach((b) => b.addEventListener('click', () => poner(b.dataset.vista as Vista)));
+    botones.forEach((b) => b.addEventListener('click', () => {
+        const vista = b.dataset.vista as Vista;
+        if (escena.dispatchEvent(new CustomEvent('vista:ir', { detail: vista, cancelable: true }))) poner(vista);
+    }));
 
     const elegir = (id: string | null) => {
         fijo = id === fijo ? null : id;
@@ -133,6 +124,13 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
         fijo = null;
         resaltar(null);
         lamina.classList.add('sin-panel');
+    });
+
+    const todasBtn = lamina.querySelector<HTMLButtonElement>('.ver-todas');
+    todasBtn?.addEventListener('click', () => {
+        const activo = todasBtn.getAttribute('aria-pressed') !== 'true';
+        todasBtn.setAttribute('aria-pressed', String(activo));
+        ecos.forEach((svg) => svg.classList.toggle('todas', activo));
     });
 
     let presentado = false;
@@ -169,7 +167,10 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
         });
     });
 
-    if (recordar()) poner('ecosistema', true);
+    escena.addEventListener('vista:poner', (e) => {
+        const { vista, inmediato } = (e as CustomEvent<{ vista: Vista; inmediato: boolean }>).detail;
+        if (vista === 'ecosistema' || vista === 'proyectos') poner(vista, inmediato);
+    });
 
     new MutationObserver(() => {
         if (escena.dataset.pos !== 'top' && fijo !== null) elegir(null);

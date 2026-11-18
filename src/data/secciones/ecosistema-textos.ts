@@ -15,6 +15,7 @@ export const textosEco = {
         infra: (nivel: number) => `infraestructura · ${['solo conexiones internas', 'solo sale a internet', 'expuesta a internet'][nivel]}`,
         externo: 'externo',
         specs: 'Recomendado por máquina',
+        todas: 'Ver todas las conexiones',
     },
     en: {
         serie: 'Reference architecture',
@@ -30,6 +31,7 @@ export const textosEco = {
         infra: (nivel: number) => `infrastructure · ${['internal connections only', 'outbound only', 'exposed to the internet'][nivel]}`,
         externo: 'external',
         specs: 'Recommended per machine',
+        todas: 'Show all connections',
     },
 } satisfies Record<Idioma, unknown>;
 

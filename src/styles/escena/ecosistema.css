@@ -129,6 +129,7 @@
     pointer-events: none;
 }
 
+.eco.todas:not(.eligiendo) .avenida,
 .eco.presentando:not(.eligiendo) .avenida {
     stroke-dashoffset: 0;
     opacity: 0.22;

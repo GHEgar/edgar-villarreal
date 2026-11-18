@@ -23,7 +23,8 @@ export function iniciarNavegacion(ctx: Contexto) {
     const { escena } = ctx;
     const rumbos = Array.from(escena.querySelectorAll<HTMLElement>('.rumbo'));
 
-    let fijo = false;
+    let fijo = new URLSearchParams(location.search).has('bg');
+    rumbos.forEach((b) => b.dataset.letra === 'V' && b.toggleAttribute('data-fijo', fijo));
 
     const rotularCentro = (b: HTMLElement) => {
         const letra = b.dataset.letra ?? '';

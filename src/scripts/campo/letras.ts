@@ -8,7 +8,11 @@ const SVG = 'http://www.w3.org/2000/svg';
 
 const CLAVE = 'polvo';
 
+const PEDIDOS = ['gray', 'copper', 'jade', 'fuchsia', 'amber', 'violet', 'turquoise'];
+
 const leerTono = () => {
+    const pedido = PEDIDOS.indexOf(new URLSearchParams(location.search).get('particles') ?? '');
+    if (pedido >= 0 && pedido < tonosPolvo.length) return pedido;
     try {
         return Math.min(tonosPolvo.length - 1, Number(window.localStorage.getItem(CLAVE) ?? 0) || 0);
     } catch {

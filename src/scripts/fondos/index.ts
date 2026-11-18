@@ -35,7 +35,8 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
     const hechos: Array<Fondo | undefined> = [];
     const obtener = (n: number) => (hechos[n] ??= fabricas[n]?.() ?? crearRelieve(tinta, empuje));
 
-    let indice = Math.floor(Math.random() * fabricas.length);
+    const pedido = ['relief', 'wind', 'streets', 'ascii'].indexOf(new URLSearchParams(location.search).get('bg') ?? '');
+    let indice = pedido >= 0 ? pedido : Math.floor(Math.random() * fabricas.length);
     let fondo = obtener(indice);
     const lienzo: Lienzo | null = cctx ? { ctx: cctx, w: 0, h: 0, dpr: 1 } : null;
     let inicio = document.documentElement.hasAttribute('data-entrada') ? -1 : 0;

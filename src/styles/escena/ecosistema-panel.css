@@ -1,7 +1,7 @@
 .titulo-seccion.vistas {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 0.6em;
+    gap: 0 0.25em;
     align-items: baseline;
 }
 
@@ -20,14 +20,12 @@
     order: 2;
     color: var(--color-muted);
     font-size: 0.38em;
-    text-decoration: underline dotted 1px;
-    text-underline-offset: 0.3em;
     cursor: pointer;
     transition: color 200ms ease;
 }
 
 .vistas button[aria-pressed='false']::before {
-    margin-right: 0.35em;
+    margin-right: 0.66em;
     content: '⇄';
 }
 

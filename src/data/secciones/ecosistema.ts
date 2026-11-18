@@ -133,7 +133,7 @@ const AMPLIO: Plano = {
         gateway: [600, 60], ci: [790, 60], runner: [1085, 60],
         web: [190, 190], visor: [310, 190], panel: [430, 190], api: [560, 190], mcp: [690, 190], qgis: [825, 190], intranet: [960, 190], asistencias: [1100, 190],
         mapas: [220, 330], cola: [625, 330], sso: [850, 330], obs: [1060, 330],
-        db: [220, 460], s3: [500, 460], respaldo: [780, 460], alertas: [1060, 478],
+        db: [220, 460], s3: [500, 460], respaldo: [780, 460], alertas: [955, 400],
     },
 };
 
@@ -141,17 +141,17 @@ const MOVIL: Plano = {
     capas: false,
     pad: [40, 30, 40, 40],
     puntos: {
-        qgis: [60, 55], gateway: [200, 55], ci: [330, 55],
+        qgis: [45, 55], gateway: [160, 55], ci: [265, 55], alertas: [350, 55],
         web: [45, 160], visor: [115, 160], panel: [185, 160], api: [280, 160], mcp: [345, 160],
         intranet: [45, 265], asistencias: [120, 265], runner: [195, 265], cola: [310, 265],
         mapas: [60, 360], sso: [190, 360], obs: [330, 360],
-        db: [60, 450], s3: [190, 450], respaldo: [330, 450], alertas: [330, 535],
+        db: [60, 450], s3: [190, 450], respaldo: [330, 450],
     },
 };
 
 const BANDAS: Record<Exclude<Capa, 'externo'>, number> = { entrada: 60, aplicaciones: 190, plataforma: 330, datos: 460 };
 
-export const ECO = { y0: -14, ancho: 1200, alto: 550, movilY0: -12, movilAncho: 400, movilAlto: 580 };
+export const ECO = { y0: -14, ancho: 1200, alto: 550, movilY0: -12, movilAncho: 400, movilAlto: 500 };
 
 const poligono = (lados: number, r: number, giro: number) =>
     `M${Array.from({ length: lados }, (_, k) => {

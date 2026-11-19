@@ -12,7 +12,7 @@ export function GET() {
         '',
         `> ${rol}. ${descripcion}`,
         '',
-        `${resumen} Based in ${ubicacion}. Site: https://eavp.win (version ${version}), in Spanish at https://eavp.win/es/. CV as PDF: https://eavp.win/edgar-villarreal-cv.pdf`,
+        `${resumen} Based in ${ubicacion}. Site: https://eavp.win (version ${version}), in Spanish at https://eavp.win/es. CV as PDF: https://eavp.win/edgar-villarreal-cv.pdf`,
         '',
         '## Contact',
         '',

@@ -145,6 +145,16 @@ export function iniciarNavegacion(ctx: Contexto) {
         });
     });
 
+    escena.querySelectorAll<HTMLButtonElement>('.isla-sub [data-ir]').forEach((boton) => {
+        boton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            boton.blur();
+            const ir = boton.dataset.ir ?? '';
+            if (ir === 'contacto') escena.querySelector<HTMLElement>('.acciones-cabecera .ir-contacto')?.click();
+            else mover(ir);
+        });
+    });
+
     iniciarAcciones(escena);
     escena.querySelector('.pie-sitio .arriba')?.addEventListener('click', () => {
         if (!ctx.jalarCuerda()) mover('center');

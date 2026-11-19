@@ -16,6 +16,8 @@ export interface Malla {
 const R = 5;
 const GIRO = 8;
 const VIA = 0.35;
+const MARGEN = 9;
+const ENCIERRO = 4;
 const DIRS: Array<[number, number]> = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
 const dentro = ([x, y, w, h]: Rect, [px, py]: Punto, m = 0) => px >= x - m && px <= x + w + m && py >= y - m && py <= y + h + m;
@@ -67,7 +69,22 @@ const ruta = (a: Punto, b: Punto, malla: Malla): Punto[] | null => {
     const celda = ([x, y]: Punto): [number, number] => [Math.round((x - malla.x0) / R), Math.round((y - malla.y0) / R)];
     const punto = (cx: number, cy: number): Punto => [malla.x0 + cx * R, malla.y0 + cy * R];
     const rects = malla.obstaculos.filter((r) => !dentro(r, a) && !dentro(r, b));
-    const bloqueada = (cx: number, cy: number) => rects.some((r) => dentro(r, punto(cx, cy), 4));
+    const propias = malla.obstaculos.filter((r) => dentro(r, a) || dentro(r, b));
+    const pintar = (lista: Rect[]) => {
+        const m = new Uint8Array(W * H);
+        lista.forEach(([x, y, w, h]) => {
+            const cx0 = Math.max(0, Math.ceil((x - MARGEN - malla.x0) / R));
+            const cx1 = Math.min(W - 1, Math.floor((x + w + MARGEN - malla.x0) / R));
+            const cy0 = Math.max(0, Math.ceil((y - MARGEN - malla.y0) / R));
+            const cy1 = Math.min(H - 1, Math.floor((y + h + MARGEN - malla.y0) / R));
+            for (let cy = cy0; cy <= cy1; cy++) m.fill(1, cy * W + cx0, cy * W + cx1 + 1);
+        });
+        return m;
+    };
+    const muro = pintar(rects);
+    const encierro = pintar(propias);
+    const bloqueada = (cx: number, cy: number) => muro[cy * W + cx] === 1;
+    const adentro = (cx: number, cy: number) => encierro[cy * W + cx] === 1;
     const enVia = (cy: number) => malla.corredores.some((c) => Math.abs(malla.y0 + cy * R - c) < R / 2);
     const [sx, sy] = celda(a);
     const [gx, gy] = celda(b);
@@ -97,7 +114,7 @@ const ruta = (a: Punto, b: Punto, malla: Malla): Punto[] | null => {
             const ny = cy + dy;
             if (nx < 0 || ny < 0 || nx >= W || ny >= H) return;
             if (bloqueada(nx, ny) && !(nx === gx && ny === gy)) return;
-            const paso = dy === 0 && enVia(ny) ? VIA : 1;
+            const paso = (dy === 0 && enVia(ny) ? VIA : 1) * (adentro(nx, ny) ? ENCIERRO : 1);
             const g = base + paso + (nd !== d && !(cx === sx && cy === sy) ? GIRO : 0);
             const ns = estado(nx, ny, nd);
             if (g >= (costo[ns] as number)) return;

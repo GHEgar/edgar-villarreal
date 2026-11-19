@@ -53,6 +53,7 @@ export interface Maquina extends Omit<Componente, 'capa'> {
     miembros: string[];
     exterior: boolean;
     entrante: boolean;
+    escalable: boolean;
     specs: string[];
 }
 
@@ -73,10 +74,11 @@ const SPECS: Record<string, string[]> = {
     'vm-interna': ['4 VM', '2–4 vCPU', '4–8 GB RAM', '40–80 GB SSD'],
 };
 
+export const ESCALABLES = new Set(['vm-apps', 'vm-servicios', 'vm-mapas']);
 export const ENTRANTE = new Set(['vm-borde', 'vm-acceso']);
 
 const vm = (id: string, rol: string, detalle: string, miembros: string[], descripcion: string, tecnologias: string[], interna = false): Maquina =>
-    ({ id, rol, detalle, miembros, descripcion, tecnologias, interna, exterior: EXTERIOR.has(id), entrante: ENTRANTE.has(id), specs: SPECS[id] ?? [] });
+    ({ id, rol, detalle, miembros, descripcion, tecnologias, interna, exterior: EXTERIOR.has(id), entrante: ENTRANTE.has(id), escalable: ESCALABLES.has(id), specs: SPECS[id] ?? [] });
 
 export const maquinas: Maquina[] = [
     vm('vm-acceso', 'Acceso', 'VPN', ['bastion'], 'Expuesta solo por la VPN: es el único camino para administrar las demás máquinas.', ['Debian', 'WireGuard']),

@@ -113,17 +113,57 @@
     }
 }
 
+.atribucion {
+    position: fixed;
+    z-index: 2;
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    bottom: 0.6rem;
+    display: none;
+    color: var(--color-muted);
+    font: 500 0.65rem / 1 system-ui, sans-serif;
+    text-decoration: none;
+}
+
+.atribucion:is(:hover, :focus-visible) {
+    color: var(--tono-polvo, var(--color-activo));
+    text-decoration: underline;
+}
+
+:root[data-fondo='calles'] .atribucion {
+    display: block;
+}
+
+:root:is([data-entrada], [data-presentando]) .atribucion {
+    opacity: 0;
+}
+
 .version {
     position: fixed;
     z-index: 2;
     right: max(1rem, env(safe-area-inset-right, 0px));
-    bottom: 1.75rem;
+    bottom: 0.6rem;
+    padding: 0.2rem 0;
+    border: 0;
+    background: none;
     font: 500 0.68rem / 1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
     letter-spacing: 0.02em;
     color: var(--color-muted);
-    opacity: 0.6;
+    cursor: pointer;
+    transition:
+        opacity 400ms ease,
+        color 200ms ease;
+}
+
+.version:is(:hover, :focus-visible) {
+    color: var(--tono-polvo, var(--color-activo));
+}
+
+#escena:not([data-pos='center']) .version {
     pointer-events: none;
-    transition: opacity 400ms ease;
+}
+
+:root[data-fondo='calles'] .version {
+    bottom: 1.6rem;
 }
 
 #escena:not([data-pos='center']) .version,
@@ -142,8 +182,13 @@
         gap: 0.5rem;
     }
 
-    .version {
-        bottom: calc(var(--pie) + 2.4rem);
+    .version,
+    .atribucion {
+        bottom: calc(var(--pie) + 0.9rem);
+    }
+
+    :root[data-fondo='calles'] .version {
+        bottom: calc(var(--pie) + 1.9rem);
     }
 }
 

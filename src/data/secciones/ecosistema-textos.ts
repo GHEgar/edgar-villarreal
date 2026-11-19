@@ -7,15 +7,19 @@ export const textosEco = {
         intro: (piezas: number, maquinas: number) =>
             `CDN y WAF delante de una sola puerta pública, un bastión con VPN como único acceso de administración, identidad única, secretos en bóveda, una API que concentra el acceso a datos, ` +
             `CI/CD con registro de imágenes, staging y runner propio, un servidor MCP para agentes de IA, observabilidad fuera de banda, réplica en caliente y respaldos en otro sitio. ${piezas} piezas en cuatro capas sobre ${maquinas} máquinas, cada una con una sola responsabilidad.`,
-        pista: 'Toca un componente o una máquina para ver con quién habla. Arrástralos para reacomodar.',
         aria: (piezas: number) => `Arquitectura de referencia: ${piezas} componentes`,
-        leyenda: ['máquina virtual', 'entra y sale de internet', 'solo sale a internet', 'solo red interna'],
+        leyenda: ['máquina virtual', 'entra y sale de internet', 'solo sale a internet', 'solo red interna', 'conexión', 'autoescalado (IaC)'],
         waf: ['WAF de administración', 'Todo el tráfico público pasa por aquí antes', 'de llegar al gateway.', 'WAF de administración: todo el tráfico público pasa por aquí'],
         interna: ' · red interna',
         infra: (nivel: number) => `infraestructura · ${['solo conexiones internas', 'solo sale a internet', 'expuesta a internet'][nivel]}`,
         externo: 'externo',
         specs: 'Recomendado por máquina',
         todas: 'Ver todas las conexiones',
+        casos: 'Casos de uso',
+        panel: ['Abrir información', 'Cerrar información'],
+        reproducir: ['Reproducir caso', 'Detener caso'],
+        pulsos: { punto: 'petición', ia: 'agente de IA', usuario: 'usuario', dato: 'datos', latido: 'monitoreo', llave: 'credencial', paquete: 'imagen o archivo', espadas: 'ataque', avion: 'alerta', falla: 'falla' } as Record<string, string>,
+        opciones: ['Recomendado', 'Código abierto', 'Comerciales'],
     },
     en: {
         serie: 'Reference architecture',
@@ -23,15 +27,19 @@ export const textosEco = {
         intro: (piezas: number, maquinas: number) =>
             `CDN and WAF in front of a single public door, a VPN bastion as the only admin path, one identity, secrets in a vault, an API that owns data access, ` +
             `CI/CD with an image registry, staging and its own runner, an MCP server for AI agents, out-of-band observability, a hot replica and off-site backups. ${piezas} pieces in four layers across ${maquinas} machines, each with a single responsibility.`,
-        pista: 'Tap a component or a machine to see who it talks to. Drag them to rearrange.',
         aria: (piezas: number) => `Reference architecture: ${piezas} components`,
-        leyenda: ['virtual machine', 'inbound and outbound', 'outbound only', 'internal network only'],
+        leyenda: ['virtual machine', 'inbound and outbound', 'outbound only', 'internal network only', 'connection', 'autoscaling (IaC)'],
         waf: ['Managed WAF', 'All public traffic passes through here', 'before reaching the gateway.', 'Managed WAF: all public traffic passes through here'],
         interna: ' · internal network',
         infra: (nivel: number) => `infrastructure · ${['internal connections only', 'outbound only', 'exposed to the internet'][nivel]}`,
         externo: 'external',
         specs: 'Recommended per machine',
         todas: 'Show all connections',
+        casos: 'Use cases',
+        panel: ['Open information', 'Close information'],
+        reproducir: ['Play case', 'Stop case'],
+        pulsos: { punto: 'request', ia: 'AI agent', usuario: 'user', dato: 'data', latido: 'monitoring', llave: 'credential', paquete: 'image or file', espadas: 'attack', avion: 'alert', falla: 'failure' } as Record<string, string>,
+        opciones: ['Recommended', 'Open source', 'Commercial'],
     },
 } satisfies Record<Idioma, unknown>;
 

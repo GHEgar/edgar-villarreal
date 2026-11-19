@@ -1,41 +1,13 @@
-.titulo-seccion.vistas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 0.25em;
-    align-items: baseline;
+.vistas [data-vista]:not([hidden]) {
+    display: inline-block;
+    animation: titulo-entra 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.vistas button {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    letter-spacing: inherit;
-    cursor: default;
-    transform-origin: left bottom;
-}
-
-.vistas button[aria-pressed='false'] {
-    order: 2;
-    color: var(--color-muted);
-    font-size: 0.38em;
-    cursor: pointer;
-    transition: color 200ms ease;
-}
-
-.vistas button[aria-pressed='false']::before {
-    margin-right: 0.66em;
-    content: '⇄';
-}
-
-.vistas button[aria-pressed='false']:hover {
-    color: var(--tono);
-}
-
-.vistas button:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 4px;
+@keyframes titulo-entra {
+    from {
+        opacity: 0;
+        translate: 0 0.25em;
+    }
 }
 
 .eco-ficha {
@@ -67,6 +39,26 @@
     font-size: 0.78rem;
 }
 
+.eco-ficha .opciones {
+    gap: 0.55rem;
+}
+
+.eco-ficha .opciones > div {
+    display: grid;
+    gap: 0.25rem;
+}
+
+.eco-ficha .opciones .elegido dd {
+    color: var(--color-ink);
+    font-weight: 600;
+}
+
+.eco-ficha .opciones dd {
+    font-family: inherit;
+    font-size: 0.8rem;
+    gap: 0.2rem 0.7rem;
+}
+
 .eco-ficha .serie {
     color: var(--tono);
     font-size: 0.65rem;
@@ -89,10 +81,6 @@
     margin: 0;
     color: var(--color-muted);
     font-size: 0.85rem;
-}
-
-.eco-ficha .pista {
-    color: var(--color-ink);
 }
 
 .eco-ficha .conexiones {
@@ -138,15 +126,9 @@
         gap: 1.25rem;
         min-height: 0;
         padding: 1.25rem 1.25rem 6.5rem;
-        border-left: 1px solid var(--color-line);
         overflow-y: auto;
         scrollbar-width: thin;
         animation: asoma 700ms cubic-bezier(0.22, 1, 0.36, 1) 500ms backwards;
-    }
-
-    .lamina.constelacion[data-vista='ecosistema'] .eco-panel {
-        position: relative;
-        padding-right: 3.25rem;
     }
 
     .mapa:not(.estrecho) > .lamina.constelacion.sin-panel[data-vista='ecosistema'] {
@@ -193,16 +175,7 @@
         border-radius: 0.75rem;
         background: color-mix(in oklch, var(--color-surface) 92%, transparent);
         overflow-y: auto;
-        padding-right: 3.25rem;
         backdrop-filter: blur(6px);
-    }
-
-    .lamina.constelacion[data-vista='ecosistema'] .eco-ficha[data-id=''] {
-        display: none;
-    }
-
-    .lamina.constelacion[data-vista='ecosistema'] .eco-panel:not(:has(.eco-ficha:not([hidden], [data-id='']))) {
-        display: none;
     }
 }
 

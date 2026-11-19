@@ -76,6 +76,8 @@ export const textosEn: Textos = {
         },
     ],
     entrada:
+        'Full-Stack Engineer and Forward Deployed Engineer (FDE) with 6+ years of professional experience designing, building, deploying and operating end-to-end web platforms in production. I work directly with stakeholders and end users to turn ambiguous, real-world requirements into shipped products: interactive geospatial portals (GIS / WebGIS), statistical data explorers, public search services, dynamic form and data collection systems, internal tools, REST APIs and the infrastructure behind them. Led the frontend architecture, backend services and self-hosted infrastructure of a government statistical and geographic data ecosystem, and extracted that work into 20+ open-source libraries published on npm and PyPI. AI-native engineer who builds with LLM agents every day: agent harnesses, Agent Skills, MCP servers, hooks, plugins, subagents and context engineering for multi-repository workflows. Strong in product ownership, technical leadership, rapid prototyping, customer-facing delivery, documentation and mentoring non-technical users.',
+    entradaCorta:
         'I build web platforms end to end: the data model, the map services and the interface people use. I work directly with the people who need them to turn ambiguous requirements into shipped products, and I build with AI agents every day: harnesses, skills, MCP servers and hooks. React and TypeScript up front, Python and FastAPI behind, GeoServer and PostGIS for the data.',
     principios: [
         {

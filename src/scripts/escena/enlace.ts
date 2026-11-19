@@ -1,15 +1,20 @@
+import { CASOS, SECCIONES, type Clave } from '../../data/rutas';
 import type { Contexto } from './contexto';
 import { enIngles } from './idioma';
 
-type Clave = 'left' | 'top' | 'ecosistema' | 'bottom' | 'right' | 'contacto';
+const BASES = { en: '/', es: '/es' };
+const sub = (lengua: 'en' | 'es') => (lengua === 'es' ? '/es/' : '/');
 
-const SLUGS: Record<'en' | 'es', Record<Clave, string>> = {
-    en: { left: 'experience', top: 'projects', ecosistema: 'ecosystem', bottom: 'stack', right: 'about', contacto: 'contact' },
-    es: { left: 'trayectoria', top: 'proyectos', ecosistema: 'ecosistema', bottom: 'tecnologias', right: 'quien-soy', contacto: 'contacto' },
+const casoDe = (slug: string) => {
+    for (const mapa of Object.values(CASOS)) {
+        const id = Object.keys(mapa).find((c) => mapa[c] === slug);
+        if (id) return id;
+    }
+    return null;
 };
 
 const claveDe = (slug: string): Clave | null => {
-    for (const mapa of Object.values(SLUGS)) {
+    for (const mapa of Object.values(SECCIONES)) {
         const k = (Object.keys(mapa) as Clave[]).find((c) => mapa[c] === slug);
         if (k) return k;
     }
@@ -18,10 +23,9 @@ const claveDe = (slug: string): Clave | null => {
 
 export function iniciarEnlace(ctx: Contexto) {
     const { escena } = ctx;
-    const propio = SLUGS[enIngles() ? 'en' : 'es'];
-    const otro = SLUGS[enIngles() ? 'es' : 'en'];
+    const [este, aquel] = enIngles() ? (['en', 'es'] as const) : (['es', 'en'] as const);
+    let caso: string | null = null;
     const idioma = document.querySelector<HTMLAnchorElement>('.accion.idioma');
-    const baseIdioma = idioma?.getAttribute('href') ?? '';
     const lamina = escena.querySelector<HTMLElement>('.lamina.constelacion');
 
     const actual = (): Clave | null => {
@@ -31,15 +35,27 @@ export function iniciarEnlace(ctx: Contexto) {
         return pos as Clave;
     };
 
+    const ruta = (lengua: 'en' | 'es', k: Clave | null) => {
+        if (!k) return BASES[lengua];
+        const extra = k === 'ecosistema' && caso && CASOS[lengua][caso] ? `/${CASOS[lengua][caso]}` : '';
+        return `${sub(lengua)}${SECCIONES[lengua][k]}${extra}`;
+    };
+
     const escribir = () => {
         const k = actual();
-        const hash = k ? `#${propio[k]}` : '';
-        if (location.hash !== hash) history.replaceState(history.state, '', `${location.pathname}${location.search}${hash}`);
-        if (idioma) idioma.href = `${baseIdioma}${location.search}${k ? `#${otro[k]}` : ''}`;
+        const propia = ruta(este, k);
+        if (location.pathname !== propia || location.hash) history.replaceState(history.state, '', `${propia}${location.search}`);
+        if (idioma) idioma.href = `${ruta(aquel, k)}${location.search}`;
+        escena.querySelectorAll<HTMLElement>('.isla-sub [data-ir]').forEach((b) => {
+            if (b.dataset.ir === k) b.setAttribute('aria-current', 'location');
+            else b.removeAttribute('aria-current');
+        });
     };
 
     const leer = () => {
-        const k = claveDe(decodeURIComponent(location.hash.slice(1)));
+        const desde = location.hash ? location.hash.slice(1) : location.pathname.replace(/^\/(es\/?)?/, '');
+        const [slug = '', subslug = ''] = decodeURIComponent(desde).replace(/\/$/, '').split('/');
+        const k = claveDe(slug);
         if (!k) return;
         if (k === 'contacto') {
             window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'auto' });
@@ -49,7 +65,14 @@ export function iniciarEnlace(ctx: Contexto) {
             escena.dispatchEvent(new CustomEvent('vista:poner', { detail: { vista: k === 'ecosistema' ? 'ecosistema' : 'proyectos', inmediato: true } }));
         }
         ctx.mover(k, true);
+        const id = k === 'ecosistema' ? casoDe(subslug) : null;
+        if (id) window.setTimeout(() => escena.dispatchEvent(new CustomEvent('caso:poner', { detail: id })), 1200);
     };
+
+    escena.addEventListener('caso:cambio', (e) => {
+        caso = (e as CustomEvent<string | null>).detail;
+        escribir();
+    });
 
     leer();
     window.addEventListener('hashchange', leer);

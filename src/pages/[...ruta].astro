@@ -1,0 +1,8 @@
+---
+import Inicio from './index.astro';
+import { rutasDe } from '../data/rutas';
+
+export const getStaticPaths = () => rutasDe('en').map((ruta) => ({ params: { ruta } }));
+---
+
+<Inicio />

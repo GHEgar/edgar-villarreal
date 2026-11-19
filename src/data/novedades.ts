@@ -1,0 +1,61 @@
+import type { Idioma } from './idioma';
+
+interface Novedad {
+    version: string;
+    fecha: string;
+    es: string[];
+    en: string[];
+}
+
+const novedades: Novedad[] = [
+    {
+        version: '0.16.0',
+        fecha: '2026-11-18',
+        es: ['Casos de uso animados en el Ecosistema por categoría: ataques, credenciales robadas, agentes de IA, secretos, fallas, desastres, picos de tráfico y despliegues sin caída.', 'Cada sección y caso de uso tiene su propio enlace, sin #.', 'Alternativas de código abierto y comerciales para cada componente.', 'Submenús en la navegación para Proyectos, Ecosistema, Quién soy y Contacto.', 'Esta ventana de novedades.'],
+        en: ['Animated use cases in the Ecosystem by category: attacks, stolen credentials, AI agents, secrets, failures, disasters, traffic spikes and zero-downtime releases.', 'Every section and use case has its own link, no # needed.', 'Open source and commercial alternatives for every component.', 'Submenus in the navigation for Projects, Ecosystem, About and Contact.', 'This what’s-new window.'],
+    },
+    {
+        version: '0.15.0',
+        fecha: '2026-11-18',
+        es: ['Enlaces directos a cada sección y configuración por URL: tema, fondo y partículas.', 'El Ecosistema es una parada más del recorrido al bajar desde Proyectos.', 'El tema sigue al del sistema si no has elegido uno.'],
+        en: ['Direct links to every section and settings in the URL: theme, background and particles.', 'The Ecosystem is one more stop when scrolling down from Projects.', 'The theme follows your system unless you pick one.'],
+    },
+    {
+        version: '0.14.0',
+        fecha: '2026-11-18',
+        es: ['Arquitectura de referencia ampliada: acceso por VPN, CDN, registro de imágenes, staging, secretos, réplica y correo.', 'Especificaciones recomendadas por máquina.'],
+        en: ['Expanded reference architecture: VPN access, CDN, image registry, staging, secrets, replica and email.', 'Recommended specs for every machine.'],
+    },
+    {
+        version: '0.13.0',
+        fecha: '2026-11-17',
+        es: ['Los enlaces del Ecosistema se dibujan al entrar y luego se disipan.', 'El panel de información se puede cerrar.'],
+        en: ['Ecosystem links draw in on entry and then fade away.', 'The information panel can be closed.'],
+    },
+    {
+        version: '0.12.0',
+        fecha: '2026-11-17',
+        es: ['Sitio en inglés y en español.', 'Vista Ecosistema: cómo montaría una plataforma completa.', 'CV descargable en PDF.'],
+        en: ['Site in English and Spanish.', 'Ecosystem view: how I would build a complete platform.', 'Downloadable CV in PDF.'],
+    },
+    {
+        version: '0.11.0',
+        fecha: '2026-11-09',
+        es: ['Contacto y CV a un clic desde la cabecera.', 'Tecnologías se acomoda con el scroll.'],
+        en: ['Contact and CV one click away in the header.', 'Stack falls into place as you scroll.'],
+    },
+    {
+        version: '0.10.0',
+        fecha: '2026-11-09',
+        es: ['Cada etapa de la trayectoria abre su detalle.', 'La barra del navegador toma el color de las partículas.'],
+        en: ['Every career stage opens its detail.', 'The browser bar takes the particle color.'],
+    },
+    {
+        version: '0.9.0',
+        fecha: '2026-11-05',
+        es: ['Una sola página que se arma con el scroll.', 'Barra de progreso que vibra como cuerda.', 'Fondo ASCII que se teje con el cursor.'],
+        en: ['A single page that builds itself as you scroll.', 'A progress bar that vibrates like a string.', 'An ASCII background woven by your cursor.'],
+    },
+];
+
+export const novedadesDe = (idioma: Idioma) => novedades.map((n) => ({ version: n.version, fecha: n.fecha, cambios: n[idioma] }));

@@ -222,9 +222,13 @@ export function iniciarTramos(ctx: Contexto) {
         });
     };
 
+    let anclaje: { t: HTMLElement; fraccion: number } | null = null;
+
     const actualizar = (todos = false) => {
         cuadro = 0;
         const y = pagina.y();
+        const vigente = tramos.find(({ t }) => t.dataset.panel === escena.dataset.pos)?.t;
+        if (!todos) anclaje = vigente ? { t: vigente, fraccion: (y - vigente.offsetTop) / vigente.offsetHeight } : null;
         const alto = pagina.alto();
         recortar();
         tramos.forEach(({ t, pintor }) => {
@@ -259,14 +263,6 @@ export function iniciarTramos(ctx: Contexto) {
         });
     }
 
-    escena.addEventListener('vista:ir', (e) => {
-        const vista = (e as CustomEvent<string>).detail;
-        const t = tramos.find(({ t }) => (t.dataset.etapas ?? '').split(' ').includes(vista))?.t;
-        if (!t || reducido.matches) return;
-        e.preventDefault();
-        pagina.ir(finDe(t, vista), desplazamiento());
-    });
-
     const medir = () => {
         cabecera = lienzo.offsetTop;
         pie = parseFloat(getComputedStyle(lienzo).paddingBottom) || 0;
@@ -278,7 +274,13 @@ export function iniciarTramos(ctx: Contexto) {
     window.addEventListener('scroll', () => {
         cuadro ||= window.requestAnimationFrame(() => actualizar());
     }, { passive: true });
-    window.addEventListener('resize', medir);
+    window.addEventListener('resize', () => {
+        const ancla = anclaje;
+        window.requestAnimationFrame(() => {
+            if (ancla) pagina.ir(ancla.t.offsetTop + ancla.fraccion * ancla.t.offsetHeight);
+            medir();
+        });
+    });
     document.fonts?.ready.then(medir);
     medir();
 

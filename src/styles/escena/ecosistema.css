@@ -154,10 +154,6 @@
         opacity 120ms ease calc(var(--o, 0) * 40ms);
 }
 
-.eco.arrastrando .eco-arista.activa {
-    transition: none;
-}
-
 .eco .paquete {
     --brillo: var(--tono-polvo, var(--color-activo));
     fill: none;
@@ -248,13 +244,7 @@
 }
 
 .eco .eco-nodo {
-    cursor: grab;
-    touch-action: none;
-}
-
-.eco.arrastrando,
-.eco.arrastrando .eco-nodo {
-    cursor: grabbing;
+    cursor: pointer;
 }
 
 .eco-bajo {
@@ -287,4 +277,24 @@
 .lamina[data-vista='ecosistema'] .panel-vm {
     opacity: 1;
     transition-delay: calc(1300ms + var(--k) * 90ms);
+}
+
+svg.eco[data-variante] {
+    display: none;
+}
+
+svg.eco[data-variante='0'] {
+    display: block;
+}
+
+@media (min-width: 40.01rem) {
+    .mapa:not(.estrecho) .desplazable:not([data-variante='0']) svg.eco[data-variante='0'] {
+        display: none;
+    }
+
+    .mapa:not(.estrecho) .desplazable[data-variante='1'] svg.eco[data-variante='1'],
+    .mapa:not(.estrecho) .desplazable[data-variante='2'] svg.eco[data-variante='2'],
+    .mapa:not(.estrecho) .desplazable[data-variante='3'] svg.eco[data-variante='3'] {
+        display: block;
+    }
 }

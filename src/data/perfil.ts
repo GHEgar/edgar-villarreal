@@ -38,6 +38,7 @@ export interface Textos {
     resumen: string;
     trayectoria: Puesto[];
     entrada: string;
+    entradaCorta: string;
     principios: { titulo: string; texto: string }[];
 }
 

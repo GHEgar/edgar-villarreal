@@ -6,11 +6,16 @@ import { proyectosDe } from '../data/proyectos';
 import { ALTO, ANCHO, aristas, libre, libreMovil, MOVIL_ALTO, MOVIL_ANCHO, svgConstelacion, svgConstelacionMovil, vecinosDe } from '../data/secciones/constelacion';
 import { simbolo } from '../data/simbolo';
 import { ECO, ecosistemaDe } from '../data/secciones/ecosistema';
+import { casosDe } from '../data/secciones/ecosistema-casos';
+import { opciones, opcionesVm } from '../data/secciones/ecosistema-opciones';
+import { ICONOS, PELIGRO } from '../data/secciones/iconos-pulso';
 
 const idioma = idiomaDe(Astro.url);
 const t = ui[idioma];
 const proyectos = proyectosDe(idioma);
 const eco = ecosistemaDe(idioma);
+const casos = casosDe(idioma);
+const grupos = [...new Set(casos.map((c) => c.categoria))].map((nombre) => ({ nombre, casos: casos.filter((c) => c.categoria === nombre) }));
 const simbolos = [
     simbolo('i-demo', renderIcon(play, { size: 18, stroke: 1.75 })),
     simbolo('i-codigo', renderIcon(folder, { size: 18, stroke: 1.75 })),
@@ -27,19 +32,37 @@ const comunes = (i: number) => {
 <section class="tramo etapas" data-panel="top" data-etapas="proyectos ecosistema" aria-labelledby="titulo-proyectos">
     <svg class="simbolos" aria-hidden="true" focusable="false" set:html={simbolos} />
     <div class="escenario mapa">
-        <h2 id="titulo-proyectos" tabindex="-1" class="titulo-seccion vistas">
-            <button type="button" data-vista="proyectos" aria-pressed="true">{seccionDe(idioma, 'top')}</button>
-            <button type="button" data-vista="ecosistema" aria-pressed="false">{t.ecosistema}</button>
-        </h2>
+        <div class="titulo-fila">
+            <h2 id="titulo-proyectos" tabindex="-1" class="titulo-seccion vistas">
+                <span data-vista="proyectos" aria-current="true">{seccionDe(idioma, 'top')}</span>
+                <span data-vista="ecosistema" hidden>{t.ecosistema}</span>
+            </h2>
+            <span class="eco-controles">
+                <button type="button" class="icono-boton ver-todas" aria-pressed="false" aria-label={eco.textos.todas} data-tip={eco.textos.todas}>
+                    <svg viewBox="0 -2 16 16" aria-hidden="true"><path d="M1 2H6Q8 2 8 4V8Q8 10 10 10H15M1 6H15M1 10H4Q6 10 6 8V4Q6 2 8 2H15" pathLength="1" class="traza" /></svg>
+                </button>
+                <button type="button" class="icono-boton ver-casos" aria-pressed="false" aria-label={eco.textos.casos} data-tip={eco.textos.casos}>
+                    <svg viewBox="0 -2 16 16" aria-hidden="true"><circle cx="2" cy="10" r="1.6" /><path d="M3.5 10H7Q9 10 9 8V4Q9 2 11 2H12.5" pathLength="1" class="traza" /><path d="M12 0L15 2L12 4Z" class="punta" /></svg>
+                </button>
+                <button type="button" class="icono-boton alternar-panel" aria-label={eco.textos.panel[1]} data-abrir={eco.textos.panel[0]} data-cerrar={eco.textos.panel[1]}>
+                    <svg viewBox="0 0 16 16" aria-hidden="true" class="cerrar"><path d="M3 3L13 13M13 3L3 13" /></svg>
+                    <svg viewBox="0 0 16 16" aria-hidden="true" class="abrir"><circle cx="8" cy="8" r="7" class="aro" /><path d="M8 7.2V11.5" /><circle cx="8" cy="4.8" r="0.9" class="punta brinco" /></svg>
+                </button>
+            </span>
+        </div>
         <div class="lamina constelacion" data-vista="proyectos">
             <div class="desplazable">
                 <svg class="cielo" viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label={t.constelacion(proyectos.length, aristas.length)} set:html={svgConstelacion} />
-                <svg class="eco eco-bajo" viewBox={`0 ${ECO.y0} ${ECO.ancho} ${ECO.alto}`} aria-hidden="true" set:html={eco.svg.bajo} />
-                <svg class="eco" viewBox={`0 ${ECO.y0} ${ECO.ancho} ${ECO.alto}`} role="img" aria-label={eco.textos.aria(eco.componentes.length)} inert set:html={eco.svg.principal} />
+                {eco.svgs.map((v, i) => (
+                    <Fragment>
+                        <svg class="eco eco-bajo" data-variante={i} preserveAspectRatio="xMidYMin meet" viewBox={`0 ${ECO.y0} ${ECO.ancho} ${v.alto}`} aria-hidden="true" set:html={v.bajo} />
+                        <svg class="eco" data-variante={i} preserveAspectRatio="xMidYMin meet" viewBox={`0 ${ECO.y0} ${ECO.ancho} ${v.alto}`} role="img" aria-label={eco.textos.aria(eco.componentes.length)} inert set:html={v.principal} />
+                    </Fragment>
+                ))}
             </div>
             <svg class="cielo cielo-movil" viewBox={`0 0 ${MOVIL_ANCHO} ${MOVIL_ALTO}`} role="img" aria-label={t.constelacionMovil(proyectos.length)} set:html={svgConstelacionMovil} />
-            <svg class="eco eco-movil eco-bajo" viewBox={`0 ${ECO.movilY0} ${ECO.movilAncho} ${ECO.movilAlto}`} aria-hidden="true" set:html={eco.svgMovil.bajo} />
-            <svg class="eco eco-movil" viewBox={`0 ${ECO.movilY0} ${ECO.movilAncho} ${ECO.movilAlto}`} role="img" aria-label={eco.textos.aria(eco.componentes.length)} inert set:html={eco.svgMovil.principal} />
+            <svg class="eco eco-movil eco-bajo" preserveAspectRatio="xMidYMin meet" viewBox={`0 ${ECO.movilY0} ${ECO.movilAncho} ${ECO.movilAlto}`} aria-hidden="true" set:html={eco.svgMovil.bajo} />
+            <svg class="eco eco-movil" preserveAspectRatio="xMidYMin meet" viewBox={`0 ${ECO.movilY0} ${ECO.movilAncho} ${ECO.movilAlto}`} role="img" aria-label={eco.textos.aria(eco.componentes.length)} inert set:html={eco.svgMovil.principal} />
             <div class="fichas modal" aria-live="polite">
                 <button type="button" class="cerrar-modal" aria-label={t.cerrarFicha}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
@@ -90,16 +113,55 @@ const comunes = (i: number) => {
                     })
                 }
             </div>
-            <p class="leyenda-vm"><span><span class="marco-vm"></span>{eco.textos.leyenda[0]}</span><span><svg class="icono-puerta" viewBox="-5 -16 10 32" aria-hidden="true"><path d="M0 -5V-14M-3 -11L0 -14L3 -11M0 5V14M-3 11L0 14L3 11" /><circle r="2.2" /></svg>{eco.textos.leyenda[1]}</span><span><svg class="icono-puerta" viewBox="-5 -16 10 32" aria-hidden="true"><path d="M0 -5V-14M-3 -11L0 -14L3 -11" /><circle r="2.2" /></svg>{eco.textos.leyenda[2]}</span><span><span class="punto cerrada"></span>{eco.textos.leyenda[3]}</span><button type="button" class="ver-todas" aria-pressed="false"><svg viewBox="0 0 16 12" aria-hidden="true"><path d="M1 2H6Q8 2 8 4V8Q8 10 10 10H15M1 6H15M1 10H4Q6 10 6 8V4Q6 2 8 2H15" /></svg>{eco.textos.todas}</button></p>
+            <div class="leyenda-vm">
+                <span><span class="marco-vm"></span>{eco.textos.leyenda[0]}</span>
+                <span><svg class="icono-puerta" viewBox="-5 -16 10 32" aria-hidden="true"><path d="M0 -5V-14M-3 -11L0 -14L3 -11M0 3V12M-3 9L0 12L3 9" /><circle r="2.2" /></svg>{eco.textos.leyenda[1]}</span>
+                <span><svg class="icono-puerta" viewBox="-5 -16 10 32" aria-hidden="true"><path d="M0 -5V-14M-3 -11L0 -14L3 -11" /><circle r="2.2" /></svg>{eco.textos.leyenda[2]}</span>
+                <span><span class="punto cerrada"></span>{eco.textos.leyenda[3]}</span>
+                <span><svg class="icono-linea" viewBox="0 0 16 6" aria-hidden="true"><path d="M1 3H15" /></svg>{eco.textos.leyenda[4]}</span>
+                <span><svg class="icono-capas" viewBox="0 0 18 14" aria-hidden="true"><rect x="5" y="1" width="12" height="8" rx="2" class="atras" /><rect x="1" y="5" width="12" height="8" rx="2" /></svg>{eco.textos.leyenda[5]}</span>
+            </div>
+            <div class="leyenda-pulsos" aria-hidden="true">
+                {Object.keys(ICONOS).map((k) => (
+                    <span data-icono={k} hidden>
+                        <svg viewBox="-10 -10 20 20" class:list={['pulso', k, { peligro: PELIGRO.has(k) }]}><circle r="9" class="fondo" /><g class="icono" set:html={ICONOS[k]} /></svg>
+                        {eco.textos.pulsos[k]}
+                    </span>
+                ))}
+            </div>
             <div class="eco-panel" aria-live="polite">
-                <button type="button" class="cerrar-modal cerrar-eco" aria-label={t.cerrarDetalle}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-                </button>
                 <article class="eco-ficha" data-id="">
                     <span class="serie">{eco.textos.serie}</span>
                     <h3>{eco.textos.titulo}</h3>
                     <p class="descripcion">{eco.textos.intro(eco.componentes.length, eco.maquinas.length)}</p>
-                    <p class="pista">{eco.textos.pista}</p>
+                </article>
+                <article class="eco-ficha eco-casos" data-id="casos" hidden>
+                    <span class="serie">{eco.textos.serie}</span>
+                    <h3>{eco.textos.casos}</h3>
+                    {grupos.map((g) => (
+                        <section class="grupo-casos">
+                            <h4>{g.nombre}</h4>
+                            {g.casos.map((c) => (
+                                <details class="eco-caso" data-caso={c.id}>
+                                    <summary>
+                                        <span class="nombre">{c.nombre}</span>
+                                        <span class="acciones-caso">
+                                            <button type="button" class="jugar-caso" aria-label={eco.textos.reproducir[0]} data-jugar={eco.textos.reproducir[0]} data-parar={eco.textos.reproducir[1]}>
+                                                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5L10 6L3 10.5Z" class="jugar" /><path d="M3.5 2V10M8.5 2V10" class="parar" /></svg>
+                                            </button>
+                                            <svg viewBox="0 0 12 12" aria-hidden="true" class="plegar"><path d="M3 4.5L6 7.5L9 4.5" /></svg>
+                                        </span>
+                                    </summary>
+                                    <p class="descripcion">{c.resumen}</p>
+                                    <ol class="pasos">
+                                        {c.pasos.map((x) => (
+                                            <li data-de={x.de} data-a={x.a} data-icono={x.icono} data-bloquea={x.bloquea ? '' : undefined} data-escala={x.escala ? '' : undefined}>{x.texto}</li>
+                                        ))}
+                                    </ol>
+                                </details>
+                            ))}
+                        </section>
+                    ))}
                 </article>
                 {
                     eco.fichas.map((c) => (
@@ -114,6 +176,14 @@ const comunes = (i: number) => {
                                     <dd>{c.specs.map((x) => <span>{x}</span>)}</dd>
                                 </dl>
                             )}
+                            <dl class="specs opciones">
+                                {[c.tecnologias, ...(opciones[c.id] ?? (c.id.startsWith('vm-') ? opcionesVm : []))].map((lista, i) => (
+                                    <div class:list={{ elegido: i === 0 }}>
+                                        <dt>{eco.textos.opciones[i]}</dt>
+                                        <dd>{lista.map((x) => <span>{x}</span>)}</dd>
+                                    </div>
+                                ))}
+                            </dl>
                             <ul class="conexiones">
                                 {(eco.vecinos[c.id] ?? []).map((v) => (
                                     <li>
@@ -122,9 +192,6 @@ const comunes = (i: number) => {
                                         <span class="tipo">{v.tipo}</span>
                                     </li>
                                 ))}
-                            </ul>
-                            <ul class="chips">
-                                {c.tecnologias.map((t) => <li>{t}</li>)}
                             </ul>
                         </article>
                     ))

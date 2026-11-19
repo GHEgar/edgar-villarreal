@@ -5,23 +5,28 @@
     z-index: 1;
     display: grid;
     place-items: center;
-    width: 2.2rem;
-    height: 2.2rem;
+    width: 2.6rem;
+    height: 2.6rem;
     padding: 0;
-    border: 1px solid var(--color-line);
-    border-radius: 50%;
-    background: var(--color-surface);
+    border: 0;
+    background: none;
     color: var(--color-ink);
     cursor: pointer;
 }
 
 .cerrar-modal svg {
-    width: 1rem;
-    height: 1rem;
+    width: 1.5rem;
+    height: 1.5rem;
     fill: none;
     stroke: currentColor;
-    stroke-width: 2;
+    stroke-width: 1.8;
     stroke-linecap: round;
+    transition: rotate 300ms cubic-bezier(0.34, 1.56, 0.64, 1), scale 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cerrar-modal:is(:hover, :focus-visible) svg {
+    rotate: 90deg;
+    scale: 1.12;
 }
 
 @media (min-width: 40.01rem) {

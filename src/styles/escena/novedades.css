@@ -1,0 +1,103 @@
+.novedades {
+    width: min(30rem, calc(100vw - 2rem));
+    max-height: min(36rem, calc(100dvh - 4rem));
+    padding: 1.6rem 1.5rem 1.2rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: 0 24px 60px color-mix(in srgb, var(--color-ink) 18%, transparent);
+    inset: 0;
+    margin: auto;
+    overflow: hidden;
+}
+
+.novedades[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.novedades::backdrop {
+    background: color-mix(in srgb, var(--color-ink) 22%, transparent);
+    backdrop-filter: blur(3px);
+}
+
+.novedades[open] {
+    animation: novedades-entra 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes novedades-entra {
+    from {
+        opacity: 0;
+        translate: 0 0.75rem;
+    }
+}
+
+.novedades h2 {
+    margin: 0 0 1.1rem;
+    font: 500 1.5rem / 1.1 var(--font-display);
+}
+
+.novedades .versiones {
+    display: grid;
+    gap: 1.1rem;
+    margin: 0;
+    padding: 0 0 0 1.2rem;
+    background: linear-gradient(var(--color-line), var(--color-line)) 5px 0.4rem / 1px calc(100% - 0.4rem) no-repeat;
+    list-style: none;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.novedades .versiones > li {
+    position: relative;
+    padding-right: 0.5rem;
+}
+
+.novedades .versiones > li::before {
+    position: absolute;
+    top: 0.35rem;
+    left: calc(-1.2rem + 2px);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-muted);
+    content: '';
+}
+
+.novedades .versiones > li:first-child::before {
+    background: var(--tono-polvo, var(--color-activo));
+}
+
+.novedades header {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    margin-bottom: 0.35rem;
+}
+
+.novedades header b {
+    font: 600 0.8rem ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+.novedades time {
+    color: var(--color-muted);
+    font-size: 0.72rem;
+}
+
+.novedades ul {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding-left: 1rem;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .novedades[open] {
+        animation: none;
+    }
+}

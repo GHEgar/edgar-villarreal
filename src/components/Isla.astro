@@ -5,14 +5,33 @@ import { rumbosDe } from '../data/rumbos';
 const idioma = idiomaDe(Astro.url);
 const t = ui[idioma];
 const rumbos = rumbosDe(idioma);
+const subs: Record<string, Array<{ ir: string; texto: string }>> = {
+    top: [
+        { ir: 'top', texto: rumbos.find((r) => r.rumbo === 'top')?.seccion ?? '' },
+        { ir: 'ecosistema', texto: t.ecosistema },
+    ],
+    right: [
+        { ir: 'right', texto: rumbos.find((r) => r.rumbo === 'right')?.seccion ?? '' },
+        { ir: 'contacto', texto: t.contacto },
+    ],
+};
 ---
 
 <nav class="isla" aria-label={t.secciones}>
     {
         rumbos.map((r) => (
-            <button type="button" class="isla-ir" data-rumbo={r.rumbo} data-texto={r.corto} aria-label={`${t.irA} ${r.seccion}`}>
-                {r.corto}
-            </button>
+            <div class="isla-grupo">
+                <button type="button" class="isla-ir" data-rumbo={r.rumbo} data-texto={r.corto} aria-label={`${t.irA} ${r.seccion}`}>
+                    {r.corto}
+                </button>
+                {subs[r.rumbo] && (
+                    <div class="isla-sub">
+                        {subs[r.rumbo]?.map((s) => (
+                            <button type="button" data-ir={s.ir}>{s.texto}</button>
+                        ))}
+                    </div>
+                )}
+            </div>
         ))
     }
 </nav>

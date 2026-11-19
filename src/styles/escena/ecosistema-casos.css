@@ -1,0 +1,636 @@
+.leyenda-vm .icono-linea {
+    display: inline-block;
+    vertical-align: middle;
+    width: 1rem;
+    height: 0.4rem;
+    margin-right: 0.35rem;
+    fill: none;
+    stroke: var(--tono);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+}
+
+.titulo-fila {
+    display: flex;
+    align-items: center;
+}
+
+.titulo-fila .titulo-seccion {
+    flex: 0 1 auto;
+    padding-right: 0;
+}
+
+.eco-controles {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: clamp(1rem, 4vh, 2rem) 0.6rem 1rem auto;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 300ms ease,
+        visibility 0s 300ms;
+}
+
+.escenario:has(> .lamina[data-vista='ecosistema']) .eco-controles {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+}
+
+.icono-boton {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-muted);
+    cursor: pointer;
+    transition: color 200ms ease;
+}
+
+.icono-boton svg {
+    width: 1.8rem;
+    height: 1.8rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: scale 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.icono-boton svg :is(circle:not(.aro), .punta) {
+    fill: currentColor;
+    stroke: none;
+}
+
+.icono-boton:is(:hover, :focus-visible) svg {
+    scale: 1.12;
+}
+
+.icono-boton:is(:hover, :focus-visible) .traza {
+    stroke-dasharray: 1;
+    animation: icono-traza 520ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.icono-boton:is(:hover, :focus-visible) .brinco {
+    animation: icono-brinco 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes icono-traza {
+    from {
+        stroke-dashoffset: 1;
+    }
+}
+
+@keyframes icono-brinco {
+    40% {
+        translate: 0 -2.5px;
+    }
+}
+
+.icono-boton:is(:hover, :focus-visible) {
+    color: var(--tono);
+}
+
+.escenario:not(:has(> .lamina.sin-panel)) .alternar-panel,
+.icono-boton[aria-pressed='true'] {
+    color: var(--tono-polvo, var(--color-activo));
+}
+
+.alternar-panel .abrir,
+.escenario:has(> .lamina.sin-panel) .alternar-panel .cerrar {
+    display: none;
+}
+
+.escenario:has(> .lamina.sin-panel) .alternar-panel .abrir {
+    display: block;
+}
+
+.alternar-panel .cerrar {
+    transition:
+        rotate 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        scale 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.alternar-panel:is(:hover, :focus-visible) .cerrar {
+    rotate: 90deg;
+}
+
+.icono-boton:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.icono-boton[data-tip]::after {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + 0.3rem);
+    left: 50%;
+    padding: 0.3rem 0.55rem;
+    border-radius: 0.4rem;
+    background: var(--color-ink);
+    color: var(--color-surface);
+    font-size: 0.68rem;
+    white-space: nowrap;
+    content: attr(data-tip);
+    opacity: 0;
+    translate: -50% 0.2rem;
+    pointer-events: none;
+    transition:
+        opacity 160ms ease,
+        translate 160ms ease;
+}
+
+.eco-controles .icono-boton[data-tip]::after {
+    right: 0;
+    left: auto;
+    translate: 0 0.2rem;
+}
+
+.eco-controles .icono-boton:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.icono-boton:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    translate: -50% 0;
+}
+
+.eco-casos {
+    gap: 0.4rem;
+}
+
+.eco-casos h3 {
+    margin-bottom: 0.4rem;
+}
+
+.eco-caso {
+    padding-left: 0.9rem;
+}
+
+.eco-caso summary {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    font: 500 0.95rem var(--font-display);
+    list-style: none;
+    cursor: pointer;
+}
+
+.eco-caso summary::-webkit-details-marker {
+    display: none;
+}
+
+.eco-caso summary:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.eco-caso.sonando .nombre {
+    color: var(--tono-polvo, var(--color-activo));
+}
+
+.acciones-caso {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 180ms ease;
+}
+
+.eco-caso:is(:hover, :focus-within, [open], .sonando) .acciones-caso {
+    opacity: 1;
+}
+
+.jugar-caso {
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-muted);
+    cursor: pointer;
+}
+
+.acciones-caso svg {
+    width: 0.8rem;
+    height: 0.8rem;
+    transition:
+        scale 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        rotate 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        color 200ms ease;
+}
+
+.jugar-caso .jugar {
+    fill: currentColor;
+}
+
+.jugar-caso .parar {
+    display: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.eco-caso.sonando .jugar-caso .jugar {
+    display: none;
+}
+
+.eco-caso.sonando .jugar-caso .parar {
+    display: block;
+}
+
+.jugar-caso:is(:hover, :focus-visible),
+.eco-caso.sonando .jugar-caso {
+    color: var(--tono-polvo, var(--color-activo));
+}
+
+.jugar-caso:is(:hover, :focus-visible) svg {
+    scale: 1.25;
+}
+
+.plegar {
+    fill: none;
+    stroke: var(--color-muted);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.eco-caso[open] .plegar {
+    rotate: 180deg;
+}
+
+.eco-caso[open] {
+    padding-bottom: 0.8rem;
+}
+
+.eco-caso .descripcion {
+    margin: 0 0 0.5rem;
+}
+
+.eco-caso .pasos {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0.2rem 0 0;
+    padding-left: 1.2rem;
+    list-style: decimal;
+    font-size: 0.82rem;
+    line-height: 1.35;
+}
+
+.eco-caso .pasos li {
+    color: var(--color-muted);
+    opacity: 0.55;
+    transition:
+        opacity 300ms ease,
+        color 300ms ease;
+}
+
+.eco-caso .pasos li.hecho {
+    opacity: 0.85;
+}
+
+.eco-caso .pasos li.actual {
+    color: var(--color-ink);
+    opacity: 1;
+}
+
+.eco-caso .pasos li::marker {
+    color: var(--tono);
+    font-weight: 600;
+}
+
+.lamina[data-vista='ecosistema'] .eco.en-caso .paquete.activa {
+    opacity: 0;
+    animation: none;
+}
+
+.eco :is(.viajero, .sello) {
+    pointer-events: none;
+}
+
+.eco .viajero .marca {
+    scale: 1.45;
+}
+
+.eco-movil .viajero .marca {
+    scale: 1.05;
+}
+
+.eco .sello .fondo {
+    stroke: var(--color-line);
+}
+
+.eco .sello:not(.peligro) .icono {
+    stroke: var(--tono-polvo, var(--color-activo));
+}
+
+.eco .sello:not(.peligro) .relleno {
+    fill: var(--tono-polvo, var(--color-activo));
+}
+
+.eco .sello .cuenta circle {
+    fill: var(--tono-polvo, var(--color-activo));
+    stroke: var(--color-surface);
+    stroke-width: 1.2;
+}
+
+.eco .sello .cuenta text {
+    fill: var(--color-surface);
+    font: 700 9.5px ui-sans-serif, system-ui, sans-serif;
+    text-anchor: middle;
+    stroke: none;
+}
+
+.eco .sello .marca {
+    scale: 1;
+    animation: sello-entra 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.eco-movil .sello .marca {
+    scale: 0.75;
+}
+
+@keyframes sello-entra {
+    from {
+        scale: 0;
+    }
+}
+
+.eco .vm.escalable rect {
+    --capa: color-mix(in srgb, var(--color-ink) 22%, transparent);
+    filter: drop-shadow(6px -6px 0 var(--capa));
+    transition: filter 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eco .vm.escala-3 rect {
+    --capa: color-mix(in srgb, var(--tono-polvo, var(--color-activo)) 35%, transparent);
+    filter: drop-shadow(6px -6px 0 var(--capa)) drop-shadow(6px -6px 0 var(--capa));
+}
+
+.eco .vm.escala-4 rect {
+    filter: drop-shadow(6px -6px 0 var(--capa)) drop-shadow(6px -6px 0 var(--capa)) drop-shadow(6px -6px 0 var(--capa));
+}
+
+.eco .enlace-replica {
+    fill: none;
+    stroke: var(--tono-polvo, var(--color-activo));
+    stroke-width: 1;
+    stroke-dasharray: 1;
+    opacity: 0.45;
+    pointer-events: none;
+    animation: icono-traza 600ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--k) * 120ms) backwards;
+}
+
+.leyenda-vm .icono-capas {
+    display: inline-block;
+    width: 1.1rem;
+    height: 0.85rem;
+    margin-right: 0.35rem;
+    vertical-align: middle;
+    fill: var(--color-surface);
+    stroke: var(--color-muted);
+    stroke-width: 1.2;
+}
+
+.leyenda-vm .icono-capas .atras {
+    opacity: 0.5;
+}
+
+.eco :is(.viajero, .sello) .fondo {
+    fill: var(--color-surface);
+    stroke: var(--tono);
+    stroke-width: 1.2;
+}
+
+.eco :is(.viajero, .sello).punto .fondo {
+    display: none;
+}
+
+.eco :is(.viajero, .sello) .icono {
+    fill: none;
+    stroke: var(--tono-polvo, var(--color-activo));
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.eco :is(.viajero, .sello) .relleno {
+    fill: var(--tono-polvo, var(--color-activo));
+    stroke: none;
+}
+
+.eco :is(.viajero, .sello).peligro :is(.fondo, .icono) {
+    stroke: #e5484d;
+}
+
+.eco .vm:is(.exito, .error) .puerta circle:not(.aura, .envio) {
+    transition: fill 300ms ease, stroke 300ms ease, r 300ms ease;
+}
+
+.eco .vm:is(.exito, .error) .puerta circle:not(.aura, .envio) {
+    stroke: var(--color-muted);
+    stroke-width: 1.2;
+    r: 3.4;
+}
+
+.eco .vm.exito .puerta circle:not(.aura, .envio) {
+    fill: #2fb38f;
+}
+
+.eco .vm.error .puerta circle:not(.aura, .envio) {
+    fill: #e5484d;
+}
+
+.eco .vm:is(.exito, .error) .puerta {
+    opacity: 1;
+}
+
+.eco .vm.recibe rect {
+    animation: vm-recibe 800ms ease-out;
+}
+
+.eco .vm.rechaza rect {
+    animation: vm-rechaza 800ms ease-out;
+}
+
+.eco .eco-nodo.recibe > :not(.toque, text) {
+    animation: nodo-recibe 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.eco .eco-nodo.rechaza > :not(.toque) {
+    animation: nodo-rechaza 500ms ease-in-out;
+}
+
+@keyframes vm-recibe {
+    30% {
+        stroke: #2fb38f;
+        stroke-width: 2.2;
+    }
+}
+
+@keyframes vm-rechaza {
+    20%,
+    60% {
+        stroke: #e5484d;
+        stroke-width: 2.4;
+        translate: -2px 0;
+    }
+
+    40%,
+    80% {
+        stroke: #e5484d;
+        translate: 2px 0;
+    }
+}
+
+@keyframes nodo-recibe {
+    40% {
+        scale: 1.18;
+    }
+}
+
+@keyframes nodo-rechaza {
+    20%,
+    60% {
+        translate: -2.5px 0;
+    }
+
+    40%,
+    80% {
+        translate: 2.5px 0;
+    }
+}
+
+.eco.en-caso .eco-arista.activa {
+    opacity: 0.35;
+}
+
+.eco.en-caso .eco-arista.actual {
+    stroke-width: 2.6;
+    opacity: 1;
+}
+
+.eco.en-caso.bucle .eco-arista.activa {
+    opacity: 0.6;
+}
+
+.eco .eco-nodo.bloqueo .cuerpo {
+    stroke: #e5484d;
+}
+
+.eco .eco-nodo.bloqueo .toque {
+    fill: #e5484d;
+    opacity: 0.18;
+    animation: alarma 1.2s ease-in-out infinite;
+}
+
+@keyframes alarma {
+    50% {
+        opacity: 0.04;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eco .vm:is(.recibe, .rechaza) rect,
+    .eco .eco-nodo:is(.recibe, .rechaza) > *,
+    .eco .eco-nodo.bloqueo .toque {
+        animation: none;
+    }
+}
+
+.grupo-casos h4 {
+    margin: 1rem 0 0.15rem;
+    color: var(--color-muted);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.leyenda-pulsos {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.3rem 0.9rem;
+    max-width: 50%;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.68rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms ease;
+}
+
+.leyenda-pulsos.visible {
+    opacity: 0.85;
+}
+
+.leyenda-pulsos > span {
+    display: inline-flex;
+    gap: 0.3rem;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.leyenda-pulsos > span[hidden] {
+    display: none;
+}
+
+.leyenda-pulsos svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.leyenda-pulsos .fondo {
+    fill: var(--color-surface);
+    stroke: var(--color-line);
+    stroke-width: 1.2;
+}
+
+.leyenda-pulsos .icono {
+    fill: none;
+    stroke: var(--tono-polvo, var(--color-activo));
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.leyenda-pulsos .relleno {
+    fill: var(--tono-polvo, var(--color-activo));
+    stroke: none;
+}
+
+.leyenda-pulsos .peligro .icono {
+    stroke: #e5484d;
+}
+
+@media (min-width: 40.01rem) {
+    .mapa:not(.estrecho) > .lamina.constelacion:not(.sin-panel) .leyenda-pulsos {
+        right: calc(21rem + 1rem);
+    }
+}
+
+@media (max-width: 40rem) {
+    .leyenda-pulsos {
+        top: 0.25rem;
+        right: 0.75rem;
+        bottom: auto;
+        max-width: 60%;
+    }
+}

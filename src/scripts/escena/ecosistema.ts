@@ -1,34 +1,20 @@
-import { arrastrable } from './eco-arrastre';
+import { vidrio } from './eco-vidrio';
+import { iniciarCasos, type Casos } from './eco-casos';
 
 type Vista = 'proyectos' | 'ecosistema';
 
 const quieto = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function voltear(botones: HTMLButtonElement[], cambiar: () => void) {
-    const antes = botones.map((b) => b.getBoundingClientRect());
-    cambiar();
-    if (quieto()) return;
-    botones.forEach((b, i) => {
-        const a = antes[i];
-        const d = b.getBoundingClientRect();
-        if (!a || !d.width) return;
-        const s = a.width / d.width;
-        b.animate(
-            [{ transform: `translate(${a.left - d.left}px, ${a.top - d.top}px) scale(${s})` }, { transform: 'none' }],
-            { duration: 620, easing: 'cubic-bezier(0.34, 1.3, 0.5, 1)' },
-        );
-    });
-}
-
 export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
     const lamina = escena.querySelector<HTMLElement>('.lamina.constelacion');
-    const botones = Array.from(escena.querySelectorAll<HTMLButtonElement>('.vistas button'));
-    if (!lamina || !botones.length) return;
+    const titulos = Array.from(escena.querySelectorAll<HTMLElement>('.vistas [data-vista]'));
+    if (!lamina || !titulos.length) return;
     const cielos = Array.from(lamina.querySelectorAll<SVGSVGElement>('svg.cielo'));
     const todas = Array.from(lamina.querySelectorAll<SVGSVGElement>('svg.eco'));
     const ecos = todas.filter((s) => !s.classList.contains('eco-bajo'));
     const fichas = Array.from(lamina.querySelectorAll<HTMLElement>('.eco-ficha'));
     let fijo: string | null = null;
+    let casos: Casos | null = null;
 
     cielos.forEach((svg) => {
         const x = (g: SVGGElement) => g.transform.baseVal.consolidate()?.matrix.e ?? 0;
@@ -37,7 +23,39 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
             .forEach((g, k) => g.style.setProperty('--k', String(k)));
     });
 
-    const resaltar = (id: string | null) => {
+    const casosBtn = escena.querySelector<HTMLButtonElement>('.ver-casos');
+    const panelBtn = escena.querySelector<HTMLButtonElement>('.alternar-panel');
+    const movil = () => window.matchMedia('(max-width: 40rem)').matches;
+
+    let base = '';
+
+    const desplazable = lamina.querySelector<HTMLElement>('.desplazable');
+    const proporciones = ecos.filter((svg) => svg.dataset.variante).map((svg) => svg.viewBox.baseVal.width / svg.viewBox.baseVal.height);
+    if (desplazable) {
+        new ResizeObserver(([e]) => {
+            const { width, height } = e?.contentRect ?? { width: 0, height: 0 };
+            if (!height) return;
+            const ratio = width / height;
+            const i = proporciones.reduce((m, p, k) => (p >= ratio ? k : m), 0);
+            if (desplazable.dataset.variante === String(i)) return;
+            if (desplazable.dataset.variante) ecos.forEach((svg) => svg.classList.add('asentado'));
+            desplazable.dataset.variante = String(i);
+        }).observe(desplazable);
+    }
+
+    const verFicha = (id: string) => {
+        fichas.forEach((f) => (f.hidden = f.dataset.id !== id));
+        casosBtn?.setAttribute('aria-pressed', String(id === 'casos'));
+    };
+
+    const panel = (abierto: boolean) => {
+        lamina.classList.toggle('sin-panel', !abierto);
+        const texto = (abierto ? panelBtn?.dataset.cerrar : panelBtn?.dataset.abrir) ?? '';
+        panelBtn?.setAttribute('aria-label', texto);
+        panelBtn?.setAttribute('data-tip', texto);
+    };
+
+    const resaltar = (id: string | null, ficha = true) => {
         todas.forEach((svg) => {
             svg.classList.toggle('eligiendo', id !== null);
             const cerca = new Set<string>(id ? [id] : []);
@@ -63,11 +81,11 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
                 g.classList.toggle('activo', g.dataset.id === id);
             });
         });
-        fichas.forEach((f) => (f.hidden = f.dataset.id !== (id ?? '')));
+        if (ficha) verFicha(id ?? base);
     };
 
     const rotular = (vista: Vista) => {
-        const nombre = botones.find((b) => b.dataset.vista === vista)?.textContent?.trim() ?? '';
+        const nombre = titulos.find((b) => b.dataset.vista === vista)?.textContent?.trim() ?? '';
         escena.querySelectorAll<HTMLElement>('.isla-ir[data-rumbo="top"]').forEach((b) => {
             b.textContent = nombre;
             b.dataset.texto = nombre;
@@ -89,14 +107,14 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
             presentar();
         }
         rotular(vista);
-        const cambiar = () => {
-            lamina.dataset.vista = vista;
-            botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vista === vista)));
-        };
-        if (inmediato) cambiar();
-        else voltear(botones, cambiar);
+        lamina.dataset.vista = vista;
+        titulos.forEach((b) => {
+            b.hidden = b.dataset.vista !== vista;
+            b.toggleAttribute('aria-current', b.dataset.vista === vista);
+        });
         cielos.forEach((s) => s.toggleAttribute('inert', vista !== 'proyectos'));
         todas.forEach((s) => s.toggleAttribute('inert', vista !== 'ecosistema'));
+        casos?.detener();
         fijo = null;
         resaltar(null);
         if (inmediato) return;
@@ -109,29 +127,40 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
     lamina.addEventListener('animationend', (e) => {
         if (e.animationName === 'barrer') lamina.classList.remove('barrido');
     });
-    botones.forEach((b) => b.addEventListener('click', () => {
-        const vista = b.dataset.vista as Vista;
-        if (escena.dispatchEvent(new CustomEvent('vista:ir', { detail: vista, cancelable: true }))) poner(vista);
-    }));
 
     const elegir = (id: string | null) => {
+        casos?.detener();
         fijo = id === fijo ? null : id;
-        if (fijo !== null) lamina.classList.remove('sin-panel');
+        if (fijo !== null) panel(true);
+        else if (movil()) panel(false);
         resaltar(fijo);
     };
 
-    lamina.querySelector('.cerrar-eco')?.addEventListener('click', () => {
+    panelBtn?.addEventListener('click', () => {
+        const abierto = !lamina.classList.contains('sin-panel');
+        casos?.detener();
         fijo = null;
+        base = '';
         resaltar(null);
-        lamina.classList.add('sin-panel');
+        panel(!abierto);
     });
+    panel(!movil());
 
-    const todasBtn = lamina.querySelector<HTMLButtonElement>('.ver-todas');
+    const todasBtn = escena.querySelector<HTMLButtonElement>('.ver-todas');
     todasBtn?.addEventListener('click', () => {
         const activo = todasBtn.getAttribute('aria-pressed') !== 'true';
         todasBtn.setAttribute('aria-pressed', String(activo));
         ecos.forEach((svg) => svg.classList.toggle('todas', activo));
     });
+
+    casos = iniciarCasos(escena, lamina, ecos, (id) => {
+        fijo = null;
+        base = id;
+        if (id || !movil()) panel(true);
+        else panel(false);
+        resaltar(null, false);
+        verFicha(id);
+    }, () => resaltar(fijo, false));
 
     let presentado = false;
     const presentar = () => {
@@ -147,16 +176,15 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
 
     ecos.forEach((svg) => {
         const nodoDe = (e: Event) => (e.target as Element | null)?.closest<SVGGElement>('.eco-nodo, .vm') ?? null;
-        const fueArrastre = arrastrable(svg, () => resaltar(fijo));
+        vidrio(svg);
         svg.addEventListener('pointerover', (e) => {
             const g = nodoDe(e);
-            if (g && fijo === null && e.pointerType === 'mouse' && !svg.classList.contains('arrastrando')) resaltar(g.dataset.id ?? null);
+            if (g && fijo === null && !casos?.activo() && e.pointerType === 'mouse') resaltar(g.dataset.id ?? null);
         });
         svg.addEventListener('pointerleave', () => {
-            if (fijo === null) resaltar(null);
+            if (fijo === null && !casos?.activo()) resaltar(null);
         });
         svg.addEventListener('click', (e) => {
-            if (fueArrastre()) return;
             elegir(nodoDe(e)?.dataset.id ?? null);
         });
         svg.addEventListener('keydown', (e) => {
@@ -173,6 +201,7 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
     });
 
     new MutationObserver(() => {
+        if (escena.dataset.pos !== 'top') casos?.detener();
         if (escena.dataset.pos !== 'top' && fijo !== null) elegir(null);
     }).observe(escena, { attributes: true, attributeFilter: ['data-pos'] });
 }

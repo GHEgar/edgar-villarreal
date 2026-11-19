@@ -62,9 +62,11 @@ export function calendario(t: HTMLElement): Pintor {
 
     const orden = [...iniciales, ...resto];
     const nota = t.querySelector<HTMLElement>('.nota');
-    const texto = nota?.dataset.texto ?? '';
+    const corto = window.matchMedia('(max-width: 40rem)').matches ? nota?.dataset.corto : undefined;
+    const texto = corto ?? nota?.dataset.texto ?? '';
     const escrito = nota?.querySelector<HTMLElement>('.escrito');
     const pendiente = nota?.querySelector<HTMLElement>('.pendiente');
+    if (corto && pendiente) pendiente.textContent = corto;
     const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
     let enNombre = 0;
     let enNota = 0;

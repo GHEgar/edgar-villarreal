@@ -6,7 +6,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
     devToolbar: { enabled: false },
     site: 'https://eavp.win',
-    integrations: [sitemap()],
+    trailingSlash: 'never',
+    integrations: [sitemap({ filter: (pagina) => pagina === 'https://eavp.win/' || pagina === 'https://eavp.win/es/' || pagina === 'https://eavp.win/es' })],
     vite: {
         plugins: [tailwindcss()],
     },

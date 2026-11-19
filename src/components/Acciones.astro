@@ -2,8 +2,12 @@
 import { mail, renderIcon } from 'tesela';
 import { version } from '../../package.json';
 import { idiomaDe, ui } from '../data/idioma';
+import { novedadesDe } from '../data/novedades';
 
-const t = ui[idiomaDe(Astro.url)];
+const idioma = idiomaDe(Astro.url);
+const t = ui[idioma];
+const novedades = novedadesDe(idioma);
+const fecha = new Intl.DateTimeFormat(t.lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <div class="acciones-cabecera">
@@ -17,4 +21,26 @@ const t = ui[idiomaDe(Astro.url)];
         <span>P</span><span>D</span><span>F</span>
     </a>
 </div>
-<span class="version">v{version}</span>
+<a class="atribucion" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Guadalajara · © OpenStreetMap</a>
+<button type="button" class="version" aria-haspopup="dialog" aria-label={t.verNovedades} title={t.novedades}>v{version}</button>
+<dialog class="novedades" aria-labelledby="titulo-novedades">
+    <button type="button" class="cerrar-modal cerrar-novedades" aria-label={t.cerrar}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    <h2 id="titulo-novedades">{t.novedades}</h2>
+    <ol class="versiones">
+        {
+            novedades.map((n) => (
+                <li>
+                    <header>
+                        <b>v{n.version}</b>
+                        <time datetime={n.fecha}>{fecha.format(new Date(n.fecha))}</time>
+                    </header>
+                    <ul>
+                        {n.cambios.map((c) => <li>{c}</li>)}
+                    </ul>
+                </li>
+            ))
+        }
+    </ol>
+</dialog>

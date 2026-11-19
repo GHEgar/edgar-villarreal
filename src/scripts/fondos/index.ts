@@ -38,6 +38,8 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
     const pedido = ['relief', 'wind', 'streets', 'ascii'].indexOf(new URLSearchParams(location.search).get('bg') ?? '');
     let indice = pedido >= 0 ? pedido : Math.floor(Math.random() * fabricas.length);
     let fondo = obtener(indice);
+    const marcar = () => (document.documentElement.dataset.fondo = fondo.id);
+    marcar();
     const lienzo: Lienzo | null = cctx ? { ctx: cctx, w: 0, h: 0, dpr: 1 } : null;
     let inicio = document.documentElement.hasAttribute('data-entrada') ? -1 : 0;
     let duracion = cfg.revelado;
@@ -170,6 +172,7 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
         indice = (indice + 1) % fabricas.length;
         fondo.dormir?.();
         fondo = obtener(indice);
+        marcar();
         if (lienzo?.w && pctx) {
             pctx.setTransform(1, 0, 0, 1, 0, 0);
             pctx.clearRect(0, 0, previa.width, previa.height);

@@ -2,7 +2,7 @@ export type Idioma = 'en' | 'es';
 
 export const idiomaDe = (url: URL): Idioma => (url.pathname === '/es' || url.pathname.startsWith('/es/') ? 'es' : 'en');
 
-export const rutas: Record<Idioma, string> = { en: '/', es: '/es/' };
+export const rutas: Record<Idioma, string> = { en: '/', es: '/es' };
 
 export const ui = {
     es: {
@@ -26,6 +26,9 @@ export const ui = {
         vistaDe: 'Vista de',
         codigo: 'Código',
         ecosistema: 'Ecosistema',
+        novedades: 'Novedades',
+        verNovedades: 'Ver novedades de la versión',
+        cerrar: 'Cerrar',
         constelacion: (p: number, a: number) => `Constelación de ${p} proyectos con ${a} enlaces`,
         constelacionMovil: (p: number) => `Constelación de ${p} proyectos`,
         mosaico: 'Tecnologías: cada tesela es una tecnología, más grande entre más proyectos la usan',
@@ -71,6 +74,9 @@ export const ui = {
         vistaDe: 'Preview of',
         codigo: 'Code',
         ecosistema: 'Ecosystem',
+        novedades: 'What’s new',
+        verNovedades: 'See what’s new in this version',
+        cerrar: 'Close',
         constelacion: (p: number, a: number) => `Constellation of ${p} projects with ${a} links`,
         constelacionMovil: (p: number) => `Constellation of ${p} projects`,
         mosaico: 'Technologies: each tile is a technology, larger the more projects use it',

@@ -5,6 +5,47 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.16.0] - 2026-11-18
+
+### Agregado
+
+- Casos de uso animados en el Ecosistema, por categoría: seguridad (intento de ataque, credencial de
+  administrador robada, agente de IA fuera de sus permisos, rotación de secretos), resiliencia
+  (falla de la base, recuperación ante desastre) y escala y entregas (pico de tráfico, despliegue
+  sin caída). Se eligen desde el panel lateral, con pasos colapsables que se iluminan conforme
+  avanza la animación. Un ícono recorre cada enlace según lo que viaja y queda como sello en el nodo
+  destino, con contador cuando llega más de dos veces; las máquinas reaccionan en verde o rojo, las
+  que escalan se ven apiladas y una leyenda de íconos aparece mientras corre el caso.
+- Enlaces directos sin `#`: cada sección y caso tiene su ruta (`/ecosystem/attack`,
+  `/es/ecosistema/ataque`), generada como página estática con canonical a la portada.
+- Las máquinas que escalan muestran dos capas fijas (autoescalado con IaC) y en el pico de tráfico
+  crecen a cuatro, con un enlace y una ráfaga de pulsos por réplica.
+- Cada caso tiene botones de reproducir y plegar que aparecen al pasar el cursor o al elegirlo.
+- Cada componente y máquina lista el software recomendado y sus alternativas de código abierto y
+  comerciales.
+- Submenús en la navegación como segundo renglón: Proyectos y Ecosistema, Quién soy y Contacto.
+- Ventana de novedades al tocar la versión.
+
+### Cambiado
+
+- Las avenidas salen pronto de su propia máquina y guardan distancia de las ajenas.
+- La versión usa el mismo gris que el nombre del fondo y el crédito de OpenStreetMap, y baja a su
+  lugar cuando el fondo no lleva crédito.
+- El crédito de OpenStreetMap es un enlace a su página de derechos.
+- Quién soy presenta el resumen del CV; en celular conserva la versión corta.
+- Contribuciones de GitHub actualizadas.
+- Los botones de cerrar e íconos van sin borde ni fondo, con animación al pasar el cursor.
+- El título de Proyectos muestra solo la etapa actual: el cambio a Ecosistema es parte del recorrido.
+- El diagrama del Ecosistema ocupa también el alto disponible: elige entre cuatro proporciones y se
+  reacomoda en vivo al cambiar el tamaño de la ventana, conservando la sección en pantalla.
+- Las avenidas se calculan con una malla rasterizada, mucho más rápida en el build.
+
+### Eliminado
+
+- Los `#` en las URL; los enlaces anteriores con `#` siguen funcionando.
+
+- El arrastre de nodos del Ecosistema y la instrucción que lo anunciaba.
+
 ## [0.15.0] - 2026-11-18
 
 ### Agregado

@@ -15,4 +15,10 @@ export function iniciarAcciones(escena: HTMLElement) {
     pdf?.addEventListener('animationend', (e) => {
         if (e.target === pdf) pdf.classList.remove('bajando');
     });
+    const dialogo = escena.querySelector<HTMLDialogElement>('dialog.novedades');
+    escena.querySelector('.version')?.addEventListener('click', () => dialogo?.showModal());
+    dialogo?.querySelector('.cerrar-novedades')?.addEventListener('click', () => dialogo.close());
+    dialogo?.addEventListener('click', (e) => {
+        if (e.target === dialogo) dialogo.close();
+    });
 }

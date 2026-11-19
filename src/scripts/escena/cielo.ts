@@ -3,8 +3,10 @@ import { curva, juntar, rotulo, type Lienzo, type Punto } from '../../data/secci
 const DURACION = 820;
 const suave = (t: number) => 1 - (1 - t) ** 4;
 
-export function crearCielo(svg: SVGSVGElement, libre: Punto[], vecinos: number[][], lienzo: Lienzo) {
-    const CENTRO = lienzo.centro;
+export function crearCielo(svg: SVGSVGElement, libre: Punto[], vecinos: number[][], base: Lienzo) {
+    let lienzo = base;
+    let CENTRO = lienzo.centro;
+    const original: Punto[] = libre.map(([x, y]) => [x, y]);
     const nodos = Array.from(svg.querySelectorAll<SVGGElement>('.nodo'));
     const aristas = Array.from(svg.querySelectorAll<SVGPathElement>('.arista'));
     const marcas = Array.from(svg.querySelectorAll<SVGPathElement>('.regla .marca'));
@@ -69,6 +71,21 @@ export function crearCielo(svg: SVGSVGElement, libre: Punto[], vecinos: number[]
     let centroActual: Punto | null = null;
 
     return {
+        ajustar: (k: number) => {
+            lienzo = { ...base, alto: base.alto * k, y0: base.y0 * k, y1: base.y1 * k, ry: base.ry * k, centro: [base.centro[0], base.centro[1] * k] };
+            CENTRO = lienzo.centro;
+            const xs = original.map(([x]) => x);
+            const [mx, Mx] = [Math.min(...xs), Math.max(...xs)];
+            const [a, b] = [base.x0 + 8, base.x1 - 14];
+            const ex = Mx > mx ? (b - a) / (Mx - mx) : 1;
+            original.forEach(([x, y], i) => {
+                const p: Punto = [a + (x - mx) * ex, y * k];
+                libre[i] = p;
+                actual[i] = [p[0], p[1]];
+            });
+            svg.setAttribute('viewBox', `0 0 ${base.ancho} ${(base.alto * k).toFixed(1)}`);
+            colocar(centroActual);
+        },
         arrastrar: (i: number, punto: Punto) => {
             cancelAnimationFrame(cuadro);
             actual[i] = punto;

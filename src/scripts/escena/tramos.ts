@@ -274,8 +274,11 @@ export function iniciarTramos(ctx: Contexto) {
     window.addEventListener('scroll', () => {
         cuadro ||= window.requestAnimationFrame(() => actualizar());
     }, { passive: true });
+    let tamano = `${window.innerWidth}x${window.innerHeight}`;
     window.addEventListener('resize', () => {
-        const ancla = anclaje;
+        const nuevo = `${window.innerWidth}x${window.innerHeight}`;
+        const ancla = nuevo === tamano ? null : anclaje;
+        tamano = nuevo;
         window.requestAnimationFrame(() => {
             if (ancla) pagina.ir(ancla.t.offsetTop + ancla.fraccion * ancla.t.offsetHeight);
             medir();

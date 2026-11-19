@@ -10,6 +10,8 @@ const t = ui[idioma];
 const detallesIdioma = Object.fromEntries(Object.entries(detalles).map(([k, d]) => [k, { ...d, grupo: grupoDe(idioma, d.grupo) }]));
 const logos = import.meta.glob<string>('../assets/ia/*.svg', { eager: true, query: '?url', import: 'default' });
 const logo = (nombre: string | null) => (nombre ? logos[`../assets/ia/${nombre}.svg`] : undefined);
+const archivos = import.meta.glob<string>('../assets/tec/*.{svg,png}', { eager: true, query: '?url', import: 'default' });
+const archivo = (nombre: string | null) => (nombre ? archivos[`../assets/tec/${nombre}`] : undefined);
 
 const enStack = new Set(stackPlano.map((s) => s.tec));
 const huerfanas = proyectos.flatMap((p) => p.tecnologias.filter((t) => !enStack.has(t)).map((t) => `${p.nombre}: ${t}`));
@@ -33,6 +35,10 @@ if (huerfanas.length) throw new Error(`Tecnologías fuera del stack: ${huerfanas
                             <span class:list={['logo-ia', m.invertir && 'invertir']} aria-hidden="true">
                                 <img src={logo(m.logo)} alt="" class:list={[m.logoOscuro && 'solo-claro']} loading="lazy" decoding="async" />
                                 {m.logoOscuro && <img src={logo(m.logoOscuro)} alt="" class="solo-oscuro" loading="lazy" decoding="async" />}
+                            </span>
+                        ) : m.archivo ? (
+                            <span class="logo-ia logo-tec" aria-hidden="true">
+                                <img src={archivo(m.archivo)} alt="" loading="lazy" decoding="async" />
                             </span>
                         ) : m.path ? (
                             <svg viewBox="0 0 24 24" aria-hidden="true">

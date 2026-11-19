@@ -4,7 +4,7 @@ const PASO = 1700;
 const REACCION = 800;
 
 const CLASES = ['en-caso', 'eligiendo', 'bucle'];
-const MARCAS = ['activa', 'actual', 'cerca', 'activo', 'bloqueo', 'recibe', 'rechaza', 'exito', 'error', 'escala-3', 'escala-4'];
+const MARCAS = ['activa', 'actual', 'cerca', 'activo', 'bloqueo', 'recibe', 'rechaza', 'exito', 'error'];
 const SVGNS = 'http://www.w3.org/2000/svg';
 const CAPA = 6;
 
@@ -23,11 +23,13 @@ export function iniciarCasos(raiz: HTMLElement, lamina: HTMLElement, ecos: SVGSV
 
     const limpiar = () => {
         window.clearTimeout(reloj);
+        etapas.forEach((t) => window.clearTimeout(t));
+        etapas = [];
         viajeros.parar();
         ecos.forEach((svg) => {
             svg.classList.remove(...CLASES);
             svg.querySelectorAll(MARCAS.map((m) => `.${m}`).join(',')).forEach((el) => el.classList.remove(...MARCAS));
-            svg.querySelectorAll('.sello, .enlace-replica').forEach((el) => el.remove());
+            svg.querySelectorAll('.sello, .enlace-replica, .capa-replica.temporal').forEach((el) => el.remove());
         });
         lamina.querySelectorAll('.eco-caso li').forEach((li) => li.classList.remove('actual', 'hecho'));
         detalles.forEach((d) => {
@@ -46,7 +48,10 @@ export function iniciarCasos(raiz: HTMLElement, lamina: HTMLElement, ecos: SVGSV
         if (r.top < q.top || r.bottom > q.bottom) panel.scrollBy({ top: r.top - q.top - 48, behavior: 'smooth' });
     };
 
-    const avisar = () => raiz.dispatchEvent(new CustomEvent('caso:cambio', { detail: actual }));
+    const avisar = () => {
+        lamina.classList.toggle('reproduciendo', actual !== null);
+        raiz.dispatchEvent(new CustomEvent('caso:cambio', { detail: actual }));
+    };
 
     const detener = () => {
         if (actual === null) return;
@@ -93,31 +98,49 @@ export function iniciarCasos(raiz: HTMLElement, lamina: HTMLElement, ecos: SVGSV
         return m ? [m.e, m.f] : null;
     };
 
+    let etapas: number[] = [];
+
+    const enlazar = (svg: SVGSVGElement, li: HTMLLIElement, k: number) => {
+        const p0 = centro(svg, li.dataset.de ?? '');
+        const p1 = centro(svg, li.dataset.a ?? '');
+        const { par } = parDe(svg, li);
+        if (!p0 || !p1) return;
+        const [pa, pb] = par.match(/"([^"]+)"/g)?.map((x) => x.slice(1, -1)) ?? [];
+        const [x, y] = [p1[0] + CAPA * k, p1[1] - CAPA * k];
+        const camino = document.createElementNS(SVGNS, 'path');
+        camino.setAttribute('class', 'enlace-replica');
+        camino.setAttribute('d', `M${p0[0]} ${p0[1]}Q${p0[0]} ${(p0[1] + y) / 2} ${x} ${y}`);
+        camino.setAttribute('pathLength', '1');
+        camino.dataset.a = pa ?? '';
+        camino.dataset.b = pb ?? '';
+        svg.querySelector('.enlaces')?.appendChild(camino);
+    };
+
+    const capa = (g: SVGGElement, k: number) => {
+        if (g.querySelector(`.capa-replica[data-capa="${k}"]`)) return;
+        const base = g.querySelector<SVGRectElement>('rect.caja');
+        if (!base) return;
+        const r = base.cloneNode() as SVGRectElement;
+        r.removeAttribute('id');
+        r.removeAttribute('pathLength');
+        r.setAttribute('class', 'capa-replica nueva temporal');
+        r.dataset.capa = String(k);
+        r.setAttribute('x', String(Number(base.getAttribute('x')) + CAPA * k));
+        r.setAttribute('y', String(Number(base.getAttribute('y')) - CAPA * k));
+        g.querySelector('.capa-replica')?.before(r);
+    };
+
     const escalar = (li: HTMLLIElement) => {
-        const de = li.dataset.de ?? '';
         const a = li.dataset.a ?? '';
-        ecos.forEach((svg) => {
-            const vms = Array.from(svg.querySelectorAll<SVGGElement>('.vm')).filter((g) => (g.dataset.miembros ?? '').split(' ').includes(a));
-            vms.forEach((g) => {
-                g.classList.add('escala-3');
-                window.setTimeout(() => g.classList.add('escala-4'), 450);
-            });
-            const p0 = centro(svg, de);
-            const p1 = centro(svg, a);
-            const { par } = parDe(svg, li);
-            if (!p0 || !p1 || svg.querySelector(`.enlace-replica${par}`)) return;
-            const [pa, pb] = par.match(/"([^"]+)"/g)?.map((x) => x.slice(1, -1)) ?? [];
-            [1, 2, 3].forEach((k) => {
-                const [x, y] = [p1[0] + CAPA * k, p1[1] - CAPA * k];
-                const camino = document.createElementNS(SVGNS, 'path');
-                camino.setAttribute('class', 'enlace-replica');
-                camino.setAttribute('d', `M${p0[0]} ${p0[1]}Q${p0[0]} ${(p0[1] + y) / 2} ${x} ${y}`);
-                camino.setAttribute('pathLength', '1');
-                camino.dataset.a = pa ?? '';
-                camino.dataset.b = pb ?? '';
-                camino.style.setProperty('--k', String(k));
-                svg.querySelector('.enlaces')?.appendChild(camino);
-            });
+        const vmsDe = (svg: SVGSVGElement) => Array.from(svg.querySelectorAll<SVGGElement>('.vm')).filter((g) => (g.dataset.miembros ?? '').split(' ').includes(a));
+        [1, 2, 3].forEach((k) => {
+            etapas.push(window.setTimeout(() => {
+                ecos.forEach((svg) => {
+                    if (k > 1) vmsDe(svg).forEach((g) => capa(g, k));
+                    enlazar(svg, li, k);
+                });
+                viajar(li);
+            }, k * 550));
         });
     };
 
@@ -125,7 +148,7 @@ export function iniciarCasos(raiz: HTMLElement, lamina: HTMLElement, ecos: SVGSV
         const svg = ecos[0];
         if (!svg) return;
         const { par, reversa } = parDe(svg, li);
-        const rafaga = li.closest<HTMLElement>('details')?.dataset.caso === 'escala';
+        const rafaga = li.hasAttribute('data-escala') || (li.closest<HTMLElement>('details')?.dataset.caso === 'escala' && li.dataset.icono === 'usuario');
         viajeros.ir(par, reversa, li.dataset.icono ?? 'punto', () => reaccionar(li), rafaga ? 4 : 1);
     };
 
@@ -180,7 +203,7 @@ export function iniciarCasos(raiz: HTMLElement, lamina: HTMLElement, ecos: SVGSV
             });
         });
         viajar(li);
-        reloj = window.setTimeout(() => paso(pasos, i + 1), PASO);
+        reloj = window.setTimeout(() => paso(pasos, i + 1), li.hasAttribute('data-escala') ? PASO * 1.6 : PASO);
     };
 
     const reproducir = (id: string) => {

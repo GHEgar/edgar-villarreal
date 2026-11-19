@@ -77,8 +77,6 @@ export const textosEs: Textos = {
     ],
     entrada:
         'Ingeniero Full-Stack y Forward Deployed Engineer (FDE) con más de 6 años de experiencia profesional diseñando, construyendo, desplegando y operando plataformas web de extremo a extremo en producción. Trabajo directo con responsables y usuarios finales para convertir requisitos ambiguos del mundo real en productos entregados: portales geoespaciales interactivos (SIG / WebGIS), exploradores de datos estadísticos, servicios de búsqueda pública, sistemas de formularios dinámicos y captura de datos, herramientas internas, APIs REST y la infraestructura que los sostiene. Dirigí la arquitectura frontend, los servicios backend y la infraestructura autoalojada de un ecosistema gubernamental de datos estadísticos y geográficos, y extraje ese trabajo en más de 20 librerías de código abierto publicadas en npm y PyPI. Ingeniero nativo en IA que construye con agentes LLM todos los días: harnesses de agentes, Agent Skills, servidores MCP, hooks, plugins, subagentes e ingeniería de contexto para flujos con varios repositorios. Fuerte en ownership de producto, liderazgo técnico, prototipado rápido, entrega de cara al cliente, documentación y acompañamiento a usuarios no técnicos.',
-    entradaCorta:
-        'Construyo plataformas web de extremo a extremo: el modelo de datos, los servicios de mapas y la interfaz que usa la gente. Trabajo directo con quien las necesita para convertir requisitos ambiguos en productos entregados, y construyo con agentes de IA todos los días: harnesses, skills, servidores MCP y hooks. React y TypeScript al frente, Python y FastAPI detrás, GeoServer y PostGIS para los datos.',
     principios: [
         {
             titulo: 'Reproducible antes que ingenioso',

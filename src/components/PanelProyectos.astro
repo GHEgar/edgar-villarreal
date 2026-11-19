@@ -44,6 +44,9 @@ const comunes = (i: number) => {
                 <button type="button" class="icono-boton ver-casos" aria-pressed="false" aria-label={eco.textos.casos} data-tip={eco.textos.casos}>
                     <svg viewBox="0 -2 16 16" aria-hidden="true"><circle cx="2" cy="10" r="1.6" /><path d="M3.5 10H7Q9 10 9 8V4Q9 2 11 2H12.5" pathLength="1" class="traza" /><path d="M12 0L15 2L12 4Z" class="punta" /></svg>
                 </button>
+                <button type="button" class="icono-boton ver-leyenda" aria-pressed="false" aria-label={eco.textos.verLeyenda} data-tip={eco.textos.verLeyenda}>
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="4" height="3" rx="1" /><path d="M8 4H14M8 8H14M8 12H14" /><circle cx="4" cy="8" r="1.2" class="punta" /><path d="M2.5 12H5.5" /></svg>
+                </button>
                 <button type="button" class="icono-boton alternar-panel" aria-label={eco.textos.panel[1]} data-abrir={eco.textos.panel[0]} data-cerrar={eco.textos.panel[1]}>
                     <svg viewBox="0 0 16 16" aria-hidden="true" class="cerrar"><path d="M3 3L13 13M13 3L3 13" /></svg>
                     <svg viewBox="0 0 16 16" aria-hidden="true" class="abrir"><circle cx="8" cy="8" r="7" class="aro" /><path d="M8 7.2V11.5" /><circle cx="8" cy="4.8" r="0.9" class="punta brinco" /></svg>
@@ -61,8 +64,12 @@ const comunes = (i: number) => {
                 ))}
             </div>
             <svg class="cielo cielo-movil" viewBox={`0 0 ${MOVIL_ANCHO} ${MOVIL_ALTO}`} role="img" aria-label={t.constelacionMovil(proyectos.length)} set:html={svgConstelacionMovil} />
-            <svg class="eco eco-movil eco-bajo" preserveAspectRatio="xMidYMin meet" viewBox={`0 ${ECO.movilY0} ${ECO.movilAncho} ${ECO.movilAlto}`} aria-hidden="true" set:html={eco.svgMovil.bajo} />
-            <svg class="eco eco-movil" preserveAspectRatio="xMidYMin meet" viewBox={`0 ${ECO.movilY0} ${ECO.movilAncho} ${ECO.movilAlto}`} role="img" aria-label={eco.textos.aria(eco.componentes.length)} inert set:html={eco.svgMovil.principal} />
+            {eco.svgsMovil.map((v, i) => (
+                <Fragment>
+                    <svg class="eco eco-movil eco-bajo" data-movil={i} preserveAspectRatio="xMidYMin meet" viewBox={`0 ${ECO.movilY0} ${ECO.movilAncho} ${v.alto}`} aria-hidden="true" set:html={v.bajo} />
+                    <svg class="eco eco-movil" data-movil={i} preserveAspectRatio="xMidYMin meet" viewBox={`0 ${ECO.movilY0} ${ECO.movilAncho} ${v.alto}`} role="img" aria-label={eco.textos.aria(eco.componentes.length)} inert set:html={v.principal} />
+                </Fragment>
+            ))}
             <div class="fichas modal" aria-live="polite">
                 <button type="button" class="cerrar-modal" aria-label={t.cerrarFicha}>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
@@ -130,6 +137,9 @@ const comunes = (i: number) => {
                 ))}
             </div>
             <div class="eco-panel" aria-live="polite">
+                <button type="button" class="cerrar-modal cerrar-eco-movil" aria-label={eco.textos.panel[1]}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </button>
                 <article class="eco-ficha" data-id="">
                     <span class="serie">{eco.textos.serie}</span>
                     <h3>{eco.textos.titulo}</h3>
@@ -166,21 +176,26 @@ const comunes = (i: number) => {
                 {
                     eco.fichas.map((c) => (
                         <article class="eco-ficha" data-id={c.id} hidden>
-                            <span class="serie">{c.serie}</span>
+                            <span class="serie">
+                                <span class:list={['red', c.internet ? 'internet' : 'local']}>{c.internet ? 'Internet' : 'Local'}</span>
+                                {'capa' in c && <span>{c.serie}</span>}
+                            </span>
                             <h3>{c.rol}</h3>
                             <span class="repo">{c.detalle}</span>
                             <p class="descripcion">{c.descripcion}</p>
                             {'specs' in c && c.specs.length > 0 && (
                                 <dl class="specs">
                                     <dt>{eco.textos.specs}</dt>
-                                    <dd>{c.specs.map((x) => <span>{x}</span>)}</dd>
+                                    <dd>
+                                        <ul class="lista-specs">{c.specs.map((x) => <li>{x}</li>)}</ul>
+                                    </dd>
                                 </dl>
                             )}
                             <dl class="specs opciones">
-                                {[c.tecnologias, ...(opciones[c.id] ?? (c.id.startsWith('vm-') ? opcionesVm : []))].map((lista, i) => (
+                                {('capa' in c ? [c.tecnologias, ...(opciones[c.id] ?? [])] : [[], ...opcionesVm]).map((lista, i) => lista.length > 0 && (
                                     <div class:list={{ elegido: i === 0 }}>
                                         <dt>{eco.textos.opciones[i]}</dt>
-                                        <dd>{lista.map((x) => <span>{x}</span>)}</dd>
+                                        <dd>{lista.map((x) => <span class="insignia">{x}</span>)}</dd>
                                     </div>
                                 ))}
                             </dl>

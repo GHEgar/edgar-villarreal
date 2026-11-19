@@ -6,6 +6,7 @@ import { iniciarEntrada } from './entrada';
 import { iniciarNavegacion } from './navegacion';
 import { iniciarSecciones } from './secciones';
 import { iniciarTema } from './tema';
+import { iniciarTitulos } from './titulos';
 import { iniciarTramos } from './tramos';
 
 const escena = document.getElementById('escena');
@@ -28,10 +29,12 @@ if (escena) {
     ctx.etiquetaTema = tema.etiqueta;
     ctx.siguienteFondo = (x, y) => campoApi?.siguienteFondo(x, y) ?? '';
     ctx.fondoSiguiente = () => campoApi?.fondoSiguiente() ?? '';
+    ctx.fondoActual = () => campoApi?.fondoActual() ?? '';
     ctx.siguientePolvo = (x, y) => campoApi?.siguientePolvo(x, y) ?? '';
     ctx.polvoSiguiente = () => campoApi?.polvoSiguiente() ?? '';
     iniciarTramos(ctx);
     iniciarNavegacion(ctx);
     iniciarSecciones(escena);
     iniciarEnlace(ctx);
+    iniciarTitulos(escena);
 }

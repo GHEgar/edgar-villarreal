@@ -26,6 +26,7 @@ export interface Contexto {
     etiquetaTema: () => string;
     siguienteFondo: (x: number, y: number) => string;
     fondoSiguiente: () => string;
+    fondoActual: () => string;
     siguientePolvo: (x: number, y: number) => string;
     polvoSiguiente: () => string;
     jalarCuerda: () => boolean;
@@ -40,6 +41,7 @@ export function crearContexto(escena: HTMLElement): Contexto {
         etiquetaTema: () => 'Cambiar tema',
         siguienteFondo: () => '',
         fondoSiguiente: () => '',
+        fondoActual: () => '',
         siguientePolvo: () => '',
         polvoSiguiente: () => '',
         jalarCuerda: () => false,

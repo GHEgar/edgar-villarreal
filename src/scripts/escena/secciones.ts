@@ -38,7 +38,20 @@ function iniciarConstelacion(escena: HTMLElement) {
     const animados = cielos.map((c) => {
         const movil = c.classList.contains('cielo-movil');
         const puntos = movil ? libre.movil : libre.amplio;
-        return puntos.length ? crearCielo(c, puntos, vecinos, movil ? MOVIL : AMPLIO) : null;
+        if (!puntos.length) return null;
+        const cielo = crearCielo(c, puntos, vecinos, movil ? MOVIL : AMPLIO);
+        if (movil) {
+            let previa = -1;
+            new ResizeObserver(([e]) => {
+                const { width, height } = e?.contentRect ?? { width: 0, height: 0 };
+                if (!width || !height) return;
+                const k = Math.min(1, Math.max(0.72, (height / width) * (MOVIL.ancho / MOVIL.alto)));
+                if (Math.abs(k - previa) < 0.01) return;
+                previa = k;
+                cielo.ajustar(k);
+            }).observe(c);
+        }
+        return cielo;
     });
     let elegido: number | null = null;
     const nodoDe = (i: number) => escena.querySelector(`.cielo-movil .nodo[data-i="${i}"]`);

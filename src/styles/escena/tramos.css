@@ -456,13 +456,11 @@
 .encabezado-quien {
     display: grid;
     gap: 0.75rem;
-    justify-self: start;
-    width: fit-content;
+    justify-self: stretch;
 }
 
 .quien .nota {
-    width: 0;
-    min-width: 100%;
+    max-width: 110ch;
     margin: 0;
     color: var(--color-muted);
     text-wrap: pretty;
@@ -830,5 +828,37 @@
     .nombre-titulo .carro::after,
     .nota .escrito.carro::after {
         animation: none;
+    }
+}
+
+@media (max-width: 40rem) {
+    :is(.titulo-fila, .escenario > .titulo-seccion, .encabezado-quien) {
+        transition:
+            translate 600ms cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 400ms ease;
+    }
+
+    :root:is([data-entrada], [data-presentando]) :is(.titulo-fila, .escenario > .titulo-seccion, .encabezado-quien) {
+        opacity: 0;
+        translate: 0 2.5rem;
+    }
+}
+
+@media (max-width: 40rem) {
+    .escenario {
+        padding-bottom: 0.9rem;
+    }
+
+    .escenario .titulo-seccion {
+        padding-top: 0;
+        padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    }
+
+    .progreso {
+        --reserva-cuerda: 48;
+    }
+
+    #escena:not([data-pos='center']) .progreso {
+        --reserva-cuerda: 90;
     }
 }

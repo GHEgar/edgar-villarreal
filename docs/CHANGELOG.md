@@ -5,6 +5,64 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.17.0] - 2026-11-19
+
+### Agregado
+
+- Botones de cabecera para tema, fondo, color de partículas, idioma y CV, todos como íconos con
+  tooltip: el idioma es una burbuja con las siglas del actual (MX o US) y el CV un documento con
+  sus siglas. El fondo rota solo y su ícono se va coloreando conforme se acerca el siguiente
+  cambio; al elegirlo queda fijo y manteniéndolo presionado vuelve la rotación.
+- En celular las acciones de la cabecera se apilan en vertical en el inicio y, al bajar, se van
+  guardando en el botón de ajustes, cuyo ícono se dibuja trazo a trazo.
+- Accesos a LinkedIn, GitHub, GitLab, npm, PyPI, Scilit, WhatsApp y Gmail en la esquina inferior izquierda
+  del inicio; se desvanecen uno a uno al salir y en celular quedan en un botón junto a ajustes que
+  los despliega en columna bajo su ícono, sobre el fondo.
+- Menú con íconos en celular y botón para mostrar la leyenda del Ecosistema.
+- Íconos con tooltip para las capas del Ecosistema cuando el ancho no alcanza o el panel está
+  abierto.
+- Tecnologías del CV que faltaban en el mosaico, con logos oficiales donde existen (PostGIS,
+  GeoServer, PROJ, H3, PMTiles, Martin, deck.gl, SeaweedFS, Docker Compose, Playwright, Loki, mypy,
+  systemd) y monograma en el resto.
+
+### Cambiado
+
+- El logo lleva al inicio jalando la cuerda; la E sigue tomando el color de las partículas, la P
+  conserva el cañón, y la A y la V ya no cambian con el tema ni con el fondo.
+- El título de cada sección llega desde su opción del menú, que se oculta y deja que el resto se
+  reacomode.
+- En celular los títulos esperan a que termine la animación del nombre y se alinean con el logo,
+  las secciones ganan espacio arriba y margen abajo, el menú reparte sus íconos en partes iguales,
+  la cuerda de progreso se aparta del botón de ajustes y las contribuciones bajan un poco.
+- En celular la constelación y el diagrama se comprimen en vertical para ocupar todo el ancho en
+  pantallas bajas, la constelación se reparte a lo ancho y el panel del Ecosistema usa el mismo
+  estilo que las fichas de Proyectos y Tecnologías, con su X dentro.
+- El fondo de calles muestra ahora desde el cruce de Periférico y López Mateos hasta la Minerva,
+  encuadrados en cualquier pantalla; el crédito de OpenStreetMap va al pie, bajo los paneles, y en
+  celular la cuerda de progreso se detiene antes de los botones de la cabecera.
+- El submenú ofrece solo la otra opción (Ecosistema o Proyectos, Contacto). Contacto sale de la
+  cabecera.
+- El pico de tráfico escala de forma progresiva: una máquina se satura, se abre otra con su enlace
+  y los pulsos se reparten, hasta cuatro. Las capas son rectángulos reales en lugar de filtros.
+- El panel de una máquina muestra su red como insignia (Internet o Local), los requisitos en lista
+  y solo las alternativas de software, como insignias de contorno.
+- En celular el panel crece hasta tres cuartos de la pantalla y, al reproducir un caso, se reduce a
+  los pasos con su botón para detener. Las acciones del Ecosistema van más chicas en la fila del
+  título.
+- Quién soy muestra el resumen completo del CV, con un ancho que se adapta a la sección.
+
+### Corregido
+
+- Volver al inicio desde el logo o desde «Volver arriba» ya no se detiene a medio camino.
+- Las capas de las máquinas ya no se ven en la vista de Proyectos, y su título ya no reserva
+  espacio para las acciones del Ecosistema.
+- En pantallas táctiles los botones del Ecosistema ya no se quedan marcados tras tocarlos.
+- Las ráfagas del pico de tráfico ya no se aplican al monitoreo ni a la réplica.
+
+### Eliminado
+
+- El dibujo de la V según el fondo y el neón de la A.
+
 ## [0.16.0] - 2026-11-18
 
 ### Agregado

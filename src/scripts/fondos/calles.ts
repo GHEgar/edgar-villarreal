@@ -7,6 +7,7 @@ const TRAMOS = 4;
 interface Datos {
     ancho: number;
     alto: number;
+    interes?: [number, number, number, number];
     mayores: number[][];
     menores: number[][];
 }
@@ -60,9 +61,13 @@ export function crearCalles(tinta: Tinta, avisar: () => void): Fondo {
 
     const ajustar = (l: Lienzo) => {
         if (!datos) return;
-        const s = Math.max(l.w / datos.ancho, l.h / datos.alto);
-        const ox = (l.w - datos.ancho * s) / 2;
-        const oy = (l.h - datos.alto * s) / 2;
+        const [ix0, iy0, ix1, iy1] = datos.interes ?? [0, 0, datos.ancho, datos.alto];
+        const cubre = Math.max(l.w / datos.ancho, l.h / datos.alto);
+        const s = Math.max(cubre, Math.min(l.w / (ix1 - ix0), l.h / (iy1 - iy0)) * 0.94);
+        const centrar = (lado: number, total: number, a: number, b: number) =>
+            Math.min(0, Math.max(lado - total * s, lado / 2 - ((a + b) / 2) * s));
+        const ox = centrar(l.w, datos.ancho, ix0, ix1);
+        const oy = centrar(l.h, datos.alto, iy0, iy1);
         const via = (d: number[], mayor: boolean): Via => {
             const puntos = decodificar(d, s, ox, oy);
             return { puntos, mayor, caja: cajaDe(puntos) };

@@ -298,3 +298,15 @@ svg.eco[data-variante='0'] {
         display: block;
     }
 }
+
+@media (max-width: 40rem) {
+    .lamina > svg.eco-movil[data-movil]:not([data-movil='0']),
+    .lamina:is([data-movil='1'], [data-movil='2']) > svg.eco-movil[data-movil='0'] {
+        display: none;
+    }
+
+    .lamina[data-movil='1'] > svg.eco-movil[data-movil='1'],
+    .lamina[data-movil='2'] > svg.eco-movil[data-movil='2'] {
+        display: block;
+    }
+}

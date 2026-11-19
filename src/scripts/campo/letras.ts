@@ -1,10 +1,6 @@
 import { tonosPolvo } from '../../config/campo';
 import { hexARgb } from './color';
-import type { IdFondo } from '../fondos/tipos';
-import { dibujarV } from './v';
 import type { Rgb } from './tipos';
-
-const SVG = 'http://www.w3.org/2000/svg';
 
 const CLAVE = 'polvo';
 
@@ -64,53 +60,6 @@ export function crearLetras(nombre: HTMLElement) {
         }, 1200);
     };
 
-    const crear = <K extends keyof SVGElementTagNameMap>(etiqueta: K, atributos: Record<string, string>) => {
-        const el = document.createElementNS(SVG, etiqueta);
-        for (const [k, v] of Object.entries(atributos)) el.setAttribute(k, v);
-        return el;
-    };
-
-    let pedidoV = 0;
-    const vestirV = (id: IdFondo) => {
-        const pedido = ++pedidoV;
-        const animada = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        nombre.querySelectorAll<SVGSVGElement>('.letras .marca-v').forEach((svg, i) => {
-            dibujarV(id, `v${i}`, animada).then((contenido) => {
-                if (pedido !== pedidoV) return;
-                svg.innerHTML = contenido;
-            });
-        });
-    };
-
-    const neonA = () => {
-        nombre.querySelectorAll<SVGSVGElement>('.letras .marca-a').forEach((svg, i) => {
-            const d = svg.querySelector(':scope > path')?.getAttribute('d');
-            if (!d || svg.querySelector('.neon')) return;
-            const defs = svg.querySelector('defs') ?? crear('defs', {});
-            const degradado = crear('linearGradient', { id: `degradado-neon-${i}`, gradientUnits: 'userSpaceOnUse', x1: '0', y1: '40', x2: '0', y2: '72' });
-            degradado.append(crear('stop', { offset: '0', 'stop-color': '#fff' }), crear('stop', { offset: '1', 'stop-color': '#000' }));
-            const mascara = crear('mask', { id: `mascara-neon-${i}`, maskUnits: 'userSpaceOnUse', x: '0', y: '0', width: '100', height: '100' });
-            mascara.append(
-                crear('path', { d, fill: 'none', stroke: `url(#degradado-neon-${i})` }),
-                crear('path', { d: 'M50 22L22 78H78Z', fill: `url(#degradado-neon-${i})`, stroke: 'none' })
-            );
-            const filtros = [1.4, 4, 9].map((desvio, k) => {
-                const filtro = crear('filter', { id: `neon-${i}-${k}`, x: '-60%', y: '-60%', width: '220%', height: '220%' });
-                filtro.append(crear('feGaussianBlur', { stdDeviation: String(desvio) }));
-                return filtro;
-            });
-            defs.append(degradado, mascara, ...filtros);
-            if (!defs.parentNode) svg.prepend(defs);
-            const grupo = crear('g', { class: 'neon', mask: `url(#mascara-neon-${i})` });
-            grupo.append(
-                crear('path', { d: 'M50 24L27 70H73Z', class: 'relleno', filter: `url(#neon-${i}-2)`, opacity: '0.75', transform: 'translate(0 5)' }),
-                crear('path', { d, 'stroke-width': '18', filter: `url(#neon-${i}-1)`, opacity: '0.7', transform: 'translate(0 2)' }),
-                crear('path', { d, 'stroke-width': '12', filter: `url(#neon-${i}-0)`, opacity: '0.85' })
-            );
-            svg.insertBefore(grupo, svg.querySelector(':scope > path'));
-        });
-    };
-
     const encenderPerilla = () => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         nombre.querySelectorAll<SVGPathElement>('.letras .marca-e .perilla path').forEach((p) =>
@@ -133,13 +82,11 @@ export function crearLetras(nombre: HTMLElement) {
     };
 
     tenir();
-    neonA();
 
     return {
         temblar,
         girarP,
         cajaP,
-        vestirV,
         siguienteTono,
         tono: () => tono,
         tonoSiguiente: () => tonosPolvo[(indice + 1) % tonosPolvo.length]?.nombre ?? '',

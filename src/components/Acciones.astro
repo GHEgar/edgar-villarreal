@@ -1,26 +1,55 @@
 ---
-import { mail, renderIcon } from 'tesela';
 import { version } from '../../package.json';
 import { idiomaDe, ui } from '../data/idioma';
 import { novedadesDe } from '../data/novedades';
+import { correos, enlaces, whatsapp } from '../data/perfil';
+import { marca } from '../data/secciones/leyenda';
+import { mail, renderIcon } from 'tesela';
 
 const idioma = idiomaDe(Astro.url);
 const t = ui[idioma];
 const novedades = novedadesDe(idioma);
+const perfiles = [
+    ...enlaces.map((e) => ({ nombre: e.nombre, url: e.url, icono: marca(e.nombre), externo: true })),
+    ...(whatsapp ? [{ nombre: 'WhatsApp', url: `https://wa.me/${whatsapp}`, icono: marca('WhatsApp'), externo: true }] : []),
+    ...correos.slice(0, 1).map((c) => ({ nombre: c.dir, url: `mailto:${c.dir}`, icono: marca(c.nombre), externo: false })),
+];
+const actual = idioma === 'es' ? 'MX' : 'US';
 const fecha = new Intl.DateTimeFormat(t.lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<div class="acciones-cabecera">
-    <a class="accion ir-contacto" href="#contacto" aria-label={t.irContacto} title={t.contacto}>
-        <Fragment set:html={renderIcon(mail, { size: 24, stroke: 1.75 })} />
+<div class="acciones-cabecera" data-plegados="0">
+    <button type="button" class="accion ajustes" aria-expanded="false" aria-label={t.ajustes} data-tip={t.ajustes}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h9" class="parte" pathLength="1" /><circle cx="16" cy="6" r="2" class="parte" pathLength="1" />
+            <path d="M4 12h3M11 12h9" class="parte" pathLength="1" /><circle cx="9" cy="12" r="2" class="parte" pathLength="1" />
+            <path d="M4 18h11" class="parte" pathLength="1" /><circle cx="18" cy="18" r="2" class="parte" pathLength="1" />
+        </svg>
+    </button>
+    <button type="button" class="accion redes" aria-expanded="false" aria-label={t.redes} data-tip={t.redes}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1" /></svg>
+    </button>
+    <button type="button" class="accion control tema" data-orden="0"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+    <button type="button" class="accion control fondo" data-orden="1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"></svg>
+    </button>
+    <button type="button" class="accion control polvo" data-orden="2"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+    <a class="accion idioma" data-orden="3" href={t.cambiar.ruta} hreflang={t.cambiar.hreflang} aria-label={t.cambiar.etiqueta} data-tip={t.cambiar.etiqueta}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5Z" /><text x="12" y="12.4" class="letras-icono">{actual}</text></svg>
     </a>
-    <a class="accion siglas idioma" href={t.cambiar.ruta} hreflang={t.cambiar.hreflang} aria-label={t.cambiar.etiqueta} title={t.cambiar.etiqueta}>
-        {t.cambiar.texto.split('').map((c) => <span>{c}</span>)}
-    </a>
-    <a class="accion siglas pdf" href="/edgar-villarreal-cv.pdf" download="edgar-villarreal-cv.pdf" aria-label={t.descargarCv} title={t.cvPdf}>
-        <span>P</span><span>D</span><span>F</span>
+    <a class="accion pdf" data-orden="4" href="/edgar-villarreal-cv.pdf" download="edgar-villarreal-cv.pdf" aria-label={t.descargarCv} data-tip={t.cvPdf}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" /><path d="M14 3v5h5" /><text x="12" y="17.2" class="letras-icono flecha-pdf">CV</text></svg>
     </a>
 </div>
+<nav class="perfiles" aria-label={t.redes}>
+    {
+        perfiles.map((p, i) => (
+            <a href={p.url} style={`--i: ${i}`} aria-label={p.nombre} data-tip={p.nombre} target={p.externo ? '_blank' : undefined} rel={p.externo ? 'noopener me' : undefined}>
+                {p.icono ? <svg viewBox="0 0 24 24" aria-hidden="true" set:html={p.icono} /> : <Fragment set:html={renderIcon(mail, { size: 24, stroke: 1.75 })} />}
+            </a>
+        ))
+    }
+</nav>
 <a class="atribucion" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Guadalajara · © OpenStreetMap</a>
 <button type="button" class="version" aria-haspopup="dialog" aria-label={t.verNovedades} title={t.novedades}>v{version}</button>
 <dialog class="novedades" aria-labelledby="titulo-novedades">

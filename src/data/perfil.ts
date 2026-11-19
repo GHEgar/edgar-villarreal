@@ -16,6 +16,7 @@ export const enlaces = [
     { nombre: 'PyPI', url: 'https://pypi.org/user/PYEgar/' },
     { nombre: 'Scilit', url: 'https://www.scilit.com/scholars/019f2a1a709571068b8917ed035c4db4' },
 ];
+export const whatsapp = '523327258020';
 export const desde = { informatica: 2007, programando: 2020 };
 
 export interface Puesto {
@@ -38,7 +39,6 @@ export interface Textos {
     resumen: string;
     trayectoria: Puesto[];
     entrada: string;
-    entradaCorta: string;
     principios: { titulo: string; texto: string }[];
 }
 

@@ -15,6 +15,8 @@ const alias: Record<string, string> = {
     alpine: 'alpine linux',
     h3: 'h3 uber',
     'openid connect': 'openid',
+    openapi: 'openapi initiative',
+    jwt: 'json web tokens',
 };
 
 export const icono = (nombre: string) =>
@@ -42,6 +44,12 @@ export const stack = [
             'MUI',
             'React Router',
             'Zod',
+            'HTML5',
+            'CSS',
+            'TanStack',
+            'SVG',
+            'WebGL',
+            'deck.gl',
         ],
     },
     {
@@ -54,6 +62,13 @@ export const stack = [
             'QGIS',
             'PROJ',
             'H3',
+            'GDAL',
+            'OpenStreetMap',
+            'PMTiles',
+            'Martin',
+            'tippecanoe',
+            'GeoJSON',
+            'OGC',
         ],
     },
     {
@@ -70,6 +85,14 @@ export const stack = [
             'LangGraph',
             'Model Context Protocol',
             'OpenID Connect',
+            'Rust',
+            'Django REST Framework',
+            'Alembic',
+            'OpenAPI',
+            'JWT',
+            'Anthropic',
+            'Ollama',
+            'OpenCode',
         ],
     },
     {
@@ -81,6 +104,7 @@ export const stack = [
             'DuckDB',
             'MinIO',
             'pandas',
+            'SeaweedFS',
         ],
     },
     {
@@ -93,6 +117,10 @@ export const stack = [
             'Terraform',
             'Google Cloud',
             'Cloudflare',
+            'Docker Compose',
+            'Proxmox',
+            'Cloudflare Workers',
+            'GitHub Pages',
         ],
     },
     {
@@ -111,6 +139,12 @@ export const stack = [
             'Biome',
             'Prometheus',
             'Sentry',
+            'Grafana',
+            'Loki',
+            'GlitchTip',
+            'mypy',
+            'pnpm',
+            'Conventional Commits',
         ],
     },
     {
@@ -150,6 +184,22 @@ export const herramientas: Record<string, Herramienta> = {
     Context7: { tipo: 'MCP', logo: 'context7', invertir: true },
     anatomy: { tipo: 'skill', sigla: 'A' },
     'find-skills': { tipo: 'skill', logo: 'skills', invertir: true },
+};
+
+export const logosTec: Record<string, string> = {
+    'deck.gl': 'deck-gl.png',
+    PostGIS: 'postgis.svg',
+    GeoServer: 'geoserver.png',
+    PROJ: 'proj.png',
+    H3: 'h3.svg',
+    PMTiles: 'pmtiles.png',
+    Martin: 'martin.png',
+    SeaweedFS: 'seaweedfs.png',
+    'Docker Compose': 'docker-compose.png',
+    Playwright: 'playwright.svg',
+    Loki: 'loki.png',
+    mypy: 'mypy.svg',
+    systemd: 'systemd.svg',
 };
 
 export const POLO = 'Claude Code';

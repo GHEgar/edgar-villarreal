@@ -23,7 +23,7 @@ export function iniciarTema(campoApi: { leerPaleta: () => void } | undefined) {
     };
 
     const origenA = (): [number, number] => {
-        const a = Array.from(document.querySelectorAll<HTMLElement>('#nombre .rumbo[data-letra="A"]')).find(
+        const a = Array.from(document.querySelectorAll<HTMLElement>('.accion.tema')).find(
             (b) => b.getClientRects().length > 0
         );
         const r = a?.getBoundingClientRect();

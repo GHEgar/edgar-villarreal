@@ -46,12 +46,13 @@ export function crearViajeros(ecos: SVGSVGElement[]): Viajeros {
         parar();
         tramos = ecos.flatMap((svg) => {
             const caminos = Array.from(svg.querySelectorAll<SVGPathElement>(`.eco-arista${par}, .enlace-replica${par}`));
-            return caminos.flatMap((camino) => Array.from({ length: cuantos }, (_, k) => {
+            const porCamino = Math.max(1, Math.ceil(cuantos / caminos.length));
+            return caminos.flatMap((camino, c) => Array.from({ length: porCamino }, (_, k) => {
                 const g = document.createElementNS(SVG, 'g');
                 g.setAttribute('class', `viajero ${icono}${PELIGRO.has(icono) ? ' peligro' : ''}`);
                 g.innerHTML = `<g class="marca"><circle r="9" class="fondo"/><g class="icono">${ICONOS[icono] ?? ICONOS.punto}</g></g>`;
                 svg.appendChild(g);
-                return { g, camino, fase: k / cuantos };
+                return { g, camino, fase: (k + c / caminos.length) / porCamino };
             }));
         });
         if (quieto()) {

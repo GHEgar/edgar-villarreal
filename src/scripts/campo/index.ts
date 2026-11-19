@@ -279,9 +279,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
 
     const siguienteFondo = (x: number, y: number) => {
         sincronizar();
-        const nombreFondo = relieve.siguiente(x, y, ahora);
-        letras.vestirV(relieve.id());
-        return nombreFondo;
+        return relieve.siguiente(x, y, ahora);
     };
 
     const siguientePolvo = (x: number, y: number) => {
@@ -293,7 +291,6 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
     };
 
     entintarTodo();
-    letras.vestirV(relieve.id());
     medir();
     if (document.fonts?.ready) document.fonts.ready.then(medir);
     despertar();
@@ -302,6 +299,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         leerPaleta: entintarTodo,
         siguienteFondo,
         fondoSiguiente: relieve.siguienteNombre,
+        fondoActual: relieve.nombre,
         siguientePolvo,
         polvoSiguiente: letras.tonoSiguiente,
     };

@@ -52,6 +52,10 @@ const estirado = (p: Plano, f: number): Plano => ({
 
 export const altoDe = (f: number) => ECO.alto + Math.round((BANDAS.datos - BANDAS.entrada) * (f - 1));
 
+export const COMPRESIONES = [1, 0.92, 0.84];
+
+const altoMovilDe = (f: number) => ECO.movilAlto - Math.round(455 * (1 - f));
+
 export const ECO = { y0: -14, ancho: 1200, alto: 550, movilY0: -12, movilAncho: 400, movilAlto: 600 };
 
 const poligono = (lados: number, r: number, giro: number) =>
@@ -98,14 +102,15 @@ function plano(base: Plano, movil: boolean, L: Local, f = 1) {
         return `<g class="eco-capa" style="--n:${nivel(k.id)}"><path class="banda" d="M24 ${y}H1176"/>` +
             `<text class="capa-etq" x="${entrada ? 42 : 24}" y="${y - 12}">${k.nombre.toUpperCase()}${entrada ? '<tspan class="waf-etq" dx="6">WAF</tspan>' : ''}</text></g>`;
     }).join('') : `<g class="eco-capa" style="--n:0"><text class="capa-etq" x="34" y="17.5"><tspan class="waf-etq">WAF</tspan></text></g>`;
-    const pre = movil ? 'm' : `a${Math.round(f * 100)}`;
+    const pre = `${movil ? 'm' : 'a'}${Math.round(f * 100)}`;
     const cajas = L.maquinas.map((m, i) => {
         const [x, y, w, h] = caja(m.miembros.map(punto), p.pad);
         const t = movil ? 12 : 16;
         const puerta = m.entrante ? ABIERTA : m.exterior ? SALIDA : '<circle r="2.6"/>';
         return `<g class="vm${m.interna ? ' interna' : ''}${m.escalable ? ' escalable' : ''} ${m.exterior ? 'exterior' : 'cerrada'}" data-id="${m.id}" data-miembros="${m.miembros.join(' ')}" tabindex="0" role="button" ` +
             `aria-label="${esc(m.rol)}: ${m.miembros.map(L.rolDe).join(', ')}" style="--k:${i}">` +
-            `<rect id="${pre}-vm-${m.id}" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="10" pathLength="1"/>` +
+            `${m.escalable ? `<rect class="capa-replica" data-capa="1" x="${f1(x + 6)}" y="${f1(y - 6)}" width="${f1(w)}" height="${f1(h)}" rx="10"/>` : ''}` +
+            `<rect id="${pre}-vm-${m.id}" class="caja" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="10" pathLength="1"/>` +
             `<text class="vm-etq" x="${f1(x + 10)}" y="${f1(y + t)}">${esc(m.rol.toUpperCase())}<tspan class="vm-detalle" dx="6">${esc(m.detalle)}</tspan></text>` +
             `<g class="puerta${m.entrante ? ' abierta' : ''}" transform="translate(${f1(x + w - 16)} ${f1(y)})">${puerta}</g></g>`;
     }).join('');
@@ -115,7 +120,7 @@ function plano(base: Plano, movil: boolean, L: Local, f = 1) {
         return `<path class="eco-arista${una ? ' unidireccional' : ''}"${una ? ` marker-end="url(#flecha-${pre})"` : ''} data-a="${a}" data-b="${b}" d="${d}" pathLength="1" style="--k:${k}"/>` +
             `<path class="paquete" data-a="${a}" data-b="${b}" d="${d}" pathLength="1"/>`;
     }).join('');
-    const [x0, y0, ancho, alto] = movil ? [0, ECO.movilY0, ECO.movilAncho, ECO.movilAlto] : [0, ECO.y0, ECO.ancho, altoDe(f)];
+    const [x0, y0, ancho, alto] = movil ? [0, ECO.movilY0, ECO.movilAncho, altoMovilDe(f)] : [0, ECO.y0, ECO.ancho, altoDe(f)];
     const malla = {
         x0, y0: Math.floor(y0 / 5) * 5, ancho, alto: alto + 5, corredores: p.corredores,
         obstaculos: L.maquinas.map((m) => caja(m.miembros.map(punto), p.pad)),
@@ -136,7 +141,15 @@ function plano(base: Plano, movil: boolean, L: Local, f = 1) {
     const marcador = `<defs><marker id="flecha-${pre}" viewBox="0 0 8 8" refX="${movil ? 17.5 : 15}" refY="4" markerWidth="${movil ? 5 : 7}" markerHeight="${movil ? 5 : 7}" markerUnits="userSpaceOnUse" orient="auto">` +
         `<path d="M0 0L8 4L0 8Z" class="punta"/></marker>`;
     const waf = p.capas ? escudo(30, BANDAS.entrada - 15.5, L.waf) : escudo(22, 14, L.waf);
-    const principal = `${marcador}</defs><g class="cajas">${cajas}</g><g class="avenidas">${avenidas}</g><g class="enlaces">${tramos}</g>${nodos}${waf}`;
+    const ICONOS_CAPA: Record<string, string> = {
+        aplicaciones: 'M-6 -5H6V5H-6ZM-6 -2H6',
+        plataforma: 'M0 -6L5.2 -3V3L0 6L-5.2 3V-3Z',
+        datos: 'M-5 -3.5V3.5Q-5 5.5 0 5.5Q5 5.5 5 3.5V-3.5M-5 -3.5Q-5 -5.5 0 -5.5Q5 -5.5 5 -3.5Q5 -1.5 0 -1.5Q-5 -1.5 -5 -3.5',
+    };
+    const iconosCapa = p.capas ? L.capas.filter((k) => ICONOS_CAPA[k.id]).map((k) =>
+        `<g class="capa-ico" transform="translate(30 ${f1(estirar(BANDAS[k.id], f) - 15)})"><title>${esc(k.nombre)}</title>` +
+        `<circle r="11" class="toque-ico"/><path d="${ICONOS_CAPA[k.id]}"/></g>`).join('') : '';
+    const principal = `${marcador}</defs>${iconosCapa}<g class="cajas">${cajas}</g><g class="avenidas">${avenidas}</g><g class="enlaces">${tramos}</g>${nodos}${waf}`;
     return { principal, bajo: bandas };
 }
 
@@ -173,9 +186,12 @@ function armar(idioma: Idioma) {
         fichas: piezas.map((c) => ({
             ...c,
             serie: 'capa' in c ? `${nombreCapa(c.capa)}${c.interna ? T.interna : ''}` : T.infra(c.entrante ? 2 : c.exterior ? 1 : 0),
+            internet: 'capa' in c
+                ? !c.interna && (c.capa === 'entrada' || c.capa === 'externo' || EXTERIOR.has(c.id) || relaciones.some(([a, b, t]) => a === 'gateway' && b === c.id && t === 'expone'))
+                : c.exterior,
         })),
         svgs: ESTIRAMIENTOS.map((f) => ({ f, alto: altoDe(f), ...plano(AMPLIO, false, L, f) })),
-        svgMovil: plano(MOVIL, true, L),
+        svgsMovil: COMPRESIONES.map((f) => ({ f, alto: altoMovilDe(f), ...plano(MOVIL, true, L, f) })),
     };
 }
 

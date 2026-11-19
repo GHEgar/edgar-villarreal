@@ -8,7 +8,7 @@ export function vidrio(svg: SVGSVGElement) {
         panel.className = `panel-vm${g.classList.contains('interna') ? ' interna' : ''}`;
         panel.style.setProperty('--k', g.style.getPropertyValue('--k'));
         capa.append(panel);
-        return [g.querySelector('rect'), panel] as const;
+        return [g.querySelector('rect.caja'), panel] as const;
     });
     const pulir = () => {
         const base = capa.getBoundingClientRect();

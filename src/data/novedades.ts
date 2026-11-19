@@ -9,6 +9,12 @@ interface Novedad {
 
 const novedades: Novedad[] = [
     {
+        version: '0.17.0',
+        fecha: '2026-11-19',
+        es: ['Tema, fondo, partículas, idioma y CV como íconos en la cabecera; el logo lleva al inicio.', 'En celular la cabecera se pliega en un botón de ajustes al bajar, y el menú usa íconos.', 'El pico de tráfico escala máquina por máquina.', 'Más tecnologías del CV en el mosaico.'],
+        en: ['Theme, background, particles, language and CV as header icons; the logo takes you home.', 'On mobile the header folds into a settings button as you scroll, and the menu uses icons.', 'The traffic spike scales machine by machine.', 'More technologies from the CV in the mosaic.'],
+    },
+    {
         version: '0.16.0',
         fecha: '2026-11-18',
         es: ['Casos de uso animados en el Ecosistema por categoría: ataques, credenciales robadas, agentes de IA, secretos, fallas, desastres, picos de tráfico y despliegues sin caída.', 'Cada sección y caso de uso tiene su propio enlace, sin #.', 'Alternativas de código abierto y comerciales para cada componente.', 'Submenús en la navegación para Proyectos, Ecosistema, Quién soy y Contacto.', 'Esta ventana de novedades.'],

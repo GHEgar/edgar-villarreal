@@ -1,5 +1,5 @@
 import { proyectos } from '../proyectos';
-import { herramientas, icono, POLO, stack } from '../stack';
+import { herramientas, icono, logosTec, POLO, stack } from '../stack';
 
 export const usos = (t: string) => proyectos.filter((p) => p.tecnologias.includes(t)).length;
 export const total = proyectos.length;
@@ -25,6 +25,7 @@ const ordenadas = stack.flatMap((g, grupo) =>
                 tipo: herramientas[t]?.tipo ?? null,
                 polo: t === POLO,
                 logo: herramientas[t]?.logo ?? null,
+                archivo: ic ? null : (logosTec[t] ?? null),
                 logoOscuro: herramientas[t]?.oscuro ?? null,
                 invertir: herramientas[t]?.invertir ?? false,
                 primera: k === 0,

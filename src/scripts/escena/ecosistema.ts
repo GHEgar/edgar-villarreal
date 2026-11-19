@@ -29,12 +29,23 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
 
     let base = '';
 
+    const moviles = ecos.filter((svg) => svg.dataset.movil).map((svg) => svg.viewBox.baseVal.width / svg.viewBox.baseVal.height);
+    new ResizeObserver(([e]) => {
+        const { width, height } = e?.contentRect ?? { width: 0, height: 0 };
+        if (!height || !width) return;
+        const ratio = width / height;
+        const i = moviles.findIndex((p) => p >= ratio);
+        const elegido = String(i < 0 ? moviles.length - 1 : i);
+        if (lamina.dataset.movil !== elegido) lamina.dataset.movil = elegido;
+    }).observe(lamina);
+
     const desplazable = lamina.querySelector<HTMLElement>('.desplazable');
     const proporciones = ecos.filter((svg) => svg.dataset.variante).map((svg) => svg.viewBox.baseVal.width / svg.viewBox.baseVal.height);
     if (desplazable) {
         new ResizeObserver(([e]) => {
             const { width, height } = e?.contentRect ?? { width: 0, height: 0 };
             if (!height) return;
+            desplazable.classList.toggle('compacto', width < 1300);
             const ratio = width / height;
             const i = proporciones.reduce((m, p, k) => (p >= ratio ? k : m), 0);
             if (desplazable.dataset.variante === String(i)) return;
@@ -84,15 +95,24 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
         if (ficha) verFicha(id ?? base);
     };
 
+    let rotulada: Vista = 'proyectos';
     const rotular = (vista: Vista) => {
+        if (rotulada === vista) return;
+        rotulada = vista;
         const nombre = titulos.find((b) => b.dataset.vista === vista)?.textContent?.trim() ?? '';
         escena.querySelectorAll<HTMLElement>('.isla-ir[data-rumbo="top"]').forEach((b) => {
-            b.textContent = nombre;
+            const texto = b.querySelector('.texto');
+            if (texto) texto.textContent = nombre;
             b.dataset.texto = nombre;
             b.setAttribute('aria-label', `Ir a ${nombre}`);
             b.classList.remove('rotando');
             void b.offsetWidth;
             b.classList.add('rotando');
+        });
+        const otra: Vista = vista === 'ecosistema' ? 'proyectos' : 'ecosistema';
+        escena.querySelectorAll<HTMLElement>('.isla-grupo:has(.isla-ir[data-rumbo="top"]) .isla-sub [data-ir]').forEach((b) => {
+            b.dataset.ir = otra === 'ecosistema' ? 'ecosistema' : 'top';
+            b.textContent = titulos.find((x) => x.dataset.vista === otra)?.textContent?.trim() ?? '';
         });
         escena.querySelectorAll<HTMLElement>('.rumbo[data-rumbo="top"]').forEach((b) => {
             b.dataset.seccion = nombre;
@@ -106,7 +126,7 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
             alSalir();
             presentar();
         }
-        rotular(vista);
+        if (escena.dataset.pos === 'top') rotular(vista);
         lamina.dataset.vista = vista;
         titulos.forEach((b) => {
             b.hidden = b.dataset.vista !== vista;
@@ -145,6 +165,16 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
         panel(!abierto);
     });
     panel(!movil());
+    lamina.querySelector('.cerrar-eco-movil')?.addEventListener('click', () => {
+        if (!lamina.classList.contains('sin-panel')) panelBtn?.click();
+    });
+
+    const leyendaBtn = escena.querySelector<HTMLButtonElement>('.ver-leyenda');
+    leyendaBtn?.addEventListener('click', () => {
+        const activo = leyendaBtn.getAttribute('aria-pressed') !== 'true';
+        leyendaBtn.setAttribute('aria-pressed', String(activo));
+        lamina.classList.toggle('con-leyenda', activo);
+    });
 
     const todasBtn = escena.querySelector<HTMLButtonElement>('.ver-todas');
     todasBtn?.addEventListener('click', () => {
@@ -201,6 +231,7 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
     });
 
     new MutationObserver(() => {
+        rotular(escena.dataset.pos === 'top' ? (lamina.dataset.vista as Vista) : 'proyectos');
         if (escena.dataset.pos !== 'top') casos?.detener();
         if (escena.dataset.pos !== 'top' && fijo !== null) elegir(null);
     }).observe(escena, { attributes: true, attributeFilter: ['data-pos'] });

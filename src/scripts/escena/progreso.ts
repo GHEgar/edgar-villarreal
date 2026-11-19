@@ -40,7 +40,9 @@ export function iniciarProgreso(pagina: Pagina, barra: HTMLCanvasElement) {
     let cuenta: [number, number] | null = null;
     let tirando = false;
 
+    let reserva = 0;
     const ajustar = () => {
+        reserva = parseFloat(getComputedStyle(barra).getPropertyValue('--reserva-cuerda')) || 0;
         const dpr = window.devicePixelRatio || 1;
         barra.width = Math.round(barra.clientWidth * dpr);
         barra.height = Math.round(barra.clientHeight * dpr);
@@ -69,7 +71,7 @@ export function iniciarProgreso(pagina: Pagina, barra: HTMLCanvasElement) {
         const fase = ahora * 0.05;
         const lobulos = 1 + Math.max(0, Math.min(1, (p - CURVA) / TRANSICION));
         const amarre = Math.max(1, Math.min(AMARRE, largo / 2));
-        const ax = largo - COLGADO;
+        const ax = Math.min(largo, ancho - reserva) - COLGADO;
         ancla = ax;
         const despegue = largo > COLGADO * 2 ? DESPEGUE * (1 - Math.exp(-tiro / RIGIDEZ)) : 0;
         const jalada = (px: number) => despegue * (px <= ax ? Math.pow(px / ax, 1.6) : 1 - (0.35 * (px - ax)) / COLGADO);
@@ -205,10 +207,15 @@ export function iniciarProgreso(pagina: Pagina, barra: HTMLCanvasElement) {
     };
 
     window.addEventListener('scroll', pedir, { passive: true });
-    window.addEventListener('resize', () => {
+    new ResizeObserver(() => {
         ajustar();
         pedir();
-    });
+    }).observe(barra);
+    const escena = barra.closest<HTMLElement>('#escena');
+    if (escena) new MutationObserver(() => {
+        ajustar();
+        pedir();
+    }).observe(escena, { attributes: true, attributeFilter: ['data-pos'] });
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', pedir);
     new MutationObserver(pedir).observe(raiz, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
     ajustar();

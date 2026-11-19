@@ -40,7 +40,7 @@ const flecha = (icono: typeof chevronLeft) => renderIcon(icono, { size: 16, stro
                     ))
                 }
             </p>
-            <p class="nota" data-texto={perfil.entrada} data-corto={perfil.entradaCorta}><span class="escrito"></span><span class="pendiente">{perfil.entrada}</span></p>
+            <p class="nota" data-texto={perfil.entrada}><span class="escrito"></span><span class="pendiente">{perfil.entrada}</span></p>
         </header>
         <figure class="calendario" style={`--semanas: ${semanas}`} aria-label={t.calendario(github.total, activos)}>
             <div class="meses" aria-hidden="true">

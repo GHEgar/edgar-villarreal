@@ -48,9 +48,49 @@
     gap: 0.25rem;
 }
 
-.eco-ficha .opciones .elegido dd {
+.eco-ficha .opciones dd {
+    gap: 0.35rem;
+}
+
+.eco-ficha .insignia {
+    padding: 0.12rem 0.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-size: 0.74rem;
+}
+
+.eco-ficha .opciones .elegido .insignia {
+    border-color: var(--color-muted);
     color: var(--color-ink);
     font-weight: 600;
+}
+
+.eco-ficha .lista-specs {
+    display: grid;
+    gap: 0.2rem;
+    margin: 0;
+    padding-left: 1rem;
+    list-style: disc;
+}
+
+.eco-ficha .serie {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.eco-ficha .red {
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-muted) 16%, transparent);
+    color: var(--color-ink);
+    letter-spacing: 0.06em;
+}
+
+.eco-ficha .red.internet {
+    background: color-mix(in srgb, var(--tono-polvo, var(--color-activo)) 16%, transparent);
+    color: var(--tono-polvo, var(--color-activo));
 }
 
 .eco-ficha .opciones dd {
@@ -166,16 +206,24 @@
     }
 
     .lamina.constelacion[data-vista='ecosistema'] .eco-panel {
-        position: absolute;
-        inset: auto 0.75rem 0.75rem;
+        --h: 260;
+        position: fixed;
+        z-index: 5;
+        inset: auto 0.75rem calc(var(--pie) + 0.75rem);
         display: grid;
-        max-height: 45%;
-        padding: 0.9rem 1rem;
-        border: 1px solid var(--color-line);
-        border-radius: 0.75rem;
-        background: color-mix(in oklch, var(--color-surface) 92%, transparent);
+        gap: 0.9rem;
+        max-height: min(75svh, calc(100svh - var(--cabecera) - var(--pie) - 1.5rem));
+        padding: 1.1rem 1.1rem 1.2rem;
+        border: 1px solid color-mix(in oklch, var(--color-ink) 30%, var(--color-line));
+        border-radius: 22px;
+        background: oklch(0.24 0.02 var(--h));
+        box-shadow: 0 18px 48px -12px rgb(0 0 0 / 0.45);
         overflow-y: auto;
-        backdrop-filter: blur(6px);
+        overscroll-behavior: contain;
+    }
+
+    :root[data-theme='light'] .lamina.constelacion[data-vista='ecosistema'] .eco-panel {
+        background: oklch(0.975 0.018 var(--h));
     }
 }
 

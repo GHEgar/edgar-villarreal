@@ -1,11 +1,13 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-const CAJA = [20.658, -103.368, 20.69, -103.332];
+const INTERES = [20.6035, -103.4185, 20.6765, -103.3845];
+const CAJA = [20.597, -103.465, 20.683, -103.338];
+const VECINDAD = [20.599, -103.432, 20.681, -103.371];
 const MAYORES = /^(motorway|trunk|primary|secondary|tertiary)(_link)?$/;
-const TOLERANCIA = 1.5;
+const TOLERANCIA = 6;
 const SERVIDOR = 'https://maps.mail.ru/osm/tools/overpass/api/interpreter';
-const CONSULTA = `[out:json][timeout:60];way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|pedestrian|motorway_link|trunk_link|primary_link|secondary_link)$"](${CAJA.join(',')});out geom;`;
+const CONSULTA = `[out:json][timeout:120];(way["highway"~"^(motorway|trunk|primary|secondary|tertiary|motorway_link|trunk_link|primary_link|secondary_link)$"](${CAJA.join(',')});way["highway"~"^(unclassified|residential|living_street|pedestrian)$"](${VECINDAD.join(',')}););out geom;`;
 
 const leer = async (archivo) => {
     if (archivo) return JSON.parse(await readFile(archivo, 'utf8'));
@@ -47,7 +49,8 @@ const kx = Math.cos(((sur + norte) / 2) * (Math.PI / 180)) * 111320;
 const ky = 110540;
 const ancho = Math.round((este - oeste) * kx);
 const alto = Math.round((norte - sur) * ky);
-const salida = { ancho, alto, mayores: [], menores: [] };
+const plano = ([lat, lon]) => [Math.round((lon - oeste) * kx), Math.round((norte - lat) * ky)];
+const salida = { ancho, alto, interes: [...plano([INTERES[2], INTERES[1]]), ...plano([INTERES[0], INTERES[3]])], mayores: [], menores: [] };
 
 for (const via of datos.elements) {
     if (!via.geometry?.length) continue;

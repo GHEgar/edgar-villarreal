@@ -3,8 +3,6 @@ import { iniciarCasos, type Casos } from './eco-casos';
 
 type Vista = 'proyectos' | 'ecosistema';
 
-const quieto = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
     const lamina = escena.querySelector<HTMLElement>('.lamina.constelacion');
     const titulos = Array.from(escena.querySelectorAll<HTMLElement>('.vistas [data-vista]'));
@@ -120,12 +118,9 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
         });
     };
 
-    const poner = (vista: Vista, inmediato = false) => {
+    const poner = (vista: Vista) => {
         if (lamina.dataset.vista === vista) return;
-        if (vista === 'ecosistema') {
-            alSalir();
-            presentar();
-        }
+        if (vista === 'ecosistema') alSalir();
         if (escena.dataset.pos === 'top') rotular(vista);
         lamina.dataset.vista = vista;
         titulos.forEach((b) => {
@@ -137,16 +132,7 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
         casos?.detener();
         fijo = null;
         resaltar(null);
-        if (inmediato) return;
-        lamina.style.setProperty('--ancho-barrido', `${lamina.clientWidth}px`);
-        lamina.classList.remove('barrido');
-        void lamina.offsetWidth;
-        lamina.classList.add('barrido');
     };
-
-    lamina.addEventListener('animationend', (e) => {
-        if (e.animationName === 'barrer') lamina.classList.remove('barrido');
-    });
 
     const elegir = (id: string | null) => {
         casos?.detener();
@@ -192,18 +178,6 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
         verFicha(id);
     }, () => resaltar(fijo, false));
 
-    let presentado = false;
-    const presentar = () => {
-        if (presentado || quieto()) return;
-        presentado = true;
-        ecos.forEach((svg) => svg.classList.add('presentando'));
-        window.setTimeout(() => ecos.forEach((svg) => {
-            svg.classList.remove('presentando');
-            svg.classList.add('dispersando');
-        }), 4200);
-        window.setTimeout(() => ecos.forEach((svg) => svg.classList.remove('dispersando')), 6400);
-    };
-
     ecos.forEach((svg) => {
         const nodoDe = (e: Event) => (e.target as Element | null)?.closest<SVGGElement>('.eco-nodo, .vm') ?? null;
         vidrio(svg);
@@ -226,8 +200,8 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
     });
 
     escena.addEventListener('vista:poner', (e) => {
-        const { vista, inmediato } = (e as CustomEvent<{ vista: Vista; inmediato: boolean }>).detail;
-        if (vista === 'ecosistema' || vista === 'proyectos') poner(vista, inmediato);
+        const { vista } = (e as CustomEvent<{ vista: Vista }>).detail;
+        if (vista === 'ecosistema' || vista === 'proyectos') poner(vista);
     });
 
     new MutationObserver(() => {

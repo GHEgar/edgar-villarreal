@@ -9,6 +9,12 @@ interface Novedad {
 
 const novedades: Novedad[] = [
     {
+        version: '0.19.2',
+        fecha: '2026-11-20',
+        es: ['De Proyectos a Ecosistema se pasa deslizando de derecha a izquierda con el scroll.'],
+        en: ['Projects slide into Ecosystem from right to left as you scroll.'],
+    },
+    {
         version: '0.19.1',
         fecha: '2026-11-20',
         es: ['El avatar de Quién soy sube tras Stack y espera junto al nombre; el calendario llega de fuera de la vista.'],

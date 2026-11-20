@@ -5,6 +5,17 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.19.2] - 2026-11-20
+
+### Cambiado
+
+- De Proyectos a Ecosistema ya no hay barra azul ni nodos que se encogen y aparecen: con el scroll,
+  Proyectos se desliza a la izquierda y Ecosistema entra desde la derecha hasta verse completo.
+
+### Eliminado
+
+- La presentación animada de las avenidas del Ecosistema al entrar.
+
 ## [0.19.1] - 2026-11-20
 
 ### Cambiado

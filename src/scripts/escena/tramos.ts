@@ -2,7 +2,7 @@ import { calendario } from './calendario';
 import { crearIman } from './iman';
 import { iniciarProgreso } from './progreso';
 import { crearPagina, suave as desplazamiento, type Contexto } from './contexto';
-import { azar, golpe, iman as atraer, largo, lerp, suave, tramo, type Pintor } from './curvas';
+import { azar, deslizar, golpe, iman as atraer, largo, lerp, suave, tramo, type Pintor } from './curvas';
 
 const extra = (t: HTMLElement) => (t.dataset.etapas ? (document.querySelector<HTMLElement>('.portada')?.offsetHeight ?? window.innerHeight) : 0);
 
@@ -256,12 +256,13 @@ export function iniciarTramos(ctx: Contexto) {
         tramos.forEach(({ t }) => {
             const [primera, segunda] = (t.dataset.etapas ?? '').split(' ');
             if (!primera || !segunda) return;
-            const corte = t.offsetTop + (largos.get(t) ?? t.offsetHeight) - alto - extra(t) / 2;
-            const etapa = y >= corte ? segunda : primera;
+            const fin = t.offsetTop + (largos.get(t) ?? t.offsetHeight) - alto;
+            const etapa = y >= fin - extra(t) / 2 ? segunda : primera;
+            t.style.setProperty('--deslizar', `${deslizar((y - fin + extra(t)) / Math.max(1, extra(t))).toFixed(2)}%`);
             if (t.dataset.etapa === etapa) return;
             const inicial = t.dataset.etapa === undefined;
             t.dataset.etapa = etapa;
-            if (!inicial || etapa === segunda) escena.dispatchEvent(new CustomEvent('vista:poner', { detail: { vista: etapa, inmediato: inicial } }));
+            if (!inicial || etapa === segunda) escena.dispatchEvent(new CustomEvent('vista:poner', { detail: { vista: etapa } }));
         });
     }
 

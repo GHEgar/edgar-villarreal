@@ -1,44 +1,46 @@
-const ENTRADA = 0.6;
-const SALIDA = 0.5;
-
-const suave = (q: number) => q * q * (3 - 2 * q);
-const mezcla = (a: number, b: number, q: number) => a + (b - a) * q;
+const HOLGURA = 24;
 
 export function iniciarAvatar() {
     const flotante = document.querySelector<HTMLElement>('.avatar-flotante');
     const ancla = document.querySelector<HTMLElement>('.avatar-ancla');
-    const pie = document.querySelector<HTMLElement>('.avatar-ancla-pie');
-    const escenario = ancla?.closest<HTMLElement>('.escenario');
-    if (!flotante || !ancla || !pie || !escenario) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const cabeza = ancla?.closest<HTMLElement>('.encabezado-quien');
+    const nombre = cabeza?.querySelector<HTMLElement>('.nombre-titulo');
+    const nota = cabeza?.querySelector<HTMLElement>('.nota');
+    const tramo = ancla?.closest<HTMLElement>('.tramo');
+    const previo = tramo?.previousElementSibling;
+    if (!flotante || !ancla || !cabeza || !nombre || !nota || !tramo || !previo) return;
     let pedido = 0;
+
+    const ajustar = () => {
+        for (let k = 0; k < 3; k++) {
+            const alto = nota.offsetTop + nota.offsetHeight - nombre.offsetTop;
+            cabeza.style.setProperty('--avatar', `${alto}px`);
+            cabeza.style.setProperty('--avatar-arriba', `${nombre.offsetTop}px`);
+        }
+    };
 
     const pintar = () => {
         pedido = 0;
         const a = ancla.getBoundingClientRect();
-        const b = pie.getBoundingClientRect();
         flotante.hidden = a.width === 0;
         if (flotante.hidden) return;
-        const tope = parseFloat(getComputedStyle(escenario).top) || 0;
-        const desfase = escenario.getBoundingClientRect().top - tope;
-        const factor = reduce.matches ? 1 : desfase > 0 ? 1 + ENTRADA : SALIDA;
-        const y = a.top - desfase + desfase * factor;
-        const vista = window.innerHeight;
-        const restante = Math.max(0, document.documentElement.scrollHeight - vista - window.scrollY);
-        const recorrido = vista - (b.top - restante);
-        const q = suave(Math.min(1, Math.max(0, recorrido > 0 ? (vista - b.top) / recorrido : 0)));
-        const ancho = mezcla(a.width, b.width, q);
-        flotante.style.width = `${ancho}px`;
-        const orilla = document.documentElement.clientWidth - a.width;
-        flotante.style.transform = `translate(${mezcla(orilla, b.left, q)}px, ${mezcla(y, b.top, q)}px)`;
+        const fin = previo.getBoundingClientRect().bottom;
+        const y = Math.max(fin + HOLGURA, Math.min(window.innerHeight - a.height, a.top));
+        flotante.style.width = `${a.width}px`;
+        flotante.style.transform = `translate(${a.left}px, ${y}px)`;
     };
 
     const pedir = () => {
         if (!pedido) pedido = requestAnimationFrame(pintar);
     };
 
+    const medir = () => {
+        ajustar();
+        pedir();
+    };
+
     window.addEventListener('scroll', pedir, { passive: true });
-    window.addEventListener('resize', pedir);
-    new ResizeObserver(pedir).observe(ancla);
-    pedir();
+    window.addEventListener('resize', medir);
+    document.fonts?.ready.then(medir);
+    medir();
 }

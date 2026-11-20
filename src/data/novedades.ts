@@ -9,6 +9,12 @@ interface Novedad {
 
 const novedades: Novedad[] = [
     {
+        version: '0.19.1',
+        fecha: '2026-11-20',
+        es: ['El avatar de Quién soy sube tras Stack y espera junto al nombre; el calendario llega de fuera de la vista.'],
+        en: ['The About avatar rises after Stack and waits beside the name; the calendar flies in from off screen.'],
+    },
+    {
         version: '0.19.0',
         fecha: '2026-11-20',
         es: ['El fondo ASCII del inicio trae un retrato que lleva a Quién soy, donde un avatar acompaña el scroll hasta el pie.'],

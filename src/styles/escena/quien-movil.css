@@ -23,6 +23,10 @@
         display: none;
     }
 
+    .quien .encabezado-quien {
+        padding-right: 0;
+    }
+
     .quien .nombre-titulo {
         font-size: 1.55rem;
         line-height: 1.45;

@@ -5,6 +5,19 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.19.1] - 2026-11-20
+
+### Cambiado
+
+- El avatar de Quién soy mide lo mismo que el nombre y el resumen juntos y respeta los márgenes de
+  la sección. Sube pegado al final de Stack, se queda abajo de la pantalla hasta que su lugar lo
+  alcanza, lo acompaña y sale con la sección, sin transparencia; ya no viaja al pie.
+
+### Corregido
+
+- Los cuadros del calendario de contribuciones ya no esperan quietos en gris dentro de la pantalla:
+  salen de fuera de la vista.
+
 ## [0.19.0] - 2026-11-20
 
 ### Agregado

@@ -27,7 +27,7 @@ export function calendario(t: HTMLElement): Pintor {
     let radio = 900;
     let aparece = 0;
     const medir = () => {
-        radio = Math.min(window.innerWidth, window.innerHeight) * 0.5;
+        radio = Math.hypot(window.innerWidth, window.innerHeight);
         aparece = (cabeza?.offsetTop ?? 0) + (cabeza?.offsetHeight ?? 0) * 0.3;
     };
     const formato = new Intl.DateTimeFormat(lang(), { day: 'numeric', month: 'long', year: 'numeric' });
@@ -119,7 +119,7 @@ export function calendario(t: HTMLElement): Pintor {
         celdas.forEach((c) => {
             const v = Math.max(0, Math.min(1, (gris - c.s) / 2));
             const g = iman(v);
-            const lejos = radio * c.d * (1 - g);
+            const lejos = radio * (1 + c.d * 0.5) * (1 - g);
             c.el.style.translate = g >= 1 ? '' : `${(Math.cos(c.a) * lejos).toFixed(1)}px ${(Math.sin(c.a) * lejos).toFixed(1)}px`;
             c.el.style.rotate = g >= 1 ? '' : `${(c.giro * (1 - g)).toFixed(0)}deg`;
             c.el.style.scale = golpe(v) > 0 ? (1 + golpe(v) * 0.4).toFixed(2) : '';

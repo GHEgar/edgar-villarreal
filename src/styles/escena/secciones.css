@@ -236,3 +236,15 @@
         padding-right: 2.75rem;
     }
 }
+
+.ficha .descripcion a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--tono-polvo, var(--color-activo)) 60%, transparent);
+    text-underline-offset: 0.18em;
+    transition: color 160ms ease;
+}
+
+.ficha .descripcion a:is(:hover, :focus-visible) {
+    color: var(--tono-polvo, var(--color-activo));
+}

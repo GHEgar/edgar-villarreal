@@ -9,6 +9,12 @@ interface Novedad {
 
 const novedades: Novedad[] = [
     {
+        version: '0.18.0',
+        fecha: '2026-11-19',
+        es: ['Los proyectos enlazan a sus librerías y tecnologías.', 'Ajustes de celular: menú con hexágono, iniciales en Tecnologías y diagramas a todo el espacio.'],
+        en: ['Projects link to their libraries and technologies.', 'Mobile polish: hexagon menu, initials in Stack and diagrams using all the space.'],
+    },
+    {
         version: '0.17.0',
         fecha: '2026-11-19',
         es: ['Tema, fondo, partículas, idioma y CV como íconos en la cabecera; el logo lleva al inicio.', 'En celular la cabecera se pliega en un botón de ajustes al bajar, y el menú usa íconos.', 'El pico de tráfico escala máquina por máquina.', 'Más tecnologías del CV en el mosaico.'],

@@ -109,8 +109,8 @@ html::-webkit-scrollbar {
 }
 
 #nombre {
-    top: 1.25rem;
-    left: 3vw;
+    top: var(--cabeza);
+    left: var(--orilla-x);
     font-size: 1.6rem;
 }
 
@@ -149,10 +149,10 @@ html::-webkit-scrollbar {
 .capa {
     position: fixed;
     left: 50%;
-    bottom: max(1.25rem, 4vh);
+    top: calc(var(--cabecera) + 0.75rem);
     z-index: 3;
     margin: 0;
-    transform: translate(-50%, 0.4rem);
+    transform: translate(-50%, -0.4rem);
     font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -193,10 +193,6 @@ html::-webkit-scrollbar {
 }
 
 @media (max-width: 40rem) {
-    #nombre {
-        top: max(1rem, env(safe-area-inset-top, 0px));
-        left: max(1rem, env(safe-area-inset-left, 0px));
-    }
 
     :root:is([data-entrada], [data-presentando]) #nombre {
         margin-top: -0.6rem;

@@ -2,7 +2,7 @@
 import { grupoDe, idiomaDe, ui } from '../data/idioma';
 import { seccionDe } from '../data/rumbos';
 import { proyectos } from '../data/proyectos';
-import { detalles, teselas, total } from '../data/secciones/mosaico';
+import { corto, detalles, teselas, total } from '../data/secciones/mosaico';
 import { stackPlano } from '../data/stack';
 
 const idioma = idiomaDe(Astro.url);
@@ -46,12 +46,14 @@ if (huerfanas.length) throw new Error(`Tecnologías fuera del stack: ${huerfanas
                             </svg>
                         ) : (
                             <span class="monograma" aria-hidden="true">
-                                {m.monograma}
+                                <span class="largo">{m.monograma}</span>
+                                <span class="corto">{corto(m.monograma)}</span>
                             </span>
                         )}
                         {m.primera && (
                             <small class="grupo" aria-hidden="true">
-                                {grupoDe(idioma, m.nombreGrupo)}
+                                <span class="largo">{grupoDe(idioma, m.nombreGrupo)}</span>
+                                <span class="corto">{t.gruposCortos[m.nombreGrupo] ?? grupoDe(idioma, m.nombreGrupo)}</span>
                             </small>
                         )}
                     </li>

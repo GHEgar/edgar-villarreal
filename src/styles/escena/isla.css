@@ -1,4 +1,7 @@
 :root {
+    --orilla: 1rem;
+    --orilla-x: max(var(--orilla), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    --cabeza: calc(max(var(--orilla), env(safe-area-inset-top, 0px)) - (var(--isla-alto) - var(--isla-boton) * 1.048) / 2);
     --isla-alto: 2.75rem;
     --isla-boton: 2.125rem;
     --logo-ancho: 11.1rem;
@@ -9,8 +12,8 @@
 .isla {
     position: fixed;
     z-index: 3;
-    top: 1.25rem;
-    left: calc(3vw + var(--logo-ancho) + 2rem);
+    top: var(--cabeza);
+    left: calc(var(--orilla-x) + var(--logo-ancho) + 2rem);
     display: flex;
     align-items: center;
     gap: 0.6rem;
@@ -119,8 +122,8 @@
 
     .icono-isla {
         display: block;
-        width: 1.45rem;
-        height: 1.45rem;
+        width: 1.6rem;
+        height: 1.6rem;
         margin: auto;
         fill: none;
         stroke: currentColor;
@@ -161,11 +164,12 @@
     }
 
     .isla-grupo:has(> .isla-ir[aria-current]) {
-        margin-inline: -0.3rem;
+        margin-right: -0.6rem;
     }
 
-    .isla-grupo:has(> .isla-ir[aria-current]) > .isla-sub {
-        display: none;
+    .isla-grupo:has(> .isla-ir[aria-current]):has(> .isla-sub) {
+        margin-right: 0;
+        margin-left: -0.6rem;
     }
 }
 
@@ -221,11 +225,29 @@
     }
 
     .isla-grupo > .isla-ir {
+        position: relative;
+        isolation: isolate;
         width: 100%;
+        translate: none;
     }
 
-    .capa {
-        bottom: calc(var(--pie) + 5rem);
+    .isla-grupo > .isla-ir[aria-current] {
+        color: var(--tono-polvo, var(--color-activo));
+        opacity: 1;
+    }
+
+    .isla-grupo > .isla-ir[aria-current]::before {
+        position: absolute;
+        z-index: -1;
+        top: 50%;
+        left: 50%;
+        width: 2.9rem;
+        height: 2.9rem;
+        background: currentColor;
+        content: '';
+        translate: -50% -50%;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cpath d='M0 -17L14.7 -8.5V8.5L0 17L-14.7 8.5V-8.5Z' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cpath d='M0 -17L14.7 -8.5V8.5L0 17L-14.7 8.5V-8.5Z' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
     }
 }
 
@@ -239,5 +261,82 @@
 @media (prefers-reduced-motion: reduce) {
     .isla-ir {
         transition-duration: 1ms;
+    }
+}
+
+@media (min-width: 40.01rem) {
+    .isla {
+        transition:
+            opacity 360ms ease,
+            translate 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #escena:not([data-desplazado]) .isla:not(:focus-within) {
+        opacity: 0;
+        translate: 0 -0.4rem;
+        pointer-events: none;
+    }
+}
+
+@media (min-width: 40.01rem) {
+    .isla-grupo {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .isla-sub,
+    .isla-grupo:hover .isla-sub {
+        position: static;
+        gap: 0.6rem;
+        opacity: 1;
+        visibility: visible;
+        translate: none;
+        transition: none;
+    }
+
+    .isla-sub::before {
+        display: none;
+    }
+
+    .isla-sub button {
+        height: var(--isla-boton);
+        padding: 0 1rem;
+        color: var(--color-ink);
+        font: 500 0.95rem var(--font-display);
+        transition:
+            opacity 300ms ease,
+            color 200ms ease;
+    }
+
+    .isla-sub button:is(:hover, :focus-visible) {
+        color: var(--tono-polvo, var(--color-activo));
+    }
+
+    #escena:not([data-pos='center']) .isla-sub button:not([aria-current], :hover, :focus-visible) {
+        opacity: 0.72;
+    }
+}
+
+@media (min-width: 40.01rem) {
+    .isla-sub button[aria-current] {
+        display: none;
+    }
+
+    .isla-grupo:has(.isla-sub button[aria-current]) {
+        margin: 0;
+    }
+
+    .isla-grupo:has(.isla-sub button[aria-current]) > .isla-ir {
+        max-width: 12rem;
+        padding-inline: 1rem;
+        color: var(--color-ink);
+        font-weight: 500;
+        opacity: 0.72;
+    }
+
+    .isla-grupo:has(.isla-sub button[aria-current]) > .isla-ir:is(:hover, :focus-visible) {
+        font-weight: 700;
+        opacity: 1;
     }
 }

@@ -32,9 +32,46 @@
         gap: 1.25rem;
         min-height: 0;
         padding: 1.25rem 1.25rem 6.5rem;
-        border-left: 1px solid var(--color-line);
+        border-left: 0;
         overflow-y: auto;
         overscroll-behavior: contain;
         scrollbar-width: thin;
+    }
+}
+
+.etiqueta-chips {
+    display: none;
+}
+
+@media (min-width: 40.01rem) {
+    .ficha .etiqueta-chips {
+        display: block;
+        margin-top: 0.3rem;
+        color: var(--color-muted);
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .ficha .chips {
+        gap: 0.35rem;
+        font-size: 0.74rem;
+    }
+
+    .ficha .chips li {
+        padding: 0.12rem 0.5rem;
+        border: 1px solid var(--color-line);
+        border-radius: 999px;
+        color: var(--color-ink);
+    }
+
+    .ficha .chips li:not(:last-child)::after {
+        content: none;
+    }
+
+    .ficha .chips li.comun {
+        border-color: var(--color-muted);
+        font-weight: 600;
     }
 }

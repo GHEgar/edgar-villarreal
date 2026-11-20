@@ -1,11 +1,12 @@
 ---
 import { idiomaDe, ui } from '../data/idioma';
-import { correos as cuentas, enlaces, nombreCorto } from '../data/perfil';
+import { correos as cuentas, enlaces as perfiles, nombreCorto, whatsapp } from '../data/perfil';
 import { copy, mail, renderIcon } from 'tesela';
 import { marca } from '../data/secciones/leyenda';
 
 const correos = cuentas.map((c) => ({ ...c, icono: c.nombre === 'Gmail' ? `<svg viewBox="0 0 24 24" aria-hidden="true">${marca('Gmail')}</svg>` : renderIcon(mail, { size: 24, stroke: 1.75 }) }));
 const copiar = renderIcon(copy, { size: 16, stroke: 1.75 });
+const enlaces = whatsapp ? [...perfiles, { nombre: 'WhatsApp', url: `https://wa.me/${whatsapp}` }] : perfiles;
 const t = ui[idiomaDe(Astro.url)];
 const hoy = new Date();
 const actualizado = new Intl.DateTimeFormat(t.lang, { month: 'long', year: 'numeric' }).format(hoy);

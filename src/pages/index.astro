@@ -8,6 +8,7 @@ import PanelProyectos from '../components/PanelProyectos.astro';
 import PanelStack from '../components/PanelStack.astro';
 import SeccionQuien from '../components/SeccionQuien.astro';
 import SeccionTrayectoria from '../components/SeccionTrayectoria.astro';
+import Vitrina from '../components/Vitrina.astro';
 import { idiomaDe } from '../data/idioma';
 import { perfilDe } from '../data/perfil';
 import '../styles/escena/nombre.css';
@@ -29,6 +30,10 @@ import '../styles/escena/ecosistema-panel.css';
 import '../styles/escena/ecosistema-infra.css';
 import '../styles/escena/ecosistema-casos.css';
 import '../styles/escena/novedades.css';
+import '../styles/escena/vitrina.css';
+import '../styles/escena/redes.css';
+import '../styles/escena/firma.css';
+import '../styles/escena/presentacion.css';
 
 const { descripcion, titulo } = perfilDe(idiomaDe(Astro.url));
 ---
@@ -43,7 +48,7 @@ const { descripcion, titulo } = perfilDe(idiomaDe(Astro.url));
         <canvas class="progreso" aria-hidden="true"></canvas>
 
         <main id="lienzo" tabindex="-1">
-            <div class="portada"></div>
+            <div class="portada"><Vitrina /></div>
             <SeccionTrayectoria />
             <PanelProyectos />
             <PanelStack />

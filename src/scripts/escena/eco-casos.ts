@@ -34,7 +34,7 @@ export function iniciarCasos(raiz: HTMLElement, lamina: HTMLElement, ecos: SVGSV
         lamina.querySelectorAll('.eco-caso li').forEach((li) => li.classList.remove('actual', 'hecho'));
         detalles.forEach((d) => {
             d.classList.remove('sonando');
-            const b = d.querySelector<HTMLButtonElement>('.jugar-caso');
+            const b = d.parentElement?.querySelector<HTMLButtonElement>('.jugar-caso');
             b?.setAttribute('aria-label', b.dataset.jugar ?? '');
         });
         leyenda?.classList.remove('visible');
@@ -214,7 +214,7 @@ export function iniciarCasos(raiz: HTMLElement, lamina: HTMLElement, ecos: SVGSV
         mostrar('casos');
         detalles.forEach((x) => (x.open = x === d));
         d.classList.add('sonando');
-        const b = d.querySelector<HTMLButtonElement>('.jugar-caso');
+        const b = d.parentElement?.querySelector<HTMLButtonElement>('.jugar-caso');
         b?.setAttribute('aria-label', b.dataset.parar ?? '');
         enfocar(d);
         const usados = new Set(Array.from(d.querySelectorAll<HTMLLIElement>('li')).map((li) => li.dataset.icono ?? 'punto'));
@@ -225,7 +225,7 @@ export function iniciarCasos(raiz: HTMLElement, lamina: HTMLElement, ecos: SVGSV
     };
 
     detalles.forEach((d) => {
-        const jugar = d.querySelector<HTMLButtonElement>('.jugar-caso');
+        const jugar = d.parentElement?.querySelector<HTMLButtonElement>('.jugar-caso');
         jugar?.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();

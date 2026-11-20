@@ -8,6 +8,7 @@ import { iniciarSecciones } from './secciones';
 import { iniciarTema } from './tema';
 import { iniciarTitulos } from './titulos';
 import { iniciarTramos } from './tramos';
+import { iniciarVitrina } from './vitrina';
 
 const escena = document.getElementById('escena');
 if (escena) {
@@ -37,4 +38,5 @@ if (escena) {
     iniciarSecciones(escena);
     iniciarEnlace(ctx);
     iniciarTitulos(escena);
+    iniciarVitrina(escena);
 }

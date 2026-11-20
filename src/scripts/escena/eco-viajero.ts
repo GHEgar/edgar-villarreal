@@ -5,9 +5,19 @@ const DURACION = 1400;
 
 interface Tramo {
     g: SVGGElement;
-    camino: SVGPathElement;
+    puntos: number[];
     fase: number;
 }
+
+const MUESTRAS = 64;
+
+const muestrear = (camino: SVGPathElement) => {
+    const largo = camino.getTotalLength();
+    return Array.from({ length: MUESTRAS + 1 }, (_, i) => {
+        const p = camino.getPointAtLength((largo * i) / MUESTRAS);
+        return [p.x, p.y];
+    }).flat();
+};
 
 export interface Viajeros {
     ir: (par: string, reversa: boolean, icono: string, alLlegar: () => void, cuantos?: number) => void;
@@ -33,27 +43,32 @@ export function crearViajeros(ecos: SVGSVGElement[]): Viajeros {
     };
 
     const colocar = (t: number, reversa: boolean) => {
-        tramos.forEach(({ g, camino, fase }) => {
-            if (!g.ownerSVGElement?.getClientRects().length) return;
-            const largo = camino.getTotalLength();
+        tramos.forEach(({ g, puntos, fase }) => {
             const u = suave((t + fase) % 1);
-            const p = camino.getPointAtLength(largo * (reversa ? 1 - u : u));
-            g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+            const s = (reversa ? 1 - u : u) * MUESTRAS;
+            const i = Math.min(MUESTRAS - 1, Math.floor(s));
+            const f = s - i;
+            const x = puntos[i * 2] + (puntos[i * 2 + 2] - puntos[i * 2]) * f;
+            const y = puntos[i * 2 + 1] + (puntos[i * 2 + 3] - puntos[i * 2 + 1]) * f;
+            g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
         });
     };
 
     const ir = (par: string, reversa: boolean, icono: string, alLlegar: () => void, cuantos = 1) => {
         parar();
-        tramos = ecos.flatMap((svg) => {
+        tramos = ecos.filter((svg) => svg.getClientRects().length).flatMap((svg) => {
             const caminos = Array.from(svg.querySelectorAll<SVGPathElement>(`.eco-arista${par}, .enlace-replica${par}`));
             const porCamino = Math.max(1, Math.ceil(cuantos / caminos.length));
-            return caminos.flatMap((camino, c) => Array.from({ length: porCamino }, (_, k) => {
-                const g = document.createElementNS(SVG, 'g');
-                g.setAttribute('class', `viajero ${icono}${PELIGRO.has(icono) ? ' peligro' : ''}`);
-                g.innerHTML = `<g class="marca"><circle r="9" class="fondo"/><g class="icono">${ICONOS[icono] ?? ICONOS.punto}</g></g>`;
-                svg.appendChild(g);
-                return { g, camino, fase: (k + c / caminos.length) / porCamino };
-            }));
+            return caminos.flatMap((camino, c) => {
+                const puntos = muestrear(camino);
+                return Array.from({ length: porCamino }, (_, k) => {
+                    const g = document.createElementNS(SVG, 'g');
+                    g.setAttribute('class', `viajero ${icono}${PELIGRO.has(icono) ? ' peligro' : ''}`);
+                    g.innerHTML = `<g class="marca"><circle r="9" class="fondo"/><g class="icono">${ICONOS[icono] ?? ICONOS.punto}</g></g>`;
+                    svg.appendChild(g);
+                    return { g, puntos, fase: (k + c / caminos.length) / porCamino };
+                });
+            });
         });
         if (quieto()) {
             colocar(0.5, reversa);

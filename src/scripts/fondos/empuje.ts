@@ -183,7 +183,7 @@ export function crearEmpuje(despertar: () => void): Empuje {
             else moviendo = true;
             o.q = o.fuerza > BASE ? Math.sqrt((o.fuerza - BASE) / (ELEGIDA - BASE)) : 0;
         }
-        activos = todos.filter((o) => o.q > 0);
+        activos = todos.filter((o) => o.q > 0 && o.ancho > 0);
         return true;
     };
 

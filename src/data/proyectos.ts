@@ -15,6 +15,7 @@ export interface Proyecto {
     medio?: string;
     demo?: string;
     codigo?: string;
+    produccion?: number;
 }
 
 const propios: Proyecto[] = [
@@ -73,6 +74,7 @@ const propios: Proyecto[] = [
     },
     {
         nombre: 'Imagescence',
+        produccion: 3,
         inicio: '2026-09',
         usa: ['eslint-config'],
         descripcion: 'Sitio de una asesora de imagen: servicios, presentación y formulario de contacto.',
@@ -127,6 +129,7 @@ const propios: Proyecto[] = [
     },
     {
         nombre: 'Mapalab',
+        produccion: 1,
         inicio: '2025-12',
         usa: ['zootropo', 'eslint-config', 'mariachi', 'gateway', 'scroll-edges', 'biombo'],
         codigo: 'https://github.com/iieg-oficial/mapalab',
@@ -136,6 +139,20 @@ const propios: Proyecto[] = [
         tecnologias: [
             'React', 'JavaScript', 'Vite', 'Tailwind CSS', 'OpenLayers', 'MapLibre', 'Three.js', 'H3', 'Vitest', 'ESLint',
             'Python', 'FastAPI', 'Pydantic', 'SQLAlchemy', 'PostgreSQL', 'PostGIS', 'GeoServer', 'Docker', 'Nginx', 'Make', 'Git',
+        ],
+    },
+    {
+        nombre: 'Portalito',
+        produccion: 4,
+        inicio: '2026-04',
+        usa: ['gateway'],
+        codigo: 'https://github.com/iieg-oficial/sitio2026',
+        descripcion:
+            'Portal público institucional: sitio con CMS propio y datos abiertos en CKAN, detrás del gateway con su CSP y su despliegue.',
+        en: 'Institutional public portal: site with its own CMS and CKAN open data, behind the gateway with its CSP and deployment.',
+        tecnologias: [
+            'React', 'JavaScript', 'Vite', 'Tailwind CSS', 'Python', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Redis', 'SeaweedFS',
+            'Docker', 'Nginx', 'Make', 'Git',
         ],
     },
     {
@@ -188,6 +205,7 @@ const propios: Proyecto[] = [
     },
     {
         nombre: 'REPD público',
+        produccion: 2,
         inicio: '2023-08',
         demo: 'https://version-publica-repd.jalisco.gob.mx',
         descripcion:

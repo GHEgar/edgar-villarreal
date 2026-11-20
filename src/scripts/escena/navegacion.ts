@@ -85,6 +85,27 @@ export function iniciarNavegacion(ctx: Contexto) {
         });
     });
 
+    escena.querySelector('.presentacion')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        mover('right');
+    });
+
+    escena.querySelectorAll<HTMLElement>('.vitrina-logo').forEach((boton) => {
+        boton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mover('bottom');
+            escena.dispatchEvent(new CustomEvent('tecnologia:elegir', { detail: boton.dataset.tec }));
+        });
+    });
+
+    escena.querySelectorAll<HTMLElement>('.vitrina-tarjeta').forEach((boton) => {
+        boton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mover('top');
+            escena.dispatchEvent(new CustomEvent('proyecto:elegir', { detail: Number(boton.dataset.i) }));
+        });
+    });
+
     iniciarAcciones(escena);
     escena.querySelector('.pie-sitio .arriba')?.addEventListener('click', () => {
         if (!ctx.jalarCuerda()) mover('center');

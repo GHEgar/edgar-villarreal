@@ -5,6 +5,7 @@ import { flotante, nacer, recoger } from './modal';
 import { iniciarMosaico } from './mosaico';
 import { iniciarPulsos } from './pulsos';
 import { iniciarTrayectoria } from './trayectoria';
+import { alLlegar } from './llegada';
 
 const leer = <T>(escena: HTMLElement, id: string, vacio: T): T => {
     try {
@@ -49,7 +50,7 @@ function iniciarConstelacion(escena: HTMLElement) {
                 if (Math.abs(k - previa) < 0.01) return;
                 previa = k;
                 cielo.ajustar(k);
-            }).observe(c);
+            }).observe(c.parentElement ?? c);
         }
         return cielo;
     });
@@ -99,6 +100,12 @@ function iniciarConstelacion(escena: HTMLElement) {
             else c?.juntar(elegido);
         });
     };
+    escena.addEventListener('proyecto:elegir', (e) => {
+        const i = (e as CustomEvent<number>).detail;
+        alLlegar(escena, 'top', () => {
+            if (elegido !== i) elegir(i);
+        });
+    });
     cielos.forEach((c) =>
         c.addEventListener('click', (e) => {
             if (!(e.target as Element | null)?.closest('.nodo') && elegido !== null) elegir(null);

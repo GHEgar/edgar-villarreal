@@ -1,0 +1,24 @@
+.firma {
+    position: fixed;
+    z-index: 2;
+    right: var(--orilla-x);
+    bottom: var(--orilla);
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+}
+
+.firma .version {
+    position: static;
+}
+
+:root[data-fondo='calles'] .firma {
+    bottom: calc(var(--orilla) + 1.1rem);
+}
+
+@media (max-width: 40rem) {
+    .firma,
+    :root[data-fondo='calles'] .firma {
+        bottom: calc(var(--pie) + 1.1rem);
+    }
+}

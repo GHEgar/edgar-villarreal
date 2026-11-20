@@ -44,6 +44,13 @@ const polo = ordenadas.filter((m) => m.polo);
 const resto = ordenadas.filter((m) => !m.ia);
 resto.splice(Math.round(resto.length * 0.55), 0, ...polo);
 export const teselas = [...resto];
+const sinIcono = ordenadas.filter((m) => !m.path && !m.logo && !m.archivo);
+const iniciales = new Map<string, number>();
+sinIcono.forEach((m) => iniciales.set(m.monograma.charAt(0).toUpperCase(), (iniciales.get(m.monograma.charAt(0).toUpperCase()) ?? 0) + 1));
+export const corto = (monograma: string) => {
+    const letra = monograma.charAt(0).toUpperCase();
+    return (iniciales.get(letra) ?? 0) > 1 ? letra + monograma.charAt(1).toLowerCase() : letra;
+};
 sueltas.forEach((m, k) => teselas.splice(Math.round(((k + 0.6) / (sueltas.length + 0.4)) * resto.length * 0.92) + k, 0, m));
 
 export const detalles = Object.fromEntries(

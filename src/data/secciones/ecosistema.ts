@@ -52,7 +52,7 @@ const estirado = (p: Plano, f: number): Plano => ({
 
 export const altoDe = (f: number) => ECO.alto + Math.round((BANDAS.datos - BANDAS.entrada) * (f - 1));
 
-export const COMPRESIONES = [1, 0.92, 0.84];
+export const COMPRESIONES = [1.24, 1.12, 1, 0.92, 0.84];
 
 const altoMovilDe = (f: number) => ECO.movilAlto - Math.round(455 * (1 - f));
 

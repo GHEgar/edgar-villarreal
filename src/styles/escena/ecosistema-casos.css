@@ -170,8 +170,29 @@
     margin-bottom: 0.4rem;
 }
 
+.caso {
+    position: relative;
+}
+
 .eco-caso {
     padding-left: 0.9rem;
+}
+
+.caso > .jugar-caso {
+    position: absolute;
+    top: 0.45rem;
+    right: 1.4rem;
+    opacity: 0;
+    transition: opacity 180ms ease;
+}
+
+.caso:is(:hover, :focus-within) > .jugar-caso,
+.caso:has(.eco-caso:is([open], .sonando)) > .jugar-caso {
+    opacity: 1;
+}
+
+.eco-caso summary .nombre {
+    padding-right: 2.2rem;
 }
 
 .eco-caso summary {
@@ -198,18 +219,6 @@
     color: var(--tono-polvo, var(--color-activo));
 }
 
-.acciones-caso {
-    display: inline-flex;
-    gap: 0.35rem;
-    align-items: center;
-    opacity: 0;
-    transition: opacity 180ms ease;
-}
-
-.eco-caso:is(:hover, :focus-within, [open], .sonando) .acciones-caso {
-    opacity: 1;
-}
-
 .jugar-caso {
     display: grid;
     place-items: center;
@@ -222,7 +231,7 @@
     cursor: pointer;
 }
 
-.acciones-caso svg {
+:is(.jugar-caso, .eco-caso summary) svg {
     width: 0.8rem;
     height: 0.8rem;
     transition:
@@ -243,16 +252,16 @@
     stroke-linecap: round;
 }
 
-.eco-caso.sonando .jugar-caso .jugar {
+.caso:has(.sonando) .jugar-caso .jugar {
     display: none;
 }
 
-.eco-caso.sonando .jugar-caso .parar {
+.caso:has(.sonando) .jugar-caso .parar {
     display: block;
 }
 
 .jugar-caso:is(:hover, :focus-visible),
-.eco-caso.sonando .jugar-caso {
+.caso:has(.sonando) .jugar-caso {
     color: var(--tono-polvo, var(--color-activo));
 }
 
@@ -714,7 +723,7 @@
 @media (max-width: 40rem) {
     .eco-controles {
         gap: 0;
-        margin: 0 0.25rem 1rem auto;
+        margin: 0 0.25rem 0 auto;
     }
 
     .eco-controles .icono-boton {
@@ -733,12 +742,13 @@
 
     .lamina .eco-panel .cerrar-eco-movil {
         position: sticky;
-        top: 0;
+        z-index: 2;
+        top: 0.2rem;
         display: grid;
         justify-self: end;
         width: 2.2rem;
         height: 2.2rem;
-        margin: -0.3rem -0.3rem -2.2rem 0;
+        margin: 0.2rem -0.6rem -2.6rem 0;
         border-radius: 50%;
         background: transparent;
     }
@@ -769,7 +779,7 @@
 
     .lamina.reproduciendo .eco-casos > :not(.grupo-casos),
     .lamina.reproduciendo .grupo-casos > h4,
-    .lamina.reproduciendo .eco-caso:not(.sonando),
+    .lamina.reproduciendo .caso:not(:has(.sonando)),
     .lamina.reproduciendo .eco-caso .descripcion {
         display: none;
     }

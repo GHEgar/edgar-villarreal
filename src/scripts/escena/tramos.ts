@@ -166,6 +166,7 @@ function teselado(t: HTMLElement): Pintor {
         const q0 = tramo(entrada, arranque, llegada);
         if (q0 >= 1 && listo) return;
         listo = q0 >= 1;
+        lista?.classList.toggle('armada', listo);
         const pos = new Map(teselas.map((q) => [q.el, [q.el.offsetLeft, q.el.offsetTop] as const]));
         teselas.forEach((q) => {
             if (q.el.classList.contains('arrastrada')) return;
@@ -234,6 +235,7 @@ export function iniciarTramos(ctx: Contexto) {
         tramos.forEach(({ t, pintor }) => {
             if (todos || (y + alto > t.offsetTop && y < t.offsetTop + t.offsetHeight)) pintor?.pintar(progreso(t), reducido.matches ? Infinity : y + alto - t.offsetTop);
         });
+        escena.toggleAttribute('data-desplazado', y > 4);
         let pos = 'center';
         if (y > portada.offsetHeight * 0.5) {
             const centro = y + alto / 2;

@@ -34,15 +34,15 @@ const cajaDe = (p: Float32Array): [number, number, number, number] => {
     return [x0, y0, x1, y1];
 };
 
-const decodificar = (delta: number[], s: number, ox: number, oy: number) => {
+const decodificar = (delta: number[], s: number, ox: number, oy: number, ancho: number) => {
     const puntos = new Float32Array(delta.length);
     let x = 0;
     let y = 0;
     for (let i = 0; i < delta.length; i += 2) {
         x += delta[i] ?? 0;
         y += delta[i + 1] ?? 0;
-        puntos[i] = x * s + ox;
-        puntos[i + 1] = y * s + oy;
+        puntos[i] = y * s + ox;
+        puntos[i + 1] = (ancho - x) * s + oy;
     }
     return puntos;
 };
@@ -61,15 +61,19 @@ export function crearCalles(tinta: Tinta, avisar: () => void): Fondo {
 
     const ajustar = (l: Lienzo) => {
         if (!datos) return;
-        const [ix0, iy0, ix1, iy1] = datos.interes ?? [0, 0, datos.ancho, datos.alto];
-        const cubre = Math.max(l.w / datos.ancho, l.h / datos.alto);
-        const s = Math.max(cubre, Math.min(l.w / (ix1 - ix0), l.h / (iy1 - iy0)) * 0.94);
+        const [jx0, jy0, jx1, jy1] = datos.interes ?? [0, 0, datos.ancho, datos.alto];
+        const [ix0, iy0, ix1, iy1] = [jy0, datos.ancho - jx1, jy1, datos.ancho - jx0];
+        const ancho = datos.alto;
+        const alto = datos.ancho;
+        const cubre = Math.max(l.w / ancho, l.h / alto);
+        const util = l.w < 640 ? l.h * 0.8 : l.h;
+        const s = Math.max(cubre, Math.min(l.w / (ix1 - ix0), util / (iy1 - iy0)) * 0.94);
         const centrar = (lado: number, total: number, a: number, b: number) =>
             Math.min(0, Math.max(lado - total * s, lado / 2 - ((a + b) / 2) * s));
-        const ox = centrar(l.w, datos.ancho, ix0, ix1);
-        const oy = centrar(l.h, datos.alto, iy0, iy1);
+        const ox = centrar(l.w, ancho, ix0, ix1);
+        const oy = Math.min(0, Math.max(l.h - alto * s, util / 2 - ((iy0 + iy1) / 2) * s));
         const via = (d: number[], mayor: boolean): Via => {
-            const puntos = decodificar(d, s, ox, oy);
+            const puntos = decodificar(d, s, ox, oy, alto);
             return { puntos, mayor, caja: cajaDe(puntos) };
         };
         vias = [...datos.mayores.map((d) => via(d, true)), ...datos.menores.map((d) => via(d, false))];

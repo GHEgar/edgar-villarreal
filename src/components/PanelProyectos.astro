@@ -8,6 +8,7 @@ import { simbolo } from '../data/simbolo';
 import { ECO, ecosistemaDe } from '../data/secciones/ecosistema';
 import { casosDe } from '../data/secciones/ecosistema-casos';
 import { opciones, opcionesVm } from '../data/secciones/ecosistema-opciones';
+import { enlazar } from '../data/enlaces-tec';
 import { ICONOS, PELIGRO } from '../data/secciones/iconos-pulso';
 
 const idioma = idiomaDe(Astro.url);
@@ -88,7 +89,7 @@ const comunes = (i: number) => {
                                     )}
                                     {p.nombre}
                                 </h3>
-                                <p class="descripcion">{p.descripcion}</p>
+                                <p class="descripcion" set:html={enlazar(p.descripcion, p.nombre)} />
                                 {p.medio && <img class="medio" src={p.medio} alt={`${t.vistaDe} ${p.nombre}`} loading="lazy" decoding="async" />}
                                 {(p.demo || p.codigo) && (
                                     <ul class="enlaces">
@@ -110,6 +111,7 @@ const comunes = (i: number) => {
                                         )}
                                     </ul>
                                 )}
+                                <span class="etiqueta-chips">{seccionDe(idioma, 'bottom')}</span>
                                 <ul class="chips">
                                     {p.tecnologias.map((t) => (
                                         <li class={compartidas.has(t) ? 'comun' : undefined}>{t}</li>
@@ -152,23 +154,23 @@ const comunes = (i: number) => {
                         <section class="grupo-casos">
                             <h4>{g.nombre}</h4>
                             {g.casos.map((c) => (
-                                <details class="eco-caso" data-caso={c.id}>
-                                    <summary>
-                                        <span class="nombre">{c.nombre}</span>
-                                        <span class="acciones-caso">
-                                            <button type="button" class="jugar-caso" aria-label={eco.textos.reproducir[0]} data-jugar={eco.textos.reproducir[0]} data-parar={eco.textos.reproducir[1]}>
-                                                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5L10 6L3 10.5Z" class="jugar" /><path d="M3.5 2V10M8.5 2V10" class="parar" /></svg>
-                                            </button>
+                                <div class="caso">
+                                    <details class="eco-caso" data-caso={c.id}>
+                                        <summary>
+                                            <span class="nombre">{c.nombre}</span>
                                             <svg viewBox="0 0 12 12" aria-hidden="true" class="plegar"><path d="M3 4.5L6 7.5L9 4.5" /></svg>
-                                        </span>
-                                    </summary>
-                                    <p class="descripcion">{c.resumen}</p>
-                                    <ol class="pasos">
-                                        {c.pasos.map((x) => (
-                                            <li data-de={x.de} data-a={x.a} data-icono={x.icono} data-bloquea={x.bloquea ? '' : undefined} data-escala={x.escala ? '' : undefined}>{x.texto}</li>
-                                        ))}
-                                    </ol>
-                                </details>
+                                        </summary>
+                                        <p class="descripcion">{c.resumen}</p>
+                                        <ol class="pasos">
+                                            {c.pasos.map((x) => (
+                                                <li data-de={x.de} data-a={x.a} data-icono={x.icono} data-bloquea={x.bloquea ? '' : undefined} data-escala={x.escala ? '' : undefined}>{x.texto}</li>
+                                            ))}
+                                        </ol>
+                                    </details>
+                                    <button type="button" class="jugar-caso" aria-label={`${eco.textos.reproducir[0]}: ${c.nombre}`} data-jugar={`${eco.textos.reproducir[0]}: ${c.nombre}`} data-parar={`${eco.textos.reproducir[1]}: ${c.nombre}`}>
+                                        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5L10 6L3 10.5Z" class="jugar" /><path d="M3.5 2V10M8.5 2V10" class="parar" /></svg>
+                                    </button>
+                                </div>
                             ))}
                         </section>
                     ))}

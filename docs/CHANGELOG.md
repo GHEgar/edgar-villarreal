@@ -5,6 +5,77 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.18.0] - 2026-11-19
+
+### Agregado
+
+- Presentación en el inicio: nombre completo, rol «Software Engineer» («Ingeniero de Software» en
+  español) y un resumen; al tocarla lleva a Quién soy.
+- Vitrina en el inicio: banda de proyectos (Mapalab, REPD público, Imagescence y Portalito
+  primero, luego los que tienen página) con su imagen en grises según el tema y a color al pasar el
+  cursor, con el nombre discreto sobre la imagen; Mapalab reproduce su recorrido 3D. Banda de logos
+  de tecnologías más ancha, que da un recorrido lento y fluido (en la GPU, ya con la página cargada)
+  si no te mueves. Ambas ligadas al
+  scroll, con flechas al pasar el cursor en escritorio. Cada tarjeta abre la ficha del proyecto y
+  cada logo el detalle de la tecnología. En celular los proyectos son un carrusel que deja ver un
+  tercio de la siguiente.
+- Portalito en Proyectos.
+- Botón de redes en la cabecera de escritorio con la lista de perfiles (sin fondo en el inicio, con
+  fondo en las secciones), que se abre hacia la derecha con sus íconos alineados al del botón; ya
+  no van abajo a la izquierda.
+- El nombre del fondo al cambiarlo aparece arriba, bajo la cabecera, para no tapar la vitrina.
+- El fondo de calles gira un cuarto de vuelta: Periférico y López Mateos quedan a la derecha y la
+  Minerva a la izquierda, fuera de las bandas.
+- Las descripciones de los proyectos enlazan a las librerías propias en GitHub y a las tecnologías
+  que mencionan (Astro, OpenStreetMap, GeoServer, MapLibre…).
+- WhatsApp en el footer.
+
+### Cambiado
+
+- En escritorio la ficha de cada proyecto sigue el estilo del panel del Ecosistema: sin línea a la
+  izquierda y con sus tecnologías como insignias bajo una etiqueta.
+- Un solo margen de orilla (1rem) para todo lo que toca los bordes: logo, íconos de la cabecera,
+  menú, presentación y bandas del inicio, redes, versión y crédito del mapa.
+- El footer de escritorio reparte sus tres columnas dentro del margen de lectura: Escríbeme a la
+  izquierda, Redes al centro y el colofón al final; el copyright y «Volver arriba» van en la orilla,
+  y este último solo sube cuando aparece el crédito del mapa.
+- Al llegar al footer la ruta pasa a Contacto y el menú lo oculta, como a la sección actual.
+- En escritorio Ecosistema y Contacto van en el menú como secciones normales, sin submenú al pasar el
+  cursor.
+- En Tecnologías las teselas no reaccionan al cursor hasta que el mosaico termina de armarse.
+- El resumen largo de Quién soy también dice «Software Engineer».
+- En escritorio el menú de secciones no aparece en el inicio: entra al empezar a bajar.
+- El rol pasa a «Software Engineer» en la pestaña, las tarjetas al compartir (también la imagen),
+  el resumen y el CV en PDF.
+- Las redes del inicio se van ocultando una por una conforme bajas, al ritmo del scroll.
+- El botón de redes de la cabecera en celular lleva directo al footer.
+- Íconos de la cabecera más grandes y alineados con el logo; en celular también los del menú.
+- Todos los íconos de acciones de la cabecera tienen la misma altura visual: crecieron idioma,
+  luna, partículas y los fondos de relieve, viento y ASCII.
+- En celular el menú de ajustes desplegado fuera del inicio lleva fondo, y todos sus íconos miden
+  igual.
+- En celular el diagrama del Ecosistema también crece en alto cuando hay espacio y queda más pegado
+  al título, y la constelación usa todo el ancho.
+- En celular el título de Tecnologías se alinea con el logo, los nodos sin logo muestran su inicial
+  y los grupos van abreviados.
+- El fondo de calles se centra en el cruce real de Periférico Sur y López Mateos y en la Minerva,
+  con calles en toda la zona visible también en celular.
+- El ícono de idioma es una burbuja con la cola en el lado izquierdo, abajo, y siglas más
+  grandes; el del CV ya no tiene esquina doblada y sus letras crecen.
+- En celular los paneles de Proyectos, Tecnologías y Ecosistema ocupan más ancho, sin borde ni
+  sombra y con el fondo del tema (Tecnologías conserva el tono de cada tecnología); su título queda
+  fijo al desplazar y las insignias del Ecosistema se alinean con la X.
+- En celular Quién soy separa más los renglones del nombre y el calendario llega hasta arriba.
+- En celular la sección activa del menú se marca con el contorno del hexágono del Ecosistema, y el
+  ícono de Proyectos se redibujó.
+
+### Corregido
+
+- El botón para reproducir cada caso ya no está dentro del `summary`, así que se alcanza bien con
+  teclado y lectores de pantalla.
+- El caso Pico de tráfico ya no se traba cuando escalan las réplicas y salen los puntos: el recorrido
+  se precalcula en lugar de medir el diagrama en cada cuadro.
+
 ## [0.17.0] - 2026-11-19
 
 ### Agregado

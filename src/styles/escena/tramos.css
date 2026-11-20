@@ -127,11 +127,23 @@
     padding: 3rem 10vw 4.5rem;
 }
 
+:root[data-fondo='calles'] .pie-sitio .arriba {
+    translate: 0 -1.1rem;
+}
+
+.pie-sitio > .redes {
+    justify-self: center;
+}
+
+.pie-sitio > .colofon {
+    justify-self: end;
+}
+
 .pie-sitio .linea {
     position: absolute;
-    right: max(1.25rem, env(safe-area-inset-right, 0px));
-    bottom: 1.1rem;
-    left: max(1.25rem, env(safe-area-inset-left, 0px));
+    right: var(--orilla-x);
+    bottom: var(--orilla);
+    left: var(--orilla-x);
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -746,6 +758,11 @@
         padding: 2rem 1.25rem 4rem;
     }
 
+    .pie-sitio > :is(.redes, .colofon) {
+        justify-self: start;
+        text-align: left;
+    }
+
     .pie-sitio .escribeme .cuenta {
         font-size: 1.2rem;
     }
@@ -852,6 +869,10 @@
     .escenario .titulo-seccion {
         padding-top: 0;
         padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    }
+
+    .escenario.teselado .titulo-seccion {
+        padding-left: max(0.25rem, calc(env(safe-area-inset-left, 0px) - 0.75rem));
     }
 
     .progreso {

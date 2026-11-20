@@ -51,7 +51,10 @@ export const ui = {
         datos: 'Datos: OpenStreetMap · GitHub',
         actualizado: 'Actualizado',
         arriba: '↑ Volver arriba',
+        anterior: 'Anterior',
+        siguiente: 'Siguiente',
         grupos: {} as Record<string, string>,
+        gruposCortos: { Lenguajes: 'LENG', Frontend: 'FRONT', Geoespacial: 'GEO', Backend: 'BACK', Datos: 'DATOS', Infraestructura: 'INFRA', Operación: 'OPS', Sistemas: 'SIS', IA: 'IA' } as Record<string, string>,
     },
     en: {
         lang: 'en',
@@ -99,6 +102,8 @@ export const ui = {
         datos: 'Data: OpenStreetMap · GitHub',
         actualizado: 'Updated',
         arriba: '↑ Back to top',
+        anterior: 'Previous',
+        siguiente: 'Next',
         grupos: {
             Lenguajes: 'Languages',
             Geoespacial: 'Geospatial',
@@ -108,6 +113,7 @@ export const ui = {
             Sistemas: 'Systems',
             IA: 'AI',
         } as Record<string, string>,
+        gruposCortos: { Lenguajes: 'LANG', Frontend: 'FRONT', Geoespacial: 'GEO', Backend: 'BACK', Datos: 'DATA', Infraestructura: 'INFRA', Operación: 'OPS', Sistemas: 'SYS', IA: 'AI' } as Record<string, string>,
     },
 };
 

@@ -1,8 +1,8 @@
 .acciones-cabecera {
     position: fixed;
     z-index: 11;
-    top: calc(var(--cabecera) / 2);
-    right: max(2rem, env(safe-area-inset-right, 0px));
+    top: calc(var(--cabeza) + var(--isla-alto) / 2);
+    right: calc(var(--orilla-x) - 0.525rem);
     display: flex;
     align-items: center;
     gap: 0.4rem;
@@ -14,8 +14,8 @@
     position: relative;
     display: grid;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     padding: 0;
     border: 0;
     background: none;
@@ -26,8 +26,8 @@
 }
 
 .accion > svg:first-child {
-    width: 1.35rem;
-    height: 1.35rem;
+    width: 1.7rem;
+    height: 1.7rem;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.6;
@@ -39,6 +39,7 @@
 }
 
 .accion:is(:hover, :focus-visible),
+.accion[aria-expanded='true'],
 .accion.fondo[data-fijo] {
     color: var(--tono-polvo, var(--color-activo));
 }
@@ -101,6 +102,10 @@
     stroke-width: 1.6;
 }
 
+.accion .letras-icono.grande {
+    font-size: 8.2px;
+}
+
 .accion .letras-icono {
     fill: currentColor;
     stroke: none;
@@ -155,6 +160,7 @@
 }
 
 .perfiles a {
+    --i: 0;
     position: relative;
     display: grid;
     place-items: center;
@@ -207,9 +213,11 @@
 }
 
 #escena:not([data-pos='center']) .perfiles a,
-:root:is([data-entrada], [data-presentando]) .perfiles a {
+:root:is([data-entrada], [data-presentando]) .perfiles a,
+.perfiles a.oculta {
     opacity: 0;
     translate: 0 0.6rem;
+    pointer-events: none;
 }
 
 .accion.redes {
@@ -219,8 +227,8 @@
 .atribucion {
     position: fixed;
     z-index: 2;
-    right: max(1rem, env(safe-area-inset-right, 0px));
-    bottom: 0.6rem;
+    right: var(--orilla-x);
+    bottom: var(--orilla);
     display: none;
     color: var(--color-muted);
     font: 500 0.65rem / 1 system-ui, sans-serif;
@@ -280,16 +288,23 @@
 
 @media (max-width: 40rem) {
     .acciones-cabecera {
-        top: max(0.75rem, env(safe-area-inset-top, 0px));
-        right: max(0.5rem, env(safe-area-inset-right, 0px));
+        top: calc(max(var(--orilla), env(safe-area-inset-top, 0px)) - 0.575rem);
+        right: calc(var(--orilla-x) - 0.575rem);
         flex-direction: column;
         gap: 0.1rem;
         translate: none;
     }
 
     .accion > svg:first-child {
-        width: 1.45rem;
-        height: 1.45rem;
+        width: 1.6rem;
+        height: 1.6rem;
+    }
+
+    #escena:not([data-pos='center']) .acciones-cabecera:has(.ajustes[aria-expanded='true']) {
+        padding: 0.15rem;
+        border-radius: 1.4rem;
+        background: var(--color-surface);
+        box-shadow: 0 10px 28px color-mix(in srgb, var(--color-ink) 12%, transparent);
     }
 
     .accion[data-tip]::after {
@@ -311,7 +326,7 @@
     }
 
     .acciones-cabecera:not([data-plegados='0']) .accion.ajustes {
-        height: 2.5rem;
+        height: 2.75rem;
     }
 
     .accion.ajustes .parte {
@@ -341,7 +356,7 @@
     }
 
     .acciones-cabecera:has(.ajustes[aria-expanded='true']) .accion[data-orden].plegada {
-        height: 2.5rem;
+        height: 2.75rem;
         opacity: 1;
         overflow: visible;
         translate: none;
@@ -361,6 +376,7 @@
 
     .perfiles {
         bottom: calc(var(--pie) + 0.5rem);
+        left: calc(var(--orilla-x) - 0.475rem);
     }
 
     #escena:not([data-pos='center']) .accion.redes {
@@ -368,33 +384,6 @@
         top: 0;
         right: 100%;
         display: grid;
-    }
-
-    #escena:not([data-pos='center']) .perfiles {
-        top: calc(max(0.75rem, env(safe-area-inset-top, 0px)) + 2.5rem);
-        right: calc(max(0.5rem, env(safe-area-inset-right, 0px)) + 2.7rem);
-        bottom: auto;
-        left: auto;
-        z-index: 12;
-        flex-direction: column;
-        visibility: hidden;
-        transition: visibility 0s 420ms;
-    }
-
-    #escena:not([data-pos='center']) .perfiles a {
-        translate: 0 -0.8rem;
-    }
-
-    #escena:not([data-pos='center']):has(.accion.redes[aria-expanded='true']) .perfiles {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transition-delay: 0s;
-    }
-
-    #escena:not([data-pos='center']):has(.accion.redes[aria-expanded='true']) .perfiles a {
-        opacity: 1;
-        translate: none;
     }
 
     .perfiles a[data-tip]::after {

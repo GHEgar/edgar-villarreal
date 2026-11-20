@@ -300,13 +300,29 @@ svg.eco[data-variante='0'] {
 }
 
 @media (max-width: 40rem) {
-    .lamina > svg.eco-movil[data-movil]:not([data-movil='0']),
-    .lamina:is([data-movil='1'], [data-movil='2']) > svg.eco-movil[data-movil='0'] {
+    .lamina > svg.eco-movil[data-movil] {
         display: none;
     }
 
+    .lamina:not([data-movil]) > svg.eco-movil[data-movil='2'],
+    .lamina[data-movil='0'] > svg.eco-movil[data-movil='0'],
     .lamina[data-movil='1'] > svg.eco-movil[data-movil='1'],
-    .lamina[data-movil='2'] > svg.eco-movil[data-movil='2'] {
+    .lamina[data-movil='2'] > svg.eco-movil[data-movil='2'],
+    .lamina[data-movil='3'] > svg.eco-movil[data-movil='3'],
+    .lamina[data-movil='4'] > svg.eco-movil[data-movil='4'] {
         display: block;
+    }
+
+    .mapa h2,
+    .titulo-fila {
+        margin-bottom: 0.25rem;
+    }
+
+    .titulo-fila .titulo-seccion {
+        margin-bottom: 0;
+    }
+
+    .eco-controles {
+        margin-bottom: 0;
     }
 }

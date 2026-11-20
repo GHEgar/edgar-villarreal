@@ -27,11 +27,14 @@ export function iniciarEnlace(ctx: Contexto) {
     let caso: string | null = null;
     const idioma = document.querySelector<HTMLAnchorElement>('.accion.idioma');
     const lamina = escena.querySelector<HTMLElement>('.lamina.constelacion');
+    const pie = escena.querySelector<HTMLElement>('#contacto');
+    const enPie = () => (pie?.getBoundingClientRect().top ?? Infinity) < window.innerHeight * 0.5;
 
     const actual = (): Clave | null => {
         const pos = escena.dataset.pos ?? 'center';
         if (pos === 'center') return null;
         if (pos === 'top' && lamina?.dataset.vista === 'ecosistema') return 'ecosistema';
+        if (pos === 'right' && enPie()) return 'contacto';
         return pos as Clave;
     };
 
@@ -80,5 +83,11 @@ export function iniciarEnlace(ctx: Contexto) {
         escribir();
         new MutationObserver(escribir).observe(escena, { attributes: true, attributeFilter: ['data-pos'] });
         if (lamina) new MutationObserver(escribir).observe(lamina, { attributes: true, attributeFilter: ['data-vista'] });
+        let previo = enPie();
+        window.addEventListener('scroll', () => {
+            if (enPie() === previo) return;
+            previo = enPie();
+            escribir();
+        }, { passive: true });
     }, 600);
 }

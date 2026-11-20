@@ -314,3 +314,29 @@
     }
 }
 
+
+.tesela :is(.monograma, .grupo) .corto {
+    display: none;
+}
+
+@media (max-width: 40rem) {
+    .tesela :is(.monograma, .grupo) .largo {
+        display: none;
+    }
+
+    .tesela :is(.monograma, .grupo) .corto {
+        display: inline;
+    }
+}
+
+.detalle-tesela .monograma .largo {
+    display: inline;
+}
+
+.detalle-tesela .monograma .corto {
+    display: none;
+}
+
+.mosaico-stack:not(.armada) .tesela {
+    pointer-events: none;
+}

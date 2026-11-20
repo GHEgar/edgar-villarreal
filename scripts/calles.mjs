@@ -1,9 +1,9 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-const INTERES = [20.6035, -103.4185, 20.6765, -103.3845];
-const CAJA = [20.597, -103.465, 20.683, -103.338];
-const VECINDAD = [20.599, -103.432, 20.681, -103.371];
+const INTERES = [20.6095, -103.4315, 20.677, -103.3845];
+const CAJA = [20.583, -103.465, 20.702, -103.338];
+const VECINDAD = [20.588, -103.44, 20.697, -103.371];
 const MAYORES = /^(motorway|trunk|primary|secondary|tertiary)(_link)?$/;
 const TOLERANCIA = 6;
 const SERVIDOR = 'https://maps.mail.ru/osm/tools/overpass/api/interpreter';

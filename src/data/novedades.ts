@@ -11,8 +11,18 @@ const novedades: Novedad[] = [
     {
         version: '0.18.0',
         fecha: '2026-11-19',
-        es: ['Los proyectos enlazan a sus librerías y tecnologías.', 'Ajustes de celular: menú con hexágono, iniciales en Tecnologías y diagramas a todo el espacio.'],
-        en: ['Projects link to their libraries and technologies.', 'Mobile polish: hexagon menu, initials in Stack and diagrams using all the space.'],
+        es: [
+            'Inicio con presentación y una vitrina de proyectos y tecnologías que abre cada ficha.',
+            'Redes en la cabecera y márgenes parejos en todas las orillas.',
+            'Menú sin submenús y fichas de proyecto con el estilo del Ecosistema.',
+            'Los proyectos enlazan a sus librerías y tecnologías.',
+        ],
+        en: [
+            'Home with an introduction and a showcase of projects and technologies that opens each card.',
+            'Profiles in the header and even margins on every edge.',
+            'Menu without submenus and project cards styled like the Ecosystem.',
+            'Projects link to their libraries and technologies.',
+        ],
     },
     {
         version: '0.17.0',

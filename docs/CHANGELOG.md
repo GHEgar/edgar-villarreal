@@ -11,15 +11,14 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 - Presentación en el inicio: nombre completo, rol «Software Engineer» («Ingeniero de Software» en
   español) y un resumen; al tocarla lleva a Quién soy.
-- Vitrina en el inicio: banda de proyectos (Mapalab, REPD público, Imagescence y Portalito
-  primero, luego los que tienen página) con su imagen en grises según el tema y a color al pasar el
-  cursor, con el nombre discreto sobre la imagen; Mapalab reproduce su recorrido 3D. Banda de logos
-  de tecnologías más ancha, que da un recorrido lento y fluido (en la GPU, ya con la página cargada)
-  si no te mueves. Ambas ligadas al
-  scroll, con flechas al pasar el cursor en escritorio. Cada tarjeta abre la ficha del proyecto y
-  cada logo el detalle de la tecnología. En celular los proyectos son un carrusel que deja ver un
-  tercio de la siguiente.
-- Portalito en Proyectos.
+- Vitrina en el inicio: banda de proyectos (primero los que están en producción, luego los que
+  tienen página) con su imagen en grises según el tema y a color al pasar el cursor, con el nombre
+  discreto sobre la imagen; un proyecto reproduce su recorrido 3D. Banda de logos de tecnologías más
+  ancha, que da un recorrido lento y fluido (en la GPU, ya con la página cargada) si no te mueves.
+  Ambas ligadas al scroll, con flechas al pasar el cursor en escritorio. Cada tarjeta abre la ficha
+  del proyecto y cada logo el detalle de la tecnología. En celular los proyectos son un carrusel que
+  deja ver un tercio de la siguiente.
+- Un portal institucional más en Proyectos, y captura de un proyecto en producción.
 - Botón de redes en la cabecera de escritorio con la lista de perfiles (sin fondo en el inicio, con
   fondo en las secciones), que se abre hacia la derecha con sus íconos alineados al del botón; ya
   no van abajo a la izquierda.
@@ -451,8 +450,7 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
-- Catorce proyectos de trabajo: Mapalab, Sextante, mariachi, gateway, dataengine, acervo, huachicol, SIEEJ, MEL,
-  Vine, Intranet, REPD, REPD público y Retinopatía.
+- Catorce proyectos de trabajo: visores, portales, servicios internos e infraestructura.
 - Quién soy es un cajón que se abre desde la derecha sobre el inicio o cualquier sección, con
   entrada escalonada y botón para cerrar.
 - En el stack las curvas derivan despacio como en el inicio, se iluminan alrededor del cursor y un

@@ -5,6 +5,14 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.18.1] - 2026-11-20
+
+### Cambiado
+
+- Titular del CV y rol del perfil: «Software Engineer (Full-Stack) | Forward Deployed Engineer |
+  Geospatial Platforms (PostGIS, GeoServer) | Agentic AI · MCP · LLM | React · TypeScript · Python ·
+  FastAPI · Docker». El resumen abre con «Software Engineer and Forward Deployed Engineer».
+
 ## [0.18.0] - 2026-11-19
 
 ### Agregado

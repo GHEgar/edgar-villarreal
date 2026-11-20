@@ -1,7 +1,7 @@
 import type { Textos } from './perfil';
 
 export const textosEn: Textos = {
-    rol: 'Software Engineer · Full-Stack · Forward Deployed Engineer · Geospatial & AI agents',
+    rol: 'Software Engineer (Full-Stack) | Forward Deployed Engineer | Geospatial Platforms (PostGIS, GeoServer) | Agentic AI · MCP · LLM | React · TypeScript · Python · FastAPI · Docker',
     rolBanner: 'Software Engineer',
     titulo: 'Edgar Villarreal — Software Engineer',
     descripcion:
@@ -12,7 +12,7 @@ export const textosEn: Textos = {
         { idioma: 'English', nivel: 'professional technical proficiency, reading and writing' },
     ],
     resumen:
-        'Full-stack Software Engineer and Forward Deployed Engineer with 6+ years designing, building, deploying and operating end-to-end web platforms in production. I work directly with stakeholders and end users to turn ambiguous requirements into shipped products: geospatial portals, statistical data explorers, public search services, data collection systems, internal tools, REST APIs and the infrastructure behind them. AI-native engineer who builds with LLM agents every day.',
+        'Software Engineer and Forward Deployed Engineer with 6+ years designing, building, deploying and operating end-to-end web platforms in production. I work directly with stakeholders and end users to turn ambiguous requirements into shipped products: geospatial portals, statistical data explorers, public search services, data collection systems, internal tools, REST APIs and the infrastructure behind them. AI-native engineer who builds with LLM agents every day.',
     trayectoria: [
         {
             periodo: '2025 — 2026',
@@ -76,7 +76,7 @@ export const textosEn: Textos = {
         },
     ],
     entrada:
-        'Full-stack Software Engineer and Forward Deployed Engineer (FDE) with 6+ years of professional experience designing, building, deploying and operating end-to-end web platforms in production. I work directly with stakeholders and end users to turn ambiguous, real-world requirements into shipped products: interactive geospatial portals (GIS / WebGIS), statistical data explorers, public search services, dynamic form and data collection systems, internal tools, REST APIs and the infrastructure behind them. Led the frontend architecture, backend services and self-hosted infrastructure of a government statistical and geographic data ecosystem, and extracted that work into 20+ open-source libraries published on npm and PyPI. AI-native engineer who builds with LLM agents every day: agent harnesses, Agent Skills, MCP servers, hooks, plugins, subagents and context engineering for multi-repository workflows. Strong in product ownership, technical leadership, rapid prototyping, customer-facing delivery, documentation and mentoring non-technical users.',
+        'Software Engineer and Forward Deployed Engineer (FDE) with 6+ years of professional experience designing, building, deploying and operating end-to-end web platforms in production. I work directly with stakeholders and end users to turn ambiguous, real-world requirements into shipped products: interactive geospatial portals (GIS / WebGIS), statistical data explorers, public search services, dynamic form and data collection systems, internal tools, REST APIs and the infrastructure behind them. Led the frontend architecture, backend services and self-hosted infrastructure of a government statistical and geographic data ecosystem, and extracted that work into 20+ open-source libraries published on npm and PyPI. AI-native engineer who builds with LLM agents every day: agent harnesses, Agent Skills, MCP servers, hooks, plugins, subagents and context engineering for multi-repository workflows. Strong in product ownership, technical leadership, rapid prototyping, customer-facing delivery, documentation and mentoring non-technical users.',
     principios: [
         {
             titulo: 'Reproducible over clever',

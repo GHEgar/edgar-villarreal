@@ -9,6 +9,12 @@ interface Novedad {
 
 const novedades: Novedad[] = [
     {
+        version: '0.18.1',
+        fecha: '2026-11-20',
+        es: ['CV y perfil con el nuevo titular: plataformas geoespaciales, IA agéntica y stack.'],
+        en: ['CV and profile with the new headline: geospatial platforms, agentic AI and stack.'],
+    },
+    {
         version: '0.18.0',
         fecha: '2026-11-19',
         es: [

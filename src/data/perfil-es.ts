@@ -1,7 +1,7 @@
 import type { Textos } from './perfil';
 
 export const textosEs: Textos = {
-    rol: 'Ingeniero de Software · Full-Stack · Forward Deployed Engineer · Geoespacial y agentes de IA',
+    rol: 'Ingeniero de Software (Full-Stack) | Forward Deployed Engineer | Plataformas geoespaciales (PostGIS, GeoServer) | IA agéntica · MCP · LLM | React · TypeScript · Python · FastAPI · Docker',
     rolBanner: 'Ingeniero de Software',
     titulo: 'Edgar Villarreal — Ingeniero de Software',
     descripcion:
@@ -12,7 +12,7 @@ export const textosEs: Textos = {
         { idioma: 'Inglés', nivel: 'profesional técnico, lectura y escritura' },
     ],
     resumen:
-        'Ingeniero de Software full-stack y Forward Deployed Engineer con más de 6 años diseñando, construyendo, desplegando y operando plataformas web en producción. Trabajo directo con quienes las usan para convertir requisitos ambiguos en productos entregados: portales geoespaciales, exploradores de datos estadísticos, servicios de búsqueda pública, sistemas de captura, herramientas internas, APIs REST y la infraestructura que los sostiene. Construyo con agentes de IA todos los días.',
+        'Ingeniero de Software y Forward Deployed Engineer con más de 6 años diseñando, construyendo, desplegando y operando plataformas web en producción. Trabajo directo con quienes las usan para convertir requisitos ambiguos en productos entregados: portales geoespaciales, exploradores de datos estadísticos, servicios de búsqueda pública, sistemas de captura, herramientas internas, APIs REST y la infraestructura que los sostiene. Construyo con agentes de IA todos los días.',
     trayectoria: [
         {
             periodo: '2025 — 2026',
@@ -76,7 +76,7 @@ export const textosEs: Textos = {
         },
     ],
     entrada:
-        'Ingeniero de Software full-stack y Forward Deployed Engineer (FDE) con más de 6 años de experiencia profesional diseñando, construyendo, desplegando y operando plataformas web de extremo a extremo en producción. Trabajo directo con responsables y usuarios finales para convertir requisitos ambiguos del mundo real en productos entregados: portales geoespaciales interactivos (SIG / WebGIS), exploradores de datos estadísticos, servicios de búsqueda pública, sistemas de formularios dinámicos y captura de datos, herramientas internas, APIs REST y la infraestructura que los sostiene. Dirigí la arquitectura frontend, los servicios backend y la infraestructura autoalojada de un ecosistema gubernamental de datos estadísticos y geográficos, y extraje ese trabajo en más de 20 librerías de código abierto publicadas en npm y PyPI. Ingeniero nativo en IA que construye con agentes LLM todos los días: harnesses de agentes, Agent Skills, servidores MCP, hooks, plugins, subagentes e ingeniería de contexto para flujos con varios repositorios. Fuerte en ownership de producto, liderazgo técnico, prototipado rápido, entrega de cara al cliente, documentación y acompañamiento a usuarios no técnicos.',
+        'Ingeniero de Software y Forward Deployed Engineer (FDE) con más de 6 años de experiencia profesional diseñando, construyendo, desplegando y operando plataformas web de extremo a extremo en producción. Trabajo directo con responsables y usuarios finales para convertir requisitos ambiguos del mundo real en productos entregados: portales geoespaciales interactivos (SIG / WebGIS), exploradores de datos estadísticos, servicios de búsqueda pública, sistemas de formularios dinámicos y captura de datos, herramientas internas, APIs REST y la infraestructura que los sostiene. Dirigí la arquitectura frontend, los servicios backend y la infraestructura autoalojada de un ecosistema gubernamental de datos estadísticos y geográficos, y extraje ese trabajo en más de 20 librerías de código abierto publicadas en npm y PyPI. Ingeniero nativo en IA que construye con agentes LLM todos los días: harnesses de agentes, Agent Skills, servidores MCP, hooks, plugins, subagentes e ingeniería de contexto para flujos con varios repositorios. Fuerte en ownership de producto, liderazgo técnico, prototipado rápido, entrega de cara al cliente, documentación y acompañamiento a usuarios no técnicos.',
     principios: [
         {
             titulo: 'Reproducible antes que ingenioso',

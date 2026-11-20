@@ -1,4 +1,5 @@
 import { CASOS, SECCIONES, type Clave } from '../../data/rutas';
+import { seccionVista } from '../eventos';
 import type { Contexto } from './contexto';
 import { enIngles } from './idioma';
 
@@ -46,6 +47,7 @@ export function iniciarEnlace(ctx: Contexto) {
 
     const escribir = () => {
         const k = actual();
+        if (k) seccionVista(k);
         const propia = ruta(este, k);
         if (location.pathname !== propia || location.hash) history.replaceState(history.state, '', `${propia}${location.search}`);
         if (idioma) idioma.href = `${ruta(aquel, k)}${location.search}`;

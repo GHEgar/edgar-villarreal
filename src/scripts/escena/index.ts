@@ -1,4 +1,5 @@
 import { iniciarCampo } from '../campo';
+import { iniciarEventos } from '../eventos';
 import { iniciarAvatar } from './avatar';
 import { iniciarColorNavegador } from './color-navegador';
 import { crearContexto } from './contexto';
@@ -23,6 +24,7 @@ if (escena) {
         campoApi = iniciarCampo(escena, lienzoCampo, nombreCampo);
     }
 
+    iniciarEventos();
     iniciarEntrada(escena);
     const ctx = crearContexto(escena);
     const tema = iniciarTema(campoApi);

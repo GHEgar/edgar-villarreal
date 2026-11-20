@@ -1,12 +1,19 @@
 {
     "name": "edgar-villarreal",
     "compatibility_date": "2026-10-12",
+    "main": "./worker/index.ts",
     "build": {
         "command": "bun run build"
     },
     "assets": {
         "directory": "./dist",
         "not_found_handling": "404-page",
-        "html_handling": "drop-trailing-slash"
-    }
+        "html_handling": "drop-trailing-slash",
+        "binding": "ASSETS",
+        "run_worker_first": ["/e"]
+    },
+    "analytics_engine_datasets": [
+        { "binding": "EVENTOS", "dataset": "eavp_eventos" }
+    ],
+    "observability": { "enabled": true }
 }

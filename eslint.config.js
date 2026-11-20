@@ -16,4 +16,8 @@ export default [
         files: ['astro.config.mjs', 'scripts/**/*.mjs', 'eslint.config.js'],
         languageOptions: { globals: globals.node },
     },
+    {
+        files: ['worker/**/*.ts'],
+        rules: { 'no-console': 'off' },
+    },
 ];

@@ -5,6 +5,14 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.19.3] - 2026-11-20
+
+### Corregido
+
+- Cabeceras `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy` y
+  `Cross-Origin-Embedder-Policy` en todas las páginas.
+- `/.well-known/security.txt` con el contacto para reportar vulnerabilidades.
+
 ## [0.19.2] - 2026-11-20
 
 ### Cambiado

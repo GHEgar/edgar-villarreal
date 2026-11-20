@@ -9,6 +9,12 @@ interface Novedad {
 
 const novedades: Novedad[] = [
     {
+        version: '0.19.3',
+        fecha: '2026-11-20',
+        es: ['Cabeceras de aislamiento de origen y security.txt para reportar vulnerabilidades.'],
+        en: ['Cross-origin isolation headers and a security.txt for reporting vulnerabilities.'],
+    },
+    {
         version: '0.19.2',
         fecha: '2026-11-20',
         es: ['De Proyectos a Ecosistema se pasa deslizando de derecha a izquierda con el scroll.'],

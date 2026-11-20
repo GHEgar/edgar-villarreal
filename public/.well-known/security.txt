@@ -1,0 +1,4 @@
+Contact: mailto:rabe.edgar.gp@gmail.com
+Expires: 2027-11-20T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://eavp.win/.well-known/security.txt

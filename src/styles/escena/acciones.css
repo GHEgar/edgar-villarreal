@@ -207,19 +207,6 @@
     opacity: 1;
 }
 
-#escena:not([data-pos='center']) .perfiles,
-:root:is([data-entrada], [data-presentando]) .perfiles {
-    pointer-events: none;
-}
-
-#escena:not([data-pos='center']) .perfiles a,
-:root:is([data-entrada], [data-presentando]) .perfiles a,
-.perfiles a.oculta {
-    opacity: 0;
-    translate: 0 0.6rem;
-    pointer-events: none;
-}
-
 .accion.redes {
     display: none;
 }
@@ -374,22 +361,12 @@
         font-size: 0.55rem;
     }
 
-    .perfiles {
-        bottom: calc(var(--pie) + 0.5rem);
-        left: calc(var(--orilla-x) - 0.475rem);
-    }
-
-    #escena:not([data-pos='center']) .accion.redes {
+    .accion.redes {
         position: absolute;
         top: 0;
         right: 100%;
         display: grid;
     }
-
-    .perfiles a[data-tip]::after {
-        display: none;
-    }
-
 
 }
 

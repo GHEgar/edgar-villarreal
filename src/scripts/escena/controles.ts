@@ -1,5 +1,5 @@
 import { fuentes as fondos } from '../../config/fondos';
-import { suave, type Contexto } from './contexto';
+import type { Contexto } from './contexto';
 import { enIngles, tr } from './idioma';
 
 const SOSTENER = 600;
@@ -119,14 +119,11 @@ export function iniciarControles(ctx: Contexto) {
     const ajustes = escena.querySelector<HTMLButtonElement>('.accion.ajustes');
     const items = Array.from(escena.querySelectorAll<HTMLElement>('.acciones-cabecera [data-orden]')).sort((a, b) => Number(b.dataset.orden) - Number(a.dataset.orden));
     const partes = Array.from(escena.querySelectorAll<SVGElement>('.accion.ajustes .parte'));
-    const enlaces = Array.from(escena.querySelectorAll<HTMLElement>('.perfiles a'));
     const movil = window.matchMedia('(max-width: 40rem)');
     let cuadro = 0;
     const plegar = () => {
         cuadro = 0;
         const alto = window.innerHeight * 0.6;
-        const ocultas = Math.min(enlaces.length, Math.floor((window.scrollY / alto) * (enlaces.length + 1)));
-        enlaces.forEach((a, i) => a.classList.toggle('oculta', i >= enlaces.length - ocultas));
         const k = movil.matches ? Math.min(items.length, Math.floor((window.scrollY / alto) * (items.length + 1))) : 0;
         if (cabecera?.dataset.plegados === String(k)) return;
         if (cabecera) cabecera.dataset.plegados = String(k);
@@ -147,11 +144,6 @@ export function iniciarControles(ctx: Contexto) {
     const perfiles = escena.querySelector<HTMLElement>('.perfiles');
     const abrirRedes = (abrir: boolean) => {
         if (!redes || !perfiles) return;
-        if (movil.matches) {
-            redes.removeAttribute('aria-expanded');
-            perfiles.classList.remove('abierta');
-            return;
-        }
         if (abrir) {
             const r = redes.getBoundingClientRect();
             const centro = (el: Element | null | undefined) => {
@@ -161,19 +153,15 @@ export function iniciarControles(ctx: Contexto) {
             const icono = centro(redes.querySelector('svg'));
             const interno = centro(perfiles.querySelector('a svg')) - perfiles.getBoundingClientRect().left;
             perfiles.style.setProperty('--redes-arriba', `${r.bottom + 6}px`);
-            perfiles.style.setProperty('--redes-izquierda', `${icono - interno}px`);
+            const tope = window.innerWidth - perfiles.offsetWidth - 8;
+            perfiles.style.setProperty('--redes-izquierda', `${Math.max(8, Math.min(icono - interno, tope))}px`);
         }
         redes.setAttribute('aria-expanded', String(abrir));
         perfiles.classList.toggle('abierta', abrir);
     };
     redes?.addEventListener('click', (e) => {
-        if (!movil.matches) {
-            e.stopPropagation();
-            abrirRedes(redes.getAttribute('aria-expanded') !== 'true');
-            return;
-        }
-        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: suave() });
-        escena.querySelector<HTMLElement>('#contacto .cuenta')?.focus({ preventScroll: true });
+        e.stopPropagation();
+        abrirRedes(redes.getAttribute('aria-expanded') !== 'true');
     });
     movil.addEventListener('change', () => abrirRedes(false));
     window.addEventListener('keydown', (e) => {

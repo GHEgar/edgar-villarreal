@@ -72,12 +72,19 @@ export function crearSilueta(): Silueta {
         return i < 0 || j < 0 || i >= cols || j >= n ? -1 : j * cols + i;
     };
 
+    const movil = window.matchMedia('(max-width: 40rem)');
     const medir = (w: number, h: number) => {
+        const logo = movil.matches ? document.querySelector('#nombre nav')?.getBoundingClientRect() : null;
         const r = document.querySelector('.acciones-cabecera')?.getBoundingClientRect();
         const hay = r && r.width > 0;
-        const s = Math.round(hay ? Math.min(r.width, h * cfg.lado) : w * cfg.ladoAncho);
-        const x = Math.round(hay ? r.left + r.width / 2 - s / 2 : w - s - 16);
-        const y = Math.round(hay ? r.bottom + cfg.separacion : 56);
+        let s = Math.round(hay ? Math.min(r.width, h * cfg.lado) : w * cfg.ladoAncho);
+        let x = Math.round(hay ? r.left + r.width / 2 - s / 2 : w - s - 16);
+        let y = Math.round(hay ? r.bottom + cfg.separacion : 56);
+        if (logo && logo.width > 0) {
+            s = Math.round(Math.min(w * cfg.ladoMovil, h * cfg.lado * 0.6));
+            x = Math.round(logo.left);
+            y = Math.round(logo.bottom + cfg.separacion * 2);
+        }
         if (x === caja.x && y === caja.y && s === caja.s) return false;
         const cw = s / cols;
         caja = { x, y, s, cw, ch: cw * cfg.proporcion };

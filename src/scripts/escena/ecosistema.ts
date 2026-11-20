@@ -108,9 +108,14 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
             b.classList.add('rotando');
         });
         const otra: Vista = vista === 'ecosistema' ? 'proyectos' : 'ecosistema';
+        const fija = movil();
         escena.querySelectorAll<HTMLElement>('.isla-grupo:has(.isla-ir[data-rumbo="top"]) .isla-sub [data-ir]').forEach((b) => {
-            b.dataset.ir = otra === 'ecosistema' ? 'ecosistema' : 'top';
-            b.textContent = titulos.find((x) => x.dataset.vista === otra)?.textContent?.trim() ?? '';
+            const destino = fija ? 'ecosistema' : otra;
+            b.dataset.ir = destino === 'ecosistema' ? 'ecosistema' : 'top';
+            const texto = b.querySelector('.texto');
+            const nombreDestino = titulos.find((x) => x.dataset.vista === destino)?.textContent?.trim() ?? '';
+            if (texto) texto.textContent = nombreDestino;
+            b.setAttribute('aria-label', `Ir a ${nombreDestino}`);
         });
         escena.querySelectorAll<HTMLElement>('.rumbo[data-rumbo="top"]').forEach((b) => {
             b.dataset.seccion = nombre;

@@ -76,5 +76,6 @@ export const retrato = {
     cambio: 0.7,
     lado: 0.6,
     ladoAncho: 0.3,
+    ladoMovil: 0.62,
     separacion: 10,
 };

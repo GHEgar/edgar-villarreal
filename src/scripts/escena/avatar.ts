@@ -9,13 +9,14 @@ export function iniciarAvatar() {
     const tramo = ancla?.closest<HTMLElement>('.tramo');
     const previo = tramo?.previousElementSibling;
     if (!flotante || !ancla || !cabeza || !nombre || !nota || !tramo || !previo) return;
+    const movil = window.matchMedia('(max-width: 40rem)');
     let pedido = 0;
 
     const ajustar = () => {
         for (let k = 0; k < 3; k++) {
-            const alto = nota.offsetTop + nota.offsetHeight - nombre.offsetTop;
-            cabeza.style.setProperty('--avatar', `${alto}px`);
-            cabeza.style.setProperty('--avatar-arriba', `${nombre.offsetTop}px`);
+            const alto = movil.matches ? nombre.offsetHeight : nota.offsetTop + nota.offsetHeight - nombre.offsetTop;
+            tramo.style.setProperty('--avatar', `${alto}px`);
+            tramo.style.setProperty('--avatar-arriba', `${nombre.offsetTop}px`);
         }
     };
 
@@ -41,6 +42,7 @@ export function iniciarAvatar() {
 
     window.addEventListener('scroll', pedir, { passive: true });
     window.addEventListener('resize', medir);
+    movil.addEventListener('change', medir);
     document.fonts?.ready.then(medir);
     medir();
 }

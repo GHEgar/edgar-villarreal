@@ -50,7 +50,22 @@ function recorrerUnaVez(banda: HTMLElement) {
     cargada().then(() => window.setTimeout(() => window.requestAnimationFrame(empezar), ESPERA));
 }
 
+const abreviar = (nombre: HTMLElement) => {
+    nombre.classList.remove('abreviado');
+    const rango = document.createRange();
+    rango.selectNodeContents(nombre);
+    const lineas = new Set(Array.from(rango.getClientRects()).map((r) => Math.round(r.top))).size;
+    nombre.classList.toggle('abreviado', lineas > 1);
+};
+
 export function iniciarVitrina(escena: HTMLElement) {
+    const nombre = escena.querySelector<HTMLElement>('.presentacion-nombre');
+    if (nombre) {
+        const medir = () => abreviar(nombre);
+        window.addEventListener('resize', medir);
+        document.fonts?.ready.then(medir);
+        medir();
+    }
     escena.querySelectorAll<HTMLElement>('.vitrina-fila').forEach((fila) => {
         const banda = fila.querySelector<HTMLElement>('.vitrina-banda');
         if (!banda) return;

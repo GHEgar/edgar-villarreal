@@ -1,16 +1,11 @@
 ---
 import { idiomaDe, ui } from '../data/idioma';
+import { iconosIsla } from '../data/iconos-isla';
 import { rumbosDe } from '../data/rumbos';
 
 const idioma = idiomaDe(Astro.url);
 const t = ui[idioma];
 const rumbos = rumbosDe(idioma);
-const iconos: Record<string, string> = {
-    left: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16',
-    top: 'M8 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM20 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM14 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM8 6.7 16 6.2M6.8 8.8l4.4 7.4M17.2 7.8l-4.4 8.4',
-    bottom: 'M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5',
-    right: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21c0-4 4-6.5 8-6.5s8 2.5 8 6.5',
-};
 const subs: Record<string, Array<{ ir: string; texto: string }>> = {
     top: [{ ir: 'ecosistema', texto: t.ecosistema }],
     right: [{ ir: 'contacto', texto: t.contacto }],
@@ -22,13 +17,16 @@ const subs: Record<string, Array<{ ir: string; texto: string }>> = {
         rumbos.map((r) => (
             <div class="isla-grupo">
                 <button type="button" class="isla-ir" data-rumbo={r.rumbo} data-texto={r.corto} aria-label={`${t.irA} ${r.seccion}`}>
-                    <svg class="icono-isla" viewBox="0 0 24 24" aria-hidden="true"><path d={iconos[r.rumbo]} /></svg>
+                    <svg class="icono-isla" viewBox="0 0 24 24" aria-hidden="true"><path class="plano" d={iconosIsla[r.rumbo]?.plano} /><path class="cubo" d={iconosIsla[r.rumbo]?.cubo} pathLength="1" /></svg>
                     <span class="texto">{r.corto}</span>
                 </button>
                 {subs[r.rumbo] && (
                     <div class="isla-sub">
                         {subs[r.rumbo]?.map((s) => (
-                            <button type="button" data-ir={s.ir}>{s.texto}</button>
+                            <button type="button" data-ir={s.ir} aria-label={`${t.irA} ${s.texto}`}>
+                                <svg class="icono-isla" viewBox="0 0 24 24" aria-hidden="true"><path class="plano" d={iconosIsla[s.ir]?.plano} /><path class="cubo" d={iconosIsla[s.ir]?.cubo} pathLength="1" /></svg>
+                                <span class="texto">{s.texto}</span>
+                            </button>
                         ))}
                     </div>
                 )}

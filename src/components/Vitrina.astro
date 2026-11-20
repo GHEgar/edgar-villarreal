@@ -36,7 +36,16 @@ const bandas = [
 
 <div class="inicio">
     <button type="button" class="presentacion" aria-label={`${nombreLargo}, ${rolBanner}. ${t.irA} ${quien}`}>
-        <span class="presentacion-nombre">{nombreLargo}</span>
+        <span class="presentacion-nombre">
+            {
+                nombreLargo.split(' ').map((w, i) => (
+                    <>
+                        {i > 0 && ' '}
+                        {i === 1 ? <span class="segundo" data-inicial={`${w.slice(0, 1)}.`}><span>{w}</span></span> : w}
+                    </>
+                ))
+            }
+        </span>
         <span class="presentacion-rol">{rolBanner}</span>
         <span class="presentacion-texto">{descripcion} <span class="presentacion-ir" aria-hidden="true">→</span></span>
     </button>

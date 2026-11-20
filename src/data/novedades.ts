@@ -9,6 +9,18 @@ interface Novedad {
 
 const novedades: Novedad[] = [
     {
+        version: '0.20.0',
+        fecha: '2026-11-20',
+        es: [
+            'En celular: redes en un solo botón, menú que aparece al deslizar con Ecosistema y Contacto, y avatar junto al nombre en Quién soy.',
+            'Métricas anónimas sin cookies y el tema guardado vuelve a aplicarse al cargar.',
+        ],
+        en: [
+            'On mobile: socials behind one button, a menu that appears on scroll with Ecosystem and Contact, and the avatar beside the name in About.',
+            'Anonymous, cookie-free metrics, and the saved theme applies on load again.',
+        ],
+    },
+    {
         version: '0.19.3',
         fecha: '2026-11-20',
         es: ['Cabeceras de aislamiento de origen y security.txt para reportar vulnerabilidades.'],

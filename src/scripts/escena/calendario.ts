@@ -24,11 +24,12 @@ export function calendario(t: HTMLElement): Pintor {
         return { el, s: Number(el.style.getPropertyValue('--s')) - 1, a, d: 0.35 + azar(`d${i}`) * 0.65, giro: (azar(`g${i}`) - 0.5) * 240, pintada: false };
     });
     const semanas = Math.max(1, ...celdas.map((c) => c.s + 1));
+    const movil = window.matchMedia('(max-width: 40rem)');
     let radio = 900;
     let aparece = 0;
     const medir = () => {
         radio = Math.hypot(window.innerWidth, window.innerHeight);
-        aparece = (cabeza?.offsetTop ?? 0) + (cabeza?.offsetHeight ?? 0) * 0.3;
+        aparece = movil.matches ? window.innerHeight * 0.2 : (cabeza?.offsetTop ?? 0) + (cabeza?.offsetHeight ?? 0) * 0.3;
     };
     const formato = new Intl.DateTimeFormat(lang(), { day: 'numeric', month: 'long', year: 'numeric' });
     let manual: number | null = null;
@@ -98,7 +99,7 @@ export function calendario(t: HTMLElement): Pintor {
             s.classList.toggle('carro', k === n - 1);
         });
     });
-    const descripcion = teclado(texto.length, 4, () => 10, (n) => {
+    const descripcion = teclado(texto.length, movil.matches ? 10 : 4, () => 10, (n) => {
         enNota = n;
         if (escrito) {
             escrito.textContent = texto.slice(0, n);

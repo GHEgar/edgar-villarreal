@@ -17,8 +17,17 @@
 }
 
 @media (max-width: 40rem) {
-    .firma,
+    .firma {
+        bottom: max(0.6rem, env(safe-area-inset-bottom, 0px));
+        transition: opacity 300ms ease;
+    }
+
     :root[data-fondo='calles'] .firma {
-        bottom: calc(var(--pie) + 1.1rem);
+        bottom: calc(max(0.6rem, env(safe-area-inset-bottom, 0px)) + 0.9rem);
+    }
+
+    #escena[data-desplazado] .firma {
+        opacity: 0;
+        pointer-events: none;
     }
 }

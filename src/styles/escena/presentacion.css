@@ -16,6 +16,14 @@
     transition: color 220ms ease;
 }
 
+.presentacion-nombre.abreviado .segundo > span {
+    display: none;
+}
+
+.presentacion-nombre.abreviado .segundo::before {
+    content: attr(data-inicial);
+}
+
 .presentacion-rol {
     font: 400 1.05rem / 1.2 var(--font-display);
     opacity: 0.75;

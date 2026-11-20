@@ -67,7 +67,8 @@ export function iniciarNavegacion(ctx: Contexto) {
         boton.addEventListener('click', (e) => {
             e.stopPropagation();
             const rumbo = boton.dataset.rumbo;
-            if (rumbo) mover(rumbo === escena.dataset.pos ? 'center' : rumbo);
+            const enEcosistema = rumbo === 'top' && escena.querySelector<HTMLElement>('.lamina.constelacion')?.dataset.vista === 'ecosistema';
+            if (rumbo) mover(rumbo === escena.dataset.pos && !enEcosistema ? 'center' : rumbo);
         });
     });
 

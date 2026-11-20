@@ -5,6 +5,30 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.20.0] - 2026-11-20
+
+### Agregado
+
+- Eventos anónimos, sin cookies: descarga del CV, correos, copiar, redes, proyectos, secciones
+  vistas, idioma y tema. Un Worker los recibe en `/e` y los guarda en Workers Logs y Analytics Engine.
+
+### Cambiado
+
+- En celular las redes son un solo botón que abre la lista, como en escritorio; las tecnologías del
+  inicio bajan a ocupar su lugar.
+- En celular el menú inferior aparece al deslizar y suma Ecosistema y Contacto.
+- En celular la descripción de Quién soy se escribe antes y más rápido, y el avatar queda junto al
+  nombre, a su misma altura; el calendario se acorta.
+- En celular cada ícono del menú es plano y, al seleccionarlo, se vuelve su versión isométrica dentro
+  del hexágono. El nombre del fondo sale un momento por detrás del menú, justo arriba de él.
+- En pantallas angostas el nombre del inicio abrevia el segundo nombre (Edgar A. Villarreal Padilla).
+- En celular el retrato ASCII del inicio va debajo del logo.
+- El colofón y el © del pie usan la tipografía rotulo.
+
+### Corregido
+
+- Hash del script del tema en la CSP: el navegador lo bloqueaba.
+
 ## [0.19.3] - 2026-11-20
 
 ### Corregido

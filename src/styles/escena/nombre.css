@@ -169,6 +169,20 @@ html::-webkit-scrollbar {
     transform: translate(-50%, 0);
 }
 
+@media (max-width: 40rem) {
+    #escena[data-desplazado] .capa {
+        top: auto;
+        bottom: calc(var(--pie) + 0.2rem);
+        z-index: 2;
+        font-size: 0.6rem;
+        transform: translate(-50%, 1.6rem);
+    }
+
+    #escena[data-desplazado] .capa.visible {
+        transform: translate(-50%, 0);
+    }
+}
+
 
 
 .letras .marca-p {

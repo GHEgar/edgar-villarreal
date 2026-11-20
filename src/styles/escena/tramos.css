@@ -33,6 +33,12 @@
     height: var(--vista);
 }
 
+@media (max-width: 40rem) {
+    .portada {
+        height: calc(var(--vista) + var(--pie));
+    }
+}
+
 .tramo {
     --reposo: 0.9;
     position: relative;
@@ -148,7 +154,7 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
-    font-size: 0.85rem;
+    font: 500 0.9rem var(--font-display);
     color: var(--color-muted);
 }
 
@@ -323,8 +329,7 @@
     display: grid;
     align-content: space-between;
     gap: 1.2rem;
-    font-size: 0.85rem;
-    line-height: 1.7;
+    font: 500 0.9rem / 1.7 var(--font-display);
     color: var(--color-muted);
 }
 

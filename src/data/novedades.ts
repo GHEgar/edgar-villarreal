@@ -9,6 +9,12 @@ interface Novedad {
 
 const novedades: Novedad[] = [
     {
+        version: '0.19.0',
+        fecha: '2026-11-20',
+        es: ['El fondo ASCII del inicio trae un retrato que lleva a Quién soy, donde un avatar acompaña el scroll hasta el pie.'],
+        en: ['The home ASCII background shows a portrait that leads to About, where an avatar follows the scroll down to the footer.'],
+    },
+    {
         version: '0.18.1',
         fecha: '2026-11-20',
         es: ['CV y perfil con el nuevo titular: plataformas geoespaciales, IA agéntica y stack.'],

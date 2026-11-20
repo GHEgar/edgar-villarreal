@@ -19,6 +19,10 @@
         min-height: 0;
     }
 
+    .quien .avatar-ancla {
+        display: none;
+    }
+
     .quien .nombre-titulo {
         font-size: 1.55rem;
         line-height: 1.45;

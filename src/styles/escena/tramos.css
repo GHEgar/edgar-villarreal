@@ -467,8 +467,44 @@
 
 .encabezado-quien {
     display: grid;
-    gap: 0.75rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem 2rem;
     justify-self: stretch;
+}
+
+.encabezado-quien > :not(.avatar-ancla) {
+    grid-column: 1;
+}
+
+.encabezado-quien .avatar-ancla {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+    width: clamp(14rem, 24vw, 24rem);
+    aspect-ratio: 1;
+}
+
+.pie-sitio .arriba-grupo {
+    position: relative;
+}
+
+.pie-sitio .avatar-ancla-pie {
+    position: absolute;
+    right: calc(100% + 0.75rem);
+    bottom: 0;
+    width: 4.5rem;
+    aspect-ratio: 1;
+}
+
+.avatar-flotante {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 0;
+    height: auto;
+    pointer-events: none;
+    will-change: transform;
 }
 
 .quien .nota {

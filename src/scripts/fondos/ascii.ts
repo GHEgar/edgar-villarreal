@@ -1,5 +1,7 @@
 import { ascii as cfg } from '../../config/fondos';
 import type { Empuje } from './empuje';
+import { crearRetrato } from './retrato';
+import type { Silueta } from './silueta';
 import { limpiar, type Fondo, type Fuente, type Lienzo, type Tinta } from './tipos';
 
 const CAMBIOS = '.,:;-=+*#%@$&';
@@ -7,7 +9,7 @@ const FUENTE = `${cfg.tamano}px ui-monospace, SFMono-Regular, Menlo, Consolas, m
 const NIVELES = 12;
 const HILOS = ['/', '\\'];
 
-export function crearAscii(tinta: Tinta, empuje: Empuje, despertar: () => void, habilitado: () => boolean): Fondo {
+export function crearAscii(tinta: Tinta, empuje: Empuje, despertar: () => void, habilitado: () => boolean, silueta: Silueta): Fondo {
     let cols = 0;
     let filas = 0;
     let marca = new Float32Array(0);
@@ -20,6 +22,7 @@ export function crearAscii(tinta: Tinta, empuje: Empuje, despertar: () => void, 
     let atlas: HTMLCanvasElement | null = null;
     let clave = '';
     const trazos: Array<[number, number, number]> = [];
+    const retrato = crearRetrato(tinta, silueta);
 
     const pedir = (x: number, y: number, r: number) => {
         if (!despierto || !habilitado()) return;
@@ -102,6 +105,7 @@ export function crearAscii(tinta: Tinta, empuje: Empuje, despertar: () => void, 
                 const y = j * cfg.alto;
                 const alza = Math.min(1, empuje.cerro(x, y) * cfg.cerro);
                 if (m < 0 && alza < 0.05) continue;
+                if (silueta.dentro(x + cfg.ancho / 2, y + cfg.alto / 2)) continue;
                 const edad = m < 0 ? Infinity : tiempo - m;
                 if (edad < 0) {
                     cambiando = true;
@@ -120,6 +124,7 @@ export function crearAscii(tinta: Tinta, empuje: Empuje, despertar: () => void, 
                 ctx.drawImage(hoja, nivel * sw, hilo * sh, sw, sh, x, y, cfg.ancho, cfg.alto);
             }
         }
+        retrato.dibujar(l, fase);
         ctx.globalAlpha = 1;
         empuje.despejar(ctx);
     };
@@ -151,7 +156,7 @@ export function crearAscii(tinta: Tinta, empuje: Empuje, despertar: () => void, 
         preparar,
         repintar: (l) => dibujar(l),
         actualizar,
-        ocupado: () => sucio || cambiando || trazos.length > 0,
+        ocupado: () => sucio || cambiando || trazos.length > 0 || silueta.ocupado(),
         retocarBanda: (l) => dibujar(l),
         dormir: () => {
             despierto = false;

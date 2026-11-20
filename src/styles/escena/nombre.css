@@ -58,11 +58,11 @@ html::-webkit-scrollbar {
     transition: stroke 420ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-:root:not([data-entrada], [data-presentando]) :is(.letras > span, .letras.corta) {
+:root :is(.letras > span, .letras.corta) {
     display: none;
 }
 
-:root:not([data-entrada], [data-presentando]) .letras.larga {
+:root .letras.larga {
     display: contents;
 }
 
@@ -177,41 +177,6 @@ html::-webkit-scrollbar {
 
 .quiebre {
     display: none;
-}
-
-:root:is([data-entrada], [data-presentando]) #nombre {
-    font-size: min(2.45rem, 5vw);
-    line-height: var(--isla-alto);
-}
-
-:root:is([data-entrada], [data-presentando]) #nombre nav {
-    display: block;
-}
-
-:root:is([data-entrada], [data-presentando]) #nombre .marca {
-    --marca-alto: 0.91em;
-}
-
-@media (max-width: 40rem) {
-
-    :root:is([data-entrada], [data-presentando]) #nombre {
-        margin-top: -0.6rem;
-        font-size: min(2.45rem, 9.6vw);
-        line-height: calc(var(--isla-alto) + 1.2rem);
-        white-space: nowrap;
-    }
-
-    :root:is([data-entrada], [data-presentando]) .letras.corta {
-        display: none;
-    }
-
-    :root:is([data-entrada], [data-presentando]) .letras.larga {
-        display: inline;
-    }
-
-    :root:is([data-entrada], [data-presentando]) .letras.larga .quiebre {
-        display: inline;
-    }
 }
 
 .letras .marca-v {

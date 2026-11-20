@@ -1,18 +1,11 @@
-const VIAJE = 2400;
-const INICIALES = 2000;
-const PASO_INICIAL = 260;
-const ENTRA_MENU = 480;
-const PASO_MENU = 90;
-const DURA_MENU = 700;
-const BARRIDO = 800;
-const MASCARA = 'linear-gradient(90deg, #000 33%, transparent 66%)';
+const VIAJE = 1600;
+const INICIALES = 900;
+const PASO_INICIAL = 120;
+const ENTRA_MENU = 150;
+const PASO_MENU = 70;
+const DURA_MENU = 600;
 const SUAVE = 'cubic-bezier(.22,1,.36,1)';
 const ESPERA_FUENTES = 1200;
-const PAUSA = 350;
-const FUNDIDO = 350;
-const ASENTAR = 800;
-
-const visible = (el: Element) => el.getClientRects().length > 0;
 
 const fuentes = () =>
     Promise.race([
@@ -34,28 +27,9 @@ export function iniciarEntrada(escena: HTMLElement) {
         animaciones.forEach((a) => a.finish());
     };
 
-    const letraDe = (m: Element) => m.closest<HTMLElement>('.rumbo')?.dataset.letra ?? '';
-
-    const asentar = (marcas: SVGElement[]) => {
-        const desde = new Map(marcas.map((m) => [letraDe(m), m.getBoundingClientRect()]));
+    const presentar = () => {
         raiz.setAttribute('data-asentando', '');
         raiz.removeAttribute('data-presentando');
-        const finales = Array.from(escena.querySelectorAll<SVGElement>('#nombre .larga .marca'));
-        const salidas = finales.map((m) => {
-            const previo = desde.get(letraDe(m));
-            const r = m.getBoundingClientRect();
-            const inicio = previo
-                ? {
-                    transformOrigin: '0 0',
-                    transform: `translate(${previo.left - r.left}px, ${previo.top - r.top}px) scale(${previo.height / r.height})`,
-                }
-                : { transformOrigin: '0 0', opacity: 0, transform: 'none' };
-            return m.animate([inicio, { transformOrigin: '0 0', opacity: 1, transform: 'none' }], {
-                duration: ASENTAR,
-                easing: SUAVE,
-            }).finished;
-        });
-        window.dispatchEvent(new Event('resize'));
         const menu = Array.from(escena.querySelectorAll<HTMLElement>('.isla-ir')).map((b, i) => b.animate(
             [
                 { opacity: 0, transform: 'translateY(-.35rem)', filter: 'blur(4px)' },
@@ -64,14 +38,14 @@ export function iniciarEntrada(escena: HTMLElement) {
             { duration: DURA_MENU, delay: ENTRA_MENU + i * PASO_MENU, easing: SUAVE, fill: 'backwards' }
         ).finished);
         window.setTimeout(() => raiz.removeAttribute('data-asentando'), ENTRA_MENU);
-        return Promise.allSettled([...salidas, ...menu]);
+        return Promise.allSettled(menu);
     };
 
     fuentes().then(() => {
-        const letras = Array.from(escena.querySelectorAll<HTMLElement>('#nombre .letras')).find(visible);
-        const marcas = letras ? Array.from(letras.querySelectorAll<SVGElement>('.rumbo .marca')) : [];
-        const restos = letras ? Array.from(letras.querySelectorAll<HTMLElement>(':scope > span')) : [];
-        const [e, ...avp] = marcas;
+        raiz.setAttribute('data-presentando', '');
+        raiz.removeAttribute('data-entrada');
+        window.dispatchEvent(new Event('resize'));
+        const [e, ...avp] = Array.from(escena.querySelectorAll<SVGElement>('#nombre .larga .rumbo .marca'));
 
         if (e) {
             const r = e.getBoundingClientRect();
@@ -97,52 +71,14 @@ export function iniciarEntrada(escena: HTMLElement) {
                         { opacity: 0, transform: 'translateY(.2em) scale(.85)', filter: 'blur(6px)' },
                         { opacity: 1, transform: 'none', filter: 'blur(0px)' },
                     ],
-                    { duration: 900, delay: INICIALES + i * PASO_INICIAL, easing: SUAVE, fill: 'backwards' }
+                    { duration: 700, delay: INICIALES + i * PASO_INICIAL, easing: SUAVE, fill: 'backwards' }
                 )
             );
         });
 
-        const t0 = INICIALES + avp.length * PASO_INICIAL;
-        const anchos = restos.map((s) => s.getBoundingClientRect().width);
-        const ancho = anchos.reduce((a, b) => a + b, 0) || 1;
-        let recorrido = 0;
-        restos.forEach((s, i) => {
-            const desde = recorrido / ancho;
-            const tramo = Math.max(0.12, (anchos[i] ?? 0) / ancho);
-            recorrido += anchos[i] ?? 0;
-            s.style.setProperty('mask-image', MASCARA);
-            s.style.setProperty('mask-size', '300% 100%');
-            s.style.setProperty('mask-repeat', 'no-repeat');
-            s.style.setProperty('-webkit-mask-image', MASCARA);
-            s.style.setProperty('-webkit-mask-size', '300% 100%');
-            s.style.setProperty('-webkit-mask-repeat', 'no-repeat');
-            const barrido = s.animate(
-                [
-                    { maskPosition: '100% 0', webkitMaskPosition: '100% 0' },
-                    { maskPosition: '0% 0', webkitMaskPosition: '0% 0' },
-                ],
-                { duration: BARRIDO * tramo * 1.8, delay: t0 + BARRIDO * desde, easing: 'linear', fill: 'backwards' }
-            );
-            barrido.finished.then(() => {
-                for (const p of ['mask-image', 'mask-size', 'mask-repeat', '-webkit-mask-image', '-webkit-mask-size', '-webkit-mask-repeat']) {
-                    s.style.removeProperty(p);
-                }
-            });
-            animaciones.push(barrido);
-            animaciones.push(
-                s.animate([{ opacity: 0.68 }, { opacity: 0 }], {
-                    duration: FUNDIDO,
-                    delay: t0 + BARRIDO * 1.8 + PAUSA,
-                    fill: 'forwards',
-                })
-            );
-        });
-
         Promise.allSettled(animaciones.map((a) => a.finished))
-            .then(() => asentar(marcas))
+            .then(presentar)
             .then(lista);
-        raiz.setAttribute('data-presentando', '');
-        raiz.removeAttribute('data-entrada');
         escena.dispatchEvent(new CustomEvent('campo:entrada'));
         window.addEventListener('keydown', adelantar, { once: true });
         escena.addEventListener('pointerdown', adelantar, { once: true });

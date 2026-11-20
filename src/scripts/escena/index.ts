@@ -1,4 +1,5 @@
 import { iniciarCampo } from '../campo';
+import { iniciarAvatar } from './avatar';
 import { iniciarColorNavegador } from './color-navegador';
 import { crearContexto } from './contexto';
 import { iniciarEnlace } from './enlace';
@@ -39,4 +40,5 @@ if (escena) {
     iniciarEnlace(ctx);
     iniciarTitulos(escena);
     iniciarVitrina(escena);
+    iniciarAvatar();
 }

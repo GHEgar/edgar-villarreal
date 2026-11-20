@@ -65,3 +65,16 @@ export const ascii = {
     cerro: 2,
     holgura: 170,
 };
+
+export const retrato = {
+    rampa: ' ,l<-1/rcJZdaM@',
+    proporcion: 2,
+    bloque: { cols: 4, filas: 2 },
+    opacidad: 0.7,
+    brillo: 0.6,
+    radio: 18,
+    cambio: 0.7,
+    lado: 0.6,
+    ladoAncho: 0.3,
+    separacion: 10,
+};

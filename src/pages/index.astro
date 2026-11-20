@@ -10,7 +10,9 @@ import SeccionQuien from '../components/SeccionQuien.astro';
 import SeccionTrayectoria from '../components/SeccionTrayectoria.astro';
 import Vitrina from '../components/Vitrina.astro';
 import { idiomaDe } from '../data/idioma';
-import { perfilDe } from '../data/perfil';
+import { nombreLargo, perfilDe } from '../data/perfil';
+import { Image } from 'astro:assets';
+import avatar from '../assets/avatar.png';
 import '../styles/escena/nombre.css';
 import '../styles/escena/paneles.css';
 import '../styles/escena/secciones.css';
@@ -55,6 +57,7 @@ const { descripcion, titulo } = perfilDe(idiomaDe(Astro.url));
             <SeccionQuien />
             <Pie />
         </main>
+        <Image class="avatar-flotante" src={avatar} alt={nombreLargo} widths={[400, 800]} sizes="24rem" loading="eager" />
     </div>
 </Layout>
 

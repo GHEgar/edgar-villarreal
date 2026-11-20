@@ -5,6 +5,21 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.19.0] - 2026-11-20
+
+### Agregado
+
+- Retrato ASCII en el fondo ASCII del inicio, colgado de cabeza bajo las acciones del encabezado y
+  tan ancho como ellas, con la rampa invertida en tema oscuro. Brilla como la tela, el cursor lo
+  prende y lo apaga por bloques y un clic sobre él lleva a Quién soy.
+- Avatar sin fondo que sube pegado a la orilla derecha con parallax, se asienta al ras del resumen
+  en Quién soy y al seguir bajando se va al pie, junto a «Volver arriba» (oculto en celular).
+
+### Cambiado
+
+- Entrada más corta: se quitó la presentación del nombre completo y queda la E que vuela a su lugar,
+  las otras iniciales y el menú; el sitio está listo en unos 3 s en vez de 6,4.
+
 ## [0.18.1] - 2026-11-20
 
 ### Cambiado

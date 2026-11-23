@@ -212,6 +212,7 @@ export function iniciarTramos(ctx: Contexto) {
             if (todos || (y + alto > t.offsetTop && y < t.offsetTop + t.offsetHeight)) pintor?.pintar(progreso(t), reducido.matches ? Infinity : y + alto - t.offsetTop);
         });
         escena.toggleAttribute('data-desplazado', y > 4);
+        escena.toggleAttribute('data-asoma', y + alto - 120 >= (tramos[0]?.t.offsetTop ?? Infinity));
         let pos = 'center';
         if (y >= (tramos[0]?.t.offsetTop ?? finInicio() + portada.offsetHeight) - 1) {
             const centro = y + alto / 2;

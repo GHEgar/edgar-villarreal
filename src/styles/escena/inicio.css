@@ -195,12 +195,12 @@
     transition: opacity 300ms ease;
 }
 
-#escena[data-seccion='center'] .isla:not(:focus-within) {
+#escena[data-seccion='center']:not([data-asoma]) .isla:not(:focus-within) {
     opacity: 0;
     pointer-events: none;
 }
 
-:root:not([data-entrada], [data-presentando]) #escena[data-seccion='center'] #nombre {
+:root:not([data-entrada], [data-presentando]) #escena[data-seccion='center']:not([data-asoma]) #nombre {
     opacity: 0;
     pointer-events: none;
 }

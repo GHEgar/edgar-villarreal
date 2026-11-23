@@ -35,7 +35,7 @@ adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 - Tarjetas de proyecto con una barra de vidrio esmerilado a todo lo ancho para nombre,
   descripción y tecnologías.
 - Inicio: avatar más grande, una sola cifra, calendario de alto completo con la versión en una
-  píldora y proyectos hasta el calendario; logo y menú aparecen cuando el título llega a su lugar.
+  píldora y proyectos hasta el calendario; logo y menú aparecen en cuanto asoma Trayectoria.
 - Proyectos: a todo lo ancho en dos hileras que corren en sentidos opuestos: arriba los que
   tienen captura (animados primero), abajo tarjetas con un patrón de sus tecnologías.
 - Casos de uso: monitoreo recibe cada aviso por su enlace, la rotación de secretos se integra en

@@ -13,8 +13,10 @@
 }
 
 .presentacion-rol {
+    max-height: calc((1 - var(--abre, 0)) * 1.4em);
+    overflow: hidden;
     font: 400 1.05rem / 1.2 var(--font-display);
-    opacity: 0.75;
+    opacity: calc((1 - var(--abre, 0) * 4) * 0.75);
 }
 
 @media (max-width: 40rem) {
@@ -24,7 +26,8 @@
     }
 
     .presentacion-nombre {
-        font-size: 1.25rem;
+        font-size: var(--nombre-fuente, 1.2rem);
+        white-space: nowrap;
     }
 
     .presentacion-rol {

@@ -8,6 +8,7 @@ import { iguales, type Impacto } from './fuentes';
 import { crearRelieve } from './relieve';
 import type { Fondo, Fuente, Lienzo, Tinta } from './tipos';
 import { crearViento } from './viento';
+import { escucharToques } from './toques';
 
 const suavizar = (q: number) => 1 - (1 - q) ** 3;
 
@@ -51,8 +52,10 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
     let tPrevio = 0;
     const impactos: Impacto[] = [];
     const huellas: Array<{ x: number; y: number; t0: number; t1: number | null }> = [];
+    const alzas: Array<{ x: number; y: number; t0: number }> = [];
+    const rafagas: Array<{ x: number; y: number; t0: number }> = [];
     let reloj: number | undefined;
-    const ptr = { x: 0, y: 0, movido: false };
+    const ptr = { x: 0, y: 0, t: -9, movido: false };
 
     const dimensionar = (l: Lienzo, ancho: number, altura: number, t: number) => {
         const d = Math.min(window.devicePixelRatio || 1, 2);
@@ -80,7 +83,7 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
                 impactos.splice(k, 1);
                 continue;
             }
-            const r = cfg.radioImpacto * (0.6 + 0.8 * q);
+            const r = cfg.radioImpacto * (fondo.estallido ?? 1) * (0.6 + 0.8 * q);
             lista.push({ x: im.x, y: im.y, r, k: (1 - q) ** 2, tipo: 'impacto' });
         }
         for (let k = huellas.length - 1; k >= 0; k--) {
@@ -95,16 +98,43 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
             const q = (1 - (1 - entra) ** 3) * (1 - sale * sale);
             lista.push({ x: h.x, y: h.y, r: cfgRelieve.radioHuella, k: q, tipo: 'huella' });
         }
+        for (let k = alzas.length - 1; k >= 0; k--) {
+            const a = alzas[k];
+            if (!a) continue;
+            const edad = t - a.t0;
+            if (edad >= cfgRelieve.subir + cfgRelieve.bajar) {
+                alzas.splice(k, 1);
+                continue;
+            }
+            const q = edad < cfgRelieve.subir ? 1 - (1 - edad / cfgRelieve.subir) ** 3 : 1 - ((edad - cfgRelieve.subir) / cfgRelieve.bajar) ** 2;
+            lista.push({ x: a.x, y: a.y, r: cfgRelieve.radioAlza, k: q, tipo: 'alza' });
+        }
+        if (fondo.sopla) {
+            const quieta = t - ptr.t;
+            if (quieta < 1.2) lista.push({ x: ptr.x, y: ptr.y, r: 110, k: 0.45 * (1 - quieta / 1.2), tipo: 'brisa' });
+            for (let k = rafagas.length - 1; k >= 0; k--) {
+                const q = (t - (rafagas[k]?.t0 ?? 0)) / 1.6;
+                if (q >= 1) {
+                    rafagas.splice(k, 1);
+                    continue;
+                }
+                const f = rafagas[k];
+                if (f) lista.push({ x: f.x, y: f.y, r: 90 + 260 * q, k: 2.2 * (1 - q) ** 2, tipo: 'rafaga' });
+            }
+        }
         return lista;
     };
 
     const calentar = (dt: number, lista: Fuente[]) => {
         calor.enfriar(dt);
         if (reduce.matches) return;
+        if (ptr.movido && fondo.calienta) calor.sumar(ptr.x, ptr.y, cfgCalor.radioCursor, 1);
         ptr.movido = false;
         for (const f of lista) {
             if (f.tipo === 'flecha') calor.sumar(f.x, f.y, cfgCalor.radioFlecha, cfgCalor.flecha);
             else if (f.tipo === 'impacto') calor.sumar(f.x, f.y, f.r * 0.5, f.k);
+            else if (f.tipo === 'alza') calor.sumar(f.x, f.y, f.r * 0.7, f.k * 0.75);
+            else if (f.tipo === 'rafaga') calor.sumar(f.x, f.y, f.r * 0.45, Math.min(1, f.k * 0.5));
         }
     };
 
@@ -164,7 +194,7 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
 
     const ocupado = (t: number) => {
         if (inicio < 0) return false;
-        return revelando(t) || ptr.movido || calor.lectura.maximo() > 0.005 || impactos.length > 0 || huellas.length > 0 || !quieto || !!fondo.ocupado?.() || empuje.animando();
+        return revelando(t) || ptr.movido || calor.lectura.maximo() > 0.005 || impactos.length > 0 || huellas.length > 0 || alzas.length > 0 || rafagas.length > 0 || !quieto || !!fondo.ocupado?.() || empuje.animando();
     };
 
     const rgb = (c: Rgb) => `rgb(${c[0]},${c[1]},${c[2]})`;
@@ -220,6 +250,21 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
         despertar();
     };
 
+    const alzar = (x: number, y: number) => {
+        if (fondo.sopla && !reduce.matches && inicio >= 0) {
+            rafagas.push({ x, y, t0: performance.now() / 1000 });
+            if (rafagas.length > 3) rafagas.shift();
+            despertar();
+            return;
+        }
+        if (fondo.id !== 'relieve' || reduce.matches || inicio < 0 || !habilitado()) return;
+        alzas.push({ x, y, t0: performance.now() / 1000 });
+        if (alzas.length > 8) alzas.shift();
+        despertar();
+    };
+
+    escucharToques(alzar);
+
     window.addEventListener('pointermove', (e) => {
         if (e.pointerType !== 'mouse' || reduce.matches || inicio < 0 || !habilitado()) return;
         if (Math.hypot(e.clientX - ptr.x, e.clientY - ptr.y) > 3) {
@@ -230,6 +275,7 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
         }
         ptr.x = e.clientX;
         ptr.y = e.clientY;
+        ptr.t = performance.now() / 1000;
         ptr.movido = true;
         despertar();
     });

@@ -22,7 +22,10 @@
     color: var(--color-ink);
     text-decoration: none;
     cursor: pointer;
-    transition: color 200ms ease;
+    transition:
+        color 200ms ease,
+        translate 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        rotate 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .accion > svg:first-child {
@@ -235,9 +238,9 @@
 
 @media (max-width: 40rem) {
     .acciones-cabecera {
-        top: calc(var(--cabeza) + var(--isla-alto) + 1.35rem);
-        right: auto;
-        left: calc(var(--orilla-x) - 0.6rem);
+        top: calc(max(var(--orilla), env(safe-area-inset-top, 0px)) - 0.575rem);
+        right: calc(var(--orilla-x) - 0.575rem);
+        left: auto;
         gap: 0;
         translate: none;
         transition:
@@ -260,6 +263,7 @@
         right: var(--orilla-x);
         bottom: calc(var(--pie) + 0.6rem);
         left: auto;
+        flex-direction: column-reverse;
         padding: 0.2rem;
         border-radius: 1.4rem;
         background: var(--color-surface);
@@ -277,13 +281,19 @@
 
     .accion[data-tip]::after {
         top: calc(100% + 0.2rem);
-        right: auto;
-        left: 0;
+        right: 0;
+        left: auto;
     }
 
     #escena:not([data-seccion='center']) .accion[data-tip]::after {
-        top: auto;
-        bottom: calc(100% + 0.3rem);
+        top: 50%;
+        right: calc(100% + 0.4rem);
+        bottom: auto;
+        translate: 0.2rem -50%;
+    }
+
+    #escena:not([data-seccion='center']) .accion:focus-visible::after {
+        translate: 0 -50%;
     }
 
     .atribucion {

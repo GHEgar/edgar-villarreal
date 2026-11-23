@@ -24,8 +24,10 @@ export interface Viajeros {
     parar: () => void;
 }
 
-export const sello = (icono: string, movil: boolean, cuenta: number) =>
-    `<g class="sello ${icono}${PELIGRO.has(icono) ? ' peligro' : ''}" transform="translate(${movil ? '13 -13' : '17 -17'})"><g class="marca">` +
+export const enVm = (svg: SVGSVGElement, id: string) => Boolean(svg.querySelector(`.vm[data-miembros~="${id}"]`));
+
+export const sello = (icono: string, movil: boolean, cuenta: number, lado = false) =>
+    `<g class="sello ${icono}${PELIGRO.has(icono) ? ' peligro' : ''}" transform="translate(${lado ? (movil ? '19 0' : '27 0') : movil ? '13 -13' : '17 -17'})"><g class="marca">` +
     `<circle r="9" class="fondo"/><g class="icono">${ICONOS[icono] ?? ICONOS.punto}</g>` +
     `${cuenta > 2 ? `<g class="cuenta" transform="translate(10 -10)"><circle r="7.5"/><text dy="3.4">${cuenta}</text></g>` : ''}</g></g>`;
 

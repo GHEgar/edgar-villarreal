@@ -1,6 +1,6 @@
 {
     "name": "edgar-villarreal",
-    "version": "0.21.0",
+    "version": "0.22.0",
     "description": "Página personal de presentación de Edgar Villarreal.",
     "keywords": [
         "astro",
@@ -30,6 +30,7 @@
         "@tailwindcss/vite": "^4.3.3",
         "astro": "^7.4.0",
         "rotulo": "0.5.0",
+        "scroll-edges": "0.2.0",
         "simple-icons": "^16.35.0",
         "tailwindcss": "^4.3.3",
         "tesela": "0.7.0"

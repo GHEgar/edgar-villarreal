@@ -1,10 +1,11 @@
-import { crearViajeros, sello } from './eco-viajero';
+import { crearPersonajes } from './eco-personajes';
+import { crearViajeros, enVm, sello } from './eco-viajero';
 
 const PASO = 1700;
 const REACCION = 800;
 
 const CLASES = ['en-caso', 'eligiendo', 'bucle'];
-const MARCAS = ['activa', 'actual', 'cerca', 'activo', 'bloqueo', 'recibe', 'rechaza', 'exito', 'error'];
+const MARCAS = ['activa', 'actual', 'cerca', 'activo', 'bloqueo', 'recibe', 'rechaza', 'exito', 'error', 'azul', 'retirada', 'desplegando', 'en-paso'];
 const SVGNS = 'http://www.w3.org/2000/svg';
 const CAPA = 6;
 
@@ -17,6 +18,7 @@ export function iniciarCasos(raiz: HTMLElement, lamina: HTMLElement, ecos: SVGSV
     const boton = raiz.querySelector<HTMLButtonElement>('.ver-casos');
     const detalles = Array.from(lamina.querySelectorAll<HTMLDetailsElement>('details.eco-caso'));
     const viajeros = crearViajeros(ecos);
+    const personajes = crearPersonajes(raiz, ecos);
     const leyenda = lamina.querySelector<HTMLElement>('.leyenda-pulsos');
     let reloj: number | undefined;
     let actual: string | null = null;
@@ -26,10 +28,12 @@ export function iniciarCasos(raiz: HTMLElement, lamina: HTMLElement, ecos: SVGSV
         etapas.forEach((t) => window.clearTimeout(t));
         etapas = [];
         viajeros.parar();
+        personajes.quitar();
         ecos.forEach((svg) => {
             svg.classList.remove(...CLASES);
             svg.querySelectorAll(MARCAS.map((m) => `.${m}`).join(',')).forEach((el) => el.classList.remove(...MARCAS));
             svg.querySelectorAll('.sello, .enlace-replica, .capa-replica.temporal').forEach((el) => el.remove());
+            svg.querySelectorAll<SVGGElement>('.vm').forEach((g) => g.style.removeProperty('--verde'));
         });
         lamina.querySelectorAll('.eco-caso li').forEach((li) => li.classList.remove('actual', 'hecho'));
         detalles.forEach((d) => {
@@ -50,6 +54,7 @@ export function iniciarCasos(raiz: HTMLElement, lamina: HTMLElement, ecos: SVGSV
 
     const avisar = () => {
         lamina.classList.toggle('reproduciendo', actual !== null);
+        raiz.toggleAttribute('data-pausa', actual !== null);
         raiz.dispatchEvent(new CustomEvent('caso:cambio', { detail: actual }));
     };
 
@@ -75,8 +80,8 @@ export function iniciarCasos(raiz: HTMLElement, lamina: HTMLElement, ecos: SVGSV
         ecos.forEach((svg) => {
             const nodo = svg.querySelector<SVGGElement>(`.eco-nodo[data-id="${a}"]`);
             nodo?.querySelector('.sello')?.remove();
-            const cuenta = Array.from(li.parentElement?.children ?? []).filter((x) => (x as HTMLElement).dataset.a === a && (x as HTMLElement).dataset.icono === icono).length;
-            nodo?.insertAdjacentHTML('beforeend', sello(icono, svg.classList.contains('eco-movil'), cuenta));
+            const cuenta = Number(li.dataset.rafaga) || Array.from(li.parentElement?.children ?? []).filter((x) => (x as HTMLElement).dataset.a === a && (x as HTMLElement).dataset.icono === icono).length;
+            nodo?.insertAdjacentHTML('beforeend', sello(icono, svg.classList.contains('eco-movil'), cuenta, enVm(svg, a)));
             const vms = Array.from(svg.querySelectorAll<SVGGElement>('.vm')).filter((g) => (g.dataset.miembros ?? '').split(' ').includes(a));
             vms.forEach((g) => {
                 if (!g.classList.contains('error')) {
@@ -127,7 +132,7 @@ export function iniciarCasos(raiz: HTMLElement, lamina: HTMLElement, ecos: SVGSV
         r.dataset.capa = String(k);
         r.setAttribute('x', String(Number(base.getAttribute('x')) + CAPA * k));
         r.setAttribute('y', String(Number(base.getAttribute('y')) - CAPA * k));
-        g.querySelector('.capa-replica')?.before(r);
+        (g.querySelector('.capa-replica') ?? base).before(r);
     };
 
     const escalar = (li: HTMLLIElement) => {
@@ -144,12 +149,35 @@ export function iniciarCasos(raiz: HTMLElement, lamina: HTMLElement, ecos: SVGSV
         });
     };
 
+    const desplegar = (li: HTMLLIElement) => {
+        const a = li.dataset.a ?? '';
+        const fase = li.dataset.despliegue;
+        ecos.forEach((svg) => {
+            const vms = Array.from(svg.querySelectorAll<SVGGElement>('.vm')).filter((g) => (g.dataset.miembros ?? '').split(' ').includes(a));
+            vms.forEach((g) => {
+                g.classList.add('desplegando');
+                g.querySelector('rect.caja')?.classList.add('azul');
+                if (fase === 'sube') {
+                    capa(g, 1);
+                    g.querySelector(`.capa-replica[data-capa="1"]`)?.classList.add('verde');
+                    g.style.setProperty('--verde', '0');
+                }
+                if (fase === 'mueve') g.style.setProperty('--verde', String((Number(li.dataset.porcentaje) || 0) / 100));
+                if (fase === 'retira') {
+                    g.style.setProperty('--verde', '1');
+                    g.querySelector('rect.caja')?.classList.add('retirada');
+                }
+            });
+            if (fase === 'mueve' && !svg.querySelector(`.enlace-replica[data-a="${li.dataset.de}"][data-b="${a}"], .enlace-replica[data-a="${a}"][data-b="${li.dataset.de}"]`)) enlazar(svg, li, 1);
+        });
+    };
+
     const viajar = (li: HTMLLIElement) => {
         const svg = ecos[0];
         if (!svg) return;
         const { par, reversa } = parDe(svg, li);
-        const rafaga = li.hasAttribute('data-escala') || (li.closest<HTMLElement>('details')?.dataset.caso === 'escala' && li.dataset.icono === 'usuario');
-        viajeros.ir(par, reversa, li.dataset.icono ?? 'punto', () => reaccionar(li), rafaga ? 4 : 1);
+        const rafaga = Number(li.dataset.rafaga) || (li.hasAttribute('data-escala') ? 4 : 1);
+        viajeros.ir(par, reversa, li.dataset.icono ?? 'punto', () => reaccionar(li), rafaga);
     };
 
     const bucle = (pasos: HTMLLIElement[], i: number) => {
@@ -182,7 +210,9 @@ export function iniciarCasos(raiz: HTMLElement, lamina: HTMLElement, ecos: SVGSV
             x.classList.toggle('hecho', k < i);
         });
         enfocar(li);
+        personajes.poner(li, i, pasos.length);
         if (li.hasAttribute('data-escala')) escalar(li);
+        if (li.dataset.despliegue) desplegar(li);
         ecos.forEach((svg) => {
             svg.classList.add('en-caso', 'eligiendo');
             const { par } = parDe(svg, li);
@@ -193,12 +223,14 @@ export function iniciarCasos(raiz: HTMLElement, lamina: HTMLElement, ecos: SVGSV
             });
             svg.querySelectorAll<SVGGElement>('.eco-nodo').forEach((g) => {
                 const id = g.dataset.id ?? '';
+                g.classList.toggle('en-paso', id === de || id === a);
                 if (id === de || id === a) g.classList.add('cerca');
                 g.classList.toggle('activo', id === a);
                 if (id === a && li.hasAttribute('data-bloquea')) g.classList.add('bloqueo');
             });
             svg.querySelectorAll<SVGGElement>('.vm').forEach((g) => {
                 const miembros = (g.dataset.miembros ?? '').split(' ');
+                g.classList.toggle('en-paso', miembros.includes(de) || miembros.includes(a));
                 if (miembros.includes(de) || miembros.includes(a)) g.classList.add('cerca');
             });
         });
@@ -220,11 +252,17 @@ export function iniciarCasos(raiz: HTMLElement, lamina: HTMLElement, ecos: SVGSV
         const usados = new Set(Array.from(d.querySelectorAll<HTMLLIElement>('li')).map((li) => li.dataset.icono ?? 'punto'));
         leyenda?.querySelectorAll<HTMLElement>('[data-icono]').forEach((el) => (el.hidden = !usados.has(el.dataset.icono ?? '')));
         leyenda?.classList.add('visible');
+        personajes.preparar(Array.from(d.querySelectorAll<HTMLLIElement>('li')));
         paso(Array.from(d.querySelectorAll<HTMLLIElement>('li')), 0);
         avisar();
     };
 
     detalles.forEach((d) => {
+        d.parentElement?.querySelector<HTMLButtonElement>('.reiniciar-caso')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            reproducir(d.dataset.caso ?? '');
+        });
         const jugar = d.parentElement?.querySelector<HTMLButtonElement>('.jugar-caso');
         jugar?.addEventListener('click', (e) => {
             e.preventDefault();

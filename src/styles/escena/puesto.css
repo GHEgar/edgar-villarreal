@@ -11,21 +11,22 @@
 }
 
 .carrete .puesto b {
-    text-decoration: underline 1px transparent;
-    text-underline-offset: 0.2em;
+    justify-self: start;
+    padding-bottom: 0.12em;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
     transition:
         color 300ms ease,
-        text-decoration-color 200ms ease;
+        background-size 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .carrete .puesto[aria-expanded='true'] b,
 .carrete .puesto:focus-visible b {
-    text-decoration-color: currentColor;
+    background-size: 100% 1px;
 }
 
 @media (hover: hover) {
     .carrete .puesto:hover b {
-        text-decoration-color: currentColor;
+        background-size: 100% 1px;
     }
 }
 
@@ -43,23 +44,31 @@
     top: calc(clamp(1rem, 4vh, 2rem) + clamp(1.8rem, 3.6vw, 3rem) * 1.1 + clamp(1.5rem, 5vh, 2.5rem));
     right: 6vw;
     z-index: 2;
-    width: min(26rem, 36vw);
-    max-height: 70%;
-    padding: 1.25rem 1.25rem 1.4rem;
+    width: min(25rem, 28vw);
+    max-height: 62%;
+    padding: 0.2rem 0 0.4rem;
     overflow-y: auto;
-    border: 1px solid var(--color-line);
-    border-radius: 22px;
-    background: oklch(0.24 0.02 260);
-    box-shadow: 0 18px 48px -12px rgb(0 0 0 / 0.45);
-    transform-origin: 0 0;
-}
-
-:root[data-theme='light'] .detalle-puesto {
-    background: oklch(0.975 0.018 260);
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
 }
 
 .detalle-puesto[hidden] {
     display: none;
+}
+
+@media (min-width: 40.01rem) {
+    .detalle-puesto > .cerrar-modal {
+        top: 0;
+        right: 0;
+    }
+
+    .detalle-puesto .pila-detalle h3 {
+        padding-right: 2.6rem;
+    }
+
+    .carrete .pila {
+        width: min(42rem, 80vw, calc(84vw - min(25rem, 28vw) - 2.5rem));
+    }
 }
 
 .pila-detalle {
@@ -81,8 +90,7 @@
 
 .pila-detalle h3 {
     margin: 0;
-    padding-right: 2.75rem;
-    font: 600 1.4rem/1.15 var(--font-display);
+    font: 600 1.35rem/1.1 var(--font-display);
 }
 
 .pila-detalle .lugar {
@@ -92,7 +100,8 @@
 
 .pila-detalle p {
     margin: 0.25rem 0 0;
-    font-size: 0.92rem;
+    color: var(--color-muted);
+    font-size: 0.85rem;
     line-height: 1.6;
 }
 
@@ -109,6 +118,5 @@
     padding: 0.2rem 0.65rem;
     border: 1px solid var(--color-line);
     border-radius: 999px;
-    background: var(--color-surface);
-    font-size: 0.78rem;
+    font-size: 0.74rem;
 }

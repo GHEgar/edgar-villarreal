@@ -74,12 +74,13 @@
     position: relative;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-content: center;
+    align-content: start;
+    align-items: start;
     gap: 2.5rem 3rem;
     box-sizing: border-box;
     min-height: var(--vista);
     margin-top: calc(var(--vista) * 0.3);
-    padding: 3rem 10vw 4.5rem;
+    padding: calc(var(--vista) * 0.24) 10vw 4.5rem;
 }
 
 :root[data-fondo='calles'] .pie-sitio .arriba {
@@ -91,7 +92,7 @@
 }
 
 .pie-sitio > .colofon {
-    justify-self: end;
+    justify-self: start;
 }
 
 .pie-sitio .linea {
@@ -105,6 +106,25 @@
     gap: 1rem;
     font: 500 0.9rem var(--font-display);
     color: var(--color-muted);
+}
+
+.pie-sitio .origen {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.pie-sitio .bandera {
+    display: inline-block;
+    width: 0.95rem;
+    height: 0.6rem;
+    border-radius: 1.5px;
+    background:
+        radial-gradient(circle at 50% 50%, #8a5a2b 0 0.09rem, transparent 0.1rem),
+        linear-gradient(90deg, #006847 0 33.4%, #f4f1ea 33.4% 66.6%, #ce1126 66.6%);
+    box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--color-ink) 25%, transparent);
+    filter: saturate(0.75);
+    opacity: 0.85;
 }
 
 .pie-sitio .escribeme .correo {
@@ -274,6 +294,18 @@
     width: fit-content;
 }
 
+.pie-sitio .colofon a {
+    color: var(--color-ink);
+    text-decoration: underline 1px color-mix(in srgb, currentColor 30%, transparent);
+    text-underline-offset: 0.2em;
+    transition: color 200ms ease, text-decoration-color 200ms ease;
+}
+
+.pie-sitio .colofon a:is(:hover, :focus-visible) {
+    color: var(--tono-polvo, var(--color-activo));
+    text-decoration-color: currentColor;
+}
+
 .pie-sitio .colofon {
     display: grid;
     align-content: space-between;
@@ -283,13 +315,63 @@
 }
 
 .pie-sitio .arriba {
+    position: absolute;
+    right: var(--orilla-x);
+    bottom: var(--orilla);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
     justify-self: start;
+    white-space: nowrap;
     padding: 0;
     border: 0;
     background: none;
     color: var(--color-ink);
     font: 600 0.95rem var(--font-display);
     cursor: pointer;
+}
+
+.pie-sitio .arriba svg {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (max-width: 40rem) {
+    .pie-sitio .linea {
+        font-size: 0.72rem;
+        white-space: nowrap;
+    }
+
+    .pie-sitio .arriba {
+        top: var(--orilla);
+        bottom: auto;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border: 1px solid var(--color-line);
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--color-surface) 50%, transparent);
+        -webkit-backdrop-filter: blur(24px) saturate(1.5);
+        backdrop-filter: blur(24px) saturate(1.5);
+        font-size: 1.15rem;
+    }
+
+    .pie-sitio .arriba span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    :root[data-fondo='calles'] .pie-sitio .arriba {
+        translate: none;
+    }
 }
 
 .pie-sitio a:focus-visible,
@@ -573,11 +655,11 @@
     .pie-sitio {
         grid-template-columns: 1fr;
         gap: 2rem;
-        padding: 2rem 1.25rem 4rem;
+        padding: calc(var(--vista) * 0.18) var(--orilla-x) 4rem;
     }
 
-    .pie-sitio > :is(.redes, .colofon) {
-        justify-self: start;
+    .pie-sitio > :is(.redes, .colofon, .escribeme) {
+        justify-self: stretch;
         text-align: left;
     }
 
@@ -590,8 +672,8 @@
     }
 
     .pie-sitio .correos {
-        grid-template-columns: repeat(2, max-content);
-        gap: 0.6rem 2rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem 0;
     }
 
     .pie-sitio .revela {
@@ -604,8 +686,9 @@
     }
 
     .carrete .pila {
-        left: 1.25rem;
-        width: calc(100% - 2.5rem);
+        top: 0.75rem;
+        left: var(--orilla-x);
+        width: calc(100% - 2 * var(--orilla-x));
     }
 
     .teselado {
@@ -668,10 +751,6 @@
     }
 
     .progreso {
-        --reserva-cuerda: 48;
-    }
-
-    #escena:not([data-pos='center']) .progreso {
-        --reserva-cuerda: 90;
+        --reserva-cuerda: 30;
     }
 }

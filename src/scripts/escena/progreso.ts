@@ -18,6 +18,8 @@ const RIGIDEZ = 45;
 const DECISION = 6;
 const TIRON = 420;
 const PAUSA = 90;
+const RADIO_ESQUIVE = 34;
+const ESQUIVE = 16;
 
 export function iniciarProgreso(pagina: Pagina, barra: HTMLCanvasElement) {
     const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -47,6 +49,24 @@ export function iniciarProgreso(pagina: Pagina, barra: HTMLCanvasElement) {
         barra.width = Math.round(barra.clientWidth * dpr);
         barra.height = Math.round(barra.clientHeight * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const acciones = Array.from(document.querySelectorAll<HTMLElement>('.acciones-cabecera .accion, .tramo.etapas .titulo-fila .icono-boton'));
+    const desvio = new Map<HTMLElement, number>();
+    const esquivar = (punta: [number, number] | null) => {
+        acciones.forEach((el) => {
+            const r = el.getBoundingClientRect();
+            const previo = desvio.get(el) ?? 0;
+            const centro = r.left + r.width / 2 - previo;
+            const dx = punta ? centro - punta[0] : Infinity;
+            const cerca = punta && r.top < punta[1] + 8 && r.width > 0 ? Math.max(0, 1 - Math.abs(dx) / RADIO_ESQUIVE) : 0;
+            const lado = r.right - previo + ESQUIVE > window.innerWidth ? -1 : Math.sign(dx || 1);
+            const x = cerca * ESQUIVE * lado;
+            if (Math.abs(x - previo) < 0.3) return;
+            desvio.set(el, x);
+            el.style.translate = x ? `${x.toFixed(1)}px 0` : '';
+            el.style.rotate = x ? `${(x * 0.6).toFixed(1)}deg` : '';
+        });
     };
 
     const pintar = (ahora: number) => {
@@ -112,6 +132,7 @@ export function iniciarProgreso(pagina: Pagina, barra: HTMLCanvasElement) {
             ctx.fill();
             cuenta = [cx, cy];
         }
+        esquivar(cuenta);
         cuadro = empuje > 0 || agarre !== null || tirando || tiro !== 0 ? window.requestAnimationFrame(pintar) : 0;
     };
 

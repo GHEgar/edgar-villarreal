@@ -2,6 +2,7 @@
     --reposo-inicio: 2;
     position: relative;
     height: calc(var(--vista) * (2.6 + var(--reposo-inicio)));
+    margin-bottom: calc(var(--vista) * 0.6);
 }
 
 .inicio-tramo > .portada {
@@ -17,11 +18,21 @@
     padding-right: 0;
 }
 
+.inicio > * {
+    flex: none;
+}
+
+.inicio-cabeza {
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
 .inicio-avatar {
     --k: 0;
     display: block;
     flex: none;
-    width: clamp(6rem, 14vh, 10rem);
+    width: clamp(8rem, 21vh, 13.5rem);
     aspect-ratio: 1;
     margin-bottom: -0.4rem;
     overflow: hidden;
@@ -38,50 +49,47 @@
     transform-origin: 46% 30%;
 }
 
-.presentacion {
-    display: grid;
+.inicio > .presentacion {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
     gap: 0.4rem;
     max-width: min(56vw, 60rem);
     min-height: 0;
     color: var(--color-ink);
 }
 
+.presentacion > * {
+    flex: none;
+}
+
 .presentacion-nombre {
     margin: 0;
 }
 
-.presentacion-texto {
-    display: block;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--color-muted);
-    text-align: left;
-    cursor: pointer;
+.presentacion > .presentacion-texto {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 0;
 }
 
 .presentacion-mas {
-    display: block;
-    max-height: 4.65em;
-    overflow: hidden;
+    flex: 0 1 auto;
+    min-height: 0;
+    margin: 0;
+    overflow-y: auto;
+    color: var(--color-muted);
     font: 400 0.95rem / 1.55 var(--font-display);
     text-wrap: pretty;
     scrollbar-width: none;
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 1.6em), transparent);
-    transition: max-height 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.presentacion-texto.completa .presentacion-mas {
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    mask-image: none;
+.presentacion-mas::-webkit-scrollbar {
+    display: none;
 }
 
-.presentacion-texto:is(:hover, :focus-visible) .presentacion-mas {
-    color: var(--color-ink);
-}
-
-.presentacion-texto:focus-visible {
+.presentacion-mas:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 6px;
     border-radius: 0.5rem;
@@ -91,7 +99,7 @@
     position: absolute;
     top: 0.5rem;
     right: var(--orilla-x);
-    bottom: calc(var(--orilla) - 0.6rem);
+    bottom: var(--orilla);
     display: flex;
     align-items: flex-start;
     gap: 1.6rem;
@@ -105,9 +113,20 @@
     margin: 0;
 }
 
-.datos > div {
+.datos-movil {
+    display: none;
+}
+
+.dato {
     display: grid;
+    justify-items: center;
     gap: 0.2rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: center;
+    cursor: pointer;
 }
 
 .dato-valor {
@@ -120,18 +139,22 @@
     color: var(--tono-polvo, var(--color-activo));
 }
 
-.datos dd {
-    max-width: 9rem;
-    margin: 0;
+.dato-texto {
     color: var(--color-muted);
     font: 400 0.68rem / 1.25 var(--font-sans);
+}
+
+#escena[data-calendario] .atribucion {
+    text-shadow:
+        0 0 4px var(--color-surface),
+        0 0 10px var(--color-surface),
+        0 0 2px var(--color-surface);
 }
 
 .inicio-lado .calendario {
     --celda: 10px;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    width: clamp(8rem, 13vw, 15rem);
+    grid-template-columns: auto calc(7 * var(--celda) + 12px);
     align-content: start;
     gap: 0 0.4rem;
 }
@@ -155,7 +178,7 @@
 }
 
 .inicio-lado .calendario .dias {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(7, var(--celda));
 }
 
 .inicio-lado .calendario .dias i {
@@ -166,21 +189,6 @@
 
 .inicio-lado .calendario .dato-dia {
     translate: calc(-100% - 8px) -50%;
-}
-
-.vitrina-img picture {
-    display: contents;
-}
-
-.vitrina-img img,
-.tarjeta-img img {
-    position: absolute;
-    inset: 0;
-}
-
-.tarjeta-img source,
-.vitrina-img source {
-    display: none;
 }
 
 #nombre {
@@ -262,82 +270,96 @@
 }
 
 @media (min-width: 40.01rem) {
-    #escena[data-desplazado] .firma {
-        opacity: 0;
-        pointer-events: none;
+    .firma {
+        z-index: 12;
+    }
+
+    .firma .version {
+        padding: 0.3rem 0.65rem;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--color-surface) 40%, transparent);
+        -webkit-backdrop-filter: blur(24px) saturate(1.5);
+        backdrop-filter: blur(24px) saturate(1.5);
     }
 }
 
 @media (max-width: 40rem) {
     .inicio {
-        top: calc(4.2rem + 3.4rem * var(--tira, 0));
+        --hueco-lado: calc(var(--tira, 0) * (var(--lado-ancho, 5.2rem) + 0.75rem));
+        top: 0.6rem;
+    }
+
+    .inicio-cabeza {
+        align-self: stretch;
+        align-items: center;
+        gap: 1.1rem;
+        margin-inline: var(--orilla-x) calc(var(--orilla-x) + var(--hueco-lado));
+    }
+
+    .datos-movil .dato:is(.abierto) {
+        position: fixed;
+        z-index: 20;
+        right: 0.4rem;
+        bottom: calc(var(--orilla) + 0.4rem);
+        left: 0.4rem;
+        padding: 1.2rem 1.1rem 1.4rem;
+        border: 1px solid var(--color-line);
+        border-radius: 22px;
+        background: var(--color-surface);
+    }
+
+    .datos-movil .dato.abierto .barras-mes {
+        width: 100%;
+        height: 8rem;
+        margin-block: 1.4rem 2.2rem;
+    }
+
+    .datos-movil .dato.abierto .barras-mes i b {
+        opacity: 1;
+        font-size: 0.5rem;
     }
 
     .inicio-avatar {
-        width: 4.8rem;
-        margin-bottom: -0.2rem;
-        margin-left: var(--orilla-x);
+        width: 6.2rem;
+        margin-bottom: 0;
     }
 
-    .inicio > * {
-        flex: none;
+    .datos-movil {
+        position: relative;
+        z-index: 3;
+        display: grid;
+        margin-left: auto;
+        opacity: var(--tira, 0);
+    }
+
+    .inicio-lado .datos {
+        display: none;
     }
 
     .inicio > .presentacion {
-        display: flex;
-        flex: 0 1 auto;
-        flex-direction: column;
         align-self: stretch;
         max-width: none;
-        min-height: 0;
-        padding-right: calc(var(--orilla-x) + var(--tira, 0) * 6.2rem);
-    }
-
-    .presentacion > * {
-        flex: none;
+        flex-grow: var(--abre, 0);
+        padding-right: calc(var(--orilla-x) + var(--hueco-lado));
     }
 
     .presentacion > .presentacion-texto {
-        display: flex;
-        flex: 0 1 auto;
-        flex-direction: column;
-        min-height: 0;
+        flex-grow: 1;
     }
 
     .presentacion-mas {
-        flex: 0 1 auto;
-        min-height: 0;
         font-size: 0.86rem;
+        text-align: justify;
+        hyphens: auto;
     }
-
 
     .inicio-lado {
-        top: 4.2rem;
-        bottom: calc(10rem + 3.6rem);
-        padding-top: 3.4rem;
-    }
-
-    .datos {
-        position: absolute;
-        top: 0;
-        right: 0;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 0.5rem;
-        width: calc(100vw - 2 * var(--orilla-x));
-    }
-
-    .dato-valor {
-        font-size: 1.15rem;
-    }
-
-    .datos dd {
-        max-width: none;
-        font-size: 0.55rem;
+        top: 0.6rem;
+        bottom: calc(var(--orilla) + 1.15rem + var(--vitrina-chica) + (var(--vitrina-grande) - var(--vitrina-chica)) * var(--vitrina-k, 0));
     }
 
     .inicio-lado .calendario {
         gap: 0 0.2rem;
-        width: 5.2rem;
     }
 
     .inicio-lado .calendario .meses span:nth-child(even) {
@@ -349,36 +371,13 @@
         gap: 1.5px;
     }
 
+    .inicio-lado .calendario {
+        grid-template-columns: auto calc(7 * var(--celda) + 9px);
+    }
+
     .inicio-lado .calendario .meses {
         font-size: 0.52rem;
     }
-
-    .vitrina-tarjeta,
-    .vitrina-tarjeta.con-vertical {
-        width: auto;
-    }
-
-    .vitrina-img,
-    .vitrina-tarjeta.con-vertical .vitrina-img {
-        height: 10rem;
-        aspect-ratio: auto;
-    }
-
-    .vitrina-img {
-        width: 16rem;
-    }
-
-    .vitrina-tarjeta.con-vertical .vitrina-img {
-        width: 5.65rem;
-    }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .presentacion-mas {
-        transition: none;
-    }
-
 }
 
 .accion.redes {
@@ -398,4 +397,75 @@
     width: 1.45rem;
     height: 1.45rem;
     opacity: 0;
+}
+
+
+
+.barras-mes {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    width: 5.6rem;
+    height: 1.4rem;
+    margin-bottom: 0.3rem;
+    transition:
+        width 380ms cubic-bezier(0.22, 1, 0.36, 1),
+        height 380ms cubic-bezier(0.22, 1, 0.36, 1),
+        gap 380ms ease;
+}
+
+.barras-mes i {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 3px;
+    height: calc(8% + 92% * var(--h) * var(--tira, 1));
+    border-radius: 1px;
+    background: color-mix(in srgb, var(--tono-polvo, var(--color-activo)) calc(35% + 65% * var(--h)), transparent);
+}
+
+.barras-mes :is(b, small, em) {
+    position: absolute;
+    left: 50%;
+    color: var(--color-muted);
+    font: 500 0.55rem / 1 var(--font-sans);
+    white-space: nowrap;
+    opacity: 0;
+    translate: -50% 0;
+    transition: opacity 200ms ease;
+}
+
+.barras-mes b {
+    bottom: calc(100% + 0.25rem);
+    color: var(--color-ink);
+    font-weight: 600;
+}
+
+.barras-mes small {
+    top: calc(100% + 0.3rem);
+}
+
+.barras-mes em {
+    top: calc(100% + 1.05rem);
+    font-style: normal;
+    font-weight: 600;
+}
+
+.dato:is(:hover, :focus-visible, .abierto) .barras-mes {
+    gap: 4px;
+    width: 15rem;
+    height: 4rem;
+    margin-block: 1.1rem 2rem;
+}
+
+.dato:is(:hover, :focus-visible, .abierto) .barras-mes :is(small, em) {
+    opacity: 1;
+}
+
+.dato:is(:hover, :focus-visible, .abierto) .barras-mes i:hover b,
+.dato.abierto .barras-mes i:nth-last-child(1) b {
+    opacity: 1;
+}
+
+.dato:is(:hover, :focus-visible, .abierto) .barras-mes i:hover {
+    background: var(--tono-polvo, var(--color-activo));
 }

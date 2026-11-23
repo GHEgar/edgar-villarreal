@@ -5,7 +5,7 @@
 .inicio {
     position: absolute;
     right: var(--orilla-x);
-    bottom: calc(var(--orilla) - 0.6rem);
+    bottom: var(--orilla);
     left: var(--orilla-x);
     display: flex;
     flex-direction: column;
@@ -27,8 +27,16 @@
 .vitrina {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    --vitrina-min: min(var(--vitrina-ancho, 56vw), calc(var(--vitrina-chica) * 1.6 * 2.333 + 2 * var(--orilla)));
     gap: 0.95rem;
-    width: min(56vw, 60rem);
+    width: calc(var(--vitrina-min) + (var(--vitrina-ancho, min(56vw, 60rem)) - var(--vitrina-min)) * var(--vitrina-k, 0));
+    transition: width 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (min-width: 40.01rem) {
+    .vitrina:has(.vitrina-banda:hover) {
+        --vitrina-k: 1;
+    }
 }
 
 .vitrina-fila {
@@ -48,7 +56,7 @@
 
 .vitrina-pista {
     display: flex;
-    gap: 1.1rem;
+    gap: var(--orilla);
     width: max-content;
     margin: 0;
     padding: 0.2rem 0;
@@ -56,105 +64,61 @@
 }
 
 .vitrina-proyectos .vitrina-banda {
-    container-type: inline-size;
-    mask-image: linear-gradient(90deg, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
 }
 
 .vitrina-tarjeta {
-    position: relative;
-    display: block;
-    width: calc((100cqi - 2 * 1.1rem) / 2.33);
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--color-ink);
-    text-align: left;
-    cursor: pointer;
+    --k: var(--vitrina-k, 0);
+    width: auto;
 }
 
-.vitrina-img {
-    position: relative;
-    display: grid;
-    place-items: center;
+.vitrina-tarjeta:is(:hover, :focus-visible) {
+    --k: 1;
+}
+
+.vitrina-tarjeta .cubierta-img {
+    height: calc(var(--vitrina-chica) + (var(--vitrina-grande) - var(--vitrina-chica)) * var(--k));
     aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: 0.6rem;
-    background: color-mix(in oklab, var(--color-ink) 6%, transparent);
+    transition: height 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.vitrina-img .inicial {
-    color: var(--color-ink);
-    font: 400 3.2rem / 1 var(--font-display);
-    opacity: 0.35;
-    transition: opacity 300ms ease;
+.vitrina {
+    --vitrina-chica: clamp(6rem, 17vh, 10.5rem);
+    --vitrina-grande: clamp(9rem, 27vh, 16rem);
 }
 
-.vitrina-tarjeta:is(:hover, :focus-visible) .inicial {
-    color: var(--tono-polvo, var(--color-activo));
-    opacity: 1;
-}
-
-.vitrina-img img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: grayscale(1) contrast(1.08);
-    mix-blend-mode: multiply;
-    opacity: 0.8;
+.vitrina-tarjeta .cubierta-img img {
+    filter: grayscale(calc(1 - var(--vitrina-color, 0)));
     transition:
-        filter 300ms ease,
-        opacity 300ms ease,
-        scale 400ms cubic-bezier(0.22, 1, 0.36, 1);
+        filter 380ms ease,
+        scale 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-:root[data-theme='dark'] .vitrina-img img {
-    filter: grayscale(1) brightness(0.72) contrast(1.05);
-    mix-blend-mode: normal;
-    opacity: 0.85;
+.vitrina-tarjeta .cubierta-texto {
+    gap: calc(0.3rem * var(--k));
+    padding: 0.45rem 0.85rem 0.5rem;
 }
 
-.vitrina-tarjeta:is(:hover, :focus-visible) .vitrina-img img {
-    filter: none;
-    mix-blend-mode: normal;
-    opacity: 1;
-    scale: 1.04;
+.vitrina-tarjeta :is(.cubierta-linea, .cubierta-tec) {
+    max-height: calc(var(--k) * 3rem);
+    overflow: hidden;
+    opacity: calc(var(--k) * 2 - 1);
+    transition:
+        max-height 380ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 300ms ease;
 }
 
-.vitrina-img video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    transition: opacity 300ms ease;
+.vitrina-tarjeta .cubierta-nombre {
+    font-size: 0.9rem;
 }
 
-.vitrina-tarjeta.reproduciendo video {
-    opacity: 1;
+.vitrina-tarjeta .cubierta-linea {
+    font-size: 0.74rem;
 }
 
-.vitrina-nombre {
-    position: absolute;
-    bottom: 0.55rem;
-    left: 0.7rem;
-    font: 500 0.78rem / 1 var(--font-display);
-    letter-spacing: 0.03em;
-    text-shadow:
-        0 0 6px var(--color-surface),
-        0 0 2px var(--color-surface);
-    transition: color 200ms ease;
-}
-
-.vitrina-tarjeta:is(:hover, :focus-visible) .vitrina-nombre {
-    color: var(--tono-polvo, var(--color-activo));
-}
-
-.vitrina-tarjeta:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-    border-radius: 0.6rem;
+.vitrina-tarjeta .cubierta-tec svg {
+    width: 0.75rem;
+    height: 0.75rem;
 }
 
 .vitrina-flecha {
@@ -222,9 +186,9 @@
 @media (max-width: 40rem) {
     .inicio {
         right: 0;
-        bottom: 2.4rem;
+        bottom: var(--orilla);
         left: 0;
-        gap: 1.25rem;
+        gap: 1rem;
     }
 
     .vitrina {
@@ -232,7 +196,8 @@
         gap: 0.7rem;
     }
 
-    .vitrina-banda {
+    .vitrina-banda,
+    .vitrina-proyectos .vitrina-banda {
         mask-image: none;
     }
 
@@ -241,7 +206,6 @@
     }
 
     .vitrina-proyectos .vitrina-banda {
-        mask-image: none;
         scroll-snap-type: x mandatory;
         scroll-padding-inline: var(--orilla-x);
     }
@@ -250,16 +214,25 @@
         padding-inline: var(--orilla-x);
     }
 
-    .vitrina-proyectos .vitrina-pista {
-        gap: 0.75rem;
-    }
-
     .vitrina-proyectos li {
         scroll-snap-align: start;
     }
 
-    .vitrina-tarjeta {
-        width: calc((100vw - 2rem - 0.75rem) / 2.1);
+    .portada,
+    .vitrina {
+        --vitrina-chica: 7.5rem;
+        --vitrina-grande: 11rem;
     }
 
+    .vitrina-tarjeta.con-vertical .cubierta-img {
+        aspect-ratio: 9 / 16;
+    }
+
+    .vitrina-tarjeta.con-vertical .cubierta-texto {
+        padding-inline: 0.6rem;
+    }
+
+    .vitrina-tarjeta.con-vertical .cubierta-linea {
+        display: none;
+    }
 }

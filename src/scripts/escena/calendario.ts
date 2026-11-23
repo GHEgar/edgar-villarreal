@@ -2,7 +2,7 @@ import { contribuciones, lang } from './idioma';
 
 export function crearCalendario(escena: HTMLElement) {
     const figura = escena.querySelector<HTMLElement>('.calendario');
-    const total = escena.querySelector<HTMLElement>('.datos .total');
+    const totales = Array.from(escena.querySelectorAll<HTMLElement>('.datos .total'));
     let dias: Array<[number, number]> = [];
     try {
         dias = JSON.parse(escena.querySelector('#datos-github')?.textContent ?? '[]') as Array<[number, number]>;
@@ -27,7 +27,10 @@ export function crearCalendario(escena: HTMLElement) {
             if (!pinta) return;
             suma += dias[i]?.[1] ?? 0;
         });
-        if (total) total.textContent = (k >= dias.length ? Number(figura?.dataset.total ?? suma) : suma).toLocaleString(lang());
+        const texto = (k >= dias.length ? Number(figura?.dataset.total ?? suma) : suma).toLocaleString(lang());
+        totales.forEach((t) => {
+            t.textContent = texto;
+        });
     };
 
     const dato = figura?.querySelector<HTMLElement>('.dato-dia');

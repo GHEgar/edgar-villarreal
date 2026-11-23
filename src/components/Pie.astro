@@ -63,15 +63,18 @@ const actualizado = new Intl.DateTimeFormat(t.lang, { month: 'long', year: 'nume
     </section>
     <section class="colofon" aria-label={t.colofon}>
         <ul>
-            <li>{t.hecho}</li>
-            <li>{t.tipografia}</li>
-            <li>{t.iconos}</li>
-            <li>{t.datos}</li>
+            <li>{t.hecho} <a href="https://astro.build" target="_blank" rel="noopener">Astro</a></li>
+            <li>{t.tipografia}: <a href="https://github.com/GHEgar/rotulo" target="_blank" rel="noopener">Rotulo Sans</a></li>
+            <li>{t.iconos}: <a href="https://github.com/GHEgar/tesela" target="_blank" rel="noopener">tesela</a></li>
+            <li>{t.datos}: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://github.com/GHEgar" target="_blank" rel="noopener">GitHub</a></li>
             <li>{t.actualizado}: {actualizado}</li>
         </ul>
     </section>
     <div class="linea">
-        <span>© {hoy.getFullYear()} {nombreCorto}</span>
-        <button type="button" class="arriba">{t.arriba}</button>
+        <span>© {hoy.getFullYear()} {nombreCorto} · <span class="origen">{t.origen}<i class="bandera" aria-hidden="true"></i></span></span>
     </div>
+    <button type="button" class="arriba" aria-label={t.arriba.replace('↑ ', '')}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+        <span>{t.arriba.replace('↑ ', '')}</span>
+    </button>
 </footer>

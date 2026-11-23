@@ -9,6 +9,24 @@ interface Novedad {
 
 const novedades: Novedad[] = [
     {
+        version: '0.22.0',
+        fecha: '2026-11-23',
+        es: [
+            'Inicio: la descripción aparece con el scroll y los proyectos crecen de gris a color, con su nombre y tecnologías en una barra de vidrio.',
+            'Proyectos a todo lo ancho en dos hileras: arriba los que tienen captura o video, abajo tarjetas con sus tecnologías.',
+            'Trayectoria abre la descripción de cada puesto en un panel lateral conforme avanza.',
+            'Casos de uso más claros: personajes, el paso en curso junto al título, botón para reiniciar y despliegue azul y verde.',
+            'Fondos que responden al clic: ráfaga en el viento, terreno que se eleva, proyectil en calles y estallido en ASCII.',
+        ],
+        en: [
+            'Home: the description appears on scroll and projects grow from gray to color, with their name and stack on a glass bar.',
+            'Full-width projects in two rows: the ones with a screenshot or video on top, cards with their stack below.',
+            'Career opens each role’s description in a side panel as it advances.',
+            'Clearer use cases: characters, the current step next to the title, a restart button and a blue-green release.',
+            'Backgrounds that react to clicks: a gust in the wind, rising terrain, a projectile on streets and a burst in ASCII.',
+        ],
+    },
+    {
         version: '0.21.0',
         fecha: '2026-11-23',
         es: [

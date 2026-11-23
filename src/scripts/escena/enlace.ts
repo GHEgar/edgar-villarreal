@@ -54,6 +54,7 @@ export function iniciarEnlace(ctx: Contexto) {
         if (idioma) idioma.href = `${ruta(aquel, k)}${location.search}`;
         const seccion = !k || k === 'right' ? 'center' : k;
         escena.dataset.seccion = seccion;
+        if (seccion !== 'center' && !document.documentElement.hasAttribute('data-presentando')) escena.querySelectorAll('#nombre .marca').forEach((m) => m.getAnimations().forEach((a) => a.cancel()));
         let nombre = '';
         escena.querySelectorAll<HTMLElement>('.isla-ir').forEach((b) => {
             if (b.dataset.rumbo !== seccion) {

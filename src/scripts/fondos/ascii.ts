@@ -33,7 +33,7 @@ export function crearAscii(tinta: Tinta, empuje: Empuje, despertar: () => void, 
         const nueva = Math.round(((e.clientX + e.clientY) * cfg.giro) / cfg.pasoFase) * cfg.pasoFase;
         const giro = nueva !== fase;
         fase = nueva;
-        if (e.pointerType === 'mouse' || e.buttons) pedir(e.clientX, e.clientY, cfg.radio);
+        if (e.buttons) pedir(e.clientX, e.clientY, cfg.radio);
         else if (giro) {
             sucio = true;
             despertar();
@@ -41,21 +41,25 @@ export function crearAscii(tinta: Tinta, empuje: Empuje, despertar: () => void, 
     });
     window.addEventListener('pointerdown', (e) => {
         if (e.target instanceof Element && e.target.closest('button, a')) return;
-        pedir(e.clientX, e.clientY, cfg.radio * 1.6);
+        pedir(e.clientX, e.clientY, cfg.radio * 3);
     });
 
     const marcar = (x: number, y: number, r: number) => {
-        const i0 = Math.max(0, Math.floor((x - r) / cfg.ancho));
-        const i1 = Math.min(cols - 1, Math.ceil((x + r) / cfg.ancho));
-        const j0 = Math.max(0, Math.floor((y - r) / cfg.alto));
-        const j1 = Math.min(filas - 1, Math.ceil((y + r) / cfg.alto));
+        const lobulos = [2, 3, 5].map((k) => [k, Math.random() * Math.PI * 2, 0.1 + Math.random() * 0.12] as const);
+        const borde = (a: number) => lobulos.reduce((v, [k, f, m]) => v + m * Math.sin(k * a + f), 0.78);
+        const caja = r * 1.45;
+        const i0 = Math.max(0, Math.floor((x - caja) / cfg.ancho));
+        const i1 = Math.min(cols - 1, Math.ceil((x + caja) / cfg.ancho));
+        const j0 = Math.max(0, Math.floor((y - caja) / cfg.alto));
+        const j1 = Math.min(filas - 1, Math.ceil((y + caja) / cfg.alto));
         for (let j = j0; j <= j1; j++) {
             for (let i = i0; i <= i1; i++) {
                 const n = j * cols + i;
                 if ((marca[n] ?? 0) >= 0) continue;
                 const dx = i * cfg.ancho + cfg.ancho / 2 - x;
                 const dy = j * cfg.alto + cfg.alto / 2 - y;
-                if (dx * dx + dy * dy < r * r * (0.55 + 0.45 * Math.random())) marca[n] = tiempo + Math.random() * 0.25;
+                const re = r * borde(Math.atan2(dy, dx));
+                if (dx * dx + dy * dy < re * re * (0.55 + 0.45 * Math.random())) marca[n] = tiempo + Math.random() * 0.25;
             }
         }
     };
@@ -147,6 +151,7 @@ export function crearAscii(tinta: Tinta, empuje: Empuje, despertar: () => void, 
         nombre: 'ASCII',
         id: 'ascii',
         respira: false,
+        estallido: 3.2,
         empuja: true,
         preparar,
         repintar: (l) => dibujar(l),

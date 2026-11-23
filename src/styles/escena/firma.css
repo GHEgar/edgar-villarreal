@@ -38,10 +38,11 @@
 
 @media (max-width: 40rem) {
     .firma {
-        top: calc(var(--cabeza) + var(--isla-alto) + 0.15rem);
-        right: auto;
+        top: calc(max(var(--orilla), env(safe-area-inset-top, 0px)) + 1.45rem + 0.55rem);
+        right: var(--orilla-x);
         bottom: auto;
-        left: var(--orilla-x);
+        left: auto;
+        flex-direction: row-reverse;
         gap: 0.4rem;
         opacity: 0.55;
     }
@@ -62,8 +63,8 @@
         text-transform: lowercase;
     }
 
-    .fondo-nombre::before {
-        content: '· ';
+    .fondo-nombre::after {
+        content: ' ·';
     }
 
     #escena:not([data-seccion='center']) .firma,

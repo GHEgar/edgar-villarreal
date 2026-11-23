@@ -95,7 +95,13 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         window.requestAnimationFrame(pintar);
     };
 
+    const pausado = () => escena.hasAttribute('data-pausa') && escena.dataset.seccion === 'ecosistema';
+
     const pintar = (now: number) => {
+        if (pausado()) {
+            corriendo = false;
+            return;
+        }
         const t = now / 1000;
         if (!anterior) anterior = now;
         let dt = (now - anterior) / 1000;
@@ -168,7 +174,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
 
             const tope = Math.min(d, lim);
             let n = 0;
-            while (f.pd + paso <= tope && n < 60) {
+            while (f.pd + paso <= tope && n < 60 && relieve.id() !== 'calles') {
                 f.pd += paso;
                 soltarMota(polvo, f, f.pd, t, letras.tono());
                 n++;
@@ -218,6 +224,14 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         sincronizar();
         medir();
         disparar(ahora, e.detail.x, e.detail.y);
+        despertar();
+    }) as EventListener);
+
+    escena.addEventListener('campo:caida', ((e: CustomEvent<{ x: number; y: number }>) => {
+        if (reduce.matches) return;
+        sincronizar();
+        soplar(polvo, e.detail.x, e.detail.y, ahora, letras.tono());
+        relieve.impactar(e.detail.x, e.detail.y, ahora);
         despertar();
     }) as EventListener);
 
@@ -289,6 +303,8 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         despertar();
         return nombreTono;
     };
+
+    new MutationObserver(despertar).observe(escena, { attributes: true, attributeFilter: ['data-pausa', 'data-seccion'] });
 
     entintarTodo();
     medir();

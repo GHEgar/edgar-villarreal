@@ -1,6 +1,6 @@
 import type { Calor } from './calor';
 
-export type TipoFuente = 'flecha' | 'impacto' | 'huella';
+export type TipoFuente = 'flecha' | 'impacto' | 'huella' | 'alza' | 'brisa' | 'rafaga';
 
 export interface Fuente {
     x: number;
@@ -30,6 +30,9 @@ export interface Fondo {
     id: IdFondo;
     respira: boolean;
     empuja?: boolean;
+    calienta?: boolean;
+    sopla?: boolean;
+    estallido?: number;
     retocarBanda?: (l: Lienzo, fuentes: Fuente[]) => void;
     dormir?: () => void;
     preparar: (l: Lienzo, t: number, fuentes: Fuente[]) => void;

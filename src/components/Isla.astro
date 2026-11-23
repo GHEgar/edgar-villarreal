@@ -22,7 +22,7 @@ const items = [
     {
         items.map((s) => (
             <button type="button" class:list={['isla-ir', s.ir === 'contacto' && 'isla-contacto']} data-rumbo={s.ir} data-texto={s.texto} aria-label={`${t.irA} ${s.texto}`}>
-                <svg class="icono-isla" viewBox="0 0 24 24" aria-hidden="true"><path class="plano" d={iconosIsla[s.ir]?.plano} /><path class="cubo" d={iconosIsla[s.ir]?.cubo} pathLength="1" /></svg>
+                <svg class="icono-isla" viewBox="0 0 24 24" aria-hidden="true"><path class="plano" d={(s.ir === 'top' ? iconosIsla.tarjetas : iconosIsla[s.ir])?.plano} /><path class:list={['cubo', s.ir === 'top' && 'constel']} d={iconosIsla[s.ir]?.cubo} pathLength="1" />{s.ir === 'top' && <path class="cubo tec" d={iconosIsla.bottom?.cubo} pathLength="1" />}{s.ir === 'top' && <path class="cubo cartas" d={iconosIsla.tarjetas?.cubo} pathLength="1" />}</svg>
                 {s.ir === 'contacto' && <span class="avatar-isla" aria-hidden="true"><Image src={avatar} alt={nombreLargo} width={320} loading="lazy" /></span>}
                 <span class="texto">{s.texto}</span>
             </button>

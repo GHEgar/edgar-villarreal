@@ -8,13 +8,30 @@ export interface Pagina {
     ir: (top: number, comportamiento?: ScrollBehavior) => void;
 }
 
+const INERCIA = 1500;
+
+const viajar = (top: number) => {
+    const inicio = performance.now();
+    const frenar = (e: Event) => {
+        if (performance.now() - inicio < INERCIA) e.preventDefault();
+    };
+    const llegar = () => {
+        window.removeEventListener('wheel', frenar);
+        if (Math.abs(window.scrollY - top) > 2 && performance.now() - inicio < INERCIA * 2) window.scrollTo({ top, behavior: 'smooth' });
+    };
+    window.addEventListener('wheel', frenar, { passive: false });
+    window.addEventListener('scrollend', llegar, { once: true });
+    window.setTimeout(() => window.removeEventListener('wheel', frenar), INERCIA);
+    window.scrollTo({ top, behavior: 'smooth' });
+};
+
 export function crearPagina(lienzo: HTMLElement): Pagina {
     const portada = lienzo.querySelector<HTMLElement>('.portada');
     return {
         y: () => window.scrollY,
         alto: () => portada?.offsetHeight || window.innerHeight,
         total: () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight),
-        ir: (top, comportamiento = 'auto') => window.scrollTo({ top, behavior: comportamiento }),
+        ir: (top, comportamiento = 'auto') => (comportamiento === 'smooth' ? viajar(top) : window.scrollTo({ top, behavior: comportamiento })),
     };
 }
 

@@ -34,20 +34,20 @@ export function iniciarVitrina(escena: HTMLElement) {
         new ResizeObserver(marcar).observe(banda);
         marcar();
     });
-    escena.querySelectorAll<HTMLElement>('.vitrina-tarjeta, .tarjeta').forEach((tarjeta) => {
-        const video = tarjeta.querySelector('video');
-        if (!video) return;
-        const tocar = () => {
-            tarjeta.classList.add('reproduciendo');
-            video.play().catch(() => tarjeta.classList.remove('reproduciendo'));
-        };
-        const detener = () => {
-            tarjeta.classList.remove('reproduciendo');
-            video.pause();
-        };
-        tarjeta.addEventListener('pointerenter', tocar);
-        tarjeta.addEventListener('focus', tocar);
-        tarjeta.addEventListener('pointerleave', detener);
-        tarjeta.addEventListener('blur', detener);
-    });
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const vista = new IntersectionObserver((entradas) =>
+        entradas.forEach((e) => {
+            e.target.classList.toggle('vivo', e.isIntersecting);
+            const video = e.target.querySelector('video');
+            if (!video) return;
+            if (e.isIntersecting && !quieto.matches) {
+                e.target.classList.add('reproduciendo');
+                video.play().catch(() => e.target.classList.remove('reproduciendo'));
+            } else {
+                e.target.classList.remove('reproduciendo');
+                video.pause();
+            }
+        })
+    );
+    escena.querySelectorAll<HTMLElement>('.cubierta:not(.sin-img)').forEach((c) => vista.observe(c));
 }

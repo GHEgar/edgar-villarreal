@@ -1,4 +1,5 @@
 .tramo.etapas {
+    --reposo: 2;
     height: calc(var(--vista) * (2 + var(--reposo)) + var(--desborde, 0px));
 }
 
@@ -14,7 +15,7 @@
 }
 
 .lamina[data-vista='proyectos'][data-modo='tarjetas'] > .tarjetas {
-    display: block;
+    display: flex;
 }
 
 .lamina[data-vista='proyectos'][data-modo='tecnologias'] > .teselado {
@@ -30,22 +31,12 @@
 .modos {
     display: none;
     align-items: center;
-    gap: 0.2rem;
-    margin: clamp(1rem, 4vh, 2rem) 0.6rem 0 1rem;
+    gap: 0.4rem;
+    margin: clamp(1rem, 4vh, 2rem) 0.6rem 1rem auto;
 }
 
 .escenario:has(> .lamina[data-vista='proyectos']) .modos {
     display: inline-flex;
-}
-
-.modos .modo svg {
-    width: 1.45rem;
-    height: 1.45rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
 }
 
 .modos .modo[aria-pressed='true'] {
@@ -57,164 +48,136 @@
 }
 
 .tarjetas {
-    padding: 0.5rem 10vw 3rem;
+    flex-direction: column;
+    gap: var(--orilla);
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem 0 var(--orilla);
+}
+
+.tarjetas-carrusel {
+    flex: 1.85 1 0;
+    min-height: 0;
+    overflow: clip;
+}
+
+.tarjetas-carrusel.contrario {
+    flex: 1 1 0;
+}
+
+.tarjetas-pista > li {
+    height: 100%;
+}
+
+.tarjetas-pista .cubierta {
+    height: 100%;
+}
+
+.tarjetas-pista {
+    display: flex;
+    gap: var(--orilla);
+    width: max-content;
+    margin: 0;
+    height: 100%;
+    padding: 0 var(--orilla-x);
+    list-style: none;
     will-change: translate;
 }
 
-.tarjetas-grupo + .tarjetas-grupo {
-    margin-top: 2.2rem;
-}
-
-.tarjetas-titulo {
-    margin: 0 0 0.9rem;
-    color: var(--color-muted);
-    font: 600 0.7rem / 1 var(--font-sans);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-.tarjetas-lista {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-    gap: 1.6rem 1.25rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.tarjeta {
-    display: grid;
-    gap: 0.4rem;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--color-ink);
-    text-align: left;
-    cursor: pointer;
-}
-
-.tarjeta-img {
-    position: relative;
-    display: grid;
-    place-items: center;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: 0.6rem;
-    background: color-mix(in oklab, var(--color-ink) 6%, transparent);
-}
-
-.tarjeta-img picture {
-    display: contents;
-}
-
-.tarjeta-img img,
-.tarjeta-img video {
-    width: 100%;
+.tarjetas-pista .cubierta-img {
     height: 100%;
-    object-fit: cover;
-    object-position: top;
 }
 
-.tarjeta-img img {
-    filter: grayscale(1) contrast(1.05);
-    opacity: 0.85;
-    transition:
-        filter 300ms ease,
-        opacity 300ms ease,
-        scale 400ms cubic-bezier(0.22, 1, 0.36, 1);
+.tarjetas-pista .cubierta-nombre {
+    font-size: 1.35rem;
 }
 
-.tarjeta-img video {
+.tarjetas-pista .cubierta-linea {
+    max-width: 34rem;
+    font-size: 0.88rem;
+}
+
+.tarjetas-pista .cubierta.sin-img {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: auto;
+    height: 100%;
+    aspect-ratio: 1.75;
+    padding: 1.2rem 1.4rem;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 0.7rem;
+    background: color-mix(in srgb, var(--color-secundario) 6%, var(--color-surface));
+}
+
+.cubierta.sin-img .patron {
     position: absolute;
     inset: 0;
-    opacity: 0;
-    transition: opacity 300ms ease;
+    width: 100%;
+    height: 100%;
+    fill: var(--color-secundario);
+    opacity: 0.09;
+    transition: opacity 300ms ease, scale 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.tarjeta.reproduciendo video {
-    opacity: 1;
+.cubierta.sin-img:is(:hover, :focus-visible) .patron {
+    opacity: 0.18;
+    scale: 1.06;
 }
 
-.tarjeta.sin-img {
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--color-line);
+.tarjetas-pista .cubierta.sin-img .cubierta-texto {
+    position: relative;
 }
 
-.tarjeta:is(:hover, :focus-visible) .tarjeta-img img {
-    filter: none;
-    opacity: 1;
-    scale: 1.03;
-}
-
-.tarjeta-nombre {
-    margin-top: 0.2rem;
-    font: 500 1.05rem / 1.15 var(--font-display);
-    transition: color 200ms ease;
-}
-
-.tarjeta:is(:hover, :focus-visible) .tarjeta-nombre {
-    color: var(--tono-polvo, var(--color-activo));
-}
-
-.tarjeta-linea {
-    display: -webkit-box;
-    overflow: hidden;
-    color: var(--color-muted);
-    font: 400 0.8rem / 1.4 var(--font-sans);
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-}
-
-.tarjeta-tec {
-    display: flex;
-    flex-wrap: wrap;
+.tarjetas-pista .cubierta.sin-img .cubierta-texto {
     gap: 0.45rem;
-    margin-top: 0.15rem;
-    opacity: 0.28;
-    transition: opacity 250ms ease;
 }
 
-.tarjeta-tec svg {
-    width: 0.8rem;
-    height: 0.8rem;
-    fill: currentColor;
+.tarjetas-pista .cubierta.sin-img .cubierta-nombre {
+    font-size: 1.6rem;
 }
 
-.tarjeta:is(:hover, :focus-visible) .tarjeta-tec {
+.tarjetas-pista .cubierta.sin-img .cubierta-linea {
+    font-size: 0.92rem;
+    -webkit-line-clamp: 3;
+}
+
+.tarjetas-pista .cubierta.sin-img .cubierta-tec {
+    gap: 0.7rem;
     opacity: 0.6;
 }
 
-.tarjeta:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 4px;
-    border-radius: 0.6rem;
-}
-
-.tarjeta[aria-pressed='true'] .tarjeta-nombre {
-    color: var(--tono-polvo, var(--color-activo));
+.tarjetas-pista .cubierta.sin-img .cubierta-tec svg {
+    width: 1.15rem;
+    height: 1.15rem;
 }
 
 @media (max-width: 40rem) {
     .tarjetas {
-        padding: 0.25rem var(--orilla-x) 2rem;
+        padding: 0.25rem 0 var(--orilla);
     }
 
-    .tarjetas-lista {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.2rem 0.75rem;
+    .tarjetas-pista .cubierta-nombre {
+        font-size: 1.1rem;
     }
 
-    .con-vertical .tarjeta-img {
-        aspect-ratio: 9 / 16;
+    .tarjetas-pista .cubierta-linea {
+        font-size: 0.78rem;
     }
 
-    .tarjeta-nombre {
-        font-size: 0.95rem;
+    .tarjetas-pista .cubierta.sin-img {
+        padding: 0.9rem 1rem;
     }
 
-    .tarjeta-linea {
-        font-size: 0.72rem;
+    .tarjetas-pista .cubierta.sin-img .cubierta-nombre {
+        font-size: 1.2rem;
+    }
+
+    .tarjetas-pista .cubierta.sin-img .cubierta-linea {
+        font-size: 0.78rem;
+        -webkit-line-clamp: 2;
     }
 
     .modos {
@@ -237,11 +200,44 @@
         justify-content: flex-end;
         min-height: 2.6rem;
     }
-}
 
-@media (prefers-reduced-motion: reduce) {
-    .tarjeta-img img,
-    .tarjeta-tec {
-        transition: none;
+    .tramo.etapas > .escenario {
+        top: 0;
+        height: calc(var(--vista) + var(--cabecera));
+        padding-top: var(--cabecera);
+    }
+
+    .tramo.etapas .titulo-fila {
+        position: absolute;
+        z-index: 3;
+        top: var(--cabeza);
+        right: calc(var(--orilla-x) - 0.7rem);
+        align-items: center;
+        height: var(--isla-alto);
+        min-height: 0;
+        margin: 0;
+    }
+
+    .tramo.etapas > .escenario[data-entrando] .titulo-fila {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .tramo.etapas .titulo-fila :is(.modos, .eco-controles) {
+        margin: 0;
+        gap: 0;
+    }
+
+    .tarjetas-pista .cubierta-img,
+    .tarjetas-pista .con-vertical .cubierta-img {
+        aspect-ratio: 9 / 16;
+    }
+
+    .tarjetas-pista .cubierta-img img {
+        object-position: left top;
+    }
+
+    .tarjetas-pista .cubierta-texto {
+        padding-inline: 0.8rem;
     }
 }

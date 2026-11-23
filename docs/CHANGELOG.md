@@ -5,6 +5,59 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.22.0] - 2026-11-23
+
+### Agregado
+
+- Inicio: la descripción se abre con el scroll dentro de su caja (`scroll-edges`) y el puesto se
+  retira al aparecer. Las tarjetas de proyectos empiezan chicas, en gris y solo con el nombre, y
+  crecen a color con descripción y tecnologías con el scroll o el hover.
+- Inicio: barras de contribuciones por mes sobre la cifra; con hover o clic se abren con meses,
+  años y valores. Clic en un proyecto: baja a Proyectos, lo centra en su hilera y abre su ficha.
+- Trayectoria: la descripción del puesto vigente se abre sola en un panel lateral con botón para
+  cerrarlo; los años arrancan cuando el título llega a su lugar y el clic en un puesto los lleva a
+  su periodo.
+- Casos de uso: personajes fijos (atacante, guardia, agente de IA) que se encienden al actuar,
+  el paso en curso junto al título, botón para reiniciar, ráfagas con contador y despliegue azul
+  y verde al 10, 50 y 100 %.
+- Videos de navegación en las tarjetas de dos proyectos; corren solos mientras están a la vista y
+  las capturas fijas se acercan despacio.
+- Fondos: el viento se mece y el clic suelta una ráfaga con calor; las curvas de nivel se elevan
+  y calientan al clic o con el tabulador; calles dispara un proyectil con calor; ASCII estalla
+  con polvo en una forma irregular al clic, sin rastro al pasar el cursor.
+- Pie: colofón con enlaces (Astro, Rotulo Sans, tesela, OpenStreetMap, GitHub) y origen con
+  bandera.
+- Las acciones de la cabecera y de las secciones esquivan la cadena de la barra de progreso.
+
+### Cambiado
+
+- Margen único del viewport (`--orilla`) en todos los bordes y como separación de las tarjetas.
+- Tarjetas de proyecto con una barra de vidrio esmerilado a todo lo ancho para nombre,
+  descripción y tecnologías.
+- Inicio: avatar más grande, una sola cifra, calendario de alto completo con la versión en una
+  píldora y proyectos hasta el calendario; logo y menú aparecen cuando el título llega a su lugar.
+- Proyectos: a todo lo ancho en dos hileras que corren en sentidos opuestos: arriba los que
+  tienen captura (animados primero), abajo tarjetas con un patrón de sus tecnologías.
+- Casos de uso: monitoreo recibe cada aviso por su enlace, la rotación de secretos se integra en
+  «Credencial robada», color secundario para mensajes y personajes, y el fondo se pausa mientras
+  corre un caso.
+- Menú: íconos del mismo tamaño en plano y 3D; Proyectos usa tarjetas y cambia a constelación o
+  pirámide según la vista.
+- Celular: el inicio llena el alto, el nombre ocupa el ancho libre, la cifra va a la derecha y
+  abre una hoja, el calendario respeta el carrusel, las acciones de Proyectos y Ecosistema quedan
+  en la fila del título, menú de ajustes vertical, pie en una línea con «Volver arriba» en la
+  esquina y firma con el fondo antes de la versión.
+- Pie en escritorio: el colofón se alinea a la izquierda de su columna.
+
+### Corregido
+
+- Menú: el desplazamiento suave a una sección ya no se queda a medio camino si la inercia del
+  trackpad o un cambio de altura lo interrumpe.
+- Los paneles de descripción en celular quedaban recortados por el desplazamiento de la lámina.
+- La rueda del mouse sobre la descripción del inicio ya no detiene el scroll de la página.
+- El subrayado del puesto en Trayectoria ya no parpadea con el parallax.
+- El pie ya no salta entero al pasar por las redes; solo se abre la red señalada.
+
 ## [0.21.0] - 2026-11-23
 
 ### Agregado

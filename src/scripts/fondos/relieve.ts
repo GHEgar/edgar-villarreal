@@ -14,6 +14,9 @@ const ALZA: Record<Fuente['tipo'], number> = {
     flecha: cfg.alzaFlecha,
     impacto: cfg.alzaImpacto,
     huella: cfg.alzaHuella,
+    alza: cfg.alzaClic,
+    brisa: 0,
+    rafaga: 0,
 };
 
 export function crearRelieve(tinta: Tinta, empuje: Empuje): Fondo {
@@ -159,7 +162,7 @@ export function crearRelieve(tinta: Tinta, empuje: Empuje): Fondo {
         id: 'relieve',
         empuja: true,
         retocarBanda,
-        respira: true,
+        respira: false,
         preparar,
         repintar,
         actualizar,

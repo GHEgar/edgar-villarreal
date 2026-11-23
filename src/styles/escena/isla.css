@@ -204,11 +204,6 @@
         mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cpath d='M0 -17L14.7 -8.5V8.5L0 17L-14.7 8.5V-8.5Z' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
     }
 
-    .isla-ir[data-rumbo='top'] .icono-isla {
-        width: 1.4rem;
-        height: 1.4rem;
-    }
-
     .icono-isla path {
         transform-origin: 12px 12px;
         transition:
@@ -236,8 +231,23 @@
         stroke-dashoffset: 0;
     }
 
-    .isla-ir[data-rumbo='top'][aria-current] .cubo {
-        scale: 1.15;
+    .isla-ir[data-rumbo='top'][aria-current] .cubo:is(.tec, .constel),
+    #escena:is([data-modo='tecnologias'], [data-modo='constelacion']) .isla-ir[data-rumbo='top'][aria-current] .cubo.cartas {
+        opacity: 0;
+        scale: 0.7;
+        stroke-dashoffset: 1;
+    }
+
+    #escena[data-modo='constelacion'] .isla-ir[data-rumbo='top'][aria-current] .cubo.constel {
+        opacity: 1;
+        scale: 1.35;
+        stroke-dashoffset: 0;
+    }
+
+    #escena[data-modo='tecnologias'] .isla-ir[data-rumbo='top'][aria-current] .cubo.tec {
+        opacity: 1;
+        scale: 1.35;
+        stroke-dashoffset: 0;
     }
 
     .avatar-isla {
@@ -308,6 +318,10 @@
         display: flex;
         opacity: 1;
         translate: none;
+    }
+
+    #escena[data-seccion='contacto'] .cabecera-titulo {
+        opacity: 0;
     }
 
     .cabecera-titulo.cambia {

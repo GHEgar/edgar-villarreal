@@ -6,13 +6,14 @@ import type { Empuje } from './empuje';
 import { gauss, limpiar, type Fondo, type Fuente, type Lienzo, type Tinta } from './tipos';
 
 const TRAMOS = 4;
+const CPU_PASO = 1 / 12;
 
 export function crearViento(tinta: Tinta, empuje: Empuje): Fondo {
     const ruido = crearRuido();
     const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
     const gpu = crearVientoGl({ tabla: ruido.tabla, pasos: cfg.pasos, paso: cfg.paso, escala: cfg.escala, deriva: cfg.deriva, grosor: cfg.grosor * 1.4 });
-    const rgb = (): [number, number, number] => {
-        const [r = 120, g = 128, b = 140] = (tinta.linea.match(/\d+/g) ?? []).map(Number);
+    const rgb = (c = tinta.linea): [number, number, number] => {
+        const [r = 120, g = 128, b = 140] = (c.match(/\d+/g) ?? []).map(Number);
         return [r, g, b];
     };
     let semillas: Array<[number, number]> = [];
@@ -21,16 +22,17 @@ export function crearViento(tinta: Tinta, empuje: Empuje): Fondo {
     const direccion = (x: number, y: number, t: number, fuentes: Fuente[]): [number, number] => {
         const a = t * cfg.deriva;
         const ang = ruido(x * cfg.escala + a, y * cfg.escala - a * 0.4) * Math.PI * 1.4 + 0.3;
-        let ux = Math.cos(ang);
-        let uy = Math.sin(ang);
+        const vaiven = ang + Math.sin(t * 1.4 + x * 0.011 + y * 0.006) * 0.22 + Math.sin(t * 0.55 + y * 0.004) * 0.12;
+        let ux = Math.cos(vaiven);
+        let uy = Math.sin(vaiven);
         for (const f of fuentes) {
             const g = gauss(f, x, y) * f.k * cfg.giro;
             if (g < 0.01) continue;
             const dx = x - f.x;
             const dy = y - f.y;
             const d = Math.hypot(dx, dy) || 1;
-            ux += (-dy / d) * g;
-            uy += (dx / d) * g;
+            ux += (f.tipo === 'rafaga' ? dx : -dy) / d * g;
+            uy += (f.tipo === 'rafaga' ? dy : dx) / d * g;
         }
         const n = Math.hypot(ux, uy) || 1;
         return [ux / n, uy / n];
@@ -70,14 +72,17 @@ export function crearViento(tinta: Tinta, empuje: Empuje): Fondo {
         empuje.despejar(ctx);
     };
 
+    let ultimo = -1;
     const dibujar = (l: Lienzo, t: number, fuentes: Fuente[]) => {
         if (gpu) {
             limpiar(l);
-            gpu.dibujar(t, l.w, l.h, l.dpr, rgb(), cfg.opacidad);
+            gpu.dibujar(t, l.w, l.h, l.dpr, rgb(), cfg.opacidad, fuentes.filter((f) => f.tipo === 'brisa' || f.tipo === 'rafaga').flatMap((f) => [f.x, f.y, f.r, f.tipo === 'rafaga' ? -f.k : f.k]), rgb(tinta.acento));
             l.ctx.drawImage(gpu.canvas, 0, 0, l.w, l.h);
             empuje.despejar(l.ctx);
             return;
         }
+        if (t - ultimo < CPU_PASO && ultimo >= 0) return;
+        ultimo = t;
         bases = semillas.map(([sx, sy]) => {
             const base = new Float32Array((cfg.pasos + 1) * 2);
             let x = sx;
@@ -146,8 +151,9 @@ export function crearViento(tinta: Tinta, empuje: Empuje): Fondo {
         id: 'viento',
         empuja: true,
         retocarBanda: (l, fuentes) => (gpu ? dibujar(l, performance.now() / 1000, fuentes) : trazar(l)),
+        sopla: true,
         respira: false,
-        ocupado: () => !!gpu && !quieto.matches && !document.hidden,
+        ocupado: () => !quieto.matches && !document.hidden,
         preparar,
         repintar: dibujar,
         actualizar: (l, t, fuentes) => dibujar(l, t, fuentes),

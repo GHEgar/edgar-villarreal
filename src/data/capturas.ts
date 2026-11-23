@@ -17,4 +17,5 @@ export const capturasDe = async (nombre: string, ancho = 640) => ({
     img: await optimizar(deCarpeta(medios, nombre)?.default, ancho),
     vertical: await optimizar(deCarpeta(verticales, nombre)?.default, Math.round(ancho * 0.6)),
     video: deCarpeta(videos, nombre),
+    animada: Boolean(Object.keys(medios).find((ruta) => ruta.endsWith(`/${slugDe(nombre)}.gif`))),
 });

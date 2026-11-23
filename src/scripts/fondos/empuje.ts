@@ -90,7 +90,15 @@ export function crearEmpuje(despertar: () => void): Empuje {
     }
     window.addEventListener('resize', actualizar);
     new MutationObserver(actualizar).observe(raiz, { attributes: true, attributeFilter: ['data-entrada', 'data-presentando', 'data-asentando'] });
-    if (escena) new MutationObserver(fijarMetas).observe(escena, { attributes: true, attributeFilter: ['data-pos', 'data-seccion'] });
+    if (escena) new MutationObserver(fijarMetas).observe(escena, { attributes: true, attributeFilter: ['data-pos'] });
+    let seccion = escena?.dataset.seccion;
+    if (escena)
+        new MutationObserver(() => {
+            if ((seccion === 'center') === (escena.dataset.seccion === 'center')) return;
+            seccion = escena.dataset.seccion;
+            sucio = true;
+            fijarMetas();
+        }).observe(escena, { attributes: true, attributeFilter: ['data-seccion'] });
     document.fonts?.ready.then(actualizar);
     queueMicrotask(actualizar);
 
@@ -160,7 +168,7 @@ export function crearEmpuje(despertar: () => void): Empuje {
     };
 
     const despejar = (ctx: CanvasRenderingContext2D) => {
-        if (!listo()) return;
+        if (!listo() || escena?.dataset.seccion === 'center' || raiz.hasAttribute('data-sin-contenido')) return;
         mascara ??= crearMascara();
         ctx.save();
         ctx.globalCompositeOperation = 'destination-out';

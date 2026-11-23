@@ -26,13 +26,14 @@ function carrete(t: HTMLElement): Pintor {
     let piso = 0;
     let techo = 0;
     let fin = 1;
+    let enfocado = -2;
     const medir = () => {
         fin = largo(t);
         ancho = t.clientWidth;
         if (fondo) fondo.style.translate = '';
         piso = fondo ? fondo.offsetTop + fondo.offsetHeight : 0;
         techo = Math.min(piso, (pila?.offsetTop ?? 0) + (pila?.querySelector('li')?.offsetHeight ?? 0) + (fondo?.offsetHeight ?? 0) + 24);
-        arranque = (pila?.offsetTop ?? 0) + (pila?.querySelector('li')?.offsetHeight ?? 0) * 0.5;
+        arranque = (t.querySelector<HTMLElement>('.escenario')?.offsetHeight ?? window.innerHeight) * 1.12;
         borde = pila?.offsetLeft ?? ancho * 0.1;
         anchos = anios.map((s) => s.offsetWidth);
         paso = ((anchos[0] ?? 200) * 1.25) / 2;
@@ -48,7 +49,7 @@ function carrete(t: HTMLElement): Pintor {
     const pintar = (_p: number, entrada: number) => {
         const ahora = lerp(desde, hasta, tramo(entrada, arranque, fin));
         if (fondo) {
-            const v = suave(tramo(ahora, desde, desde + 0.7));
+            const v = suave(tramo(ahora, desde, desde + 0.7)) * (1 - suave(tramo(entrada, fin * 0.92, fin)));
             fondo.style.translate = `0 ${(Math.min(piso, Math.max(techo, entrada - 16)) - piso).toFixed(1)}px`;
             fondo.style.opacity = v >= 1 ? '' : v.toFixed(2);
         }
@@ -59,33 +60,71 @@ function carrete(t: HTMLElement): Pintor {
             const tope = siguiente === undefined ? Infinity : siguiente - (anchos[i] ?? 0) - paso * 0.2;
             s.style.translate = `${Math.min(Math.max(x, borde), tope).toFixed(1)}px 0`;
         });
-        puestos.forEach((q) => {
+        let ultimo = -1;
+        puestos.forEach((q, i) => {
             const vigente = ahora >= q.desde && ahora <= q.hasta;
             q.li.style.opacity = vigente ? '1' : '0.4';
             q.li.classList.toggle('vigente', vigente);
+            if (vigente) ultimo = i;
         });
+        if (ultimo !== enfocado) {
+            enfocado = ultimo;
+            t.dispatchEvent(new CustomEvent('puesto:vigente', { detail: ultimo, bubbles: true }));
+        }
     };
-    return { pintar, medir };
+    const avanceDe = (i: number) => {
+        const q = puestos[i];
+        if (!q) return 0;
+        const k = Math.max(0, Math.min(1, (q.desde + 0.35 - desde) / Math.max(0.01, hasta - desde)));
+        return arranque + k * (fin - arranque) - (t.querySelector<HTMLElement>('.escenario')?.offsetHeight ?? window.innerHeight);
+    };
+    return { pintar, medir, avanceDe };
 }
+
+const RAPIDEZ = 3;
 
 function tarjetas(t: HTMLElement): Pintor {
     const lista = t.querySelector<HTMLElement>('.tarjetas');
     const lamina = t.querySelector<HTMLElement>('.lamina');
     const escenario = t.querySelector<HTMLElement>('.escenario');
-    let desborde = 0;
+    const filas = Array.from(t.querySelectorAll<HTMLElement>('.tarjetas-carrusel')).map((c) => ({ c, pista: c.querySelector<HTMLElement>('.tarjetas-pista'), sobra: 0, contraria: c.classList.contains('contrario') }));
+    let lateral = 0;
+    let vertical = 0;
     const preparar = () => {
         if (!lista || !lamina || !lista.offsetHeight) return;
         lista.style.translate = '';
-        desborde = Math.max(0, lista.scrollHeight - lamina.clientHeight);
-        t.style.setProperty('--desborde', `${Math.round(desborde)}px`);
+        filas.forEach((f) => {
+            if (!f.pista) return;
+            f.pista.style.translate = '';
+            f.sobra = Math.max(0, f.pista.scrollWidth - f.c.clientWidth);
+        });
+        lateral = Math.max(0, ...filas.map((f) => f.sobra));
+        vertical = Math.max(0, lista.scrollHeight - lamina.clientHeight);
+        t.style.setProperty('--desborde', `${Math.round(lateral / RAPIDEZ + vertical)}px`);
     };
     const pintar = () => {
         if (!lista || !escenario) return;
-        const avance = escenario.getBoundingClientRect().top - t.getBoundingClientRect().top;
-        const y = Math.min(desborde, Math.max(0, avance));
+        const avance = Math.max(0, escenario.getBoundingClientRect().top - t.getBoundingClientRect().top);
+        const q = lateral > 0 ? Math.min(1, (avance * RAPIDEZ) / lateral) : 0;
+        filas.forEach((f) => {
+            if (!f.pista) return;
+            const x = f.contraria ? f.sobra * (1 - q) : f.sobra * q;
+            f.pista.style.translate = x > 0 ? `${(-x).toFixed(1)}px 0` : '';
+        });
+        const y = Math.min(vertical, Math.max(0, avance - lateral / RAPIDEZ));
         lista.style.translate = y > 0 ? `0 ${(-y).toFixed(1)}px` : '';
     };
-    return { pintar, preparar };
+    const avanceDe = (i: number) => {
+        for (const f of filas) {
+            const li = f.pista?.querySelector(`.cubierta[data-i="${i}"]`)?.parentElement;
+            if (!li || !f.sobra) continue;
+            const x = Math.min(f.sobra, Math.max(0, li.offsetLeft - (f.c.clientWidth - li.offsetWidth) / 2));
+            const q = f.contraria ? 1 - x / f.sobra : x / f.sobra;
+            return (q * lateral) / RAPIDEZ;
+        }
+        return 0;
+    };
+    return { pintar, preparar, avanceDe };
 }
 
 function mosaico(t: HTMLElement): Pintor {
@@ -108,6 +147,7 @@ function mosaico(t: HTMLElement): Pintor {
 function proyectos(t: HTMLElement): Pintor {
     const partes = [tarjetas(t), mosaico(t)];
     return {
+        avanceDe: (i) => partes[0]?.avanceDe?.(i) ?? 0,
         preparar: () => partes.forEach((q) => q.preparar?.()),
         medir: () => partes.forEach((q) => q.medir?.()),
         pintar: (p, entrada) => partes.forEach((q) => q.pintar(p, entrada)),
@@ -145,12 +185,16 @@ export function iniciarTramos(ctx: Contexto) {
         return recorrido > 0 ? Math.max(0, Math.min(1, (pagina.y() - t.offsetTop) / recorrido)) : 1;
     };
 
+    let techos = new Map<HTMLElement, number>();
+
     const recortar = () => {
         const fondo = window.innerHeight - pie;
         recortables.forEach((el) => {
             const r = el.getBoundingClientRect();
-            const arriba = Math.max(0, cabecera - r.top);
+            const techo = techos.get(el) ?? cabecera;
+            const arriba = techo === 0 && r.top < -0.5 ? cabecera - r.top : Math.max(0, techo - r.top);
             const abajo = Math.max(0, r.bottom - fondo);
+            el.toggleAttribute('data-entrando', r.top > 1 && r.top < window.innerHeight);
             el.style.clipPath = arriba > 0.5 || abajo > 0.5 ? `inset(${arriba.toFixed(1)}px 0 ${abajo.toFixed(1)}px)` : '';
         });
     };
@@ -169,7 +213,7 @@ export function iniciarTramos(ctx: Contexto) {
         });
         escena.toggleAttribute('data-desplazado', y > 4);
         let pos = 'center';
-        if (y > finInicio() + portada.offsetHeight * 0.5) {
+        if (y >= (tramos[0]?.t.offsetTop ?? finInicio() + portada.offsetHeight) - 1) {
             const centro = y + alto / 2;
             const distancia = (t: HTMLElement) => Math.max(0, t.offsetTop - centro, centro - t.offsetTop - t.offsetHeight);
             pos = [...tramos].sort((a, b) => distancia(a.t) - distancia(b.t))[0]?.t.dataset.panel ?? 'center';
@@ -190,7 +234,9 @@ export function iniciarTramos(ctx: Contexto) {
             if (!primera || !segunda) return;
             const fin = t.offsetTop + (largos.get(t) ?? t.offsetHeight) - alto;
             const etapa = y >= fin - extra(t) / 2 ? segunda : primera;
-            t.style.setProperty('--deslizar', `${deslizar((y - fin + extra(t)) / Math.max(1, extra(t))).toFixed(2)}%`);
+            const corrido = deslizar((y - fin + extra(t)) / Math.max(1, extra(t)));
+            t.style.setProperty('--deslizar', `${corrido.toFixed(2)}%`);
+            t.toggleAttribute('data-deslizando', Math.abs(corrido) > 0.01);
             if (t.dataset.etapa === etapa) return;
             const inicial = t.dataset.etapa === undefined;
             t.dataset.etapa = etapa;
@@ -201,6 +247,7 @@ export function iniciarTramos(ctx: Contexto) {
     const medir = () => {
         cabecera = lienzo.offsetTop;
         pie = parseFloat(getComputedStyle(lienzo).paddingBottom) || 0;
+        techos = new Map(recortables.map((el) => [el, parseFloat(getComputedStyle(el).paddingTop) >= cabecera - 1 && cabecera > 0 ? 0 : cabecera]));
         tramos.forEach(({ pintor }) => pintor?.preparar?.());
         largos = new Map(tramos.map(({ t }) => [t, largo(t)]));
         tramos.forEach(({ pintor }) => pintor?.medir?.());
@@ -223,6 +270,19 @@ export function iniciarTramos(ctx: Contexto) {
     document.fonts?.ready.then(medir);
     escena.addEventListener('modo:cambio', () => window.requestAnimationFrame(medir));
     medir();
+
+    escena.addEventListener('trayectoria:ir', (e) => {
+        const destino = tramos.find(({ t }) => t.dataset.panel === 'left');
+        if (destino?.pintor?.avanceDe) pagina.ir(destino.t.offsetTop + destino.pintor.avanceDe((e as CustomEvent<number>).detail), desplazamiento());
+    });
+
+    escena.addEventListener('proyecto:ir', (e) => {
+        const destino = tramos.find(({ t }) => t.dataset.panel === 'top');
+        if (!destino) return;
+        escena.dispatchEvent(new CustomEvent('vista:poner', { detail: { vista: 'proyectos', inmediato: true } }));
+        escena.dispatchEvent(new CustomEvent('modo:poner', { detail: 'tarjetas' }));
+        pagina.ir(destino.t.offsetTop + (destino.pintor?.avanceDe?.((e as CustomEvent<number>).detail) ?? 0), desplazamiento());
+    });
 
     ctx.mover = (pos: string, silencioso = false) => {
         const etapa = tramos.find(({ t }) => (t.dataset.etapas ?? '').split(' ')[1] === pos)?.t;

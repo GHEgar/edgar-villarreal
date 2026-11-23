@@ -140,6 +140,7 @@ export function crearCalles(tinta: Tinta, avisar: () => void): Fondo {
         nombre: 'Calles de Guadalajara',
         id: 'calles',
         respira: false,
+        calienta: true,
         preparar: (l) => preparar(l),
         repintar: (l) => (vias.length || !datos ? dibujar(l) : preparar(l)),
         actualizar: (l) => {

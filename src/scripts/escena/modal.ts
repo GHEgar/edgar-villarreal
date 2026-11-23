@@ -13,7 +13,7 @@ const desde = (origen: Element, modal: HTMLElement) => {
     return `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${sx}, ${sy})`;
 };
 
-const reiniciar = (modal: HTMLElement) => {
+export const reiniciar = (modal: HTMLElement) => {
     modal.classList.remove('entrando');
     void modal.offsetWidth;
     modal.classList.add('entrando');

@@ -9,6 +9,9 @@ export const ICONOS: Record<string, string> = {
     espadas: '<path d="M-5.2 -5.2L3.6 3.6M5.2 -5.2L-3.6 3.6M1.6 5.4L5.4 1.6M-1.6 5.4L-5.4 1.6"/>',
     avion: '<path d="M-6 0.6L6 -5.4L2.6 6L0.4 1.4ZM0.4 1.4L6 -5.4"/>',
     falla: '<path d="M-3.8 -3.8L3.8 3.8M3.8 -3.8L-3.8 3.8"/>',
+    atacante: '<path d="M-6 5.8Q-6.6 -2.2 0 -6.2Q6.6 -2.2 6 5.8Z"/><path d="M-3.4 -0.4Q0 -2.2 3.4 -0.4Q3 2.8 0 3.4Q-3 2.8 -3.4 -0.4Z" class="relleno"/>',
+    guardia: '<path d="M0 -6.2L5.2 -4.2V0Q5.2 4.2 0 6.2Q-5.2 4.2 -5.2 0V-4.2Z"/><path d="M-2.4 0L-0.6 1.9L2.6 -1.8"/>',
+    agente: '<path d="M0 -6Q0.9 -0.9 6 0Q0.9 0.9 0 6Q-0.9 0.9 -6 0Q-0.9 -0.9 0 -6Z" class="relleno"/>',
 };
 
 export const PELIGRO = new Set(['espadas', 'falla']);

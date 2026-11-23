@@ -8,29 +8,58 @@ import { Image } from 'astro:assets';
 import avatar from '../assets/avatar.png';
 import Calendario from './Calendario.astro';
 import github from '../data/github.json';
-import { librerias } from '../data/librerias';
-import { desde } from '../data/perfil';
+import Cubierta from './Cubierta.astro';
 
 const idioma = idiomaDe(Astro.url);
 const t = ui[idioma];
 const { rolBanner, entrada } = perfilDe(idioma);
 const etiqueta = seccionDe(idioma, 'top');
-const datos = [
-    { clase: 'total', valor: github.total.toLocaleString(t.lang), texto: t.cifras.contribuciones },
-    { clase: '', valor: String(librerias.length), texto: t.cifras.librerias },
-    { clase: '', valor: String(proyectosDe(idioma).filter((p) => !p.iconoId).length), texto: t.cifras.productos },
-    { clase: '', valor: `${new Date().getFullYear() - desde.programando}+`, texto: t.cifras.anios },
-];
+const datos = [{ clase: 'total', valor: github.total.toLocaleString(t.lang), texto: t.cifras.contribuciones }];
+const porMes = new Map<string, number>();
+github.dias.forEach(([, n], k) => {
+    const d = new Date(`${github.inicio}T12:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + k);
+    const clave = `${d.getUTCFullYear()}-${d.getUTCMonth()}`;
+    porMes.set(clave, (porMes.get(clave) ?? 0) + n);
+});
+const meses = [...porMes.entries()].slice(-12).map(([clave, n], k) => {
+    const [anio = '', mes = '0'] = clave.split('-');
+    return { n, mes: t.meses[Number(mes)] ?? '', anio, enero: mes === '0', k };
+}).map((m, _, lista) => {
+    const primerEnero = lista.find((x) => x.enero)?.k ?? 99;
+    return { ...m, anio: m.enero || (m.k === 0 && primerEnero >= 3) ? m.anio : '' };
+});
+const tope = Math.max(1, ...meses.map((m) => m.n));
 const rango = (p: Proyecto, img: boolean) => p.produccion ?? (p.demo ? (img ? 10 : 20) : 30);
-const proyectos = (await Promise.all(proyectosDe(idioma).map(async (p, i) => ({ p, i, ...(await capturasDe(p.nombre, 760)) }))))
-    .filter((d) => d.p.produccion || d.img)
+const proyectos = (await Promise.all(proyectosDe(idioma).map(async (p, i) => ({ p, i, ...(await capturasDe(p.nombre, 960)) }))))
+    .filter((d) => d.img)
     .sort((a, b) => rango(a.p, Boolean(a.img)) - rango(b.p, Boolean(b.img)));
 ---
 
 <div class="inicio">
-    <span class="inicio-avatar" aria-hidden="true">
-        <Image src={avatar} alt="" widths={[240, 480]} sizes="10rem" loading="eager" />
-    </span>
+    <div class="inicio-cabeza">
+        <span class="inicio-avatar" aria-hidden="true">
+            <Image src={avatar} alt="" widths={[320, 640]} sizes="14rem" loading="eager" />
+        </span>
+        <div class="datos datos-movil" aria-hidden="true">
+            {datos.map((d) => (
+                <button type="button" class="dato" tabindex="-1">
+                    <span class="barras-mes">
+                        {meses.map((m) => (
+                            <i style={`--h: ${(m.n / tope).toFixed(3)}`}>
+                                <b>{m.n.toLocaleString(t.lang)}</b>
+                                <small>{m.mes}</small>
+                                {m.anio && <em>{m.anio}</em>}
+                                {m.anio && <em>{m.anio}</em>}
+                            </i>
+                        ))}
+                    </span>
+                    <span class:list={['dato-valor', d.clase]}>{d.valor}</span>
+                    <span class="dato-texto">{d.texto}</span>
+                </button>
+            ))}
+        </div>
+    </div>
     <div class="presentacion">
         <h2 class="presentacion-nombre">
             {
@@ -43,9 +72,9 @@ const proyectos = (await Promise.all(proyectosDe(idioma).map(async (p, i) => ({ 
             }
         </h2>
         <span class="presentacion-rol">{rolBanner}</span>
-        <button type="button" class="presentacion-texto" aria-expanded="false" aria-controls="presentacion-mas">
-            <span class="presentacion-mas" id="presentacion-mas">{entrada}</span>
-        </button>
+        <div class="presentacion-texto">
+            <p class="presentacion-mas" tabindex="0">{entrada}</p>
+        </div>
     </div>
     <div class="vitrina">
         <section class="vitrina-fila vitrina-proyectos" aria-label={etiqueta}>
@@ -54,22 +83,9 @@ const proyectos = (await Promise.all(proyectosDe(idioma).map(async (p, i) => ({ 
             </button>
             <div class="vitrina-banda">
                 <ul class="vitrina-pista">
-                    {proyectos.map(({ p, i, img, vertical, video }) => (
+                    {proyectos.map((d) => (
                         <li>
-                            <button type="button" class:list={['vitrina-tarjeta', vertical && 'con-vertical']} data-i={i}>
-                                <span class:list={['vitrina-img', !img && 'sin-img']}>
-                                    {img ? (
-                                        <picture>
-                                            {vertical && <source media="(max-width: 40rem)" srcset={vertical.src} width={vertical.attributes.width} height={vertical.attributes.height} />}
-                                            <img src={img.src} width={img.attributes.width} height={img.attributes.height} alt="" loading="lazy" decoding="async" />
-                                        </picture>
-                                    ) : (
-                                        <span class="inicial" aria-hidden="true">{p.nombre.slice(0, 1)}</span>
-                                    )}
-                                    {video && <video src={video} muted loop playsinline preload="none" aria-hidden="true" />}
-                                </span>
-                                <span class="vitrina-nombre">{p.nombre}</span>
-                            </button>
+                            <Cubierta {...d} clase="vitrina-tarjeta" />
                         </li>
                     ))}
                 </ul>
@@ -81,13 +97,22 @@ const proyectos = (await Promise.all(proyectosDe(idioma).map(async (p, i) => ({ 
     </div>
 </div>
 <aside class="inicio-lado" aria-hidden="true">
-    <dl class="datos">
+    <div class="datos" aria-hidden="true">
         {datos.map((d) => (
-            <div>
-                <dt class:list={['dato-valor', d.clase]}>{d.valor}</dt>
-                <dd>{d.texto}</dd>
-            </div>
+            <button type="button" class="dato" tabindex="-1">
+                <span class="barras-mes">
+                    {meses.map((m) => (
+                        <i style={`--h: ${(m.n / tope).toFixed(3)}`}>
+                            <b>{m.n.toLocaleString(t.lang)}</b>
+                            <small>{m.mes}</small>
+                            {m.anio && <em>{m.anio}</em>}
+                        </i>
+                    ))}
+                </span>
+                <span class:list={['dato-valor', d.clase]}>{d.valor}</span>
+                <span class="dato-texto">{d.texto}</span>
+            </button>
         ))}
-    </dl>
+    </div>
     <Calendario />
 </aside>

@@ -11,7 +11,10 @@ uniform float deriva;
 uniform float largo;
 uniform float grosor;
 uniform float pasos;
+uniform vec4 fuentes[6];
+uniform int nf;
 out float avance;
+out float calor;
 int P(int i) { return int(texelFetch(tabla, ivec2(i & 511, 0), 0).r); }
 float grad(int h, float x, float y) {
     float u = (h & 4) != 0 ? y : x;
@@ -33,7 +36,17 @@ float ruido(vec2 p) {
 vec2 dir(vec2 p) {
     float a = t * deriva;
     float ang = ruido(vec2(p.x * escala + a, p.y * escala - a * 0.4)) * 3.14159265 * 1.4 + 0.3;
-    return vec2(cos(ang), sin(ang));
+    ang += sin(t * 1.4 + p.x * 0.011 + p.y * 0.006) * 0.22 + sin(t * 0.55 + p.y * 0.004) * 0.12;
+    vec2 u = vec2(cos(ang), sin(ang));
+    for (int i = 0; i < 6; i++) {
+        if (i >= nf) break;
+        vec4 f = fuentes[i];
+        vec2 d = p - f.xy;
+        float n = max(length(d), 1.0);
+        float g = exp(-dot(d, d) / (f.z * f.z)) * abs(f.w) * 1.6;
+        u += (f.w > 0.0 ? vec2(-d.y, d.x) : d) / n * g;
+    }
+    return normalize(u);
 }
 void main() {
     vec2 p = semilla;
@@ -44,6 +57,14 @@ void main() {
         d = dir(p);
     }
     avance = vertice.x / pasos;
+    calor = 0.0;
+    for (int i = 0; i < 6; i++) {
+        if (i >= nf) break;
+        vec4 f = fuentes[i];
+        if (f.w >= 0.0) continue;
+        vec2 d = p - f.xy;
+        calor = max(calor, exp(-dot(d, d) / (f.z * f.z * 0.25)) * min(1.0, -f.w * 0.5));
+    }
     vec2 q = p + vec2(-d.y, d.x) * vertice.y * grosor * (0.4 + 0.45 * avance * avance);
     gl_Position = vec4((q / res * 2.0 - 1.0) * vec2(1.0, -1.0), 0.0, 1.0);
 }`;
@@ -51,17 +72,19 @@ void main() {
 const FS = `#version 300 es
 precision mediump float;
 uniform vec4 color;
+uniform vec3 acento;
 in float avance;
+in float calor;
 out vec4 salida;
 void main() {
-    float a = color.a * (0.3 + 0.9 * avance * avance);
-    salida = vec4(color.rgb * a, a);
+    float a = mix(color.a, 0.6, calor) * (0.3 + 0.9 * avance * avance);
+    salida = vec4(mix(color.rgb, acento, calor) * a, a);
 }`;
 
 export interface VientoGl {
     canvas: HTMLCanvasElement;
     semillas: (lista: Array<[number, number]>) => void;
-    dibujar: (t: number, w: number, h: number, dpr: number, rgb: [number, number, number], alfa: number) => void;
+    dibujar: (t: number, w: number, h: number, dpr: number, rgb: [number, number, number], alfa: number, fuentes: number[], acento: [number, number, number]) => void;
 }
 
 interface Opciones {
@@ -128,7 +151,7 @@ export function crearVientoGl(o: Opciones): VientoGl | null {
     gl.vertexAttribDivisor(aSemilla, 1);
 
     const u = (n: string) => gl.getUniformLocation(prog, n);
-    const [uRes, uT, uColor] = [u('res'), u('t'), u('color')];
+    const [uRes, uT, uColor, uFuentes, uNf, uAcento] = [u('res'), u('t'), u('color'), u('fuentes'), u('nf'), u('acento')];
     gl.uniform1i(u('tabla'), 0);
     gl.uniform1f(u('escala'), o.escala);
     gl.uniform1f(u('deriva'), o.deriva);
@@ -146,7 +169,7 @@ export function crearVientoGl(o: Opciones): VientoGl | null {
             gl.bindBuffer(gl.ARRAY_BUFFER, bSemillas);
             gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(lista.flat()), gl.STATIC_DRAW);
         },
-        dibujar: (t, w, h, dpr, rgb, alfa) => {
+        dibujar: (t, w, h, dpr, rgb, alfa, fuentes, acento) => {
             const cw = Math.round(w * dpr);
             const ch = Math.round(h * dpr);
             if (canvas.width !== cw || canvas.height !== ch) {
@@ -159,6 +182,11 @@ export function crearVientoGl(o: Opciones): VientoGl | null {
             gl.uniform2f(uRes, w, h);
             gl.uniform1f(uT, t);
             gl.uniform4f(uColor, rgb[0] / 255, rgb[1] / 255, rgb[2] / 255, alfa);
+            gl.uniform3f(uAcento, acento[0] / 255, acento[1] / 255, acento[2] / 255);
+            const lista = new Float32Array(24);
+            lista.set(fuentes.slice(0, 24));
+            gl.uniform4fv(uFuentes, lista);
+            gl.uniform1i(uNf, Math.min(6, fuentes.length / 4));
             gl.bindVertexArray(vao);
             gl.drawElementsInstanced(gl.TRIANGLES, o.pasos * 6, gl.UNSIGNED_SHORT, 0, cuantas);
         },

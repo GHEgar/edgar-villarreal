@@ -1,0 +1,68 @@
+---
+import type { Proyecto } from '../data/proyectos';
+import { icono } from '../data/stack';
+
+interface Captura {
+    src: string;
+    attributes: Record<string, unknown>;
+}
+
+interface Props {
+    p: Proyecto;
+    i: number;
+    img: Captura | null;
+    vertical: Captura | null;
+    video?: string | undefined;
+    animada?: boolean;
+    clase: string;
+}
+
+const MAX_TEC = 7;
+const { p, i, img, vertical, video, animada, clase } = Astro.props;
+const tecs = p.tecnologias.map((n) => ({ n, path: icono(n)?.path })).filter((x) => x.path).slice(0, MAX_TEC);
+const semilla = [...p.nombre].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 9973, 7);
+const azar = (k: number) => ((semilla * (k + 3) * 2654435761) % 1000) / 1000;
+const retraso = `--retraso: ${(-azar(5) * 9).toFixed(2)}s`;
+const patron = img
+    ? []
+    : Array.from({ length: 24 }, (_, k) => ({ path: tecs[k % Math.max(1, tecs.length)]?.path ?? '', x: (k % 6) * 22 + (Math.floor(k / 6) % 2) * 11, y: Math.floor(k / 6) * 20, giro: Math.round((azar(k + 7) - 0.5) * 40) }));
+const ancho = (c: Captura) => Number(c.attributes.width);
+const alto = (c: Captura) => Number(c.attributes.height);
+---
+
+<button type="button" class:list={[clase, 'cubierta', !img && 'sin-img', vertical && 'con-vertical', img && !video && !animada && 'quieta']} data-i={i} aria-label={p.nombre} style={retraso}>
+    {
+        img && (
+            <span class="cubierta-img">
+                <picture>
+                    {vertical && <source media="(max-width: 40rem)" srcset={vertical.src} width={ancho(vertical)} height={alto(vertical)} />}
+                    <img src={img.src} width={ancho(img)} height={alto(img)} alt="" loading="lazy" decoding="async" />
+                </picture>
+                {video && <video src={video} muted loop playsinline preload="none" aria-hidden="true" />}
+            </span>
+        )
+    }
+    {
+        !img && (
+            <svg class="patron" viewBox="0 0 132 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                {patron.map((q) => (
+                    <path d={q.path} transform={`translate(${q.x} ${q.y}) rotate(${q.giro} 12 12) scale(0.6)`} />
+                ))}
+            </svg>
+        )
+    }
+    <span class="cubierta-texto">
+        <span class="cubierta-nombre">{p.nombre}</span>
+        <span class="cubierta-linea">{p.descripcion}</span>
+        <span class="cubierta-tec" aria-hidden="true">
+            {
+                tecs.map((x) => (
+                    <svg viewBox="0 0 24 24">
+                        <title>{x.n}</title>
+                        <path d={x.path} />
+                    </svg>
+                ))
+            }
+        </span>
+    </span>
+</button>

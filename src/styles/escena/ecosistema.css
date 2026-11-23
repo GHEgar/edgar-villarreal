@@ -290,6 +290,6 @@ svg.eco[data-variante='0'] {
     }
 }
 
-.etapas .lamina.constelacion {
+.etapas[data-deslizando] .lamina.constelacion {
     translate: var(--deslizar, 0%) 0;
 }

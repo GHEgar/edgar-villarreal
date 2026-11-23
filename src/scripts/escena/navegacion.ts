@@ -78,7 +78,7 @@ export function iniciarNavegacion(ctx: Contexto) {
     escena.querySelectorAll<HTMLElement>('.vitrina-tarjeta').forEach((boton) => {
         boton.addEventListener('click', (e) => {
             e.stopPropagation();
-            mover('top');
+            escena.dispatchEvent(new CustomEvent('proyecto:ir', { detail: Number(boton.dataset.i) }));
             escena.dispatchEvent(new CustomEvent('proyecto:elegir', { detail: Number(boton.dataset.i) }));
         });
     });

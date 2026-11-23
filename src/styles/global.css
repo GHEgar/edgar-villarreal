@@ -16,6 +16,7 @@
 
 :root {
     color-scheme: dark;
+    overflow-anchor: none;
 }
 
 :root[data-theme="light"] {

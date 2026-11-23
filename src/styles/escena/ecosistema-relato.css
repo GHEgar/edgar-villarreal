@@ -1,0 +1,166 @@
+.eco .personaje {
+    pointer-events: none;
+}
+
+.eco .personaje .marca {
+    scale: 0.85;
+    transition: scale 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: sello-entra 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.eco .personaje.activo .marca {
+    scale: 1.2;
+}
+
+.eco .personaje .fondo {
+    fill: var(--color-surface);
+    stroke: var(--color-muted);
+    stroke-width: 1.2;
+}
+
+.eco .personaje .icono {
+    fill: none;
+    stroke: var(--color-muted);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.eco .personaje .icono .relleno {
+    fill: var(--color-muted);
+    stroke: none;
+}
+
+.eco .personaje :is(.fondo, .icono, .icono .relleno, .nombre-personaje) {
+    transition: stroke 300ms ease, fill 300ms ease;
+}
+
+.eco .personaje.activo :is(.fondo, .icono) {
+    stroke: var(--color-secundario);
+}
+
+.eco .personaje.activo .icono .relleno {
+    fill: var(--color-secundario);
+}
+
+.eco .personaje.atacante.activo :is(.fondo, .icono) {
+    stroke: #e5484d;
+}
+
+.eco .personaje.atacante.activo .icono .relleno {
+    fill: #e5484d;
+}
+
+.eco .personaje .nombre-personaje {
+    fill: var(--color-muted);
+    font: 600 7.5px ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0.06em;
+    text-anchor: middle;
+    text-transform: uppercase;
+    paint-order: stroke;
+    stroke: var(--color-surface);
+    stroke-width: 3px;
+}
+
+.eco .personaje .nombre-personaje.al-lado {
+    text-anchor: end;
+}
+
+.eco .personaje.activo .nombre-personaje {
+    fill: var(--color-ink);
+}
+
+.eco .personaje.atacante.activo .nombre-personaje {
+    fill: #e5484d;
+}
+
+.eco-movil .personaje .marca {
+    scale: 0.7;
+}
+
+.eco-movil .personaje.activo .marca {
+    scale: 1;
+}
+
+.eco :is(.eco-nodo .etq-t, .vm .vm-etq) {
+    transition: opacity 300ms ease;
+}
+
+.eco.en-caso:not(.bucle) :is(.eco-nodo:not(.en-paso) .etq-t, .vm:not(.en-paso) .vm-etq) {
+    opacity: 0;
+}
+
+.eco :is(.viajero, .sello):not(.peligro) .icono,
+.eco .sello:not(.peligro) .icono {
+    stroke: var(--color-secundario);
+}
+
+.eco :is(.viajero, .sello):not(.peligro) .relleno,
+.eco .sello:not(.peligro) .relleno {
+    fill: var(--color-secundario);
+}
+
+.eco .sello .cuenta circle {
+    fill: var(--color-secundario);
+}
+
+.eco-paso {
+    flex: 0 1 34rem;
+    margin: clamp(1rem, 4vh, 2rem) 0 0 1.5rem;
+    color: var(--color-muted);
+    font: 400 0.9rem / 1.4 var(--font-display);
+    text-wrap: pretty;
+}
+
+.eco-paso[hidden],
+.escenario:not(:has(> .lamina[data-vista='ecosistema'])) .eco-paso {
+    display: none;
+}
+
+.eco-paso b {
+    margin-right: 0.4rem;
+    color: var(--color-secundario);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.eco-paso.cambia {
+    animation: paso-entra 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes paso-entra {
+    from {
+        opacity: 0;
+        translate: 0 0.3rem;
+    }
+}
+
+@media (max-width: 40rem) {
+    .eco-paso {
+        position: fixed;
+        z-index: 3;
+        top: calc(var(--cabecera) - 0.2rem);
+        right: var(--orilla-x);
+        left: var(--orilla-x);
+        margin: 0;
+        padding: 0.45rem 0.7rem;
+        border-radius: 0.8rem;
+        background: color-mix(in srgb, var(--color-surface) 40%, transparent);
+        -webkit-backdrop-filter: blur(24px) saturate(1.5);
+        backdrop-filter: blur(24px) saturate(1.5);
+        font-size: 0.78rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eco-paso.cambia,
+    .eco .personaje .marca {
+        animation: none;
+    }
+}
+
+@media (max-width: 40rem) {
+    .modal .caso {
+        margin-right: 2.4rem;
+    }
+}

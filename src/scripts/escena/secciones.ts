@@ -169,6 +169,7 @@ function iniciarModos(escena: HTMLElement, alCambiar: () => void) {
         if (lamina.dataset.modo === modo) return;
         alCambiar();
         lamina.dataset.modo = modo;
+        escena.dataset.modo = modo;
         botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === modo)));
         escena.dispatchEvent(new CustomEvent('modo:cambio', { detail: modo }));
     };

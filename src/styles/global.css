@@ -4,7 +4,7 @@
 
 @theme {
     --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-    --font-display: "Rotulo", "Inter Variable", ui-sans-serif, sans-serif;
+    --font-display: "Rotulo Sans", "Inter Variable", ui-sans-serif, sans-serif;
     --color-ink: oklch(0.94 0.005 260);
     --color-muted: oklch(0.68 0.01 260);
     --color-line: oklch(0.3 0.008 260);

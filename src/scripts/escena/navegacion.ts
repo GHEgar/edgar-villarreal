@@ -6,9 +6,8 @@ import { iniciarDisparo } from './disparo';
 
 const TITULO: Record<string, string> = {
     top: 'titulo-proyectos',
-    bottom: 'titulo-stack',
+    ecosistema: 'titulo-proyectos',
     left: 'titulo-trayectoria',
-    right: 'titulo-quien',
 };
 
 const escribiendo = (objetivo: EventTarget | null) =>
@@ -37,10 +36,6 @@ export function iniciarNavegacion(ctx: Contexto) {
             if (!r) return;
             rotularCentro(b);
         });
-        escena.querySelectorAll<HTMLElement>('.isla-ir').forEach((b) => {
-            if (b.dataset.rumbo === escena.dataset.pos) b.setAttribute('aria-current', 'location');
-            else b.removeAttribute('aria-current');
-        });
     };
 
     rotularRumbos();
@@ -63,39 +58,20 @@ export function iniciarNavegacion(ctx: Contexto) {
         });
     });
 
+    const irContacto = () => {
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: suave() });
+        escena.querySelector<HTMLElement>('#contacto .cuenta')?.focus({ preventScroll: true });
+    };
+
     escena.querySelectorAll<HTMLElement>('.isla-ir').forEach((boton) => {
         boton.addEventListener('click', (e) => {
             e.stopPropagation();
-            const rumbo = boton.dataset.rumbo;
-            const enEcosistema = rumbo === 'top' && escena.querySelector<HTMLElement>('.lamina.constelacion')?.dataset.vista === 'ecosistema';
-            if (rumbo) mover(rumbo === escena.dataset.pos && !enEcosistema ? 'center' : rumbo);
-        });
-    });
-
-    escena.querySelectorAll<HTMLButtonElement>('.isla-sub [data-ir]').forEach((boton) => {
-        boton.addEventListener('click', (e) => {
-            e.stopPropagation();
             boton.blur();
-            const ir = boton.dataset.ir ?? '';
-            if (ir !== 'contacto') {
-                mover(ir);
-                return;
-            }
-            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: suave() });
-            escena.querySelector<HTMLElement>('#contacto .cuenta')?.focus({ preventScroll: true });
-        });
-    });
-
-    escena.querySelector('.presentacion')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        mover('right');
-    });
-
-    escena.querySelectorAll<HTMLElement>('.vitrina-logo').forEach((boton) => {
-        boton.addEventListener('click', (e) => {
-            e.stopPropagation();
-            mover('bottom');
-            escena.dispatchEvent(new CustomEvent('tecnologia:elegir', { detail: boton.dataset.tec }));
+            const rumbo = boton.dataset.rumbo ?? 'center';
+            if (rumbo === 'contacto') irContacto();
+            else if (rumbo === 'center') {
+                if (!ctx.jalarCuerda()) mover('center');
+            } else mover(rumbo);
         });
     });
 

@@ -1,0 +1,52 @@
+---
+import { idiomaDe, ui } from '../data/idioma';
+import { proyectosDe, type Proyecto } from '../data/proyectos';
+import { icono } from '../data/stack';
+import { capturasDe } from '../data/capturas';
+
+const MAX_TEC = 7;
+
+const idioma = idiomaDe(Astro.url);
+const t = ui[idioma];
+const rango = (p: Proyecto, img: boolean) => p.produccion ?? (p.demo ? (img ? 10 : 20) : img ? 25 : 30);
+const lista = await Promise.all(proyectosDe(idioma).map(async (p, i) => ({ p, i, ...(await capturasDe(p.nombre)) })));
+const grupos = [
+    { titulo: t.productos, items: lista.filter((d) => !d.p.iconoId) },
+    { titulo: t.librerias, items: lista.filter((d) => d.p.iconoId) },
+].map((g) => ({ ...g, items: g.items.sort((a, b) => Number(!a.img) - Number(!b.img) || rango(a.p, Boolean(a.img)) - rango(b.p, Boolean(b.img))) }));
+const tecs = (p: Proyecto) => p.tecnologias.map((n) => ({ n, path: icono(n)?.path })).filter((x) => x.path).slice(0, MAX_TEC);
+---
+
+<div class="tarjetas" data-modo-vista="tarjetas">
+    {
+        grupos.map((g) => (
+            <section class="tarjetas-grupo">
+                <h3 class="tarjetas-titulo">{g.titulo}</h3>
+                <ul class="tarjetas-lista">
+                    {g.items.map(({ p, i, img, vertical, video }) => (
+                        <li>
+                            <button type="button" class:list={['tarjeta', !img && 'sin-img', vertical && 'con-vertical']} data-i={i} aria-label={p.nombre}>
+                                {img && (
+                                    <span class="tarjeta-img">
+                                        <picture>
+                                            {vertical && <source media="(max-width: 40rem)" srcset={vertical.src} width={vertical.attributes.width} height={vertical.attributes.height} />}
+                                            <img src={img.src} width={img.attributes.width} height={img.attributes.height} alt="" loading="lazy" decoding="async" />
+                                        </picture>
+                                        {video && <video src={video} muted loop playsinline preload="none" aria-hidden="true" />}
+                                    </span>
+                                )}
+                                <span class="tarjeta-nombre">{p.nombre}</span>
+                                <span class="tarjeta-linea">{p.descripcion}</span>
+                                <span class="tarjeta-tec" aria-hidden="true">
+                                    {tecs(p).map((x) => (
+                                        <svg viewBox="0 0 24 24"><title>{x.n}</title><path d={x.path} /></svg>
+                                    ))}
+                                </span>
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        ))
+    }
+</div>

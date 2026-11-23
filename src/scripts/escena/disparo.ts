@@ -52,6 +52,7 @@ export function iniciarDisparo(ctx: Contexto) {
         const caja = p?.getBoundingClientRect();
         const x = caja ? window.innerWidth + 200 : e.clientX;
         const y = caja ? caja.top + caja.height / 2 : e.clientY;
+        if (document.documentElement.dataset.fondo !== 'calles') return;
         escena.dispatchEvent(new CustomEvent('campo:tiro', { detail: { x, y } }));
     });
 
@@ -61,7 +62,8 @@ export function iniciarDisparo(ctx: Contexto) {
 
     window.addEventListener('pointermove', (e) => {
         if (e.pointerType !== 'mouse') return;
-        const lado = enCentro() && escena.hasAttribute('data-lista') && !interactivo(e.target) ? ladoFuera(e.clientX, e.clientY) : null;
+        const negro = document.documentElement.dataset.fondo === 'ascii';
+        const lado = negro && enCentro() && escena.hasAttribute('data-lista') && !interactivo(e.target) ? ladoFuera(e.clientX, e.clientY) : null;
         if (!lado) {
             soltar();
             return;

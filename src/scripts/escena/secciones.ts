@@ -55,7 +55,9 @@ function iniciarConstelacion(escena: HTMLElement) {
         return cielo;
     });
     let elegido: number | null = null;
-    const nodoDe = (i: number) => escena.querySelector(`.cielo-movil .nodo[data-i="${i}"]`);
+    const lamina = escena.querySelector<HTMLElement>('.lamina.constelacion');
+    const nodoDe = (i: number) =>
+        lamina?.dataset.modo === 'tarjetas' ? escena.querySelector(`.tarjeta[data-i="${i}"]`) : escena.querySelector(`.cielo-movil .nodo[data-i="${i}"]`);
     const ver = (i: number | null) => {
         fichas.forEach((f) => {
             f.hidden = Number(f.dataset.i) !== (i ?? -1);
@@ -147,6 +149,8 @@ function iniciarConstelacion(escena: HTMLElement) {
             elegir(Number(g.dataset.i));
         });
     });
+    const tarjetas = escena.querySelector<HTMLElement>('.tarjetas');
+    if (tarjetas) activar(tarjetas, '.tarjeta', (el) => elegir(Number(el.dataset.i)));
     hoja?.querySelector('.cerrar-modal')?.addEventListener('click', () => elegir(null));
     new MutationObserver(() => {
         if (escena.dataset.pos !== 'top' && elegido !== null) elegir(null);
@@ -157,11 +161,33 @@ function iniciarConstelacion(escena: HTMLElement) {
     };
 }
 
+function iniciarModos(escena: HTMLElement, alCambiar: () => void) {
+    const lamina = escena.querySelector<HTMLElement>('.lamina.constelacion');
+    const botones = Array.from(escena.querySelectorAll<HTMLButtonElement>('.modos .modo'));
+    if (!lamina) return;
+    const poner = (modo: string) => {
+        if (lamina.dataset.modo === modo) return;
+        alCambiar();
+        lamina.dataset.modo = modo;
+        botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === modo)));
+        escena.dispatchEvent(new CustomEvent('modo:cambio', { detail: modo }));
+    };
+    botones.forEach((b) =>
+        b.addEventListener('click', (e) => {
+            e.stopPropagation();
+            poner(b.getAttribute('aria-pressed') === 'true' ? 'tarjetas' : (b.dataset.modo ?? 'tarjetas'));
+        })
+    );
+    escena.addEventListener('modo:poner', (e) => poner((e as CustomEvent<string>).detail));
+}
+
 export function iniciarSecciones(escena: HTMLElement) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         escena.querySelectorAll('.mapa animate, .mapa animateMotion').forEach((a) => a.remove());
     }
-    iniciarEcosistema(escena, iniciarConstelacion(escena));
+    const salir = iniciarConstelacion(escena);
+    iniciarEcosistema(escena, salir);
+    iniciarModos(escena, salir);
     iniciarPulsos(escena);
     iniciarMosaico(escena);
     iniciarTrayectoria(escena);

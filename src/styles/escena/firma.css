@@ -31,3 +31,48 @@
         pointer-events: none;
     }
 }
+
+.fondo-nombre {
+    display: none;
+}
+
+@media (max-width: 40rem) {
+    .firma {
+        top: calc(var(--cabeza) + var(--isla-alto) + 0.15rem);
+        right: auto;
+        bottom: auto;
+        left: var(--orilla-x);
+        gap: 0.4rem;
+        opacity: 0.55;
+    }
+
+    :root[data-fondo='calles'] .firma {
+        bottom: auto;
+    }
+
+    .firma .version {
+        font-size: 0.6rem;
+    }
+
+    .fondo-nombre {
+        display: inline;
+        color: var(--color-muted);
+        font: 500 0.6rem / 1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+        letter-spacing: 0.02em;
+        text-transform: lowercase;
+    }
+
+    .fondo-nombre::before {
+        content: '· ';
+    }
+
+    #escena:not([data-seccion='center']) .firma,
+    #escena[data-desplazado] .firma {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .capa {
+        display: none;
+    }
+}

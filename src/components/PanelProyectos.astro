@@ -10,6 +10,9 @@ import { casosDe } from '../data/secciones/ecosistema-casos';
 import { opciones, opcionesVm } from '../data/secciones/ecosistema-opciones';
 import { enlazar } from '../data/enlaces-tec';
 import { ICONOS, PELIGRO } from '../data/secciones/iconos-pulso';
+import { iconosIsla } from '../data/iconos-isla';
+import Mosaico from './Mosaico.astro';
+import Tarjetas from './Tarjetas.astro';
 
 const idioma = idiomaDe(Astro.url);
 const t = ui[idioma];
@@ -38,6 +41,14 @@ const comunes = (i: number) => {
                 <span data-vista="proyectos" aria-current="true">{seccionDe(idioma, 'top')}</span>
                 <span data-vista="ecosistema" hidden>{t.ecosistema}</span>
             </h2>
+            <span class="modos">
+                <button type="button" class="icono-boton modo" data-modo="constelacion" aria-pressed="false" aria-label={t.modoConstelacion} data-tip={t.modoConstelacion}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={iconosIsla.top?.plano} /></svg>
+                </button>
+                <button type="button" class="icono-boton modo" data-modo="tecnologias" aria-pressed="false" aria-label={t.modoTecnologias} data-tip={t.modoTecnologias}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={iconosIsla.bottom?.plano} /></svg>
+                </button>
+            </span>
             <span class="eco-controles">
                 <button type="button" class="icono-boton ver-todas" aria-pressed="false" aria-label={eco.textos.todas} data-tip={eco.textos.todas}>
                     <svg viewBox="0 -2 16 16" aria-hidden="true"><path d="M1 2H6Q8 2 8 4V8Q8 10 10 10H15M1 6H15M1 10H4Q6 10 6 8V4Q6 2 8 2H15" pathLength="1" class="traza" /></svg>
@@ -54,7 +65,9 @@ const comunes = (i: number) => {
                 </button>
             </span>
         </div>
-        <div class="lamina constelacion" data-vista="proyectos">
+        <div class="lamina constelacion" data-vista="proyectos" data-modo="tarjetas">
+            <Tarjetas />
+            <Mosaico />
             <div class="desplazable">
                 <svg class="cielo" viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label={t.constelacion(proyectos.length, aristas.length)} set:html={svgConstelacion} />
                 {eco.svgs.map((v, i) => (

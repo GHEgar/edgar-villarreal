@@ -40,7 +40,7 @@
 
 .accion:is(:hover, :focus-visible),
 .accion[aria-expanded='true'],
-.accion.fondo[data-fijo] {
+.accion:is(.fondo, .polvo)[data-fijo] {
     color: var(--tono-polvo, var(--color-activo));
 }
 
@@ -126,16 +126,16 @@
     }
 }
 
-.accion.fondo .carga {
+.accion:is(.fondo, .polvo) .carga {
     color: var(--tono-polvo, var(--color-activo));
     clip-path: inset(100% 0 0 0);
 }
 
-.accion.fondo.contando .carga {
+.accion:is(.fondo, .polvo).contando .carga {
     animation: carga-fondo var(--rotacion, 30s) linear forwards;
 }
 
-.accion.fondo[data-fijo] .carga {
+.accion:is(.fondo, .polvo)[data-fijo] .carga {
     clip-path: none;
 }
 
@@ -145,70 +145,30 @@
     }
 }
 
-.accion.ajustes {
+.accion.contenido .tachado {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 320ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.accion.contenido[aria-pressed='true'] .tachado {
+    stroke-dashoffset: 0;
+}
+
+#escena:not([data-seccion='center']) .accion.contenido {
     display: none;
 }
 
-.perfiles {
-    position: fixed;
-    z-index: 2;
-    bottom: 0.4rem;
-    left: max(0.75rem, env(safe-area-inset-left, 0px));
-    display: flex;
-    gap: 0.15rem;
-    transition: opacity 400ms ease;
-}
-
-.perfiles a {
-    --i: 0;
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 2.1rem;
-    height: 2.1rem;
-    color: var(--color-muted);
-    transition:
-        color 200ms ease,
-        opacity 320ms ease calc(var(--i, 0) * 45ms),
-        translate 420ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 45ms);
-}
-
-.perfiles svg {
-    width: 1.15rem;
-    height: 1.15rem;
-    transition: scale 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.perfiles a:is(:hover, :focus-visible) {
-    color: var(--tono-polvo, var(--color-activo));
-}
-
-.perfiles a:is(:hover, :focus-visible) svg {
-    scale: 1.12;
-}
-
-.perfiles a[data-tip]::after {
-    position: absolute;
-    bottom: calc(100% + 0.3rem);
-    left: 0;
-    padding: 0.3rem 0.55rem;
-    border-radius: 0.4rem;
-    background: var(--color-ink);
-    color: var(--color-surface);
-    font: 500 0.68rem / 1.3 system-ui, sans-serif;
-    white-space: nowrap;
-    content: attr(data-tip);
+:root[data-sin-contenido] :is(#lienzo, .isla) {
     opacity: 0;
-    pointer-events: none;
-    transition: opacity 160ms ease;
+    visibility: hidden;
+    transition:
+        opacity 300ms ease,
+        visibility 0s 300ms;
 }
 
-.perfiles a:is(:hover, :focus-visible)::after {
-    opacity: 1;
-}
-
-.accion.redes {
-    display: none;
+#lienzo {
+    transition: opacity 300ms ease;
 }
 
 .atribucion {
@@ -275,84 +235,55 @@
 
 @media (max-width: 40rem) {
     .acciones-cabecera {
-        top: calc(max(var(--orilla), env(safe-area-inset-top, 0px)) - 0.575rem);
-        right: calc(var(--orilla-x) - 0.575rem);
-        flex-direction: column;
-        gap: 0.1rem;
+        top: calc(var(--cabeza) + var(--isla-alto) + 1.35rem);
+        right: auto;
+        left: calc(var(--orilla-x) - 0.6rem);
+        gap: 0;
         translate: none;
+        transition:
+            opacity 260ms ease,
+            translate 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accion {
+        width: 2.6rem;
+        height: 2.6rem;
     }
 
     .accion > svg:first-child {
-        width: 1.6rem;
-        height: 1.6rem;
+        width: 1.45rem;
+        height: 1.45rem;
     }
 
-    #escena:not([data-pos='center']) .acciones-cabecera:has(.ajustes[aria-expanded='true']) {
-        padding: 0.15rem;
+    #escena:not([data-seccion='center']) .acciones-cabecera {
+        top: auto;
+        right: var(--orilla-x);
+        bottom: calc(var(--pie) + 0.6rem);
+        left: auto;
+        padding: 0.2rem;
         border-radius: 1.4rem;
         background: var(--color-surface);
-        box-shadow: 0 10px 28px color-mix(in srgb, var(--color-ink) 12%, transparent);
-    }
-
-    .accion[data-tip]::after {
-        top: 50%;
-        right: calc(100% + 0.3rem);
-        translate: 0.2rem -50%;
-    }
-
-    .accion:focus-visible::after {
-        translate: 0 -50%;
-    }
-
-    .accion.ajustes {
-        display: grid;
-        order: -1;
-        height: 0;
-        overflow: hidden;
-        transition: height 300ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .acciones-cabecera:not([data-plegados='0']) .accion.ajustes {
-        height: 2.75rem;
-    }
-
-    .accion.ajustes .parte {
-        stroke-dasharray: 1;
-        stroke-dashoffset: 1;
-        transition: stroke-dashoffset 360ms cubic-bezier(0.65, 0, 0.35, 1);
-    }
-
-    .accion.ajustes .parte.dibujada {
-        stroke-dashoffset: 0;
-    }
-
-    .accion[data-orden] {
-        transition:
-            color 200ms ease,
-            opacity 260ms ease,
-            translate 320ms cubic-bezier(0.22, 1, 0.36, 1),
-            height 320ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .accion[data-orden].plegada {
-        height: 0;
+        box-shadow: 0 10px 28px color-mix(in srgb, var(--color-ink) 14%, transparent);
         opacity: 0;
-        overflow: hidden;
-        translate: 0 -1rem;
+        translate: 0 0.6rem;
         pointer-events: none;
     }
 
-    .acciones-cabecera:has(.ajustes[aria-expanded='true']) .accion[data-orden].plegada {
-        height: 2.75rem;
+    #escena[data-ajustes]:not([data-seccion='center']) .acciones-cabecera {
         opacity: 1;
-        overflow: visible;
         translate: none;
         pointer-events: auto;
     }
 
-    .version,
-    :root[data-fondo='calles'] .version {
-        bottom: calc(var(--pie) + 1.1rem);
+    .accion[data-tip]::after {
+        top: calc(100% + 0.2rem);
+        right: auto;
+        left: 0;
+    }
+
+    #escena:not([data-seccion='center']) .accion[data-tip]::after {
+        top: auto;
+        bottom: calc(100% + 0.3rem);
     }
 
     .atribucion {
@@ -360,19 +291,11 @@
         bottom: max(0.1rem, env(safe-area-inset-bottom, 0px));
         font-size: 0.55rem;
     }
-
-    .accion.redes {
-        position: absolute;
-        top: 0;
-        right: 100%;
-        display: grid;
-    }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
     .accion.pdf.bajando .flecha-pdf,
-    .accion.fondo.contando .carga {
+    .accion:is(.fondo, .polvo).contando .carga {
         animation: none;
     }
 }

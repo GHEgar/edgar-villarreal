@@ -98,25 +98,6 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
         if (rotulada === vista) return;
         rotulada = vista;
         const nombre = titulos.find((b) => b.dataset.vista === vista)?.textContent?.trim() ?? '';
-        escena.querySelectorAll<HTMLElement>('.isla-ir[data-rumbo="top"]').forEach((b) => {
-            const texto = b.querySelector('.texto');
-            if (texto) texto.textContent = nombre;
-            b.dataset.texto = nombre;
-            b.setAttribute('aria-label', `Ir a ${nombre}`);
-            b.classList.remove('rotando');
-            void b.offsetWidth;
-            b.classList.add('rotando');
-        });
-        const otra: Vista = vista === 'ecosistema' ? 'proyectos' : 'ecosistema';
-        const fija = movil();
-        escena.querySelectorAll<HTMLElement>('.isla-grupo:has(.isla-ir[data-rumbo="top"]) .isla-sub [data-ir]').forEach((b) => {
-            const destino = fija ? 'ecosistema' : otra;
-            b.dataset.ir = destino === 'ecosistema' ? 'ecosistema' : 'top';
-            const texto = b.querySelector('.texto');
-            const nombreDestino = titulos.find((x) => x.dataset.vista === destino)?.textContent?.trim() ?? '';
-            if (texto) texto.textContent = nombreDestino;
-            b.setAttribute('aria-label', `Ir a ${nombreDestino}`);
-        });
         escena.querySelectorAll<HTMLElement>('.rumbo[data-rumbo="top"]').forEach((b) => {
             b.dataset.seccion = nombre;
             b.setAttribute('aria-label', `${b.dataset.letra ?? ''}: ir a ${nombre}`);

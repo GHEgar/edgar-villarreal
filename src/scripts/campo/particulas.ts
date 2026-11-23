@@ -23,25 +23,26 @@ export function soltarMota(polvo: Mota[], f: Flecha, dd: number, t: number, c: R
     });
 }
 
-export function pintarFlecha(
-    ctx: CanvasRenderingContext2D,
-    trazo: Path2D,
-    tx: number,
-    ty: number,
-    angulo: number,
-    color: Rgb
-) {
-    const s = campo.letra / 100;
+export function pintarFlecha(ctx: CanvasRenderingContext2D, tx: number, ty: number, angulo: number, color: Rgb) {
+    const largo = campo.letra * 0.9;
+    const grueso = (campo.grosor * campo.letra) / 100;
+    const ux = Math.cos(angulo);
+    const uy = Math.sin(angulo);
+    const estela = ctx.createLinearGradient(tx - ux * largo, ty - uy * largo, tx, ty);
+    estela.addColorStop(0, tinta(color, 0));
+    estela.addColorStop(1, tinta(color, campo.opacidad));
     ctx.save();
-    ctx.translate(tx, ty);
-    ctx.rotate(angulo);
-    ctx.scale(s, s);
-    ctx.translate(-50, -50);
-    ctx.lineWidth = campo.grosor;
     ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.strokeStyle = tinta(color, campo.opacidad);
-    ctx.stroke(trazo);
+    ctx.lineWidth = grueso;
+    ctx.strokeStyle = estela;
+    ctx.beginPath();
+    ctx.moveTo(tx - ux * largo, ty - uy * largo);
+    ctx.lineTo(tx, ty);
+    ctx.stroke();
+    ctx.fillStyle = tinta(color, campo.opacidad);
+    ctx.beginPath();
+    ctx.arc(tx, ty, grueso * 0.9, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
 }
 

@@ -194,5 +194,5 @@ html::-webkit-scrollbar {
 }
 
 .letras .marca-v {
-    --tono: var(--tono-polvo, #8a919b);
+    --tono: var(--tono-polvo, var(--color-secundario));
 }

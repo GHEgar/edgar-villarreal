@@ -1,36 +1,35 @@
 ---
+import { Image } from 'astro:assets';
+import avatar from '../assets/avatar.png';
+import brutoE from '../assets/marca/e.svg?raw';
 import { idiomaDe, ui } from '../data/idioma';
 import { iconosIsla } from '../data/iconos-isla';
-import { rumbosDe } from '../data/rumbos';
+import { seccionDe } from '../data/rumbos';
+import { nombreLargo } from '../data/perfil';
 
 const idioma = idiomaDe(Astro.url);
 const t = ui[idioma];
-const rumbos = rumbosDe(idioma);
-const subs: Record<string, Array<{ ir: string; texto: string }>> = {
-    top: [{ ir: 'ecosistema', texto: t.ecosistema }],
-    right: [{ ir: 'contacto', texto: t.contacto }],
-};
+const items = [
+    { ir: 'left', texto: seccionDe(idioma, 'left') ?? '' },
+    { ir: 'top', texto: seccionDe(idioma, 'top') ?? '' },
+    { ir: 'ecosistema', texto: t.ecosistema },
+    { ir: 'contacto', texto: t.contacto },
+];
 ---
 
 <nav class="isla" aria-label={t.secciones}>
+    <button type="button" class="isla-ir isla-inicio" data-rumbo="center" data-texto={t.inicio} aria-label={`${t.irA} ${t.inicio}`} set:html={brutoE.trim()} />
     {
-        rumbos.map((r) => (
-            <div class="isla-grupo">
-                <button type="button" class="isla-ir" data-rumbo={r.rumbo} data-texto={r.corto} aria-label={`${t.irA} ${r.seccion}`}>
-                    <svg class="icono-isla" viewBox="0 0 24 24" aria-hidden="true"><path class="plano" d={iconosIsla[r.rumbo]?.plano} /><path class="cubo" d={iconosIsla[r.rumbo]?.cubo} pathLength="1" /></svg>
-                    <span class="texto">{r.corto}</span>
-                </button>
-                {subs[r.rumbo] && (
-                    <div class="isla-sub">
-                        {subs[r.rumbo]?.map((s) => (
-                            <button type="button" data-ir={s.ir} aria-label={`${t.irA} ${s.texto}`}>
-                                <svg class="icono-isla" viewBox="0 0 24 24" aria-hidden="true"><path class="plano" d={iconosIsla[s.ir]?.plano} /><path class="cubo" d={iconosIsla[s.ir]?.cubo} pathLength="1" /></svg>
-                                <span class="texto">{s.texto}</span>
-                            </button>
-                        ))}
-                    </div>
-                )}
-            </div>
+        items.map((s) => (
+            <button type="button" class:list={['isla-ir', s.ir === 'contacto' && 'isla-contacto']} data-rumbo={s.ir} data-texto={s.texto} aria-label={`${t.irA} ${s.texto}`}>
+                <svg class="icono-isla" viewBox="0 0 24 24" aria-hidden="true"><path class="plano" d={iconosIsla[s.ir]?.plano} /><path class="cubo" d={iconosIsla[s.ir]?.cubo} pathLength="1" /></svg>
+                {s.ir === 'contacto' && <span class="avatar-isla" aria-hidden="true"><Image src={avatar} alt={nombreLargo} width={320} loading="lazy" /></span>}
+                <span class="texto">{s.texto}</span>
+            </button>
         ))
     }
+    <button type="button" class="isla-ajustes" aria-expanded="false" aria-label={t.ajustes}>
+        <svg class="icono-isla" viewBox="0 0 24 24" aria-hidden="true"><path class="plano" d="M4 6h9M4 12h3M11 12h9M4 18h11" /><circle class="plano" cx="16" cy="6" r="2" /><circle class="plano" cx="9" cy="12" r="2" /><circle class="plano" cx="18" cy="18" r="2" /></svg>
+    </button>
 </nav>
+<p class="cabecera-titulo" aria-hidden="true"></p>

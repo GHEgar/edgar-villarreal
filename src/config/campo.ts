@@ -36,14 +36,14 @@ export interface Campo {
     colorQuema: Par;
 }
 
-export const tonosPolvo: Array<{ nombre: string; color: string | null }> = [
-    { nombre: 'Gris', color: null },
-    { nombre: 'Cobre', color: '#d0814f' },
-    { nombre: 'Jade', color: '#2fb38f' },
-    { nombre: 'Fucsia', color: '#e0479e' },
-    { nombre: 'Ámbar', color: '#e8a72c' },
-    { nombre: 'Violeta', color: '#8f6cf2' },
-    { nombre: 'Turquesa', color: '#22b5cf' },
+export const tonosPolvo: Array<{ nombre: string; color: string | null; tinta: string }> = [
+    { nombre: 'Gris', color: null, tinta: 'grafito' },
+    { nombre: 'Cobre', color: '#d0814f', tinta: 'sepia' },
+    { nombre: 'Jade', color: '#2fb38f', tinta: 'petroleo' },
+    { nombre: 'Fucsia', color: '#e0479e', tinta: 'indigo' },
+    { nombre: 'Ámbar', color: '#e8a72c', tinta: 'sepia' },
+    { nombre: 'Violeta', color: '#8f6cf2', tinta: 'indigo' },
+    { nombre: 'Turquesa', color: '#22b5cf', tinta: 'petroleo' },
 ];
 
 export const colores: Array<[keyof Campo, string]> = [

@@ -71,7 +71,7 @@ export function crearEmpuje(despertar: () => void): Empuje {
 
     const fijarMetas = () => {
         for (const o of todos) {
-            if (!listo()) o.meta = 0;
+            if (!listo() || escena?.dataset.seccion === 'center') o.meta = 0;
             else if (o.el.hasAttribute('aria-current')) o.meta = ELEGIDA;
             else if (o.el.matches(':hover, :focus-visible')) o.meta = ENCIMA;
             else o.meta = esLetra(o) ? LOGO : BASE;
@@ -90,7 +90,7 @@ export function crearEmpuje(despertar: () => void): Empuje {
     }
     window.addEventListener('resize', actualizar);
     new MutationObserver(actualizar).observe(raiz, { attributes: true, attributeFilter: ['data-entrada', 'data-presentando', 'data-asentando'] });
-    if (escena) new MutationObserver(fijarMetas).observe(escena, { attributes: true, attributeFilter: ['data-pos'] });
+    if (escena) new MutationObserver(fijarMetas).observe(escena, { attributes: true, attributeFilter: ['data-pos', 'data-seccion'] });
     document.fonts?.ready.then(actualizar);
     queueMicrotask(actualizar);
 

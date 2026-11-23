@@ -1,4 +1,4 @@
-import { calor as cfgCalor, fuentes as cfg } from '../../config/fondos';
+import { calor as cfgCalor, fuentes as cfg, relieve as cfgRelieve } from '../../config/fondos';
 import type { Rgb } from '../campo/tipos';
 import { crearAscii } from './ascii';
 import { crearCalles } from './calles';
@@ -6,7 +6,6 @@ import { crearCalor } from './calor';
 import { crearEmpuje } from './empuje';
 import { iguales, type Impacto } from './fuentes';
 import { crearRelieve } from './relieve';
-import { crearSilueta } from './silueta';
 import type { Fondo, Fuente, Lienzo, Tinta } from './tipos';
 import { crearViento } from './viento';
 
@@ -21,7 +20,6 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
     const tinta: Tinta = { linea: 'rgb(120,128,140)', acento: 'rgb(59,111,212)', tinta: 'rgb(240,240,245)' };
     const calor = crearCalor();
     const empuje = crearEmpuje(despertar);
-    const silueta = crearSilueta();
 
     let forzar = false;
     const avisar = () => {
@@ -32,7 +30,7 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
         () => crearRelieve(tinta, empuje),
         () => crearViento(tinta, empuje),
         () => crearCalles(tinta, avisar),
-        () => crearAscii(tinta, empuje, despertar, habilitado, silueta),
+        () => crearAscii(tinta, empuje, despertar, habilitado),
     ];
     const hechos: Array<Fondo | undefined> = [];
     const obtener = (n: number) => (hechos[n] ??= fabricas[n]?.() ?? crearRelieve(tinta, empuje));
@@ -48,11 +46,12 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
     let centro: [number, number] | null = null;
     let fundiendo = false;
     let respirar = false;
-    let retratar = false;
     let ultimas: Fuente[] = [];
     let quieto = true;
     let tPrevio = 0;
     const impactos: Impacto[] = [];
+    const huellas: Array<{ x: number; y: number; t0: number; t1: number | null }> = [];
+    let reloj: number | undefined;
     const ptr = { x: 0, y: 0, movido: false };
 
     const dimensionar = (l: Lienzo, ancho: number, altura: number, t: number) => {
@@ -84,17 +83,28 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
             const r = cfg.radioImpacto * (0.6 + 0.8 * q);
             lista.push({ x: im.x, y: im.y, r, k: (1 - q) ** 2, tipo: 'impacto' });
         }
+        for (let k = huellas.length - 1; k >= 0; k--) {
+            const h = huellas[k];
+            if (!h) continue;
+            const entra = Math.min(1, (t - h.t0) / cfgRelieve.hundir);
+            const sale = h.t1 === null ? 0 : (t - h.t1) / cfgRelieve.recuperar;
+            if (sale >= 1) {
+                huellas.splice(k, 1);
+                continue;
+            }
+            const q = (1 - (1 - entra) ** 3) * (1 - sale * sale);
+            lista.push({ x: h.x, y: h.y, r: cfgRelieve.radioHuella, k: q, tipo: 'huella' });
+        }
         return lista;
     };
 
     const calentar = (dt: number, lista: Fuente[]) => {
         calor.enfriar(dt);
         if (reduce.matches) return;
-        if (ptr.movido) calor.sumar(ptr.x, ptr.y, cfgCalor.radioCursor, 1);
         ptr.movido = false;
         for (const f of lista) {
             if (f.tipo === 'flecha') calor.sumar(f.x, f.y, cfgCalor.radioFlecha, cfgCalor.flecha);
-            else calor.sumar(f.x, f.y, f.r * 0.5, f.k);
+            else if (f.tipo === 'impacto') calor.sumar(f.x, f.y, f.r * 0.5, f.k);
         }
     };
 
@@ -128,7 +138,6 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
         cabezas: ReadonlyArray<readonly [number, number]>
     ) => {
         if (inicio < 0 || !lienzo) return;
-        if (silueta.medir(ancho, altura)) retratar = true;
         dimensionar(lienzo, ancho, altura, t);
         const dt = Math.min(0.05, Math.max(0, t - tPrevio));
         tPrevio = t;
@@ -139,8 +148,6 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
         if (forzar) {
             forzar = false;
             fondo.preparar(lienzo, t, lista);
-        } else if (retratar) {
-            fondo.repintar(lienzo, t, lista);
         } else if (empujado) {
             if (fondo.retocarBanda) fondo.retocarBanda(lienzo, lista);
             else fondo.repintar(lienzo, t, lista);
@@ -148,7 +155,6 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
             fondo.actualizar(lienzo, t, lista, respirar, dt);
         }
         respirar = false;
-        retratar = false;
         ultimas = lista;
         ctx.drawImage(capa, 0, 0, ancho, altura);
         if (revelando(t)) enmascarar(ctx, lienzo, (t - inicio) / duracion);
@@ -158,7 +164,7 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
 
     const ocupado = (t: number) => {
         if (inicio < 0) return false;
-        return revelando(t) || ptr.movido || calor.lectura.maximo() > 0.005 || impactos.length > 0 || !quieto || !!fondo.ocupado?.() || empuje.animando() || retratar;
+        return revelando(t) || ptr.movido || calor.lectura.maximo() > 0.005 || impactos.length > 0 || huellas.length > 0 || !quieto || !!fondo.ocupado?.() || empuje.animando();
     };
 
     const rgb = (c: Rgb) => `rgb(${c[0]},${c[1]},${c[2]})`;
@@ -207,37 +213,21 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
         despertar();
     }, cfg.respiro * 1000);
 
-    const vigilar = new MutationObserver(() => {
-        retratar = true;
+    const pisar = () => {
+        if (fondo.id !== 'relieve' || document.hidden) return;
+        huellas.push({ x: ptr.x, y: ptr.y, t0: performance.now() / 1000, t1: null });
+        if (huellas.length > 6) huellas.shift();
         despertar();
-    });
-    const escena = document.getElementById('escena');
-    if (escena) vigilar.observe(escena, { attributes: true, attributeFilter: ['data-pos'] });
-    vigilar.observe(document.documentElement, { attributes: true, attributeFilter: ['data-presentando'] });
-
-    const interactivo = (e: Event) => e.target instanceof Element && !!e.target.closest('a, button, input, select, textarea, label');
-
-    const sobre = (e: MouseEvent) => fondo.id === 'ascii' && !interactivo(e) && silueta.dentro(e.clientX, e.clientY);
-
-    window.addEventListener('pointermove', (e) => {
-        document.documentElement.toggleAttribute('data-sobre-retrato', sobre(e));
-    });
-
-    window.addEventListener('click', (e) => {
-        if (inicio < 0 || !sobre(e)) return;
-        document.querySelector<HTMLElement>('.isla-ir[data-rumbo="right"]')?.click();
-    });
-
-    window.addEventListener('pointermove', (e) => {
-        if (fondo.id !== 'ascii' || reduce.matches || inicio < 0 || !habilitado()) return;
-        if (e.pointerType !== 'mouse' && !e.buttons) return;
-        if (!silueta.tocar(e.clientX, e.clientY)) return;
-        retratar = true;
-        despertar();
-    });
+    };
 
     window.addEventListener('pointermove', (e) => {
         if (e.pointerType !== 'mouse' || reduce.matches || inicio < 0 || !habilitado()) return;
+        if (Math.hypot(e.clientX - ptr.x, e.clientY - ptr.y) > 3) {
+            const ahora = performance.now() / 1000;
+            huellas.forEach((h) => (h.t1 ??= ahora));
+            window.clearTimeout(reloj);
+            reloj = window.setTimeout(pisar, cfgRelieve.quietud * 1000);
+        }
         ptr.x = e.clientX;
         ptr.y = e.clientY;
         ptr.movido = true;

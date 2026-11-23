@@ -29,13 +29,14 @@ export function iniciarEnlace(ctx: Contexto) {
     const idioma = document.querySelector<HTMLAnchorElement>('.accion.idioma');
     const lamina = escena.querySelector<HTMLElement>('.lamina.constelacion');
     const pie = escena.querySelector<HTMLElement>('#contacto');
+    const titulo = escena.querySelector<HTMLElement>('.cabecera-titulo');
     const enPie = () => (pie?.getBoundingClientRect().top ?? Infinity) < window.innerHeight * 0.5;
 
     const actual = (): Clave | null => {
         const pos = escena.dataset.pos ?? 'center';
+        if (enPie()) return 'contacto';
         if (pos === 'center') return null;
         if (pos === 'top' && lamina?.dataset.vista === 'ecosistema') return 'ecosistema';
-        if (pos === 'right' && enPie()) return 'contacto';
         return pos as Clave;
     };
 
@@ -51,10 +52,23 @@ export function iniciarEnlace(ctx: Contexto) {
         const propia = ruta(este, k);
         if (location.pathname !== propia || location.hash) history.replaceState(history.state, '', `${propia}${location.search}`);
         if (idioma) idioma.href = `${ruta(aquel, k)}${location.search}`;
-        escena.querySelectorAll<HTMLElement>('.isla-sub [data-ir]').forEach((b) => {
-            if (b.dataset.ir === k) b.setAttribute('aria-current', 'location');
-            else b.removeAttribute('aria-current');
+        const seccion = !k || k === 'right' ? 'center' : k;
+        escena.dataset.seccion = seccion;
+        let nombre = '';
+        escena.querySelectorAll<HTMLElement>('.isla-ir').forEach((b) => {
+            if (b.dataset.rumbo !== seccion) {
+                b.removeAttribute('aria-current');
+                return;
+            }
+            b.setAttribute('aria-current', 'location');
+            nombre = b.dataset.texto ?? '';
         });
+        if (titulo && seccion !== 'center' && titulo.textContent !== nombre) {
+            titulo.textContent = nombre;
+            titulo.classList.remove('cambia');
+            void titulo.offsetWidth;
+            titulo.classList.add('cambia');
+        }
     };
 
     const leer = () => {
@@ -66,10 +80,11 @@ export function iniciarEnlace(ctx: Contexto) {
             window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'auto' });
             return;
         }
-        if (k === 'top' || k === 'ecosistema') {
+        if (k === 'top' || k === 'ecosistema' || k === 'bottom') {
             escena.dispatchEvent(new CustomEvent('vista:poner', { detail: { vista: k === 'ecosistema' ? 'ecosistema' : 'proyectos', inmediato: true } }));
         }
-        ctx.mover(k, true);
+        if (k === 'bottom') escena.dispatchEvent(new CustomEvent('modo:poner', { detail: 'tecnologias' }));
+        ctx.mover(k === 'bottom' ? 'top' : k, true);
         const id = k === 'ecosistema' ? casoDe(subslug) : null;
         if (id) window.setTimeout(() => escena.dispatchEvent(new CustomEvent('caso:poner', { detail: id })), 1200);
     };

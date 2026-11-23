@@ -1,0 +1,401 @@
+.inicio-tramo {
+    --reposo-inicio: 2;
+    position: relative;
+    height: calc(var(--vista) * (2.6 + var(--reposo-inicio)));
+}
+
+.inicio-tramo > .portada {
+    position: sticky;
+    top: var(--cabecera);
+    overflow: clip;
+}
+
+.inicio {
+    top: 0;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-right: 0;
+}
+
+.inicio-avatar {
+    --k: 0;
+    display: block;
+    flex: none;
+    width: clamp(6rem, 14vh, 10rem);
+    aspect-ratio: 1;
+    margin-bottom: -0.4rem;
+    overflow: hidden;
+    clip-path: polygon(46% 30%, 46% 30%, 46% 30%);
+}
+
+.inicio-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(calc(1 - var(--k)));
+    scale: calc(1.06 - 0.06 * var(--k));
+    transform-origin: 46% 30%;
+}
+
+.presentacion {
+    display: grid;
+    gap: 0.4rem;
+    max-width: min(56vw, 60rem);
+    min-height: 0;
+    color: var(--color-ink);
+}
+
+.presentacion-nombre {
+    margin: 0;
+}
+
+.presentacion-texto {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-muted);
+    text-align: left;
+    cursor: pointer;
+}
+
+.presentacion-mas {
+    display: block;
+    max-height: 4.65em;
+    overflow: hidden;
+    font: 400 0.95rem / 1.55 var(--font-display);
+    text-wrap: pretty;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 1.6em), transparent);
+    transition: max-height 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.presentacion-texto.completa .presentacion-mas {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    mask-image: none;
+}
+
+.presentacion-texto:is(:hover, :focus-visible) .presentacion-mas {
+    color: var(--color-ink);
+}
+
+.presentacion-texto:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 6px;
+    border-radius: 0.5rem;
+}
+
+.inicio-lado {
+    position: absolute;
+    top: 0.5rem;
+    right: var(--orilla-x);
+    bottom: calc(var(--orilla) - 0.6rem);
+    display: flex;
+    align-items: flex-start;
+    gap: 1.6rem;
+    opacity: var(--tira, 0);
+    translate: calc((1 - var(--tira, 0)) * 140%) 0;
+}
+
+.datos {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+}
+
+.datos > div {
+    display: grid;
+    gap: 0.2rem;
+}
+
+.dato-valor {
+    color: var(--color-ink);
+    font: 600 1.7rem / 1 var(--font-display);
+    font-variant-numeric: tabular-nums;
+}
+
+.dato-valor.total {
+    color: var(--tono-polvo, var(--color-activo));
+}
+
+.datos dd {
+    max-width: 9rem;
+    margin: 0;
+    color: var(--color-muted);
+    font: 400 0.68rem / 1.25 var(--font-sans);
+}
+
+.inicio-lado .calendario {
+    --celda: 10px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    width: clamp(8rem, 13vw, 15rem);
+    align-content: start;
+    gap: 0 0.4rem;
+}
+
+.inicio-lado .calendario .meses,
+.inicio-lado .calendario .dias {
+    grid-template-columns: none;
+    grid-auto-rows: var(--celda);
+    gap: 2px;
+}
+
+.inicio-lado .calendario .meses {
+    height: auto;
+    font-size: 0.6rem;
+}
+
+.inicio-lado .calendario .meses span {
+    grid-column: 1;
+    grid-row: var(--s);
+    line-height: var(--celda);
+}
+
+.inicio-lado .calendario .dias {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.inicio-lado .calendario .dias i {
+    grid-row: var(--s);
+    grid-column: var(--d);
+    aspect-ratio: auto;
+}
+
+.inicio-lado .calendario .dato-dia {
+    translate: calc(-100% - 8px) -50%;
+}
+
+.vitrina-img picture {
+    display: contents;
+}
+
+.vitrina-img img,
+.tarjeta-img img {
+    position: absolute;
+    inset: 0;
+}
+
+.tarjeta-img source,
+.vitrina-img source {
+    display: none;
+}
+
+#nombre {
+    transition: opacity 300ms ease;
+}
+
+#escena[data-seccion='center'] .isla:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+}
+
+:root:not([data-entrada], [data-presentando]) #escena[data-seccion='center'] #nombre {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#escena .perfiles {
+    position: fixed;
+    z-index: 12;
+    top: var(--redes-arriba, 4.5rem);
+    bottom: var(--redes-abajo, auto);
+    left: var(--redes-izquierda, auto);
+    display: flex;
+    flex-direction: column;
+    min-width: 11rem;
+    padding: 0.4rem;
+    border-radius: 0.9rem;
+    background: var(--color-surface);
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--color-ink) 14%, transparent);
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 -0.3rem;
+    pointer-events: none;
+    transition:
+        opacity 180ms ease,
+        translate 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s 220ms;
+}
+
+#escena .perfiles.arriba {
+    translate: 0 0.3rem;
+}
+
+#escena .perfiles.abierta {
+    opacity: 1;
+    visibility: visible;
+    translate: none;
+    pointer-events: auto;
+    transition-delay: 0s;
+}
+
+#escena .perfiles a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    height: 2.3rem;
+    padding: 0 0.7rem;
+    border-radius: 0.55rem;
+    color: var(--color-ink);
+    text-decoration: none;
+    transition:
+        background-color 160ms ease,
+        color 160ms ease;
+}
+
+#escena .perfiles a:is(:hover, :focus-visible) {
+    background: color-mix(in oklab, var(--color-ink) 6%, transparent);
+    color: var(--tono-polvo, var(--color-activo));
+}
+
+#escena .perfiles svg {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+.nombre-red {
+    font: 500 0.85rem / 1 system-ui, sans-serif;
+    white-space: nowrap;
+}
+
+@media (min-width: 40.01rem) {
+    #escena[data-desplazado] .firma {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+@media (max-width: 40rem) {
+    .inicio {
+        top: calc(4.2rem + 3.4rem * var(--tira, 0));
+    }
+
+    .inicio-avatar {
+        width: 4.8rem;
+        margin-bottom: -0.2rem;
+        margin-left: var(--orilla-x);
+    }
+
+    .inicio > * {
+        flex: none;
+    }
+
+    .inicio > .presentacion {
+        display: flex;
+        flex: 0 1 auto;
+        flex-direction: column;
+        align-self: stretch;
+        max-width: none;
+        min-height: 0;
+        padding-right: calc(var(--orilla-x) + var(--tira, 0) * 6.2rem);
+    }
+
+    .presentacion > * {
+        flex: none;
+    }
+
+    .presentacion > .presentacion-texto {
+        display: flex;
+        flex: 0 1 auto;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .presentacion-mas {
+        flex: 0 1 auto;
+        min-height: 0;
+        font-size: 0.86rem;
+    }
+
+
+    .inicio-lado {
+        top: 4.2rem;
+        bottom: calc(10rem + 3.6rem);
+        padding-top: 3.4rem;
+    }
+
+    .datos {
+        position: absolute;
+        top: 0;
+        right: 0;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.5rem;
+        width: calc(100vw - 2 * var(--orilla-x));
+    }
+
+    .dato-valor {
+        font-size: 1.15rem;
+    }
+
+    .datos dd {
+        max-width: none;
+        font-size: 0.55rem;
+    }
+
+    .inicio-lado .calendario {
+        gap: 0 0.2rem;
+        width: 5.2rem;
+    }
+
+    .inicio-lado .calendario .meses span:nth-child(even) {
+        visibility: hidden;
+    }
+
+    .inicio-lado .calendario .meses,
+    .inicio-lado .calendario .dias {
+        gap: 1.5px;
+    }
+
+    .inicio-lado .calendario .meses {
+        font-size: 0.52rem;
+    }
+
+    .vitrina-tarjeta,
+    .vitrina-tarjeta.con-vertical {
+        width: auto;
+    }
+
+    .vitrina-img,
+    .vitrina-tarjeta.con-vertical .vitrina-img {
+        height: 10rem;
+        aspect-ratio: auto;
+    }
+
+    .vitrina-img {
+        width: 16rem;
+    }
+
+    .vitrina-tarjeta.con-vertical .vitrina-img {
+        width: 5.65rem;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .presentacion-mas {
+        transition: none;
+    }
+
+}
+
+.accion.redes {
+    position: relative;
+}
+
+.ciclo-redes {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+.ciclo-redes svg {
+    grid-area: 1 / 1;
+    width: 1.45rem;
+    height: 1.45rem;
+    opacity: 0;
+}

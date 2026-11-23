@@ -1,6 +1,6 @@
 import type { Calor } from './calor';
 
-export type TipoFuente = 'flecha' | 'impacto';
+export type TipoFuente = 'flecha' | 'impacto' | 'huella';
 
 export interface Fuente {
     x: number;

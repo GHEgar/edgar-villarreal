@@ -6,19 +6,21 @@ const CLAVE = 'polvo';
 
 const PEDIDOS = ['gray', 'copper', 'jade', 'fuchsia', 'amber', 'violet', 'turquoise'];
 
-const leerTono = () => {
+const leerFijo = (): number | null => {
     const pedido = PEDIDOS.indexOf(new URLSearchParams(location.search).get('particles') ?? '');
     if (pedido >= 0 && pedido < tonosPolvo.length) return pedido;
     try {
-        return Math.min(tonosPolvo.length - 1, Number(window.localStorage.getItem(CLAVE) ?? 0) || 0);
+        const guardado = window.localStorage.getItem(CLAVE);
+        return guardado === null ? null : Math.min(tonosPolvo.length - 1, Number(guardado) || 0);
     } catch {
-        return 0;
+        return null;
     }
 };
 
-const guardarTono = (n: number) => {
+const guardarTono = (n: number | null) => {
     try {
-        window.localStorage.setItem(CLAVE, String(n));
+        if (n === null) window.localStorage.removeItem(CLAVE);
+        else window.localStorage.setItem(CLAVE, String(n));
     } catch {
         return;
     }
@@ -26,13 +28,16 @@ const guardarTono = (n: number) => {
 
 export function crearLetras(nombre: HTMLElement) {
     const marcas = Array.from(nombre.querySelectorAll<SVGElement>('.letras .marca'));
-    let indice = leerTono();
+    const pedido = leerFijo();
+    let fijo = pedido !== null;
+    let indice = pedido ?? 0;
     let tono: Rgb | null = null;
     let enderezar: number | undefined;
 
     const tenir = () => {
         const hex = tonosPolvo[indice]?.color;
         tono = hex ? hexARgb(hex) : null;
+        document.documentElement.dataset.tinta = fijo ? (tonosPolvo[indice]?.tinta ?? 'grafito') : 'grafito';
         if (hex) document.documentElement.style.setProperty('--tono-polvo', hex);
         else document.documentElement.style.removeProperty('--tono-polvo');
     };
@@ -73,9 +78,12 @@ export function crearLetras(nombre: HTMLElement) {
         );
     };
 
-    const siguienteTono = () => {
+    const siguienteTono = (fijar: boolean) => {
         indice = (indice + 1) % tonosPolvo.length;
-        guardarTono(indice);
+        if (fijar) {
+            fijo = true;
+            guardarTono(indice);
+        }
         tenir();
         encenderPerilla();
         return tonosPolvo[indice]?.nombre ?? '';
@@ -88,6 +96,12 @@ export function crearLetras(nombre: HTMLElement) {
         girarP,
         cajaP,
         siguienteTono,
+        fijo: () => fijo,
+        soltar: () => {
+            fijo = false;
+            guardarTono(null);
+            tenir();
+        },
         tono: () => tono,
         tonoSiguiente: () => tonosPolvo[(indice + 1) % tonosPolvo.length]?.nombre ?? '',
     };

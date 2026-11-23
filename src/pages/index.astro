@@ -5,14 +5,10 @@ import Isla from '../components/Isla.astro';
 import Nombre from '../components/Nombre.astro';
 import Pie from '../components/Pie.astro';
 import PanelProyectos from '../components/PanelProyectos.astro';
-import PanelStack from '../components/PanelStack.astro';
-import SeccionQuien from '../components/SeccionQuien.astro';
 import SeccionTrayectoria from '../components/SeccionTrayectoria.astro';
 import Vitrina from '../components/Vitrina.astro';
 import { idiomaDe } from '../data/idioma';
-import { nombreLargo, perfilDe } from '../data/perfil';
-import { Image } from 'astro:assets';
-import avatar from '../assets/avatar.png';
+import { perfilDe } from '../data/perfil';
 import '../styles/escena/nombre.css';
 import '../styles/escena/paneles.css';
 import '../styles/escena/secciones.css';
@@ -24,7 +20,6 @@ import '../styles/escena/puesto.css';
 import '../styles/escena/modal.css';
 import '../styles/escena/escritorio.css';
 import '../styles/escena/tramos.css';
-import '../styles/escena/quien-movil.css';
 import '../styles/escena/acciones.css';
 import '../styles/escena/transiciones.css';
 import '../styles/escena/ecosistema.css';
@@ -33,15 +28,16 @@ import '../styles/escena/ecosistema-infra.css';
 import '../styles/escena/ecosistema-casos.css';
 import '../styles/escena/novedades.css';
 import '../styles/escena/vitrina.css';
-import '../styles/escena/redes.css';
 import '../styles/escena/firma.css';
 import '../styles/escena/presentacion.css';
+import '../styles/escena/tarjetas.css';
+import '../styles/escena/inicio.css';
 
 const { descripcion, titulo } = perfilDe(idiomaDe(Astro.url));
 ---
 
 <Layout title={titulo} description={descripcion}>
-    <div id="escena" data-pos="center">
+    <div id="escena" data-pos="center" data-seccion="center">
         <canvas id="campo" aria-hidden="true"></canvas>
         <Nombre />
         <Isla />
@@ -50,14 +46,13 @@ const { descripcion, titulo } = perfilDe(idiomaDe(Astro.url));
         <canvas class="progreso" aria-hidden="true"></canvas>
 
         <main id="lienzo" tabindex="-1">
-            <div class="portada"><Vitrina /></div>
+            <section class="inicio-tramo" aria-label={titulo}>
+                <div class="portada"><Vitrina /></div>
+            </section>
             <SeccionTrayectoria />
             <PanelProyectos />
-            <PanelStack />
-            <SeccionQuien />
             <Pie />
         </main>
-        <Image class="avatar-flotante" src={avatar} alt={nombreLargo} widths={[400, 800]} sizes="24rem" loading="eager" />
     </div>
 </Layout>
 

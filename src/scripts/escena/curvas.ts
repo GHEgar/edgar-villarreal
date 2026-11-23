@@ -1,4 +1,4 @@
-export type Pintor = { pintar: (p: number, entrada: number) => void; medir?: () => void };
+export type Pintor = { pintar: (p: number, entrada: number) => void; medir?: () => void; preparar?: () => void };
 
 export const tramo = (p: number, a: number, b: number) => Math.max(0, Math.min(1, (p - a) / (b - a)));
 export const suave = (t: number) => t * t * (3 - 2 * t);

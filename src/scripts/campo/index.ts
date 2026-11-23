@@ -6,7 +6,7 @@ import { crearPaleta } from './color';
 import { crearLetras } from './letras';
 import { crearOrigenes } from './origenes';
 import { pintarFlecha, pintarPolvo, soltarMota } from './particulas';
-import { DIRV, GLIFOS, LADOS, alcance, clamp } from './tipos';
+import { DIRV, LADOS, alcance, clamp } from './tipos';
 import type { Colores, Flecha, Lado, Mota } from './tipos';
 import { altoEstable } from '../pantalla';
 
@@ -26,7 +26,6 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         quema: estado.quemaAuto,
     };
 
-    const trazo = new Path2D(GLIFOS.right);
     const flechas: Flecha[] = [];
     const cabezas: Array<[number, number]> = [];
     const polvo: Mota[] = [];
@@ -186,7 +185,7 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
             const y = f.y0 + f.uy * d;
             cabezas.push([x, y]);
 
-            pintarFlecha(ctx, trazo, x, y, Math.atan2(f.uy, f.ux), c.flecha);
+            pintarFlecha(ctx, x, y, Math.atan2(f.uy, f.ux), c.flecha);
         }
         flechas.length = vivas;
 
@@ -282,8 +281,9 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         return relieve.siguiente(x, y, ahora);
     };
 
-    const siguientePolvo = (x: number, y: number) => {
-        const nombreTono = letras.siguienteTono();
+    const siguientePolvo = (x: number, y: number, fijar: boolean) => {
+        const nombreTono = letras.siguienteTono(fijar);
+        entintarTodo();
         sincronizar();
         if (!reduce.matches) soplar(polvo, x, y, ahora, letras.tono());
         despertar();
@@ -302,5 +302,10 @@ export function iniciarCampo(escena: HTMLElement, lienzo: HTMLCanvasElement, nom
         fondoActual: relieve.nombre,
         siguientePolvo,
         polvoSiguiente: letras.tonoSiguiente,
+        polvoFijo: letras.fijo,
+        soltarPolvo: () => {
+            letras.soltar();
+            entintarTodo();
+        },
     };
 }

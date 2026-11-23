@@ -22,10 +22,11 @@ export function iniciarControles(ctx: Contexto) {
     const fondo = escena.querySelector<HTMLButtonElement>('.accion.fondo');
     const polvo = escena.querySelector<HTMLButtonElement>('.accion.polvo');
     const rotulo = escena.querySelector<HTMLElement>('.capa');
+    const nombreFondo = escena.querySelector<HTMLElement>('.fondo-nombre');
     let fijo = new URLSearchParams(location.search).has('bg');
-    let sostenido = false;
     let ocultar: number | undefined;
     let rotacion: number | undefined;
+    let rotacionPolvo: number | undefined;
 
     const icono = (b: HTMLButtonElement | null, svg: string) => {
         const g = b?.querySelector('svg');
@@ -41,14 +42,20 @@ export function iniciarControles(ctx: Contexto) {
         icono(tema, raiz.dataset.theme === 'dark' ? LUNA : SOL);
         const dibujo = ICONOS_FONDO[raiz.dataset.fondo ?? ''] ?? ICONOS_FONDO.relieve ?? '';
         icono(fondo, `<g>${dibujo}</g><g class="carga">${dibujo}</g>`);
-        icono(polvo, POLVO);
+        icono(polvo, `<g>${POLVO}</g><g class="carga">${POLVO}</g>`);
         fondo?.toggleAttribute('data-fijo', fijo);
+        const polvoFijo = ctx.polvoFijo();
+        polvo?.toggleAttribute('data-fijo', polvoFijo);
         rotular(tema, ctx.etiquetaTema());
         const actual = tr(ctx.fondoActual());
         rotular(fondo, enIngles()
             ? `Background: ${actual} · ${fijo ? 'pinned. Click: next · Hold: automatic' : 'automatic. Click: next and pin · Hold: restart'}`
             : `Fondo: ${actual} · ${fijo ? 'fijo. Clic: siguiente · Mantener: automático' : 'automático. Clic: siguiente y fijar · Mantener: reiniciar'}`);
-        rotular(polvo, enIngles() ? `Change the particle color to ${tr(ctx.polvoSiguiente())}` : `Cambiar el color de las partículas a ${ctx.polvoSiguiente()}`);
+        if (nombreFondo) nombreFondo.textContent = actual;
+        const siguiente = ctx.polvoSiguiente();
+        rotular(polvo, enIngles()
+            ? `Particles · ${polvoFijo ? 'pinned' : 'automatic'}. Click: ${tr(siguiente)} and pin · Hold: automatic`
+            : `Partículas · ${polvoFijo ? 'fijas' : 'automáticas'}. Clic: ${siguiente} y fijar · Mantener: automático`);
     };
 
     const anunciar = (nombre: string) => {
@@ -64,15 +71,54 @@ export function iniciarControles(ctx: Contexto) {
         return r?.width ? [r.left + r.width / 2, r.top + r.height / 2] : [window.innerWidth / 2, window.innerHeight / 2];
     };
 
+    const contar = (b: HTMLButtonElement | null, activo: boolean) => {
+        b?.classList.remove('contando');
+        if (!activo) return;
+        b?.style.setProperty('--rotacion', `${fondos.rotacion}s`);
+        void b?.getBoundingClientRect();
+        b?.classList.add('contando');
+    };
+
+    const alMantener = (b: HTMLButtonElement, accion: () => void) => {
+        let reloj: number | undefined;
+        let sostenido = false;
+        b.addEventListener('pointerdown', () => {
+            sostenido = false;
+            reloj = window.setTimeout(() => {
+                sostenido = true;
+                accion();
+            }, SOSTENER);
+        });
+        for (const evento of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(evento, () => window.clearTimeout(reloj));
+        b.addEventListener('contextmenu', (e) => e.preventDefault());
+        return () => {
+            const hubo = sostenido;
+            sostenido = false;
+            return hubo;
+        };
+    };
+
+    const libre = () => !document.hidden && !escena.classList.contains('cargando');
+
+    const programarPolvo = () => {
+        window.clearInterval(rotacionPolvo);
+        const auto = !ctx.polvoFijo();
+        contar(polvo, auto);
+        if (!auto) return;
+        rotacionPolvo = window.setInterval(() => {
+            if (!libre()) return;
+            ctx.siguientePolvo(...centro(polvo), false);
+            pintar();
+            programarPolvo();
+        }, fondos.rotacion * 1000);
+    };
+
     const programar = () => {
         window.clearInterval(rotacion);
-        fondo?.classList.remove('contando');
+        contar(fondo, !fijo);
         if (fijo) return;
-        fondo?.style.setProperty('--rotacion', `${fondos.rotacion}s`);
-        void fondo?.getBoundingClientRect();
-        fondo?.classList.add('contando');
         rotacion = window.setInterval(() => {
-            if (!document.hidden && !escena.classList.contains('cargando')) rotar();
+            if (libre()) rotar();
         }, fondos.rotacion * 1000);
     };
 
@@ -86,75 +132,74 @@ export function iniciarControles(ctx: Contexto) {
     document.addEventListener('escena:tema', pintar);
 
     if (fondo) {
-        let reloj: number | undefined;
-        const soltar = () => window.clearTimeout(reloj);
-        fondo.addEventListener('pointerdown', () => {
-            sostenido = false;
-            reloj = window.setTimeout(() => {
-                sostenido = true;
-                fijo = false;
-                anunciar('Fondo en rotación');
-                pintar();
-                programar();
-            }, SOSTENER);
+        const sostenido = alMantener(fondo, () => {
+            fijo = false;
+            anunciar('Fondo en rotación');
+            pintar();
+            programar();
         });
-        for (const evento of ['pointerup', 'pointerleave', 'pointercancel']) fondo.addEventListener(evento, soltar);
-        fondo.addEventListener('contextmenu', (e) => e.preventDefault());
         fondo.addEventListener('click', () => {
-            if (sostenido) {
-                sostenido = false;
-                return;
-            }
+            if (sostenido()) return;
             fijo = true;
             rotar();
         });
     }
 
-    polvo?.addEventListener('click', () => {
-        anunciar(`Partículas · ${ctx.siguientePolvo(...centro(polvo))}`);
-        pintar();
-    });
+    if (polvo) {
+        const sostenido = alMantener(polvo, () => {
+            ctx.soltarPolvo();
+            anunciar('Partículas en rotación');
+            pintar();
+            programarPolvo();
+        });
+        polvo.addEventListener('click', () => {
+            if (sostenido()) return;
+            anunciar(`Partículas · ${ctx.siguientePolvo(...centro(polvo), true)}`);
+            pintar();
+            programarPolvo();
+        });
+    }
 
-    const cabecera = escena.querySelector<HTMLElement>('.acciones-cabecera');
-    const ajustes = escena.querySelector<HTMLButtonElement>('.accion.ajustes');
-    const items = Array.from(escena.querySelectorAll<HTMLElement>('.acciones-cabecera [data-orden]')).sort((a, b) => Number(b.dataset.orden) - Number(a.dataset.orden));
-    const partes = Array.from(escena.querySelectorAll<SVGElement>('.accion.ajustes .parte'));
-    const movil = window.matchMedia('(max-width: 40rem)');
-    let cuadro = 0;
-    const plegar = () => {
-        cuadro = 0;
-        const alto = window.innerHeight * 0.6;
-        const k = movil.matches ? Math.min(items.length, Math.floor((window.scrollY / alto) * (items.length + 1))) : 0;
-        if (cabecera?.dataset.plegados === String(k)) return;
-        if (cabecera) cabecera.dataset.plegados = String(k);
-        items.forEach((el, i) => el.classList.toggle('plegada', i < k));
-        const dibujadas = Math.ceil((k / items.length) * partes.length);
-        partes.forEach((p, i) => p.classList.toggle('dibujada', i < dibujadas));
-        if (k === 0) ajustes?.setAttribute('aria-expanded', 'false');
+    const raizHtml = document.documentElement;
+    const isla = escena.querySelector<HTMLButtonElement>('.isla-ajustes');
+    const ajustes = (abierto: boolean) => {
+        isla?.setAttribute('aria-expanded', String(abierto));
+        escena.toggleAttribute('data-ajustes', abierto);
     };
-    window.addEventListener('scroll', () => {
-        cuadro ||= window.requestAnimationFrame(plegar);
-    }, { passive: true });
-    movil.addEventListener('change', plegar);
-    ajustes?.addEventListener('click', (e) => {
+    isla?.addEventListener('click', (e) => {
         e.stopPropagation();
-        ajustes.setAttribute('aria-expanded', String(ajustes.getAttribute('aria-expanded') !== 'true'));
+        ajustes(isla.getAttribute('aria-expanded') !== 'true');
     });
+    new MutationObserver(() => {
+        if (escena.dataset.seccion === 'center') ajustes(false);
+    }).observe(escena, { attributes: true, attributeFilter: ['data-seccion'] });
+
+    const contenido = escena.querySelector<HTMLButtonElement>('.accion.contenido');
+    const verContenido = (visible: boolean) => {
+        raizHtml.toggleAttribute('data-sin-contenido', !visible);
+        contenido?.setAttribute('aria-pressed', String(!visible));
+        rotular(contenido, (visible ? contenido?.dataset.ocultar : contenido?.dataset.mostrar) ?? '');
+    };
+    contenido?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        verContenido(raizHtml.hasAttribute('data-sin-contenido'));
+    });
+    window.addEventListener('scroll', () => {
+        if (raizHtml.hasAttribute('data-sin-contenido') && window.scrollY > 4) verContenido(true);
+    }, { passive: true });
+
     const redes = escena.querySelector<HTMLButtonElement>('.accion.redes');
     const perfiles = escena.querySelector<HTMLElement>('.perfiles');
     const abrirRedes = (abrir: boolean) => {
         if (!redes || !perfiles) return;
         if (abrir) {
             const r = redes.getBoundingClientRect();
-            const centro = (el: Element | null | undefined) => {
-                const c = el?.getBoundingClientRect();
-                return c ? c.left + c.width / 2 : 0;
-            };
-            const icono = centro(redes.querySelector('svg'));
-            const interno = centro(perfiles.querySelector('a svg')) - perfiles.getBoundingClientRect().left;
-            perfiles.style.setProperty('--redes-arriba', `${r.bottom + 6}px`);
+            const abajo = r.top > window.innerHeight / 2;
+            perfiles.classList.toggle('arriba', abajo);
+            perfiles.style.setProperty('--redes-arriba', abajo ? 'auto' : `${r.bottom + 6}px`);
+            perfiles.style.setProperty('--redes-abajo', abajo ? `${window.innerHeight - r.top + 6}px` : 'auto');
             const tope = window.innerWidth - perfiles.offsetWidth - 8;
-            perfiles.style.setProperty('--redes-izquierda', `${Math.max(8, Math.min(icono - interno, tope))}px`);
+            perfiles.style.setProperty('--redes-izquierda', `${Math.max(8, Math.min(r.left, tope))}px`);
         }
         redes.setAttribute('aria-expanded', String(abrir));
         perfiles.classList.toggle('abierta', abrir);
@@ -163,19 +208,18 @@ export function iniciarControles(ctx: Contexto) {
         e.stopPropagation();
         abrirRedes(redes.getAttribute('aria-expanded') !== 'true');
     });
-    movil.addEventListener('change', () => abrirRedes(false));
     window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && perfiles?.classList.contains('abierta')) abrirRedes(false);
     });
-    abrirRedes(false);
+    new MutationObserver(() => abrirRedes(false)).observe(escena, { attributes: true, attributeFilter: ['data-seccion'] });
+
     document.addEventListener('click', (e) => {
         const objetivo = e.target as Element | null;
-        if (!objetivo?.closest('.acciones-cabecera')) ajustes?.setAttribute('aria-expanded', 'false');
+        if (!objetivo?.closest('.acciones-cabecera, .isla-ajustes, .perfiles')) ajustes(false);
         if (!objetivo?.closest('.perfiles, .accion.redes')) abrirRedes(false);
     });
-    plegar();
-
     programar();
+    programarPolvo();
     pintar();
     window.setTimeout(pintar, 300);
 }

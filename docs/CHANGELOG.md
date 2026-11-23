@@ -5,6 +5,54 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.21.0] - 2026-11-23
+
+### Agregado
+
+- Vista de tarjetas por defecto en Proyectos: captura, nombre, una línea y las tecnologías muy
+  tenues, separadas en productos y librerías. Se recorre con el scroll.
+- Botones sobre el título de Proyectos para ver la constelación o las tecnologías.
+- Botón al inicio de los ajustes para ocultar el contenido y ver solo el fondo.
+- Inicio con scroll: el avatar aparece arriba del nombre con un iris hexagonal, a la derecha entran
+  cuatro cifras (contribuciones, librerías, productos y años) junto al calendario vertical, la vitrina
+  avanza hacia la izquierda y la descripción se abre desde tres líneas hasta completa; después quedan
+  dos vistas de reposo. La descripción también se abre con hover, clic o tap.
+- Cada fondo tiene su distintivo: en curvas de nivel el cursor quieto deja una huella que se hunde y
+  se recupera al moverse; en calles se dispara el proyectil; en ASCII el agujero negro de la
+  permanencia.
+- El viento se dibuja en GPU (WebGL2, instanciado) y fluye continuo; sin GPU se queda quieto.
+- El botón de redes recorre lento los íconos de cada red y regresa al de compartir; se repite 10 s
+  después de cada vuelta.
+- Capturas verticales por proyecto en `src/assets/medios-movil/`: en celular se usan en lugar de la
+  horizontal (por ahora solo Imagescence).
+
+### Cambiado
+
+- Acerca de deja de ser sección: su contenido vive en el inicio y el menú queda en Trayectoria,
+  Proyectos, Ecosistema y Contacto.
+- El inicio ya no muestra el logo ni el menú; ambos aparecen al llegar a Trayectoria. En la entrada
+  la E se desvanece en el centro en lugar de viajar a la cabecera. Las redes
+  viven en el botón de compartir de los ajustes.
+- Trayectoria dura más en pantalla. El proyectil ya no es una letra: es un punto con estela.
+- El fondo deja de abrir huecos para el logo y el menú mientras están ocultos.
+- Tecnologías deja de ser sección: el mosaico es una vista de Proyectos y ya no se arma con el scroll.
+- La constelación ya no se arma con el scroll.
+- Trayectoria: los puestos ya no aparecen ni se acomodan; solo corren los años y se ilumina el puesto
+  vigente.
+- Se quita la banda de tecnologías del inicio y las capturas de la vitrina son más grandes y sin
+  margen; en celular todas tienen la misma altura.
+- En celular el menú empieza con la E del logo para volver al inicio y termina con los ajustes; en
+  las secciones el título ocupa el lugar del logo. En el inicio los ajustes van en fila bajo el logo,
+  con la versión y el nombre del fondo más tenues debajo del logo.
+- En celular el ícono 3D de Contacto es el avatar recortado en el hexágono.
+- En celular el ícono de Proyectos tiene margen dentro del hexágono.
+- El menú ya no regresa al inicio al tocar de nuevo la sección activa.
+
+### Eliminado
+
+- Retrato ASCII del fondo y rastro de calor del cursor.
+- Sección Acerca de (la ruta `/quien-soy` lleva al final del inicio) y avatar flotante.
+
 ## [0.20.0] - 2026-11-20
 
 ### Agregado

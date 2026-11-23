@@ -28,15 +28,11 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0.95rem;
-    width: min(50vw, 56rem);
+    width: min(56vw, 60rem);
 }
 
 .vitrina-fila {
     position: relative;
-}
-
-.vitrina-tec {
-    width: min(78vw, 90rem);
 }
 
 .vitrina-banda {
@@ -67,7 +63,7 @@
 .vitrina-tarjeta {
     position: relative;
     display: block;
-    width: calc((100cqi - 3 * 1.1rem) / 3.25);
+    width: calc((100cqi - 2 * 1.1rem) / 2.33);
     padding: 0;
     border: 0;
     background: none;
@@ -155,44 +151,7 @@
     color: var(--tono-polvo, var(--color-activo));
 }
 
-.vitrina-tec .vitrina-pista {
-    gap: 0.5rem;
-    margin-left: -0.6rem;
-}
-
-.vitrina-logo {
-    display: grid;
-    place-items: center;
-    width: 2.8rem;
-    height: 2.8rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--color-ink);
-    cursor: pointer;
-}
-
-.vitrina-logo svg {
-    width: 1.6rem;
-    height: 1.6rem;
-    fill: currentColor;
-    opacity: 0.55;
-    transition:
-        opacity 200ms ease,
-        scale 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.vitrina-logo:is(:hover, :focus-visible) {
-    color: var(--tono-polvo, var(--color-activo));
-}
-
-.vitrina-logo:is(:hover, :focus-visible) svg {
-    opacity: 1;
-    scale: 1.15;
-}
-
-.vitrina-tarjeta:focus-visible,
-.vitrina-logo:focus-visible {
+.vitrina-tarjeta:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
     border-radius: 0.6rem;
@@ -260,36 +219,6 @@
     }
 }
 
-@supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-        .vitrina-tec .vitrina-pista {
-            animation: vitrina-recorre linear both;
-            animation-timeline: scroll(root);
-            animation-range: 0 100vh;
-        }
-    }
-
-    @media (prefers-reduced-motion: no-preference) and (min-width: 40.01rem) {
-        .vitrina-proyectos .vitrina-pista {
-            animation: vitrina-avanza linear both;
-            animation-timeline: scroll(root);
-            animation-range: 0 100vh;
-        }
-    }
-}
-
-@keyframes vitrina-avanza {
-    to {
-        translate: -12% 0;
-    }
-}
-
-@keyframes vitrina-recorre {
-    to {
-        translate: -50% 0;
-    }
-}
-
 @media (max-width: 40rem) {
     .inicio {
         right: 0;
@@ -330,24 +259,7 @@
     }
 
     .vitrina-tarjeta {
-        width: calc((100vw - 2rem - 1.5rem) / 2.33);
+        width: calc((100vw - 2rem - 0.75rem) / 2.1);
     }
 
-    .vitrina-tec {
-        width: auto;
-    }
-
-    .vitrina-nombre {
-        font-size: 0.68rem;
-    }
-
-    .vitrina-logo {
-        width: 2.4rem;
-        height: 2.4rem;
-    }
-
-    .vitrina-logo svg {
-        width: 1.35rem;
-        height: 1.35rem;
-    }
 }

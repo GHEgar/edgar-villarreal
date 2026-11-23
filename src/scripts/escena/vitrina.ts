@@ -1,55 +1,5 @@
 import { suave } from './contexto';
 
-const RECORRIDO = 45000;
-const ESPERA = 1500;
-
-const tranquilo = () => !['data-entrada', 'data-presentando'].some((a) => document.documentElement.hasAttribute(a));
-
-const cargada = () =>
-    new Promise<void>((listo) => {
-        if (document.readyState === 'complete') listo();
-        else window.addEventListener('load', () => listo(), { once: true });
-    });
-
-function recorrerUnaVez(banda: HTMLElement) {
-    const pista = banda.querySelector<HTMLElement>('.vitrina-pista');
-    if (!pista || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let animacion: Animation | null = null;
-    let parado = false;
-    const fijar = () => {
-        if (!animacion) return;
-        const x = -new DOMMatrix(getComputedStyle(pista).transform).m41;
-        animacion.cancel();
-        animacion = null;
-        pista.style.willChange = '';
-        banda.scrollLeft = x;
-    };
-    const parar = () => {
-        parado = true;
-        fijar();
-    };
-    for (const evento of ['wheel', 'touchstart', 'pointerdown', 'keydown']) window.addEventListener(evento, parar, { once: true, passive: true });
-    window.addEventListener('scroll', parar, { once: true, passive: true });
-    banda.addEventListener('pointerenter', parar, { once: true });
-    const empezar = () => {
-        if (parado || window.scrollY > 0) return;
-        if (!tranquilo()) {
-            window.setTimeout(empezar, 500);
-            return;
-        }
-        const fin = banda.scrollWidth - banda.clientWidth;
-        if (fin <= 0) return;
-        pista.style.willChange = 'transform';
-        animacion = pista.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${-fin}px)` }], {
-            duration: RECORRIDO,
-            easing: 'cubic-bezier(0.45, 0, 0.55, 1)',
-            fill: 'forwards',
-        });
-        animacion.onfinish = fijar;
-    };
-    cargada().then(() => window.setTimeout(() => window.requestAnimationFrame(empezar), ESPERA));
-}
-
 const abreviar = (nombre: HTMLElement) => {
     nombre.classList.remove('abreviado');
     const rango = document.createRange();
@@ -83,9 +33,8 @@ export function iniciarVitrina(escena: HTMLElement) {
         banda.addEventListener('scroll', marcar, { passive: true });
         new ResizeObserver(marcar).observe(banda);
         marcar();
-        if (fila.classList.contains('vitrina-tec')) recorrerUnaVez(banda);
     });
-    escena.querySelectorAll<HTMLElement>('.vitrina-tarjeta').forEach((tarjeta) => {
+    escena.querySelectorAll<HTMLElement>('.vitrina-tarjeta, .tarjeta').forEach((tarjeta) => {
         const video = tarjeta.querySelector('video');
         if (!video) return;
         const tocar = () => {

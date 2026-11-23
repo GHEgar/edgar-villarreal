@@ -1,6 +1,6 @@
 .mapa {
     --ancho-max: 68rem;
-    --tono: var(--tono-polvo, #8a919b);
+    --tono: var(--tono-polvo, var(--color-secundario));
 }
 
 .mapa h2 {

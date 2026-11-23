@@ -19,7 +19,7 @@ export function crearRuido(azar: () => number = Math.random) {
     for (let i = 0; i < 512; i++) p[i] = base[i & 255] ?? 0;
     const en = (i: number) => p[i] ?? 0;
 
-    return (x: number, y: number) => {
+    const ruido = (x: number, y: number) => {
         const fx = Math.floor(x);
         const fy = Math.floor(y);
         const X = fx & 255;
@@ -36,4 +36,5 @@ export function crearRuido(azar: () => number = Math.random) {
             v
         );
     };
+    return Object.assign(ruido, { tabla: p });
 }

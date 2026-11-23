@@ -47,6 +47,16 @@ const datosPersona = JSON.stringify(persona).replace(/</g, '\\u003c');
             if (q === 'dark' || q === 'light') t = q;
             if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             document.documentElement.setAttribute('data-theme', t);
+            const tintas = ['grafito', 'sepia', 'petroleo', 'indigo', 'sepia', 'indigo', 'petroleo'];
+            let p = ['gray', 'copper', 'jade', 'fuchsia', 'amber', 'violet', 'turquoise'].indexOf(new URLSearchParams(location.search).get('particles'));
+            if (p < 0) {
+                try {
+                    p = Number(localStorage.getItem('polvo')) || 0;
+                } catch {
+                    p = 0;
+                }
+            }
+            document.documentElement.setAttribute('data-tinta', tintas[p] || 'grafito');
             if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.setAttribute('data-entrada', '');
         </script>
         <title>{title}</title>

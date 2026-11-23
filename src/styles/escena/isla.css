@@ -36,112 +36,9 @@
     transition:
         font-weight 200ms ease,
         opacity 300ms ease,
-        translate 400ms cubic-bezier(0.22, 1, 0.36, 1),
         max-width 450ms cubic-bezier(0.22, 1, 0.36, 1),
         padding 450ms cubic-bezier(0.22, 1, 0.36, 1),
         color 300ms ease;
-}
-
-.isla-grupo {
-    position: relative;
-}
-
-.isla-sub {
-    position: absolute;
-    top: calc(100% - 0.2rem);
-    left: 0;
-    display: flex;
-    gap: 0.1rem;
-    opacity: 0;
-    visibility: hidden;
-    translate: 0 -0.3rem;
-    transition:
-        opacity 180ms ease,
-        translate 220ms cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0s 220ms;
-}
-
-.isla-sub::before {
-    position: absolute;
-    inset: -0.5rem 0 auto;
-    height: 0.5rem;
-    content: '';
-}
-
-.isla-sub button {
-    padding: 0.2rem 1rem;
-    border: 0;
-    background: none;
-    color: var(--color-muted);
-    font: 500 0.8rem var(--font-display);
-    white-space: nowrap;
-    cursor: pointer;
-    transition: color 160ms ease;
-}
-
-.isla-sub button:is(:hover, :focus-visible) {
-    color: var(--color-ink);
-    outline: none;
-}
-
-.isla-sub button[aria-current] {
-    color: var(--tono-polvo, var(--color-activo));
-}
-
-.isla-grupo:has(:focus-visible) .isla-sub {
-    opacity: 1;
-    visibility: visible;
-    translate: 0 0;
-    transition-delay: 0s;
-}
-
-@media (hover: hover) {
-    .isla-grupo:hover .isla-sub {
-        opacity: 1;
-        visibility: visible;
-        translate: 0 0;
-        transition-delay: 0s;
-    }
-}
-
-@media (max-width: 40rem) {
-    .isla-grupo,
-    .isla-sub {
-        display: contents;
-    }
-
-    .isla-sub {
-        opacity: 1;
-        visibility: visible;
-    }
-
-    .isla-sub::before {
-        display: none;
-    }
-}
-
-.icono-isla {
-    display: none;
-}
-
-@media (max-width: 40rem) {
-    .isla-ir .texto,
-    .isla-sub .texto,
-    .isla-ir::after {
-        display: none;
-    }
-
-    .icono-isla {
-        display: block;
-        width: 1.6rem;
-        height: 1.6rem;
-        margin: auto;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.6;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-    }
 }
 
 .isla-ir::after {
@@ -153,6 +50,14 @@
     visibility: hidden;
 }
 
+.isla-inicio,
+.isla-ajustes,
+.icono-isla,
+.avatar-isla,
+.cabecera-titulo {
+    display: none;
+}
+
 .isla-ir[aria-current],
 .isla-ir:focus-visible {
     font-weight: 700;
@@ -162,29 +67,13 @@
     color: var(--tono-polvo, var(--color-activo));
 }
 
-@media (min-width: 40.01rem) {
-    .isla-ir {
-        max-width: 12rem;
-        overflow: hidden;
-    }
-
-    .isla-grupo:has(> .isla-ir[aria-current]) > .isla-ir {
-        max-width: 0;
-        padding-inline: 0;
-        opacity: 0;
-    }
-
-    .isla-grupo:has(> .isla-ir[aria-current]) {
-        margin-right: -0.6rem;
-    }
-
-    .isla-grupo:has(> .isla-ir[aria-current]):has(> .isla-sub) {
-        margin-right: 0;
-        margin-left: -0.6rem;
-    }
+.isla-ir:focus-visible,
+.isla-ajustes:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
 }
 
-#escena:not([data-pos='center']) .isla-ir:not([aria-current], :hover, :focus-visible) {
+#escena:not([data-seccion='center']) .isla-ir:not([aria-current], :hover, :focus-visible) {
     opacity: 0.72;
 }
 
@@ -194,11 +83,6 @@
     }
 }
 
-.isla-ir:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-}
-
 :root[data-entrada] .isla {
     opacity: 0;
     animation: entrada-respaldo 0s 4s forwards;
@@ -206,6 +90,31 @@
 
 :root[data-presentando] .isla {
     opacity: 0;
+}
+
+@media (min-width: 40.01rem) {
+    .isla-ir {
+        max-width: 12rem;
+        overflow: hidden;
+    }
+
+    .isla-ir[aria-current] {
+        max-width: 0;
+        padding-inline: 0;
+        opacity: 0;
+    }
+
+    .isla {
+        transition:
+            opacity 360ms ease,
+            translate 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #escena:not([data-desplazado]) .isla:not(:focus-within) {
+        opacity: 0;
+        translate: 0 -0.4rem;
+        pointer-events: none;
+    }
 }
 
 @media (max-width: 40rem) {
@@ -221,15 +130,6 @@
         left: 0;
         justify-content: space-evenly;
         gap: 0;
-    }
-
-    .isla-ir {
-        height: var(--isla-alto);
-        padding: 0 0.25rem;
-        font-size: 0.8rem;
-    }
-
-    .isla {
         transition:
             opacity 300ms ease,
             translate 380ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -241,39 +141,56 @@
         pointer-events: none;
     }
 
-    .isla-grupo > .isla-ir,
-    .isla-sub button {
+    .isla-ir .texto,
+    .isla-ir::after {
+        display: none;
+    }
+
+    .isla-ir,
+    .isla-ajustes {
         position: relative;
         isolation: isolate;
+        display: grid;
         flex: 1 1 0;
+        place-items: center;
         min-width: 0;
         height: var(--isla-alto);
-        padding: 0 0.25rem;
+        padding: 0;
+        border: 0;
+        background: none;
         color: var(--color-ink);
-        translate: none;
+        cursor: pointer;
+        touch-action: manipulation;
     }
 
-    #escena:not([data-pos='center']) .isla-sub button:not([aria-current]) {
-        opacity: 0.72;
+    .isla-inicio .marca {
+        width: auto;
+        height: 1.15rem;
+        stroke-width: 11;
     }
 
-    .isla-grupo > .isla-ir[aria-current],
-    .isla-sub button[aria-current] {
+    .isla-inicio .marca .perilla {
+        stroke: var(--tono-polvo, var(--color-activo));
+    }
+
+    .icono-isla {
+        display: block;
+        width: 1.6rem;
+        height: 1.6rem;
+        overflow: visible;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .isla-ir[aria-current] {
         color: var(--tono-polvo, var(--color-activo));
         opacity: 1;
     }
 
-    .isla-grupo:has(.isla-sub [aria-current]) > .isla-ir[aria-current] {
-        color: var(--color-ink);
-        opacity: 0.72;
-    }
-
-    .isla-grupo:has(.isla-sub [aria-current]) > .isla-ir[aria-current]::before {
-        display: none;
-    }
-
-    .isla-grupo > .isla-ir[aria-current]::before,
-    .isla-sub button[aria-current]::before {
+    .isla-ir[aria-current]::before {
         position: absolute;
         z-index: -1;
         top: 50%;
@@ -287,8 +204,9 @@
         mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cpath d='M0 -17L14.7 -8.5V8.5L0 17L-14.7 8.5V-8.5Z' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
     }
 
-    .icono-isla {
-        overflow: visible;
+    .isla-ir[data-rumbo='top'] .icono-isla {
+        width: 1.4rem;
+        height: 1.4rem;
     }
 
     .icono-isla path {
@@ -306,119 +224,121 @@
         stroke-dashoffset: 1;
     }
 
-    .isla-grupo > .isla-ir[aria-current] .plano,
-    .isla-sub button[aria-current] .plano {
+    .isla-ir[aria-current] .plano {
         opacity: 0;
         scale: 0.6;
     }
 
-    .isla-grupo > .isla-ir[aria-current] .cubo,
-    .isla-sub button[aria-current] .cubo {
+    .isla-ir[aria-current] .cubo {
         opacity: 1;
         scale: 1.35;
         stroke-width: 1.25;
         stroke-dashoffset: 0;
     }
 
-    .isla-grupo:has(.isla-sub [aria-current]) > .isla-ir[aria-current] .plano {
+    .isla-ir[data-rumbo='top'][aria-current] .cubo {
+        scale: 1.15;
+    }
+
+    .avatar-isla {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        display: block;
+        width: 3.9rem;
+        height: 3.9rem;
+        overflow: hidden;
+        clip-path: polygon(50% 7.5%, 86.75% 28.75%, 86.75% 71.25%, 50% 92.5%, 13.25% 71.25%, 13.25% 28.75%);
+        opacity: 0;
+        translate: -50% -50%;
+        scale: 0.6;
+        transition:
+            opacity 260ms ease,
+            scale 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .avatar-isla img {
+        position: absolute;
+        top: -0.45rem;
+        left: -1.7rem;
+        width: 8rem;
+        max-width: none;
+        height: 8rem;
+    }
+
+    .isla-contacto[aria-current] .avatar-isla {
         opacity: 1;
         scale: 1;
     }
 
-    .isla-grupo:has(.isla-sub [aria-current]) > .isla-ir[aria-current] .cubo {
+    .isla-contacto[aria-current] .cubo {
+        display: none;
+    }
+
+    .isla-contacto[aria-current]::before {
+        width: 3.9rem;
+        height: 3.9rem;
+    }
+
+    .isla-ajustes[aria-expanded='true'] {
+        color: var(--tono-polvo, var(--color-activo));
+    }
+
+    .cabecera-titulo {
+        position: fixed;
+        z-index: 3;
+        top: var(--cabeza);
+        left: var(--orilla-x);
+        display: flex;
+        align-items: center;
+        height: var(--isla-alto);
+        margin: 0;
+        color: var(--color-ink);
+        font: 500 1.9rem / 1 var(--font-display);
+        letter-spacing: -0.01em;
         opacity: 0;
-        scale: 0.7;
-        stroke-dashoffset: 1;
+        translate: 0 -0.4rem;
+        pointer-events: none;
+        transition:
+            opacity 260ms ease,
+            translate 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #escena:not([data-seccion='center']) .cabecera-titulo {
+        display: flex;
+        opacity: 1;
+        translate: none;
+    }
+
+    .cabecera-titulo.cambia {
+        animation: titulo-cambia 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #escena:not([data-seccion='center']) #nombre {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    #nombre {
+        transition: opacity 260ms ease;
     }
 }
 
-@media (max-width: 23rem) {
-    .isla-ir {
-        padding: 0 0.1rem;
-        font-size: 0.72rem;
+@keyframes titulo-cambia {
+    from {
+        opacity: 0;
+        translate: 0 0.5rem;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .isla-ir,
-    .icono-isla path {
+    .icono-isla path,
+    .avatar-isla {
         transition-duration: 1ms;
     }
-}
 
-@media (min-width: 40.01rem) {
-    .isla {
-        transition:
-            opacity 360ms ease,
-            translate 420ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #escena:not([data-desplazado]) .isla:not(:focus-within) {
-        opacity: 0;
-        translate: 0 -0.4rem;
-        pointer-events: none;
-    }
-}
-
-@media (min-width: 40.01rem) {
-    .isla-grupo {
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-    }
-
-    .isla-sub,
-    .isla-grupo:hover .isla-sub {
-        position: static;
-        gap: 0.6rem;
-        opacity: 1;
-        visibility: visible;
-        translate: none;
-        transition: none;
-    }
-
-    .isla-sub::before {
-        display: none;
-    }
-
-    .isla-sub button {
-        height: var(--isla-boton);
-        padding: 0 1rem;
-        color: var(--color-ink);
-        font: 500 0.95rem var(--font-display);
-        transition:
-            opacity 300ms ease,
-            color 200ms ease;
-    }
-
-    .isla-sub button:is(:hover, :focus-visible) {
-        color: var(--tono-polvo, var(--color-activo));
-    }
-
-    #escena:not([data-pos='center']) .isla-sub button:not([aria-current], :hover, :focus-visible) {
-        opacity: 0.72;
-    }
-}
-
-@media (min-width: 40.01rem) {
-    .isla-sub button[aria-current] {
-        display: none;
-    }
-
-    .isla-grupo:has(.isla-sub button[aria-current]) {
-        margin: 0;
-    }
-
-    .isla-grupo:has(.isla-sub button[aria-current]) > .isla-ir {
-        max-width: 12rem;
-        padding-inline: 1rem;
-        color: var(--color-ink);
-        font-weight: 500;
-        opacity: 0.72;
-    }
-
-    .isla-grupo:has(.isla-sub button[aria-current]) > .isla-ir:is(:hover, :focus-visible) {
-        font-weight: 700;
-        opacity: 1;
+    .cabecera-titulo.cambia {
+        animation: none;
     }
 }

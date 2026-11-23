@@ -1,7 +1,6 @@
 import { iniciarAcomodo } from './acomodo';
 import { tr } from './idioma';
 import { nacer, quieto, recoger } from './modal';
-import { alLlegar } from './llegada';
 
 interface Detalle {
     grupo: string;
@@ -119,10 +118,6 @@ export function iniciarMosaico(escena: HTMLElement) {
             else abrir(t);
         });
     });
-    escena.addEventListener('tecnologia:elegir', (e) => {
-        const t = teselas.find((x) => x.dataset.tec === (e as CustomEvent<string>).detail);
-        if (t) alLlegar(escena, 'bottom', () => abrir(t), 700);
-    });
     ficha.addEventListener('click', (e) => e.stopPropagation());
     ficha.querySelector('.cerrar-modal')?.addEventListener('click', () => cerrar());
     escena.addEventListener('click', () => {
@@ -135,7 +130,10 @@ export function iniciarMosaico(escena: HTMLElement) {
         }
     }, true);
     new MutationObserver(() => {
-        if (escena.dataset.pos !== 'bottom' && abierta) cerrar();
+        if (escena.dataset.pos !== 'top' && abierta) cerrar();
     }).observe(escena, { attributes: true, attributeFilter: ['data-pos'] });
+    escena.addEventListener('modo:cambio', () => {
+        if (abierta) cerrar();
+    });
 
 }

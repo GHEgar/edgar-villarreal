@@ -46,7 +46,7 @@
     margin-top: calc(var(--vista) * 0.5);
 }
 
-.portada + .tramo {
+.inicio-tramo + .tramo {
     margin-top: 0;
 }
 
@@ -55,7 +55,8 @@
 }
 
 .tramo.largo {
-    height: calc(var(--vista) * (4 + var(--reposo)));
+    --reposo: 1.5;
+    height: calc(var(--vista) * (5 + var(--reposo)));
 }
 
 .titulo-seccion {
@@ -67,58 +68,6 @@
 
 .carrete .titulo-seccion {
     position: relative;
-}
-
-.nombre-titulo {
-    margin: 0;
-    font: 500 clamp(1.7rem, 4.4vw, 3.4rem) / 1.22 var(--font-display);
-    letter-spacing: -0.01em;
-}
-
-.nombre-titulo .palabra {
-    white-space: nowrap;
-}
-
-.nombre-titulo .palabra > span {
-    position: relative;
-    opacity: 0;
-}
-
-.nombre-titulo .palabra > .visible {
-    opacity: 1;
-}
-
-.nota .pendiente {
-    opacity: 0;
-}
-
-.nota .escrito.carro::after {
-    content: '';
-    display: inline-block;
-    width: 0.08em;
-    height: 1em;
-    margin-right: -0.08em;
-    background: var(--tono-polvo, var(--color-activo));
-    vertical-align: -0.12em;
-    animation: carro 900ms steps(1) infinite;
-}
-
-.nombre-titulo .carro::after {
-    content: '';
-    position: absolute;
-    top: 0.12em;
-    left: 100%;
-    width: 0.07em;
-    height: 0.95em;
-    margin-left: 0.04em;
-    background: var(--tono-polvo, var(--color-activo));
-    animation: carro 900ms steps(1) infinite;
-}
-
-@keyframes carro {
-    50% {
-        opacity: 0;
-    }
 }
 
 .pie-sitio {
@@ -459,51 +408,6 @@
     list-style: none;
 }
 
-.quien {
-    display: grid;
-    align-content: center;
-    gap: clamp(1rem, 3vh, 2rem);
-    padding: 1.5rem 1vw;
-}
-
-.quien > * {
-    margin-inline: 9vw;
-}
-
-.encabezado-quien {
-    position: relative;
-    display: grid;
-    gap: 0.75rem;
-    justify-self: stretch;
-    padding-right: calc(var(--avatar, 0px) + clamp(1rem, 3vw, 2.5rem));
-}
-
-.encabezado-quien .avatar-ancla {
-    position: absolute;
-    top: var(--avatar-arriba, 0px);
-    right: 0;
-    width: var(--avatar, 0px);
-    aspect-ratio: 1;
-}
-
-.avatar-flotante {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 2;
-    width: 0;
-    height: auto;
-    pointer-events: none;
-    will-change: transform;
-}
-
-.quien .nota {
-    max-width: 110ch;
-    margin: 0;
-    color: var(--color-muted);
-    text-wrap: pretty;
-}
-
 .calendario {
     position: relative;
     margin-block: 0;
@@ -511,93 +415,6 @@
 
 .calendario .dias i {
     cursor: pointer;
-}
-
-.calendario .recorrer {
-    --asa: 2.6rem;
-    position: relative;
-    margin-top: 0.5rem;
-    opacity: 0.45;
-    transition: opacity 200ms ease;
-}
-
-.calendario:hover .recorrer,
-.calendario .recorrer:focus-within {
-    opacity: 1;
-}
-
-.calendario .asa-recorrido {
-    position: absolute;
-    top: 50%;
-    left: calc(var(--x, 1) * (100% - var(--asa)));
-    display: flex;
-    justify-content: center;
-    width: var(--asa);
-    color: var(--tono-polvo, var(--color-activo));
-    translate: 0 -50%;
-    pointer-events: none;
-}
-
-.calendario .asa-recorrido svg {
-    width: 1.3rem;
-    height: 1.3rem;
-    margin-inline: -0.2rem;
-    transition: translate 200ms ease;
-}
-
-.calendario .recorrer:hover .asa-recorrido svg:first-child,
-.calendario .recorrido.tomado + .asa-recorrido svg:first-child {
-    translate: -0.2rem 0;
-}
-
-.calendario .recorrer:hover .asa-recorrido svg:last-child,
-.calendario .recorrido.tomado + .asa-recorrido svg:last-child {
-    translate: 0.2rem 0;
-}
-
-.calendario .recorrido {
-    display: block;
-    width: 100%;
-    height: 1.4rem;
-    margin: 0;
-    background: none;
-    appearance: none;
-    cursor: ew-resize;
-}
-
-.calendario .recorrido.tomado {
-    cursor: grabbing;
-}
-
-.calendario .recorrido::-webkit-slider-runnable-track {
-    height: 1px;
-    background: var(--color-line);
-}
-
-.calendario .recorrido::-moz-range-track {
-    height: 1px;
-    background: var(--color-line);
-}
-
-.calendario .recorrido::-webkit-slider-thumb {
-    width: var(--asa);
-    height: 1.4rem;
-    margin-top: -0.7rem;
-    border: 0;
-    background: transparent;
-    appearance: none;
-}
-
-.calendario .recorrido::-moz-range-thumb {
-    width: var(--asa);
-    height: 1.4rem;
-    border: 0;
-    background: transparent;
-}
-
-.calendario .recorrido:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
 }
 
 .calendario .dias i.elegido {
@@ -661,31 +478,6 @@
 
 .calendario .dias i.pintado.n4 {
     background: oklch(0.42 0.13 150);
-}
-
-.cifras {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    gap: 1.25rem 3rem;
-}
-
-.cifras b {
-    display: block;
-    font: 600 clamp(2rem, 5vw, 3.6rem) / 1 var(--font-display);
-}
-
-.cifras .fecha {
-    font-size: clamp(1.4rem, 3vw, 2.3rem);
-}
-
-.cifras .total {
-    color: var(--tono-polvo, var(--color-activo));
-}
-
-.cifras small {
-    font-size: 0.8rem;
-    color: var(--color-muted);
 }
 
 @media (hover: hover) {
@@ -793,10 +585,6 @@
         font-size: 1.2rem;
     }
 
-    .quien > * {
-        margin-inline: 0.75rem;
-    }
-
     .pie-sitio .fuentes {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -843,23 +631,6 @@
         width: 100%;
     }
 
-    .quien {
-        padding: 1rem 0.25rem;
-        gap: 1rem;
-    }
-
-    .quien .nota {
-        font-size: 0.9rem;
-    }
-
-    .calendario .meses,
-    .calendario .dias {
-        gap: 1.5px;
-    }
-
-    .calendario .meses span:nth-child(even) {
-        visibility: hidden;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -867,21 +638,16 @@
     .carrete .pila b {
         transition: none;
     }
-
-    .nombre-titulo .carro::after,
-    .nota .escrito.carro::after {
-        animation: none;
-    }
 }
 
 @media (max-width: 40rem) {
-    :is(.titulo-fila, .escenario > .titulo-seccion, .encabezado-quien) {
+    :is(.titulo-fila, .escenario > .titulo-seccion) {
         transition:
             translate 600ms cubic-bezier(0.22, 1, 0.36, 1),
             opacity 400ms ease;
     }
 
-    :root:is([data-entrada], [data-presentando]) :is(.titulo-fila, .escenario > .titulo-seccion, .encabezado-quien) {
+    :root:is([data-entrada], [data-presentando]) :is(.titulo-fila, .escenario > .titulo-seccion) {
         opacity: 0;
         translate: 0 2.5rem;
     }

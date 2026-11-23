@@ -31,6 +31,11 @@ export const relieve = {
     opacidadCalor: 0.55,
     alzaFlecha: 0.08,
     alzaImpacto: 0.14,
+    alzaHuella: -0.45,
+    radioHuella: 56,
+    quietud: 0.8,
+    hundir: 0.6,
+    recuperar: 3,
 };
 
 export const viento = {
@@ -64,18 +69,4 @@ export const ascii = {
     pasoFase: 0.15,
     cerro: 2,
     holgura: 170,
-};
-
-export const retrato = {
-    rampa: ' ,l<-1/rcJZdaM@',
-    proporcion: 2,
-    bloque: { cols: 4, filas: 2 },
-    opacidad: 0.7,
-    brillo: 0.6,
-    radio: 18,
-    cambio: 0.7,
-    lado: 0.6,
-    ladoAncho: 0.3,
-    ladoMovil: 0.62,
-    separacion: 10,
 };

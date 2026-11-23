@@ -1,42 +1,38 @@
 ---
-import { getImage } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import { idiomaDe, ui } from '../data/idioma';
-import { slugDe } from '../data/medios';
 import { nombreLargo, perfilDe } from '../data/perfil';
 import { proyectosDe, type Proyecto } from '../data/proyectos';
 import { seccionDe } from '../data/rumbos';
-import { teselas } from '../data/secciones/mosaico';
-
-const BANDA = 40;
+import { capturasDe } from '../data/capturas';
+import { Image } from 'astro:assets';
+import avatar from '../assets/avatar.png';
+import Calendario from './Calendario.astro';
+import github from '../data/github.json';
+import { librerias } from '../data/librerias';
+import { desde } from '../data/perfil';
 
 const idioma = idiomaDe(Astro.url);
 const t = ui[idioma];
-const { descripcion, rolBanner } = perfilDe(idioma);
-const quien = seccionDe(idioma, 'right');
-const medios = import.meta.glob<{ default: ImageMetadata }>('../assets/medios/*', { eager: true });
-const videos = import.meta.glob<string>('../assets/videos/*.webm', { query: '?url', import: 'default', eager: true });
-const deCarpeta = <T,>(archivos: Record<string, T>, nombre: string) =>
-    Object.entries(archivos).find(([ruta]) => ruta.split('/').pop()?.replace(/\.[^.]+$/, '') === slugDe(nombre))?.[1];
-const medio = (nombre: string) => deCarpeta(medios, nombre)?.default;
-const rango = (p: Proyecto, src?: ImageMetadata) => p.produccion ?? (p.demo ? (src ? 10 : 20) : 30);
-const proyectos = await Promise.all(
-    proyectosDe(idioma)
-        .map((p, i) => ({ p, i, src: medio(p.nombre) }))
-        .filter((d) => d.p.produccion || d.src)
-        .sort((a, b) => rango(a.p, a.src) - rango(b.p, b.src))
-        .map(async (d) => ({ ...d, video: deCarpeta(videos, d.p.nombre), img: d.src ? await getImage({ src: d.src, width: 520, format: 'webp' }) : null }))
-);
-const logos = teselas.filter((m) => m.path).sort((a, b) => b.u - a.u).slice(0, BANDA);
-const bandas = [
-    { clase: 'vitrina-proyectos', etiqueta: seccionDe(idioma, 'top') },
-    { clase: 'vitrina-tec', etiqueta: seccionDe(idioma, 'bottom') },
+const { rolBanner, entrada } = perfilDe(idioma);
+const etiqueta = seccionDe(idioma, 'top');
+const datos = [
+    { clase: 'total', valor: github.total.toLocaleString(t.lang), texto: t.cifras.contribuciones },
+    { clase: '', valor: String(librerias.length), texto: t.cifras.librerias },
+    { clase: '', valor: String(proyectosDe(idioma).filter((p) => !p.iconoId).length), texto: t.cifras.productos },
+    { clase: '', valor: `${new Date().getFullYear() - desde.programando}+`, texto: t.cifras.anios },
 ];
+const rango = (p: Proyecto, img: boolean) => p.produccion ?? (p.demo ? (img ? 10 : 20) : 30);
+const proyectos = (await Promise.all(proyectosDe(idioma).map(async (p, i) => ({ p, i, ...(await capturasDe(p.nombre, 760)) }))))
+    .filter((d) => d.p.produccion || d.img)
+    .sort((a, b) => rango(a.p, Boolean(a.img)) - rango(b.p, Boolean(b.img)));
 ---
 
 <div class="inicio">
-    <button type="button" class="presentacion" aria-label={`${nombreLargo}, ${rolBanner}. ${t.irA} ${quien}`}>
-        <span class="presentacion-nombre">
+    <span class="inicio-avatar" aria-hidden="true">
+        <Image src={avatar} alt="" widths={[240, 480]} sizes="10rem" loading="eager" />
+    </span>
+    <div class="presentacion">
+        <h2 class="presentacion-nombre">
             {
                 nombreLargo.split(' ').map((w, i) => (
                     <>
@@ -45,51 +41,53 @@ const bandas = [
                     </>
                 ))
             }
-        </span>
+        </h2>
         <span class="presentacion-rol">{rolBanner}</span>
-        <span class="presentacion-texto">{descripcion} <span class="presentacion-ir" aria-hidden="true">→</span></span>
-    </button>
+        <button type="button" class="presentacion-texto" aria-expanded="false" aria-controls="presentacion-mas">
+            <span class="presentacion-mas" id="presentacion-mas">{entrada}</span>
+        </button>
+    </div>
     <div class="vitrina">
-        {
-            bandas.map((b) => (
-                <section class:list={['vitrina-fila', b.clase]} aria-label={b.etiqueta}>
-                    <button type="button" class="vitrina-flecha previa" data-paso="-1" aria-label={`${t.anterior}: ${b.etiqueta}`} tabindex="-1">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-                    </button>
-                    <div class="vitrina-banda">
-                        <ul class="vitrina-pista">
-                            {b.clase === 'vitrina-proyectos'
-                                ? proyectos.map(({ p, i, img, video }) => (
-                                    <li>
-                                        <button type="button" class="vitrina-tarjeta" data-i={i}>
-                                            <span class:list={['vitrina-img', !img && 'sin-img']}>
-                                                {img ? (
-                                                    <img src={img.src} width={img.attributes.width} height={img.attributes.height} alt="" loading="lazy" decoding="async" />
-                                                ) : (
-                                                    <span class="inicial" aria-hidden="true">{p.nombre.slice(0, 1)}</span>
-                                                )}
-                                                {video && <video src={video} muted loop playsinline preload="none" aria-hidden="true" />}
-                                            </span>
-                                            <span class="vitrina-nombre">{p.nombre}</span>
-                                        </button>
-                                    </li>
-                                ))
-                                : logos.map((m) => (
-                                    <li>
-                                        <button type="button" class="vitrina-logo" data-tec={m.t} aria-label={m.t}>
-                                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                                <path d={m.path ?? ''} />
-                                            </svg>
-                                        </button>
-                                    </li>
-                                ))}
-                        </ul>
-                    </div>
-                    <button type="button" class="vitrina-flecha siguiente" data-paso="1" aria-label={`${t.siguiente}: ${b.etiqueta}`} tabindex="-1">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-                    </button>
-                </section>
-            ))
-        }
+        <section class="vitrina-fila vitrina-proyectos" aria-label={etiqueta}>
+            <button type="button" class="vitrina-flecha previa" data-paso="-1" aria-label={`${t.anterior}: ${etiqueta}`} tabindex="-1">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+            <div class="vitrina-banda">
+                <ul class="vitrina-pista">
+                    {proyectos.map(({ p, i, img, vertical, video }) => (
+                        <li>
+                            <button type="button" class:list={['vitrina-tarjeta', vertical && 'con-vertical']} data-i={i}>
+                                <span class:list={['vitrina-img', !img && 'sin-img']}>
+                                    {img ? (
+                                        <picture>
+                                            {vertical && <source media="(max-width: 40rem)" srcset={vertical.src} width={vertical.attributes.width} height={vertical.attributes.height} />}
+                                            <img src={img.src} width={img.attributes.width} height={img.attributes.height} alt="" loading="lazy" decoding="async" />
+                                        </picture>
+                                    ) : (
+                                        <span class="inicial" aria-hidden="true">{p.nombre.slice(0, 1)}</span>
+                                    )}
+                                    {video && <video src={video} muted loop playsinline preload="none" aria-hidden="true" />}
+                                </span>
+                                <span class="vitrina-nombre">{p.nombre}</span>
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+            <button type="button" class="vitrina-flecha siguiente" data-paso="1" aria-label={`${t.siguiente}: ${etiqueta}`} tabindex="-1">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+        </section>
     </div>
 </div>
+<aside class="inicio-lado" aria-hidden="true">
+    <dl class="datos">
+        {datos.map((d) => (
+            <div>
+                <dt class:list={['dato-valor', d.clase]}>{d.valor}</dt>
+                <dd>{d.texto}</dd>
+            </div>
+        ))}
+    </dl>
+    <Calendario />
+</aside>

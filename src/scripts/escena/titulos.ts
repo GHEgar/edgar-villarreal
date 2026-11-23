@@ -1,8 +1,6 @@
 const TITULOS: Record<string, string> = {
     top: '#titulo-proyectos',
-    bottom: '#titulo-stack',
     left: '#titulo-trayectoria',
-    right: '#titulo-quien',
 };
 
 export function iniciarTitulos(escena: HTMLElement) {

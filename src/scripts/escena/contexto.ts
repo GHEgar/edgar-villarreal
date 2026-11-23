@@ -27,8 +27,10 @@ export interface Contexto {
     siguienteFondo: (x: number, y: number) => string;
     fondoSiguiente: () => string;
     fondoActual: () => string;
-    siguientePolvo: (x: number, y: number) => string;
+    siguientePolvo: (x: number, y: number, fijar: boolean) => string;
     polvoSiguiente: () => string;
+    polvoFijo: () => boolean;
+    soltarPolvo: () => void;
     jalarCuerda: () => boolean;
 }
 
@@ -44,6 +46,8 @@ export function crearContexto(escena: HTMLElement): Contexto {
         fondoActual: () => '',
         siguientePolvo: () => '',
         polvoSiguiente: () => '',
+        polvoFijo: () => false,
+        soltarPolvo: () => {},
         jalarCuerda: () => false,
     };
 }

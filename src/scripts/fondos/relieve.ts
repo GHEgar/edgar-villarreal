@@ -13,6 +13,7 @@ const HOLGURA = 170;
 const ALZA: Record<Fuente['tipo'], number> = {
     flecha: cfg.alzaFlecha,
     impacto: cfg.alzaImpacto,
+    huella: cfg.alzaHuella,
 };
 
 export function crearRelieve(tinta: Tinta, empuje: Empuje): Fondo {

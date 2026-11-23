@@ -18,16 +18,15 @@ const actual = idioma === 'es' ? 'MX' : 'US';
 const fecha = new Intl.DateTimeFormat(t.lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<div class="acciones-cabecera" data-plegados="0">
-    <button type="button" class="accion ajustes" aria-expanded="false" aria-label={t.ajustes} data-tip={t.ajustes}>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 6h9" class="parte" pathLength="1" /><circle cx="16" cy="6" r="2" class="parte" pathLength="1" />
-            <path d="M4 12h3M11 12h9" class="parte" pathLength="1" /><circle cx="9" cy="12" r="2" class="parte" pathLength="1" />
-            <path d="M4 18h11" class="parte" pathLength="1" /><circle cx="18" cy="18" r="2" class="parte" pathLength="1" />
-        </svg>
+<div class="acciones-cabecera">
+    <button type="button" class="accion redes" aria-controls="perfiles" aria-expanded="false" aria-label={t.redes} data-tip={t.redes}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="compartir"><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1" /></svg>
+        <span class="ciclo-redes" aria-hidden="true">
+            {perfiles.map((p) => (p.icono ? <svg viewBox="0 0 24 24" set:html={p.icono} /> : <Fragment set:html={renderIcon(mail, { size: 24, stroke: 1.75 })} />))}
+        </span>
     </button>
-    <button type="button" class="accion redes" aria-controls="perfiles" aria-label={t.redes} data-tip={t.redes}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1" /></svg>
+    <button type="button" class="accion contenido" data-orden="5" aria-pressed="false" aria-label={t.ocultarContenido} data-tip={t.ocultarContenido} data-ocultar={t.ocultarContenido} data-mostrar={t.mostrarContenido}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="3" /><path class="tachado" d="M4 20 20 4" pathLength="1" /></svg>
     </button>
     <button type="button" class="accion control tema" data-orden="0"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button>
     <button type="button" class="accion control fondo" data-orden="1">
@@ -43,8 +42,8 @@ const fecha = new Intl.DateTimeFormat(t.lang, { day: 'numeric', month: 'short', 
 </div>
 <nav class="perfiles" id="perfiles" aria-label={t.redes}>
     {
-        perfiles.map((p, i) => (
-            <a href={p.url} style={`--i: ${i}`} aria-label={p.nombre} data-tip={p.nombre} target={p.externo ? '_blank' : undefined} rel={p.externo ? 'noopener me' : undefined}>
+        perfiles.map((p) => (
+            <a href={p.url} aria-label={p.nombre} target={p.externo ? '_blank' : undefined} rel={p.externo ? 'noopener me' : undefined}>
                 {p.icono ? <svg viewBox="0 0 24 24" aria-hidden="true" set:html={p.icono} /> : <Fragment set:html={renderIcon(mail, { size: 24, stroke: 1.75 })} />}
                 <span class="nombre-red" aria-hidden="true">{p.nombre}</span>
             </a>
@@ -54,6 +53,7 @@ const fecha = new Intl.DateTimeFormat(t.lang, { day: 'numeric', month: 'short', 
 <a class="atribucion" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Guadalajara · © OpenStreetMap</a>
 <div class="firma">
     <button type="button" class="version" aria-haspopup="dialog" aria-label={t.verNovedades} title={t.novedades}>v{version}</button>
+    <span class="fondo-nombre" aria-hidden="true"></span>
 </div>
 <dialog class="novedades" aria-labelledby="titulo-novedades">
     <button type="button" class="cerrar-modal cerrar-novedades" aria-label={t.cerrar}>

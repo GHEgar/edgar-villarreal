@@ -9,6 +9,20 @@ interface Novedad {
 
 const novedades: Novedad[] = [
     {
+        version: '0.21.0',
+        fecha: '2026-11-23',
+        es: [
+            'Proyectos en tarjetas, con la constelación y las tecnologías como vistas opcionales.',
+            'Acerca de vive en el inicio: avatar, calendario y descripción completa entran con el scroll; el menú queda en cuatro secciones.',
+            'Botón para ocultar el contenido y ver solo el fondo.',
+        ],
+        en: [
+            'Projects as cards, with the constellation and the stack as optional views.',
+            'About now lives on the home page: avatar, calendar and the full description arrive on scroll; the menu has four sections.',
+            'A button to hide the content and see only the background.',
+        ],
+    },
+    {
         version: '0.20.0',
         fecha: '2026-11-20',
         es: [

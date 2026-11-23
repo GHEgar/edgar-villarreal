@@ -1,10 +1,11 @@
 import { iniciarCampo } from '../campo';
 import { iniciarEventos } from '../eventos';
-import { iniciarAvatar } from './avatar';
 import { iniciarColorNavegador } from './color-navegador';
 import { crearContexto } from './contexto';
 import { iniciarEnlace } from './enlace';
 import { iniciarEntrada } from './entrada';
+import { iniciarInicio } from './inicio';
+import { iniciarCicloRedes } from './redes';
 import { iniciarNavegacion } from './navegacion';
 import { iniciarSecciones } from './secciones';
 import { iniciarTema } from './tema';
@@ -34,13 +35,16 @@ if (escena) {
     ctx.siguienteFondo = (x, y) => campoApi?.siguienteFondo(x, y) ?? '';
     ctx.fondoSiguiente = () => campoApi?.fondoSiguiente() ?? '';
     ctx.fondoActual = () => campoApi?.fondoActual() ?? '';
-    ctx.siguientePolvo = (x, y) => campoApi?.siguientePolvo(x, y) ?? '';
+    ctx.siguientePolvo = (x, y, fijar) => campoApi?.siguientePolvo(x, y, fijar) ?? '';
     ctx.polvoSiguiente = () => campoApi?.polvoSiguiente() ?? '';
+    ctx.polvoFijo = () => campoApi?.polvoFijo() ?? false;
+    ctx.soltarPolvo = () => campoApi?.soltarPolvo();
     iniciarTramos(ctx);
     iniciarNavegacion(ctx);
     iniciarSecciones(escena);
     iniciarEnlace(ctx);
     iniciarTitulos(escena);
     iniciarVitrina(escena);
-    iniciarAvatar();
+    iniciarInicio(escena);
+    iniciarCicloRedes(escena);
 }

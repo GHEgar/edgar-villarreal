@@ -1,0 +1,79 @@
+---
+import { grupoDe, idiomaDe, ui } from '../data/idioma';
+import { proyectos } from '../data/proyectos';
+import { corto, detalles, teselas, total } from '../data/secciones/mosaico';
+import { stackPlano } from '../data/stack';
+
+const idioma = idiomaDe(Astro.url);
+const t = ui[idioma];
+const detallesIdioma = Object.fromEntries(Object.entries(detalles).map(([k, d]) => [k, { ...d, grupo: grupoDe(idioma, d.grupo) }]));
+const logos = import.meta.glob<string>('../assets/ia/*.svg', { eager: true, query: '?url', import: 'default' });
+const logo = (nombre: string | null) => (nombre ? logos[`../assets/ia/${nombre}.svg`] : undefined);
+const archivos = import.meta.glob<string>('../assets/tec/*.{svg,png}', { eager: true, query: '?url', import: 'default' });
+const archivo = (nombre: string | null) => (nombre ? archivos[`../assets/tec/${nombre}`] : undefined);
+
+const enStack = new Set(stackPlano.map((s) => s.tec));
+const huerfanas = proyectos.flatMap((p) => p.tecnologias.filter((t) => !enStack.has(t)).map((t) => `${p.nombre}: ${t}`));
+if (huerfanas.length) throw new Error(`Tecnologías fuera del stack: ${huerfanas.join(', ')}`);
+---
+
+<div class="teselado" data-modo-vista="tecnologias">
+    <ul class="mosaico-stack" aria-label={t.mosaico}>
+        {
+            teselas.map((m) => (
+                <li
+                    class:list={['tesela', `t${m.tam}`, `g${m.grupo}`, m.u || m.ia ? null : 'cero', m.contraste, m.ia && 'ia', m.polo && 'polo']}
+                    style={m.color ? `--marca: ${m.color}` : undefined}
+                    data-tec={m.t}
+                    tabindex="0"
+                    aria-label={m.ia ? `${m.t}, ${t.deIa(m.tipo ?? t.herramienta)}` : `${m.t}, ${t.deProyectos(m.u, total)}`}
+                >
+                    {m.logo ? (
+                        <span class:list={['logo-ia', m.invertir && 'invertir']} aria-hidden="true">
+                            <img src={logo(m.logo)} alt="" class:list={[m.logoOscuro && 'solo-claro']} loading="lazy" decoding="async" />
+                            {m.logoOscuro && <img src={logo(m.logoOscuro)} alt="" class="solo-oscuro" loading="lazy" decoding="async" />}
+                        </span>
+                    ) : m.archivo ? (
+                        <span class="logo-ia logo-tec" aria-hidden="true">
+                            <img src={archivo(m.archivo)} alt="" loading="lazy" decoding="async" />
+                        </span>
+                    ) : m.path ? (
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d={m.path} />
+                        </svg>
+                    ) : (
+                        <span class="monograma" aria-hidden="true">
+                            <span class="largo">{m.monograma}</span>
+                            <span class="corto">{corto(m.monograma)}</span>
+                        </span>
+                    )}
+                    {m.primera && (
+                        <small class="grupo" aria-hidden="true">
+                            <span class="largo">{grupoDe(idioma, m.nombreGrupo)}</span>
+                            <span class="corto">{t.gruposCortos[m.nombreGrupo] ?? grupoDe(idioma, m.nombreGrupo)}</span>
+                        </small>
+                    )}
+                </li>
+            ))
+        }
+    </ul>
+    <div class="detalle-tesela modal" role="dialog" aria-labelledby="detalle-nombre" hidden>
+        <button type="button" class="cerrar-modal" aria-label={t.cerrarDetalle}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+        <div class="cabeza">
+            <span class="logo" aria-hidden="true"></span>
+            <div>
+                <h3 id="detalle-nombre"></h3>
+                <span class="grupo-detalle"></span>
+            </div>
+        </div>
+        <div class="uso">
+            <b class="cifra">0</b>
+            <span>{t.deTotal(total)}</span>
+            <span class="barra" aria-hidden="true"><i></i></span>
+        </div>
+        <ul class="usan"></ul>
+    </div>
+    <script type="application/json" id="datos-mosaico" set:html={JSON.stringify(detallesIdioma)} />
+</div>

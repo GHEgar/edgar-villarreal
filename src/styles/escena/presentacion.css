@@ -13,8 +13,9 @@
 }
 
 .presentacion-rol {
-    max-height: calc((1 - var(--abre, 0)) * 1.4em);
-    overflow: hidden;
+    grid-area: 2 / 1;
+    align-self: start;
+    pointer-events: none;
     font: 400 1.05rem / 1.2 var(--font-display);
     opacity: calc((1 - var(--abre, 0) * 4) * 0.75);
 }

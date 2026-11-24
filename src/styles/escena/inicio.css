@@ -22,6 +22,11 @@
     flex: none;
 }
 
+.inicio-cabeza,
+.inicio > .presentacion {
+    translate: 0 calc((1 - var(--abre, 0)) * var(--hueco-abre, 0px));
+}
+
 .inicio-cabeza {
     display: flex;
     align-items: flex-end;
@@ -50,9 +55,9 @@
 }
 
 .inicio > .presentacion {
-    display: flex;
+    display: grid;
     flex: 0 1 auto;
-    flex-direction: column;
+    grid-template-rows: auto minmax(0, 1fr);
     gap: 0.4rem;
     max-width: min(56vw, 60rem);
     min-height: 0;
@@ -68,6 +73,7 @@
 }
 
 .presentacion > .presentacion-texto {
+    grid-area: 2 / 1;
     display: flex;
     flex: 0 1 auto;
     flex-direction: column;
@@ -79,7 +85,9 @@
     min-height: 0;
     margin: 0;
     overflow-y: auto;
+    clip-path: inset(0 0 calc((1 - var(--abre, 0)) * var(--hueco-abre, 0px)) 0);
     color: var(--color-muted);
+    opacity: var(--abre, 0);
     font: 400 0.95rem / 1.55 var(--font-display);
     text-wrap: pretty;
     scrollbar-width: none;
@@ -285,7 +293,7 @@
 
 @media (max-width: 40rem) {
     .inicio {
-        --hueco-lado: calc(var(--tira, 0) * (var(--lado-ancho, 5.2rem) + 0.75rem));
+        --hueco-lado: calc(var(--lado-ancho, 5.2rem) + 0.75rem);
         top: 0.6rem;
     }
 
@@ -339,7 +347,7 @@
     .inicio > .presentacion {
         align-self: stretch;
         max-width: none;
-        flex-grow: var(--abre, 0);
+        flex-grow: 1;
         padding-right: calc(var(--orilla-x) + var(--hueco-lado));
     }
 
@@ -355,7 +363,7 @@
 
     .inicio-lado {
         top: 0.6rem;
-        bottom: calc(var(--orilla) + 1.15rem + var(--vitrina-chica) + (var(--vitrina-grande) - var(--vitrina-chica)) * var(--vitrina-k, 0));
+        bottom: calc(var(--orilla) + 1.15rem + var(--vitrina-grande));
     }
 
     .inicio-lado .calendario {

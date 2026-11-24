@@ -13,6 +13,8 @@ export function iniciarInicio(escena: HTMLElement) {
     const avatar = portada.querySelector<HTMLElement>('.inicio-avatar');
     const presentacion = portada.querySelector<HTMLElement>('.presentacion');
     const mas = portada.querySelector<HTMLElement>('.presentacion-mas');
+    const rol = portada.querySelector<HTMLElement>('.presentacion-rol');
+    const cuerpo = portada.querySelector<HTMLElement>('.presentacion-texto');
     const banda = portada.querySelector<HTMLElement>('.vitrina-proyectos .vitrina-banda');
     const calendario = crearCalendario(escena);
     const lado = portada.querySelector<HTMLElement>('.inicio-lado');
@@ -20,6 +22,10 @@ export function iniciarInicio(escena: HTMLElement) {
     const movil = window.matchMedia('(max-width: 40rem)');
     const reposo = () => (parseFloat(getComputedStyle(tramoInicio).getPropertyValue('--reposo-inicio')) || 0) * portada.offsetHeight;
     const orilla = () => parseFloat(getComputedStyle(portada).getPropertyValue('--orilla')) * 16 || 16;
+
+    const holgura = () => {
+        inicio?.style.setProperty('--hueco-abre', `${Math.max(0, (cuerpo?.offsetHeight ?? 0) - (rol?.offsetHeight ?? 0))}px`);
+    };
 
     const medir = () => {
         const dias = figura?.querySelector<HTMLElement>('.dias');
@@ -47,7 +53,6 @@ export function iniciarInicio(escena: HTMLElement) {
 
     let previo = -1;
     let cuadro = 0;
-    let ladoAbajo = -1;
     const nombre = portada.querySelector<HTMLElement>('.presentacion-nombre');
     const ajustarNombre = () => {
         if (!nombre || !presentacion) return;
@@ -92,13 +97,6 @@ export function iniciarInicio(escena: HTMLElement) {
         avatar.style.clipPath = `polygon(${puntos.join(', ')})`;
     };
 
-    const abrir = (k: number) => {
-        if (!mas) return;
-        mas.style.maxHeight = k >= 1 ? '' : `${Math.ceil(mas.scrollHeight * k)}px`;
-        mas.style.opacity = k.toFixed(3);
-        bordes.check();
-    };
-
     const pintar = () => {
         cuadro = 0;
         const recorrido = tramoInicio.offsetHeight - portada.offsetHeight - reposo();
@@ -111,19 +109,8 @@ export function iniciarInicio(escena: HTMLElement) {
         escena.toggleAttribute('data-calendario', tira > 0.05 && p < 1.01);
         calendario.colorear(tramo(p, 0.3, 0.95));
         const abre = asomado ? 1 : suave(tramo(p, 0.2, 0.8));
-        presentacion?.style.setProperty('--abre', abre.toFixed(3));
-        abrir(abre);
-        const crece = suave(tramo(p, 0.45, 0.85));
-        portada.style.setProperty('--vitrina-k', crece.toFixed(3));
-        portada.style.setProperty('--vitrina-color', crece.toFixed(3));
-        const vitrina = portada.querySelector<HTMLElement>('.vitrina');
-        if (movil.matches && vitrina) {
-            if (Math.abs(crece - ladoAbajo) > 0.01) {
-                ladoAbajo = crece;
-                medir();
-            }
-            ajustarNombre();
-        }
+        inicio?.style.setProperty('--abre', abre.toFixed(3));
+        portada.toggleAttribute('data-color', p > 0.65);
         if (banda && p > 0 && !banda.matches(':hover')) banda.scrollLeft = tramo(p, 0.05, 1) * (banda.scrollWidth - banda.clientWidth);
     };
 
@@ -145,13 +132,16 @@ export function iniciarInicio(escena: HTMLElement) {
     window.addEventListener('resize', () => {
         previo = -1;
         medir();
+        holgura();
         pedir();
     });
     document.fonts?.ready.then(() => {
         medir();
+        holgura();
         previo = -1;
         pintar();
     });
     medir();
+    holgura();
     pintar();
 }

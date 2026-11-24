@@ -9,6 +9,12 @@ interface Novedad {
 
 const novedades: Novedad[] = [
     {
+        version: '0.22.1',
+        fecha: '2026-11-24',
+        es: ['Inicio más estable y ligero al hacer scroll: nada se recorre mientras aparece la descripción.'],
+        en: ['Steadier, lighter home screen on scroll: nothing jumps while the description appears.'],
+    },
+    {
         version: '0.22.0',
         fecha: '2026-11-23',
         es: [

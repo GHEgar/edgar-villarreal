@@ -5,6 +5,14 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.22.1] - 2026-11-24
+
+### Corregido
+
+- Inicio: la animación por scroll ya no mueve el layout (CLS de 0,48 a 0 en escritorio y de 0,60 a 0
+  en celular). La descripción se revela con `translate`, `opacity` y `clip-path`; las tarjetas de la
+  vitrina tienen tamaño fijo y toman color en un solo paso.
+
 ## [0.22.0] - 2026-11-23
 
 ### Agregado

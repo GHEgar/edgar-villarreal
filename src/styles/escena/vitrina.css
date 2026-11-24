@@ -27,16 +27,8 @@
 .vitrina {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    --vitrina-min: min(var(--vitrina-ancho, 56vw), calc(var(--vitrina-chica) * 1.6 * 2.333 + 2 * var(--orilla)));
     gap: 0.95rem;
-    width: calc(var(--vitrina-min) + (var(--vitrina-ancho, min(56vw, 60rem)) - var(--vitrina-min)) * var(--vitrina-k, 0));
-    transition: width 380ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (hover: hover) and (min-width: 40.01rem) {
-    .vitrina:has(.vitrina-banda:hover) {
-        --vitrina-k: 1;
-    }
+    width: var(--vitrina-ancho, min(56vw, 60rem));
 }
 
 .vitrina-fila {
@@ -68,44 +60,32 @@
 }
 
 .vitrina-tarjeta {
-    --k: var(--vitrina-k, 0);
     width: auto;
 }
 
-.vitrina-tarjeta:is(:hover, :focus-visible) {
-    --k: 1;
-}
-
 .vitrina-tarjeta .cubierta-img {
-    height: calc(var(--vitrina-chica) + (var(--vitrina-grande) - var(--vitrina-chica)) * var(--k));
+    height: var(--vitrina-grande);
     aspect-ratio: 16 / 10;
-    transition: height 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.vitrina {
-    --vitrina-chica: clamp(6rem, 17vh, 10.5rem);
+.portada {
     --vitrina-grande: clamp(9rem, 27vh, 16rem);
 }
 
 .vitrina-tarjeta .cubierta-img img {
-    filter: grayscale(calc(1 - var(--vitrina-color, 0)));
+    filter: grayscale(1);
     transition:
         filter 380ms ease,
         scale 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.vitrina-tarjeta .cubierta-texto {
-    gap: calc(0.3rem * var(--k));
-    padding: 0.45rem 0.85rem 0.5rem;
+[data-color] .vitrina-tarjeta .cubierta-img img {
+    filter: grayscale(0);
 }
 
-.vitrina-tarjeta :is(.cubierta-linea, .cubierta-tec) {
-    max-height: calc(var(--k) * 3rem);
-    overflow: hidden;
-    opacity: calc(var(--k) * 2 - 1);
-    transition:
-        max-height 380ms cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 300ms ease;
+.vitrina-tarjeta .cubierta-texto {
+    gap: 0.3rem;
+    padding: 0.45rem 0.85rem 0.5rem;
 }
 
 .vitrina-tarjeta .cubierta-nombre {
@@ -218,9 +198,7 @@
         scroll-snap-align: start;
     }
 
-    .portada,
-    .vitrina {
-        --vitrina-chica: 7.5rem;
+    .portada {
         --vitrina-grande: 11rem;
     }
 

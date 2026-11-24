@@ -4,9 +4,14 @@ import { iniciarColorNavegador } from './color-navegador';
 import { crearContexto } from './contexto';
 import { iniciarEnlace } from './enlace';
 import { iniciarEntrada } from './entrada';
+import { iniciarAviso } from './aviso';
+import { iniciarCarrusel } from './carrusel';
+import { iniciarFuera } from './fuera';
+import { iniciarHojas } from './hojas';
 import { iniciarInicio } from './inicio';
 import { iniciarCicloRedes } from './redes';
 import { iniciarNavegacion } from './navegacion';
+import { iniciarSalida } from './salida';
 import { iniciarSecciones } from './secciones';
 import { iniciarTema } from './tema';
 import { iniciarTitulos } from './titulos';
@@ -37,6 +42,7 @@ if (escena) {
     ctx.fondoActual = () => campoApi?.fondoActual() ?? '';
     ctx.siguientePolvo = (x, y, fijar) => campoApi?.siguientePolvo(x, y, fijar) ?? '';
     ctx.polvoSiguiente = () => campoApi?.polvoSiguiente() ?? '';
+    ctx.polvoActual = () => campoApi?.polvoActual() ?? '';
     ctx.polvoFijo = () => campoApi?.polvoFijo() ?? false;
     ctx.soltarPolvo = () => campoApi?.soltarPolvo();
     iniciarTramos(ctx);
@@ -47,4 +53,9 @@ if (escena) {
     iniciarVitrina(escena);
     iniciarInicio(escena);
     iniciarCicloRedes(escena);
+    iniciarHojas(escena);
+    iniciarFuera(escena);
+    iniciarAviso(escena);
+    iniciarCarrusel(escena);
+    iniciarSalida(escena);
 }

@@ -1,0 +1,383 @@
+.minimizar-hoja {
+    display: none;
+}
+
+@media (max-width: 40rem) {
+    #escena :is(.modal, .eco-panel) > :is(.minimizar-hoja, .cerrar-modal, .cerrar-eco-movil) {
+        position: sticky;
+        z-index: 2;
+        top: var(--arriba, 0.2rem);
+        right: auto;
+        display: grid;
+        place-items: center;
+        justify-self: end;
+        grid-area: 1 / 1;
+        width: 2.4rem;
+        height: 2.4rem;
+        margin: var(--arriba, 0.2rem) -0.5rem -3rem 0;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: none;
+        color: var(--color-ink);
+        cursor: pointer;
+    }
+
+    #escena :is(.modal, .eco-panel) > .minimizar-hoja {
+        margin-right: 2rem;
+    }
+
+    #escena .modal > :is(.minimizar-hoja, .cerrar-modal) {
+        --arriba: 0.65rem;
+    }
+
+    #escena .detalle-tesela > :is(.minimizar-hoja, .cerrar-modal) {
+        --arriba: 1.9rem;
+    }
+
+    #escena :is(.modal, .eco-panel) > :is(.minimizar-hoja, .cerrar-modal, .cerrar-eco-movil) svg {
+        width: 1.35rem;
+        height: 1.35rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .minimizar-hoja svg {
+        transition: rotate 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    [data-min] > .minimizar-hoja svg {
+        rotate: 180deg;
+    }
+
+    #escena :is(.eco-panel > .eco-ficha, .fichas > .ficha, .detalle-puesto > .pila-detalle, .detalle-tesela > .cabeza) {
+        grid-area: 1 / 1;
+    }
+
+    #escena .modal :is(.ficha, .pila-detalle) > h3 {
+        order: -2;
+    }
+
+    #escena .modal :is(.ficha, .pila-detalle) > .serie {
+        order: -1;
+    }
+
+    #escena .lamina .eco-ficha > h3 {
+        order: -2;
+        top: 0;
+        padding: 0.66rem 4.6rem 0.3rem 0;
+    }
+
+    #escena .lamina .eco-ficha > .serie {
+        position: static;
+        background: transparent;
+        order: -1;
+        min-height: 0;
+        padding-right: 0;
+    }
+
+    .modal :is(h3, .cabeza) {
+        padding-right: 4.6rem;
+    }
+
+    .lamina .eco-panel .eco-caso .plegar {
+        width: 1.15rem;
+        height: 1.15rem;
+        margin-right: 0.2rem;
+    }
+
+    .lamina .eco-panel .caso > :is(.jugar-caso, .reiniciar-caso) {
+        width: 2.4rem;
+        height: 2.4rem;
+    }
+
+    .lamina .eco-panel .caso > .jugar-caso {
+        right: 1.6rem;
+    }
+
+    .lamina .eco-panel .caso > .reiniciar-caso {
+        right: 4rem;
+    }
+
+    .lamina .eco-panel .caso > :is(.jugar-caso, .reiniciar-caso) svg {
+        width: 1.2rem;
+        height: 1.2rem;
+    }
+
+    .lamina.reproduciendo .eco-panel[data-min] .pasos:not(:has(li.actual)) {
+        display: none;
+    }
+
+    .lamina.reproduciendo .eco-panel[data-min] .eco-caso,
+    .lamina.reproduciendo .eco-panel[data-min] .grupo-casos {
+        padding-bottom: 0;
+        margin-bottom: 0;
+    }
+
+    .lamina .eco-panel .eco-caso summary .nombre {
+        flex: 1 1 auto;
+        padding-right: 5.2rem;
+    }
+
+    .lamina.constelacion.reproduciendo[data-vista='ecosistema'] .eco-panel {
+        padding-top: 0;
+    }
+
+    .lamina.reproduciendo .eco-panel .caso > :is(.jugar-caso, .reiniciar-caso) {
+        top: 0.2rem;
+    }
+
+    .lamina.reproduciendo .eco-panel .caso > .jugar-caso {
+        right: 4.4rem;
+    }
+
+    .lamina.reproduciendo .eco-panel .caso > .reiniciar-caso {
+        right: 6.8rem;
+    }
+
+    .lamina.reproduciendo .eco-panel .eco-caso summary {
+        min-height: 2.8rem;
+        padding-block: 0;
+    }
+
+    .lamina.reproduciendo .eco-panel .eco-caso summary .nombre {
+        padding-right: 9.4rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .eco-casos .leyenda-pulsos {
+        position: static;
+        justify-content: flex-start;
+        max-width: none;
+        padding-top: 0.3rem;
+    }
+
+    .eco-casos .leyenda-pulsos:not(.visible),
+    .eco-panel[data-min] .leyenda-pulsos {
+        display: none;
+    }
+
+    :is(.modal, .lamina.constelacion[data-vista='ecosistema'] .eco-panel)[data-min] {
+        max-height: 4.6rem;
+        overflow: hidden;
+        cursor: pointer;
+        transition: max-height 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lamina.constelacion.reproduciendo[data-vista='ecosistema'] .eco-panel[data-min] {
+        max-height: 11rem;
+    }
+
+    .modal[data-min] {
+        max-height: 4.1rem;
+    }
+
+    .lamina.constelacion:not(.reproduciendo)[data-vista='ecosistema'] .eco-panel[data-min] {
+        max-height: 3.4rem;
+    }
+
+    .lamina:not(.reproduciendo) .eco-panel[data-min] .eco-ficha .serie,
+    .modal[data-min] .serie {
+        display: none;
+    }
+
+    .lamina.reproduciendo .eco-panel[data-min] .pasos li:not(.actual),
+    .lamina.reproduciendo .eco-panel .plegar {
+        display: none;
+    }
+
+    .lamina.reproduciendo .eco-panel[data-min] .pasos {
+        margin-top: 0;
+    }
+
+    .lamina.reproduciendo .eco-panel[data-min] .pasos {
+        padding-left: 0;
+        list-style-position: inside;
+    }
+
+    .lamina.reproduciendo .eco-panel[data-min] .pasos li.actual {
+        height: calc(2 * 1.35em);
+        overflow: hidden;
+        animation: paso-entra 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .escenario:has(> .lamina[data-vista='ecosistema']:not(.sin-panel)) .eco-paso {
+        display: none;
+    }
+}
+
+@media (max-width: 40rem) and (prefers-reduced-motion: reduce) {
+    .minimizar-hoja svg,
+    :is(.modal, .eco-panel)[data-min] {
+        transition: none;
+    }
+
+    .lamina.reproduciendo .eco-panel[data-min] .pasos li.actual {
+        animation: none;
+    }
+}
+
+.tramo[data-fuera] svg * {
+    animation-play-state: paused !important;
+}
+
+@media (hover: none) {
+    #escena[data-desplazando] .eco * {
+        animation-play-state: paused !important;
+    }
+
+    .cubierta:not(.sin-img) .cubierta-texto {
+        background: color-mix(in srgb, var(--color-surface) 86%, transparent);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+:root {
+    --vidrio: color-mix(in srgb, var(--color-secundario) 8%, color-mix(in srgb, var(--color-surface) 80%, transparent));
+}
+
+@media (max-width: 40rem) {
+    #escena :is(.modal, .lamina.constelacion[data-vista='ecosistema'] .eco-panel, .perfiles),
+    #escena:not([data-seccion='center']) .acciones-cabecera {
+        border: 0;
+        background: var(--vidrio);
+        box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 18%, transparent);
+        -webkit-backdrop-filter: blur(24px) saturate(1.5);
+        backdrop-filter: blur(24px) saturate(1.5);
+    }
+
+    #escena .modal.detalle-tesela {
+        background: color-mix(in oklch, oklch(0.24 0.02 var(--h)) 82%, transparent);
+    }
+
+    :root[data-theme='light'] #escena .modal.detalle-tesela {
+        background: color-mix(in oklch, oklch(0.975 0.018 var(--h)) 82%, transparent);
+    }
+
+    #escena .modal :is(h3, .cabeza),
+    #escena .lamina .eco-ficha > h3 {
+        background: transparent;
+    }
+}
+
+@media (max-width: 40rem) {
+    #escena[data-desplazado] .modal,
+    #escena[data-desplazado] .lamina.constelacion[data-vista='ecosistema'] .eco-panel {
+        bottom: var(--pie);
+    }
+
+    #escena[data-desplazado]:has(.ficha:not([hidden]), .detalle-puesto:not([hidden]), .detalle-tesela:not([hidden]), .lamina[data-vista='ecosistema']:not(.sin-panel) .eco-panel) .isla-grupo {
+        --union: 0.9rem;
+        position: relative;
+        border-radius: 0 0 calc(var(--isla-pie) / 2) calc(var(--isla-pie) / 2);
+        box-shadow: none;
+    }
+
+    #escena[data-desplazado]:has(.ficha:not([hidden]), .detalle-puesto:not([hidden]), .detalle-tesela:not([hidden]), .lamina[data-vista='ecosistema']:not(.sin-panel) .eco-panel) .isla-grupo::before,
+    #escena[data-desplazado]:has(.ficha:not([hidden]), .detalle-puesto:not([hidden]), .detalle-tesela:not([hidden]), .lamina[data-vista='ecosistema']:not(.sin-panel) .eco-panel) .isla-grupo::after {
+        position: absolute;
+        top: 0;
+        width: var(--union);
+        height: var(--union);
+        background: var(--vidrio);
+        content: '';
+        -webkit-backdrop-filter: blur(24px) saturate(1.5);
+        backdrop-filter: blur(24px) saturate(1.5);
+        pointer-events: none;
+    }
+
+    #escena[data-desplazado]:has(.ficha:not([hidden]), .detalle-puesto:not([hidden]), .detalle-tesela:not([hidden]), .lamina[data-vista='ecosistema']:not(.sin-panel) .eco-panel) .isla-grupo::before {
+        right: 100%;
+        -webkit-mask: radial-gradient(circle at 0 100%, transparent calc(var(--union) - 0.5px), #000 var(--union));
+        mask: radial-gradient(circle at 0 100%, transparent calc(var(--union) - 0.5px), #000 var(--union));
+    }
+
+    #escena[data-desplazado]:has(.ficha:not([hidden]), .detalle-puesto:not([hidden]), .detalle-tesela:not([hidden]), .lamina[data-vista='ecosistema']:not(.sin-panel) .eco-panel) .isla-grupo::after {
+        left: 100%;
+        -webkit-mask: radial-gradient(circle at 100% 100%, transparent calc(var(--union) - 0.5px), #000 var(--union));
+        mask: radial-gradient(circle at 100% 100%, transparent calc(var(--union) - 0.5px), #000 var(--union));
+    }
+}
+
+.salida {
+    width: min(22rem, calc(100vw - 2rem));
+    margin: auto;
+    padding: 1.3rem 1.3rem 1.1rem;
+    border: 0;
+    border-radius: 22px;
+    background: var(--vidrio);
+    color: var(--color-ink);
+    -webkit-backdrop-filter: blur(24px) saturate(1.5);
+    backdrop-filter: blur(24px) saturate(1.5);
+}
+
+.salida::backdrop {
+    background: color-mix(in srgb, var(--color-ink) 18%, transparent);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+
+.salida[open] {
+    animation: salida-entra 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.salida-texto {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+}
+
+.salida-url {
+    margin: 0.2rem 0 1rem;
+    font: 600 1.1rem / 1.2 var(--font-display);
+    overflow-wrap: anywhere;
+}
+
+.salida-botones {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.salida-botones button {
+    height: 2.6rem;
+    border: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-ink) 7%, transparent);
+    color: var(--color-ink);
+    font: 500 0.88rem var(--font-display);
+    cursor: pointer;
+}
+
+.salida-botones .salida-nueva {
+    background: var(--cv-fondo);
+    color: #fff;
+}
+
+.salida-botones .salida-cancelar {
+    background: none;
+    color: var(--color-muted);
+}
+
+.salida-botones button:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+@keyframes salida-entra {
+    from {
+        opacity: 0;
+        translate: 0 0.8rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .salida[open] {
+        animation: none;
+    }
+}

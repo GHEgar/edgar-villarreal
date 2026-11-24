@@ -48,6 +48,9 @@ export function iniciarControles(ctx: Contexto) {
         polvo?.toggleAttribute('data-fijo', polvoFijo);
         rotular(tema, ctx.etiquetaTema());
         const actual = tr(ctx.fondoActual());
+        tema?.setAttribute('data-etiqueta', ctx.etiquetaTema());
+        fondo?.setAttribute('data-etiqueta', `${enIngles() ? 'Background' : 'Fondo'}: ${actual}`);
+        polvo?.setAttribute('data-etiqueta', `${enIngles() ? 'Particles' : 'Partículas'}: ${tr(ctx.polvoActual())}`);
         rotular(fondo, enIngles()
             ? `Background: ${actual} · ${fijo ? 'pinned. Click: next · Hold: automatic' : 'automatic. Click: next and pin · Hold: restart'}`
             : `Fondo: ${actual} · ${fijo ? 'fijo. Clic: siguiente · Mantener: automático' : 'automático. Clic: siguiente y fijar · Mantener: reiniciar'}`);
@@ -179,7 +182,9 @@ export function iniciarControles(ctx: Contexto) {
         raizHtml.toggleAttribute('data-sin-contenido', !visible);
         contenido?.setAttribute('aria-pressed', String(!visible));
         rotular(contenido, (visible ? contenido?.dataset.ocultar : contenido?.dataset.mostrar) ?? '');
+        contenido?.setAttribute('data-etiqueta', (visible ? contenido.dataset.solo : contenido.dataset.con) ?? '');
     };
+    verContenido(true);
     contenido?.addEventListener('click', (e) => {
         e.stopPropagation();
         verContenido(raizHtml.hasAttribute('data-sin-contenido'));

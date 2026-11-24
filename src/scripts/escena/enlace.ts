@@ -30,7 +30,8 @@ export function iniciarEnlace(ctx: Contexto) {
     const lamina = escena.querySelector<HTMLElement>('.lamina.constelacion');
     const pie = escena.querySelector<HTMLElement>('#contacto');
     const titulo = escena.querySelector<HTMLElement>('.cabecera-titulo');
-    const enPie = () => (pie?.getBoundingClientRect().top ?? Infinity) < window.innerHeight * 0.5;
+    let enPieAhora = false;
+    const enPie = () => enPieAhora;
 
     const actual = (): Clave | null => {
         const pos = escena.dataset.pos ?? 'center';
@@ -101,11 +102,11 @@ export function iniciarEnlace(ctx: Contexto) {
         escribir();
         new MutationObserver(escribir).observe(escena, { attributes: true, attributeFilter: ['data-pos'] });
         if (lamina) new MutationObserver(escribir).observe(lamina, { attributes: true, attributeFilter: ['data-vista'] });
-        let previo = enPie();
-        window.addEventListener('scroll', () => {
-            if (enPie() === previo) return;
-            previo = enPie();
+        if (pie) new IntersectionObserver(([e]) => {
+            const ahora = e.isIntersecting || e.boundingClientRect.top < 0;
+            if (ahora === enPieAhora) return;
+            enPieAhora = ahora;
             escribir();
-        }, { passive: true });
+        }, { rootMargin: '0px 0px -50% 0px' }).observe(pie);
     }, 600);
 }

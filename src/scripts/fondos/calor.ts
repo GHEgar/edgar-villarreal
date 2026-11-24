@@ -1,9 +1,11 @@
 import { calor as cfg } from '../../config/fondos';
+import type { Rejilla } from './tipos';
 
 export interface Calor {
     en: (x: number, y: number) => number;
     maximo: () => number;
     caja: () => [number, number, number, number] | null;
+    rejilla: () => Rejilla;
 }
 
 export function crearCalor() {
@@ -73,6 +75,6 @@ export function crearCalor() {
         caja = caja ? [Math.min(caja[0], b[0]), Math.min(caja[1], b[1]), Math.max(caja[2], b[2]), Math.max(caja[3], b[3])] : b;
     };
 
-    const lectura: Calor = { en, maximo: () => tope, caja: () => caja };
+    const lectura: Calor = { en, maximo: () => tope, caja: () => caja, rejilla: () => ({ cols, filas, celda: cfg.celda, celdas }) };
     return { dimensionar, enfriar, sumar, lectura };
 }

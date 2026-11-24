@@ -8,7 +8,7 @@ import { gauss, limpiar, type Fondo, type Fuente, type Lienzo, type Tinta } from
 const TRAMOS = 4;
 const CPU_PASO = 1 / 12;
 
-export function crearViento(tinta: Tinta, empuje: Empuje): Fondo {
+export function crearViento(tinta: Tinta, empuje: Empuje, calor: Calor): Fondo {
     const ruido = crearRuido();
     const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
     const gpu = crearVientoGl({ tabla: ruido.tabla, pasos: cfg.pasos, paso: cfg.paso, escala: cfg.escala, deriva: cfg.deriva, grosor: cfg.grosor * 1.4 });
@@ -76,7 +76,7 @@ export function crearViento(tinta: Tinta, empuje: Empuje): Fondo {
     const dibujar = (l: Lienzo, t: number, fuentes: Fuente[]) => {
         if (gpu) {
             limpiar(l);
-            gpu.dibujar(t, l.w, l.h, l.dpr, rgb(), cfg.opacidad, fuentes.filter((f) => f.tipo === 'brisa' || f.tipo === 'rafaga').flatMap((f) => [f.x, f.y, f.r, f.tipo === 'rafaga' ? -f.k : f.k]), rgb(tinta.acento));
+            gpu.dibujar(t, l.w, l.h, l.dpr, rgb(), cfg.opacidad, fuentes.filter((f) => f.tipo === 'brisa' || f.tipo === 'rafaga').flatMap((f) => [f.x, f.y, f.r, f.tipo === 'rafaga' ? -f.k : f.k]), rgb(tinta.acento), calor.maximo() > 0.005 ? calor.rejilla() : null);
             l.ctx.drawImage(gpu.canvas, 0, 0, l.w, l.h);
             empuje.despejar(l.ctx);
             return;
@@ -152,6 +152,7 @@ export function crearViento(tinta: Tinta, empuje: Empuje): Fondo {
         empuja: true,
         retocarBanda: (l, fuentes) => (gpu ? dibujar(l, performance.now() / 1000, fuentes) : trazar(l)),
         sopla: true,
+        calienta: true,
         respira: false,
         ocupado: () => !quieto.matches && !document.hidden,
         preparar,

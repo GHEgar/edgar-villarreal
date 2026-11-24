@@ -845,3 +845,27 @@
         display: none;
     }
 }
+
+.capa-viajeros {
+    position: absolute;
+    z-index: 1;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.viajero-html {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+}
+
+.viajero-html > svg {
+    display: block;
+    overflow: visible;
+}
+
+.viajero-html .viajero .marca {
+    scale: 1.05;
+}

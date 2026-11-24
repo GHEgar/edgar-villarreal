@@ -56,7 +56,7 @@ export const COMPRESIONES = [1.24, 1.12, 1, 0.92, 0.84];
 
 const altoMovilDe = (f: number) => ECO.movilAlto - Math.round(455 * (1 - f));
 
-export const ECO = { y0: -14, ancho: 1200, alto: 550, movilY0: -12, movilAncho: 400, movilAlto: 600 };
+export const ECO = { y0: -14, ancho: 1200, alto: 550, movilY0: 12, movilAncho: 400, movilAlto: 600 };
 
 const poligono = (lados: number, r: number, giro: number) =>
     `M${Array.from({ length: lados }, (_, k) => {
@@ -72,15 +72,15 @@ const figura = (c: Componente) => {
 };
 
 const SALIDA = '<circle r="7" class="aura"/><path d="M0 0V-13M-3 -10L0 -13L3 -10" class="flecha"/>' +
-    '<circle r="1.6" class="envio"/><circle r="3" class="nucleo"/>';
+    '<path d="M0 0V-20" pathLength="1" class="envio"/><circle r="3" class="nucleo"/>';
 
 const ABIERTA = '<circle r="7" class="aura"/><path d="M0 -5V-14M-3 -11L0 -14L3 -11" class="flecha sube"/>' +
     '<path d="M0 3V12M-3 9L0 12L3 9" class="flecha baja"/><circle r="3" class="nucleo"/>';
 
-const escudo = (x: number, y: number, [titulo, l1, l2, aria]: string[]) => `<g class="waf" tabindex="0" role="note" aria-label="${aria}">` +
-    `<rect x="${x - 10}" y="${y - 10}" width="130" height="20" class="waf-zona"/>` +
+const escudo = (x: number, y: number, [titulo, l1, l2, aria]: string[], zona = 130, tip = -8) => `<g class="waf" tabindex="0" role="note" aria-label="${aria}">` +
+    `<rect x="${x - 10}" y="${y - 10}" width="${zona}" height="20" class="waf-zona"/>` +
     `<g transform="translate(${x} ${y}) scale(0.5)"><path d="M0 -12L10 -8V0C10 7 5 11 0 13C-5 11 -10 7 -10 0V-8Z"/><path d="M-4 0L-1 3L5 -4" class="palomita"/></g>` +
-    `<g class="waf-tip" transform="translate(${x - 8} ${y + 14})"><rect width="236" height="46" rx="6"/>` +
+    `<g class="waf-tip" transform="translate(${x + tip} ${y + 14})"><rect width="236" height="46" rx="6"/>` +
     `<text x="10" y="17" class="waf-tip-titulo">${titulo}</text><text x="10" y="32">${l1}</text><text x="10" y="42">${l2}</text></g></g>`;
 
 const nivel = (c: Capa) => capas.findIndex((k) => k.id === c);
@@ -101,7 +101,7 @@ function plano(base: Plano, movil: boolean, L: Local, f = 1) {
         const entrada = k.id === 'entrada';
         return `<g class="eco-capa" style="--n:${nivel(k.id)}"><path class="banda" d="M24 ${y}H1176"/>` +
             `<text class="capa-etq" x="${entrada ? 42 : 24}" y="${y - 12}">${k.nombre.toUpperCase()}${entrada ? '<tspan class="waf-etq" dx="6">WAF</tspan>' : ''}</text></g>`;
-    }).join('') : `<g class="eco-capa" style="--n:0"><text class="capa-etq" x="34" y="17.5"><tspan class="waf-etq">WAF</tspan></text></g>`;
+    }).join('') : '';
     const pre = `${movil ? 'm' : 'a'}${Math.round(f * 100)}`;
     const cajas = L.maquinas.map((m, i) => {
         const [x, y, w, h] = caja(m.miembros.map(punto), p.pad);
@@ -140,7 +140,11 @@ function plano(base: Plano, movil: boolean, L: Local, f = 1) {
     }).join('');
     const marcador = `<defs><marker id="flecha-${pre}" viewBox="0 0 8 8" refX="${movil ? 17.5 : 15}" refY="4" markerWidth="${movil ? 5 : 7}" markerHeight="${movil ? 5 : 7}" markerUnits="userSpaceOnUse" orient="auto">` +
         `<path d="M0 0L8 4L0 8Z" class="punta"/></marker>`;
-    const waf = p.capas ? escudo(30, BANDAS.entrada - 15.5, L.waf) : escudo(22, 14, L.waf);
+    const borde = L.maquinas.find((m) => m.id === 'vm-borde');
+    const [bx, by] = borde ? caja(borde.miembros.map(punto), p.pad) : [22, 14];
+    const waf = p.capas
+        ? escudo(30, BANDAS.entrada - 15.5, L.waf)
+        : `${escudo(bx + 44, by + 9, L.waf, 44, -150)}<text class="capa-etq waf-movil" x="${f1(bx + 50)}" y="${f1(by + 12)}"><tspan class="waf-etq">WAF</tspan></text>`;
     const ICONOS_CAPA: Record<string, string> = {
         aplicaciones: 'M-6 -5H6V5H-6ZM-6 -2H6',
         plataforma: 'M0 -6L5.2 -3V3L0 6L-5.2 3V-3Z',

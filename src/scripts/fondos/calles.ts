@@ -3,6 +3,9 @@ import type { Calor } from './calor';
 import { limpiar, type Fondo, type Lienzo, type Tinta } from './tipos';
 
 const TRAMOS = 4;
+const ONDA = 2.4;
+const BANDA = 14;
+const ESTELA = 2.4;
 
 interface Datos {
     ancho: number;
@@ -53,6 +56,9 @@ export function crearCalles(tinta: Tinta, avisar: () => void): Fondo {
     let vias: Via[] = [];
     let mayores = new Path2D();
     let menores = new Path2D();
+    let ondas: Array<{ x: number; y: number; t0: number; alcance: number }> = [];
+    let anchoVista = 0;
+    let altoVista = 0;
 
     const trazo = (p: Path2D, v: Via) => {
         p.moveTo(v.puntos[0] ?? 0, v.puntos[1] ?? 0);
@@ -60,6 +66,8 @@ export function crearCalles(tinta: Tinta, avisar: () => void): Fondo {
     };
 
     const ajustar = (l: Lienzo) => {
+        anchoVista = l.w;
+        altoVista = l.h;
         if (!datos) return;
         const [jx0, jy0, jx1, jy1] = datos.interes ?? [0, 0, datos.ancho, datos.alto];
         const [ix0, iy0, ix1, iy1] = [jy0, datos.ancho - jx1, jy1, datos.ancho - jx0];
@@ -121,6 +129,54 @@ export function crearCalles(tinta: Tinta, avisar: () => void): Fondo {
         ctx.restore();
     };
 
+    const sobre = (ctx: CanvasRenderingContext2D, t: number) => {
+        ondas = ondas.filter((o) => t - o.t0 < ONDA);
+        if (!ondas.length || !vias.length) return;
+        const tramos = Array.from({ length: TRAMOS }, () => new Path2D());
+        for (const o of ondas) {
+            const q = (t - o.t0) / ONDA;
+            const r = o.alcance * (1 - (1 - q) ** 1.5);
+            const vida = (1 - q) ** 1.4;
+            const fuera = r + BANDA * 2;
+            const dentro = r - BANDA * ESTELA * 2;
+            for (const v of vias) {
+                const [x0, y0, x1, y1] = v.caja;
+                const cx = Math.max(x0, Math.min(o.x, x1));
+                const cy = Math.max(y0, Math.min(o.y, y1));
+                const lejos = Math.max(Math.hypot(x0 - o.x, y0 - o.y), Math.hypot(x1 - o.x, y0 - o.y), Math.hypot(x0 - o.x, y1 - o.y), Math.hypot(x1 - o.x, y1 - o.y));
+                if (Math.hypot(cx - o.x, cy - o.y) > fuera || lejos < dentro) continue;
+                const p = v.puntos;
+                for (let i = 2; i < p.length; i += 2) {
+                    const ax = p[i - 2] ?? 0;
+                    const ay = p[i - 1] ?? 0;
+                    const bx = p[i] ?? 0;
+                    const by = p[i + 1] ?? 0;
+                    const u = (Math.hypot((ax + bx) / 2 - o.x, (ay + by) / 2 - o.y) - r) / BANDA;
+                    const k = vida * Math.exp(-((u < 0 ? u / ESTELA : u) ** 2));
+                    if (k < 0.06) continue;
+                    const tramo = tramos[Math.min(TRAMOS - 1, Math.floor(k * TRAMOS))];
+                    tramo?.moveTo(ax, ay);
+                    tramo?.lineTo(bx, by);
+                }
+            }
+        }
+        ctx.save();
+        ctx.strokeStyle = tinta.acento;
+        ctx.lineCap = 'round';
+        tramos.forEach((p, k) => {
+            ctx.globalAlpha = Math.min(1, cfg.opacidadCalor * 1.6 * ((k + 1) / TRAMOS));
+            ctx.lineWidth = cfg.grosorMayor * (1 + (k + 1) / TRAMOS);
+            ctx.stroke(p);
+        });
+        ctx.restore();
+    };
+
+    const onda = (x: number, y: number, t: number) => {
+        const alcance = Math.max(Math.hypot(x, y), Math.hypot(anchoVista - x, y), Math.hypot(x, altoVista - y), Math.hypot(anchoVista - x, altoVista - y));
+        ondas.push({ x, y, t0: t, alcance });
+        if (ondas.length > 3) ondas.shift();
+    };
+
     const preparar = (l: Lienzo) => {
         if (datos) {
             ajustar(l);
@@ -149,5 +205,8 @@ export function crearCalles(tinta: Tinta, avisar: () => void): Fondo {
             dibujar(l);
         },
         resaltar,
+        onda,
+        sobre,
+        ocupado: () => ondas.length > 0,
     };
 }

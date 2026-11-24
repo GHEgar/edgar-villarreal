@@ -9,6 +9,12 @@ const videos = import.meta.glob<string>('../assets/videos/*.webm', { query: '?ur
 const deCarpeta = <T,>(archivos: Record<string, T>, nombre: string) =>
     Object.entries(archivos).find(([ruta]) => ruta.split('/').pop()?.replace(/\.[^.]+$/, '') === slugDe(nombre))?.[1];
 
+const favicons = import.meta.glob<string>('../assets/favicons/*', { query: '?url', import: 'default', eager: true });
+
+export const faviconDe = (nombre: string) => deCarpeta(favicons, nombre);
+
+export const videoDe = (nombre: string) => deCarpeta(videos, nombre);
+
 export const tieneCaptura = (nombre: string) => Boolean(deCarpeta(medios, nombre));
 
 const optimizar = async (src: ImageMetadata | undefined, width: number) => (src ? await getImage({ src, width, format: 'webp' }) : null);

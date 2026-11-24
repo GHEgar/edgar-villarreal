@@ -49,5 +49,5 @@ export function iniciarVitrina(escena: HTMLElement) {
             }
         })
     );
-    escena.querySelectorAll<HTMLElement>('.cubierta:not(.sin-img)').forEach((c) => vista.observe(c));
+    escena.querySelectorAll<HTMLElement>('.cubierta:not(.sin-img), .medio-marco:has(video)').forEach((c) => vista.observe(c));
 }

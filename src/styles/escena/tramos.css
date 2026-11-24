@@ -34,13 +34,18 @@
 }
 
 @media (max-width: 40rem) {
-    .portada {
-        height: calc(var(--vista) + var(--pie));
+    #lienzo {
+        --vista-viva: calc(100dvh - var(--cabecera) - var(--pie));
     }
+
+    .portada {
+        height: calc(var(--vista-viva) + var(--pie));
+    }
+
 }
 
 .tramo {
-    --reposo: 0.9;
+    --reposo: 0.7;
     position: relative;
     height: calc(var(--vista) * (3 + var(--reposo)));
     margin-top: calc(var(--vista) * 0.5);
@@ -55,7 +60,7 @@
 }
 
 .tramo.largo {
-    --reposo: 1.5;
+    --reposo: 1;
     height: calc(var(--vista) * (5 + var(--reposo)));
 }
 
@@ -348,29 +353,7 @@
     }
 
     .pie-sitio .arriba {
-        top: var(--orilla);
-        bottom: auto;
-        justify-content: center;
-        width: 2.75rem;
-        height: 2.75rem;
-        border: 1px solid var(--color-line);
-        border-radius: 50%;
-        background: color-mix(in srgb, var(--color-surface) 50%, transparent);
-        -webkit-backdrop-filter: blur(24px) saturate(1.5);
-        backdrop-filter: blur(24px) saturate(1.5);
-        font-size: 1.15rem;
-    }
-
-    .pie-sitio .arriba span {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-    }
-
-    :root[data-fondo='calles'] .pie-sitio .arriba {
-        translate: none;
+        display: none;
     }
 }
 
@@ -738,6 +721,7 @@
 
 @media (max-width: 40rem) {
     .escenario {
+        height: var(--vista-viva);
         padding-bottom: 0.9rem;
     }
 

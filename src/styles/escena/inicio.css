@@ -1,5 +1,5 @@
 .inicio-tramo {
-    --reposo-inicio: 2;
+    --reposo-inicio: 1.2;
     position: relative;
     height: calc(var(--vista) * (2.6 + var(--reposo-inicio)));
     margin-bottom: calc(var(--vista) * 0.6);
@@ -348,11 +348,13 @@
         align-self: stretch;
         max-width: none;
         flex-grow: 1;
-        padding-right: calc(var(--orilla-x) + var(--hueco-lado));
+        padding-right: var(--orilla-x);
+        container-type: inline-size;
     }
 
     .presentacion > .presentacion-texto {
         flex-grow: 1;
+        padding-right: calc(var(--lado-ancho, 5.2rem) + 0.75rem);
     }
 
     .presentacion-mas {

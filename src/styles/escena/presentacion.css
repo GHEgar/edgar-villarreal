@@ -1,7 +1,8 @@
 .presentacion-nombre {
     font: 500 1.75rem / 1.1 var(--font-display);
     letter-spacing: -0.01em;
-    color: var(--color-principal);
+    color: var(--color-secundario);
+    transition: color var(--cambio-tinta);
 }
 
 .presentacion-nombre.abreviado .segundo > span {
@@ -27,7 +28,7 @@
     }
 
     .presentacion-nombre {
-        font-size: var(--nombre-fuente, 1.2rem);
+        font-size: var(--nombre-fuente, min(30px, calc((100cqi - var(--hueco-lado, 0px)) * var(--nombre-k, 0.06))));
         white-space: nowrap;
     }
 

@@ -11,10 +11,9 @@ export function iniciarInicio(escena: HTMLElement) {
     if (!tramoInicio || !portada) return;
     const inicio = portada.querySelector<HTMLElement>('.inicio');
     const avatar = portada.querySelector<HTMLElement>('.inicio-avatar');
-    const presentacion = portada.querySelector<HTMLElement>('.presentacion');
-    const mas = portada.querySelector<HTMLElement>('.presentacion-mas');
     const rol = portada.querySelector<HTMLElement>('.presentacion-rol');
     const cuerpo = portada.querySelector<HTMLElement>('.presentacion-texto');
+    const mas = portada.querySelector<HTMLElement>('.presentacion-mas');
     const banda = portada.querySelector<HTMLElement>('.vitrina-proyectos .vitrina-banda');
     const calendario = crearCalendario(escena);
     const lado = portada.querySelector<HTMLElement>('.inicio-lado');
@@ -22,10 +21,6 @@ export function iniciarInicio(escena: HTMLElement) {
     const movil = window.matchMedia('(max-width: 40rem)');
     const reposo = () => (parseFloat(getComputedStyle(tramoInicio).getPropertyValue('--reposo-inicio')) || 0) * portada.offsetHeight;
     const orilla = () => parseFloat(getComputedStyle(portada).getPropertyValue('--orilla')) * 16 || 16;
-
-    const holgura = () => {
-        inicio?.style.setProperty('--hueco-abre', `${Math.max(0, (cuerpo?.offsetHeight ?? 0) - (rol?.offsetHeight ?? 0))}px`);
-    };
 
     const medir = () => {
         const dias = figura?.querySelector<HTMLElement>('.dias');
@@ -55,14 +50,13 @@ export function iniciarInicio(escena: HTMLElement) {
     let cuadro = 0;
     const nombre = portada.querySelector<HTMLElement>('.presentacion-nombre');
     const ajustarNombre = () => {
-        if (!nombre || !presentacion) return;
-        const estilo = getComputedStyle(presentacion);
-        const libre = presentacion.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight);
+        if (!nombre) return;
         nombre.style.setProperty('--nombre-fuente', '20px');
         const rango = document.createRange();
         rango.selectNodeContents(nombre);
         const ancho = rango.getBoundingClientRect().width;
-        if (ancho > 0 && libre > 0) nombre.style.setProperty('--nombre-fuente', `${Math.min(30, (20 * libre) / ancho).toFixed(2)}px`);
+        nombre.style.removeProperty('--nombre-fuente');
+        if (ancho > 0) nombre.style.setProperty('--nombre-k', (20 / ancho).toFixed(5));
     };
     let asomado = false;
     const raton = window.matchMedia('(hover: hover)');
@@ -97,10 +91,18 @@ export function iniciarInicio(escena: HTMLElement) {
         avatar.style.clipPath = `polygon(${puntos.join(', ')})`;
     };
 
+    let recorrido = 0;
+    let arranque = 0;
+    let cerca = true;
+    const ubicar = () => {
+        inicio?.style.setProperty('--hueco-abre', `${Math.max(0, (cuerpo?.offsetHeight ?? 0) - (rol?.offsetHeight ?? 0))}px`);
+        recorrido = tramoInicio.offsetHeight - portada.offsetHeight - reposo();
+        arranque = tramoInicio.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(portada).top) || 0);
+    };
+
     const pintar = () => {
         cuadro = 0;
-        const recorrido = tramoInicio.offsetHeight - portada.offsetHeight - reposo();
-        const p = recorrido > 0 ? Math.max(0, Math.min(1, (portada.getBoundingClientRect().top - tramoInicio.getBoundingClientRect().top) / recorrido)) : 1;
+        const p = recorrido > 0 ? Math.max(0, Math.min(1, (window.scrollY - arranque) / recorrido)) : 1;
         if (p === previo) return;
         previo = p;
         iris(suave(tramo(p, 0.15, 0.5)));
@@ -115,8 +117,13 @@ export function iniciarInicio(escena: HTMLElement) {
     };
 
     const pedir = () => {
-        cuadro ||= window.requestAnimationFrame(pintar);
+        if (cerca || previo !== 1) cuadro ||= window.requestAnimationFrame(pintar);
     };
+
+    new IntersectionObserver(([e]) => {
+        cerca = Boolean(e?.isIntersecting);
+        pedir();
+    }).observe(tramoInicio);
 
     escena.querySelectorAll<HTMLElement>('.dato').forEach((d) =>
         d.addEventListener('click', (e) => {
@@ -132,16 +139,16 @@ export function iniciarInicio(escena: HTMLElement) {
     window.addEventListener('resize', () => {
         previo = -1;
         medir();
-        holgura();
+        ubicar();
         pedir();
     });
     document.fonts?.ready.then(() => {
         medir();
-        holgura();
+        ubicar();
         previo = -1;
         pintar();
     });
     medir();
-    holgura();
+    ubicar();
     pintar();
 }

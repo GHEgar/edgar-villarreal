@@ -3,6 +3,7 @@ import { idiomaDe, ui } from '../data/idioma';
 import { seccionDe } from '../data/rumbos';
 import { folder, play, renderIcon } from 'tesela';
 import { proyectosDe } from '../data/proyectos';
+import { faviconDe, videoDe } from '../data/capturas';
 import { ALTO, ANCHO, aristas, libre, libreMovil, MOVIL_ALTO, MOVIL_ANCHO, svgConstelacion, svgConstelacionMovil, vecinosDe } from '../data/secciones/constelacion';
 import { simbolo } from '../data/simbolo';
 import { ECO, ecosistemaDe } from '../data/secciones/ecosistema';
@@ -104,10 +105,30 @@ const comunes = (i: number) => {
                                     {p.nombre}
                                 </h3>
                                 <p class="descripcion" set:html={enlazar(p.descripcion, p.nombre)} />
-                                {p.medio && <img class="medio" src={p.medio} alt={`${t.vistaDe} ${p.nombre}`} loading="lazy" decoding="async" />}
-                                {(p.demo || p.codigo) && (
+                                {p.medio && (
+                                    <span class:list={['medio-marco', !videoDe(p.nombre) && !p.medio.endsWith('.gif') && 'quieta']}>
+                                        <img class="medio" src={p.medio} alt={`${t.vistaDe} ${p.nombre}`} loading="lazy" decoding="async" />
+                                        {videoDe(p.nombre) && <video class="medio-video" src={videoDe(p.nombre)} muted loop playsinline preload="none" aria-hidden="true" />}
+                                    </span>
+                                )}
+                                {(p.demo || p.codigo || p.produccion !== undefined) && (
                                     <ul class="enlaces">
-                                        {p.demo && (
+                                        {p.produccion !== undefined && (
+                                            <li>
+                                                {p.demo ? (
+                                                    <a href={p.demo} target="_blank" rel="noopener" class="produccion">
+                                                        {faviconDe(p.nombre) ? <img src={faviconDe(p.nombre)} width="18" height="18" alt="" /> : <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-demo" /></svg>}
+                                                        {t.produccion}
+                                                    </a>
+                                                ) : (
+                                                    <span class="produccion">
+                                                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-demo" /></svg>
+                                                        {t.produccion}
+                                                    </span>
+                                                )}
+                                            </li>
+                                        )}
+                                        {p.demo && p.produccion === undefined && (
                                             <li>
                                                 <a href={p.demo} target="_blank" rel="noopener">
                                                     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-demo" /></svg>
@@ -176,8 +197,8 @@ const comunes = (i: number) => {
                                         </summary>
                                         <p class="descripcion">{c.resumen}</p>
                                         <ol class="pasos">
-                                            {c.pasos.map((x) => (
-                                                <li data-de={x.de} data-a={x.a} data-icono={x.icono} data-bloquea={x.bloquea ? '' : undefined} data-escala={x.escala ? '' : undefined} data-rafaga={x.rafaga} data-despliegue={x.despliegue} data-porcentaje={x.porcentaje} data-actor={x.actor} data-actor-nombre={x.actor ? eco.textos.actores[x.actor] : undefined}>{x.texto}</li>
+                                            {c.pasos.map((x, k) => (
+                                                <li value={k + 1} data-de={x.de} data-a={x.a} data-icono={x.icono} data-bloquea={x.bloquea ? '' : undefined} data-escala={x.escala ? '' : undefined} data-rafaga={x.rafaga} data-despliegue={x.despliegue} data-porcentaje={x.porcentaje} data-actor={x.actor} data-actor-nombre={x.actor ? eco.textos.actores[x.actor] : undefined}>{x.texto}</li>
                                             ))}
                                         </ol>
                                     </details>

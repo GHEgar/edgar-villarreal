@@ -5,6 +5,67 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.23.0] - 2026-11-24
+
+### Agregado
+
+- Celular: las hojas inferiores (Ecosistema, casos de uso, fichas de Proyectos y Trayectoria) se
+  minimizan sin cerrarse; un toque las vuelve a abrir. Con un caso sonando, la hoja minimizada
+  muestra el paso en curso y ese paso deja de ir arriba.
+- Celular: los cuatro botones de sección del menú van en una píldora de vidrio con el color
+  secundario; en Contacto el logo alterna con una flecha para volver arriba.
+- Celular: la hoja de ajustes rotula cada botón (ícono a la izquierda): ver solo el fondo, el color
+  de las partículas y la red que va pasando en el ciclo de redes.
+- Transición en el menú mientras una sección termina de fijarse: el botón de la siguiente se va
+  llenando (hexágono en celular, subrayado en escritorio) y dibuja su ícono en 3D mientras el
+  actual se descolora y vuelve a 2D; al salir del inicio el menú se construye botón por botón.
+- Proyectos: deslizar a los lados (dedo o trackpad) sobre una hilera la mueve 1:1 avanzando el
+  mismo scroll del parallax, con inercia; la hilera contraria responde en su sentido.
+- El nombre completo, el menú y el CV toman el color secundario de la tinta del polvo en turno y
+  cambian juntos con la misma transición; la tinta sigue al polvo también en rotación automática.
+- Las fichas de proyecto animan su imagen: video cuando lo hay y acercamiento lento si es fija.
+- Sello discreto «En producción» abajo a la derecha de las tarjetas de Mapalab, Portalito,
+  Imagescence y REPD público (en celular, «Prod» a la altura del título); al tocar la píldora de la
+  ficha, un diálogo pregunta si abrir el sitio en otra pestaña o en esta; en sus fichas es una píldora como Demo y Código, con el favicon del
+  sitio y enlace cuando hay dominio.
+- CV como botón con texto sobre el color secundario; en la hoja de ajustes de celular va primero,
+  sólido y en blanco.
+- Celular: hojas, ajustes y redes con el vidrio de la píldora del menú (sin borde y más opaco). Con
+  una hoja abierta, la hoja se pega a la píldora, que cuadra sus esquinas superiores y se une con
+  curvas cóncavas. La hoja de ajustes tiene ancho fijo.
+- Celular: al dar play a un caso de uso la hoja se minimiza sola, con repetir, pausa, expandir y
+  cerrar alineados y el paso en curso a dos líneas fijas; la leyenda de pulsos vive dentro de la
+  hoja expandida. Al salir de una sección se cierra su hoja.
+- Viento: el cursor deja rastro de calor (también en WebGL, con la rejilla de calor como textura).
+- Calles: el clic suelta un meteorito, una onda que corre una vez por todas las calles.
+
+### Cambiado
+
+- Celular: el escudo del WAF pasa a la caja de Borde y el diagrama sube para ocupar el espacio bajo
+  el título.
+- Colores secundarios de cada tinta sobrios y contrastados, de un tono distinto al de su polvo.
+- Celular: se quitó el botón de volver arriba del pie; el logo del menú cumple esa función.
+- El proyectil pasó de calles a ASCII, con su estela de polvo; ASCII ya no estalla al clic.
+- Reposo entre secciones más corto (inicio 1,2 vistas, Trayectoria 1, Proyectos 1, resto 0,7).
+- Celular: la píldora del menú cubre el alto del ícono elegido, tiene más vidrio y el logo ya no se
+  marca como elegido; la hoja de ajustes no tiene sombra.
+- Celular: en las hojas el título va primero, alineado con minimizar y cerrar, que miden lo mismo.
+- Celular: lienzos de fondo a densidad 1,5 como máximo, sin desenfoque bajo el texto de las
+  tarjetas y con las animaciones del ecosistema en pausa mientras se desplaza.
+- El nombre del inicio escala con unidades de contenedor y el calendario se encoge con `scale`:
+  ya no se mide el texto en cada cuadro.
+
+### Corregido
+
+- Celular: el inicio y los escenarios usan `dvh`; ya no queda un hueco bajo la vitrina al ocultarse
+  la barra del navegador, y ese cambio de alto ya no reubica el scroll.
+- Ecosistema: el latido y el envío de las puertas animaban `scale` y `translate` dentro del SVG y
+  forzaban un layout por cuadro aun en reposo; ahora son opacidad y `stroke-dashoffset`.
+- Casos de uso en celular: los pulsos viajan en una capa HTML encima del SVG, sin relayout del
+  diagrama en cada cuadro.
+- Lecturas de layout en cada evento de scroll (sección de contacto e inicio fuera de vista).
+- El botón de cerrar se encimaba con pausa en la hoja de casos de uso.
+
 ## [0.22.1] - 2026-11-24
 
 ### Corregido

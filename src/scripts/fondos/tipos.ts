@@ -10,6 +10,13 @@ export interface Fuente {
     tipo: TipoFuente;
 }
 
+export interface Rejilla {
+    cols: number;
+    filas: number;
+    celda: number;
+    celdas: Float32Array;
+}
+
 export interface Lienzo {
     ctx: CanvasRenderingContext2D;
     w: number;
@@ -33,6 +40,8 @@ export interface Fondo {
     calienta?: boolean;
     sopla?: boolean;
     estallido?: number;
+    onda?: (x: number, y: number, t: number) => void;
+    sobre?: (ctx: CanvasRenderingContext2D, t: number) => void;
     retocarBanda?: (l: Lienzo, fuentes: Fuente[]) => void;
     dormir?: () => void;
     preparar: (l: Lienzo, t: number, fuentes: Fuente[]) => void;

@@ -53,8 +53,7 @@ export function iniciarDisparo(ctx: Contexto) {
         const x = caja ? window.innerWidth + 200 : e.clientX;
         const y = caja ? caja.top + caja.height / 2 : e.clientY;
         const fondo = document.documentElement.dataset.fondo;
-        if (fondo === 'ascii' && !p) escena.dispatchEvent(new CustomEvent('campo:caida', { detail: { x, y } }));
-        if (fondo === 'calles') escena.dispatchEvent(new CustomEvent('campo:tiro', { detail: { x, y } }));
+        if (fondo === 'ascii') escena.dispatchEvent(new CustomEvent('campo:tiro', { detail: { x, y } }));
     });
 
     escena.addEventListener('pointercancel', () => {

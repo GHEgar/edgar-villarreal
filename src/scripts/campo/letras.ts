@@ -37,7 +37,7 @@ export function crearLetras(nombre: HTMLElement) {
     const tenir = () => {
         const hex = tonosPolvo[indice]?.color;
         tono = hex ? hexARgb(hex) : null;
-        document.documentElement.dataset.tinta = fijo ? (tonosPolvo[indice]?.tinta ?? 'grafito') : 'grafito';
+        document.documentElement.dataset.tinta = tonosPolvo[indice]?.tinta ?? 'grafito';
         if (hex) document.documentElement.style.setProperty('--tono-polvo', hex);
         else document.documentElement.style.removeProperty('--tono-polvo');
     };
@@ -103,6 +103,7 @@ export function crearLetras(nombre: HTMLElement) {
             tenir();
         },
         tono: () => tono,
+        tonoActual: () => tonosPolvo[indice]?.nombre ?? '',
         tonoSiguiente: () => tonosPolvo[(indice + 1) % tonosPolvo.length]?.nombre ?? '',
     };
 }

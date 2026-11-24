@@ -14,3 +14,7 @@ export const altoEstable = () => {
     alto = Math.max(window.innerHeight, sonda.offsetHeight);
     return alto;
 };
+
+const tactil = window.matchMedia('(pointer: coarse)');
+
+export const densidad = () => Math.min(window.devicePixelRatio || 1, tactil.matches ? 1.5 : 2);

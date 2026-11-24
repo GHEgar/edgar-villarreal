@@ -1,5 +1,6 @@
 ---
 import type { Proyecto } from '../data/proyectos';
+import { idiomaDe, ui } from '../data/idioma';
 import { icono } from '../data/stack';
 
 interface Captura {
@@ -26,6 +27,7 @@ const retraso = `--retraso: ${(-azar(5) * 9).toFixed(2)}s`;
 const patron = img
     ? []
     : Array.from({ length: 24 }, (_, k) => ({ path: tecs[k % Math.max(1, tecs.length)]?.path ?? '', x: (k % 6) * 22 + (Math.floor(k / 6) % 2) * 11, y: Math.floor(k / 6) * 20, giro: Math.round((azar(k + 7) - 0.5) * 40) }));
+const vivo = p.produccion !== undefined ? ui[idiomaDe(Astro.url)].produccion : null;
 const ancho = (c: Captura) => Number(c.attributes.width);
 const alto = (c: Captura) => Number(c.attributes.height);
 ---
@@ -52,6 +54,7 @@ const alto = (c: Captura) => Number(c.attributes.height);
         )
     }
     <span class="cubierta-texto">
+        {vivo && <span class="sello-vivo"><span class="largo">{vivo}</span><span class="corto" aria-hidden="true">Prod</span></span>}
         <span class="cubierta-nombre">{p.nombre}</span>
         <span class="cubierta-linea">{p.descripcion}</span>
         <span class="cubierta-tec" aria-hidden="true">

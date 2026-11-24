@@ -9,6 +9,24 @@ interface Novedad {
 
 const novedades: Novedad[] = [
     {
+        version: '0.23.0',
+        fecha: '2026-11-24',
+        es: [
+            'Celular: los paneles inferiores se minimizan sin cerrarse; en los casos de uso muestran el paso en curso.',
+            'Celular: menú con píldora de vidrio, ajustes con nombre y el logo como botón para volver arriba.',
+            'Animaciones más fluidas en celular y sin hueco bajo el inicio al ocultarse la barra del navegador.',
+            'El menú anuncia la siguiente sección mientras avanzas; calor del cursor en viento, meteorito en calles y proyectil en ASCII.',
+            'Sello «En producción» en los proyectos que ya están en uso y CV más visible.',
+        ],
+        en: [
+            'Mobile: bottom panels minimize without closing; use cases show the current step.',
+            'Mobile: glass pill menu, labeled settings and the logo as the back-to-top button.',
+            'Smoother animations on mobile and no gap under the home screen when the browser bar hides.',
+            'The menu announces the next section as you scroll; cursor heat on wind, a meteor on streets and the projectile on ASCII.',
+            '“In production” badge on projects already in use and a more visible CV.',
+        ],
+    },
+    {
         version: '0.22.1',
         fecha: '2026-11-24',
         es: ['Inicio más estable y ligero al hacer scroll: nada se recorre mientras aparece la descripción.'],

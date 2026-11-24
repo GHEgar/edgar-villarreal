@@ -30,49 +30,49 @@
 
 :root {
     --color-principal: #ffffff;
-    --color-secundario: #97a7b7;
+    --color-secundario: #a3b2c2;
     --color-detalle: #97a7b7;
 }
 
 :root[data-theme="light"] {
     --color-principal: #000000;
-    --color-secundario: #546577;
+    --color-secundario: #3a4a5c;
     --color-detalle: #546577;
 }
 
 :root[data-tinta="sepia"] {
     --color-principal: #e8dccc;
-    --color-secundario: #b6a98f;
+    --color-secundario: #9fbfd4;
     --color-detalle: #99b6c7;
 }
 
 :root[data-theme="light"][data-tinta="sepia"] {
     --color-principal: #6b3725;
-    --color-secundario: #716146;
+    --color-secundario: #25506a;
     --color-detalle: #2e686b;
 }
 
 :root[data-tinta="petroleo"] {
     --color-principal: #c2dee1;
-    --color-secundario: #a7a1b2;
+    --color-secundario: #d2a5b5;
     --color-detalle: #be98a9;
 }
 
 :root[data-theme="light"][data-tinta="petroleo"] {
     --color-principal: #184735;
-    --color-secundario: #666072;
+    --color-secundario: #6a3046;
     --color-detalle: #6f4561;
 }
 
 :root[data-tinta="indigo"] {
     --color-principal: #c5d0ef;
-    --color-secundario: #99b2a3;
+    --color-secundario: #bec59b;
     --color-detalle: #cdbc9a;
 }
 
 :root[data-theme="light"][data-tinta="indigo"] {
     --color-principal: #4d3054;
-    --color-secundario: #506b5b;
+    --color-secundario: #4d5628;
     --color-detalle: #5c6239;
 }
 

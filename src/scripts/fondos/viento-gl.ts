@@ -1,3 +1,5 @@
+import type { Rejilla } from './tipos';
+
 const VS = `#version 300 es
 precision highp float;
 precision highp int;
@@ -13,6 +15,8 @@ uniform float grosor;
 uniform float pasos;
 uniform vec4 fuentes[6];
 uniform int nf;
+uniform highp sampler2D calores;
+uniform vec3 rejilla;
 out float avance;
 out float calor;
 int P(int i) { return int(texelFetch(tabla, ivec2(i & 511, 0), 0).r); }
@@ -65,7 +69,11 @@ void main() {
         vec2 d = p - f.xy;
         calor = max(calor, exp(-dot(d, d) / (f.z * f.z * 0.25)) * min(1.0, -f.w * 0.5));
     }
-    vec2 q = p + vec2(-d.y, d.x) * vertice.y * grosor * (0.4 + 0.45 * avance * avance);
+    if (rejilla.z > 0.0) {
+        ivec2 c = clamp(ivec2(floor(p / rejilla.z + 0.5)), ivec2(0), ivec2(rejilla.xy) - 1);
+        calor = max(calor, min(1.0, texelFetch(calores, c, 0).r * 1.3));
+    }
+    vec2 q = p + vec2(-d.y, d.x) * vertice.y * grosor * (0.4 + 0.45 * avance * avance) * (1.0 + calor * 0.8);
     gl_Position = vec4((q / res * 2.0 - 1.0) * vec2(1.0, -1.0), 0.0, 1.0);
 }`;
 
@@ -77,14 +85,14 @@ in float avance;
 in float calor;
 out vec4 salida;
 void main() {
-    float a = mix(color.a, 0.6, calor) * (0.3 + 0.9 * avance * avance);
+    float a = mix(color.a, 0.85, calor) * (0.3 + 0.9 * avance * avance);
     salida = vec4(mix(color.rgb, acento, calor) * a, a);
 }`;
 
 export interface VientoGl {
     canvas: HTMLCanvasElement;
     semillas: (lista: Array<[number, number]>) => void;
-    dibujar: (t: number, w: number, h: number, dpr: number, rgb: [number, number, number], alfa: number, fuentes: number[], acento: [number, number, number]) => void;
+    dibujar: (t: number, w: number, h: number, dpr: number, rgb: [number, number, number], alfa: number, fuentes: number[], acento: [number, number, number], calor: Rejilla | null) => void;
 }
 
 interface Opciones {
@@ -150,9 +158,19 @@ export function crearVientoGl(o: Opciones): VientoGl | null {
     gl.vertexAttribPointer(aSemilla, 2, gl.FLOAT, false, 0, 0);
     gl.vertexAttribDivisor(aSemilla, 1);
 
+    const textura = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, textura);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, 1, 1, 0, gl.RED, gl.FLOAT, new Float32Array(1));
+    gl.activeTexture(gl.TEXTURE0);
+
     const u = (n: string) => gl.getUniformLocation(prog, n);
     const [uRes, uT, uColor, uFuentes, uNf, uAcento] = [u('res'), u('t'), u('color'), u('fuentes'), u('nf'), u('acento')];
     gl.uniform1i(u('tabla'), 0);
+    gl.uniform1i(u('calores'), 1);
+    const uRejilla = u('rejilla');
     gl.uniform1f(u('escala'), o.escala);
     gl.uniform1f(u('deriva'), o.deriva);
     gl.uniform1f(u('largo'), o.paso);
@@ -169,7 +187,7 @@ export function crearVientoGl(o: Opciones): VientoGl | null {
             gl.bindBuffer(gl.ARRAY_BUFFER, bSemillas);
             gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(lista.flat()), gl.STATIC_DRAW);
         },
-        dibujar: (t, w, h, dpr, rgb, alfa, fuentes, acento) => {
+        dibujar: (t, w, h, dpr, rgb, alfa, fuentes, acento, calor) => {
             const cw = Math.round(w * dpr);
             const ch = Math.round(h * dpr);
             if (canvas.width !== cw || canvas.height !== ch) {
@@ -187,6 +205,12 @@ export function crearVientoGl(o: Opciones): VientoGl | null {
             lista.set(fuentes.slice(0, 24));
             gl.uniform4fv(uFuentes, lista);
             gl.uniform1i(uNf, Math.min(6, fuentes.length / 4));
+            if (calor && calor.cols) {
+                gl.activeTexture(gl.TEXTURE1);
+                gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, calor.cols, calor.filas, 0, gl.RED, gl.FLOAT, calor.celdas);
+                gl.activeTexture(gl.TEXTURE0);
+                gl.uniform3f(uRejilla, calor.cols, calor.filas, calor.celda);
+            } else gl.uniform3f(uRejilla, 0, 0, 0);
             gl.bindVertexArray(vao);
             gl.drawElementsInstanced(gl.TRIANGLES, o.pasos * 6, gl.UNSIGNED_SHORT, 0, cuantas);
         },

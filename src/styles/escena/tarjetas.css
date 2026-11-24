@@ -1,5 +1,5 @@
 .tramo.etapas {
-    --reposo: 2;
+    --reposo: 1;
     height: calc(var(--vista) * (2 + var(--reposo)) + var(--desborde, 0px));
 }
 
@@ -59,6 +59,7 @@
     flex: 1.85 1 0;
     min-height: 0;
     overflow: clip;
+    touch-action: pan-y;
 }
 
 .tarjetas-carrusel.contrario {
@@ -203,7 +204,7 @@
 
     .tramo.etapas > .escenario {
         top: 0;
-        height: calc(var(--vista) + var(--cabecera));
+        height: calc(var(--vista-viva) + var(--cabecera));
         padding-top: var(--cabecera);
     }
 

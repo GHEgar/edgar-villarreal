@@ -1,4 +1,5 @@
 import type { Caja, Malla } from './fuentes';
+import { densidad } from '../pantalla';
 
 const ALCANCE = 80;
 const AMPLITUD = 17;
@@ -149,7 +150,7 @@ export function crearEmpuje(despertar: () => void): Empuje {
     };
 
     const crearMascara = () => {
-        const d = Math.min(window.devicePixelRatio || 1, 2);
+        const d = densidad();
         const lienzo = document.createElement('canvas');
         lienzo.width = Math.round(window.innerWidth * d);
         lienzo.height = Math.round(window.innerHeight * d);

@@ -9,6 +9,7 @@ import { crearRelieve } from './relieve';
 import type { Fondo, Fuente, Lienzo, Tinta } from './tipos';
 import { crearViento } from './viento';
 import { escucharToques } from './toques';
+import { densidad } from '../pantalla';
 
 const suavizar = (q: number) => 1 - (1 - q) ** 3;
 
@@ -29,7 +30,7 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
     };
     const fabricas = [
         () => crearRelieve(tinta, empuje),
-        () => crearViento(tinta, empuje),
+        () => crearViento(tinta, empuje, calor.lectura),
         () => crearCalles(tinta, avisar),
         () => crearAscii(tinta, empuje, despertar, habilitado),
     ];
@@ -58,7 +59,7 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
     const ptr = { x: 0, y: 0, t: -9, movido: false };
 
     const dimensionar = (l: Lienzo, ancho: number, altura: number, t: number) => {
-        const d = Math.min(window.devicePixelRatio || 1, 2);
+        const d = densidad();
         if (ancho === l.w && altura === l.h && d === l.dpr) return;
         l.w = ancho;
         l.h = altura;
@@ -190,6 +191,7 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
         if (revelando(t)) enmascarar(ctx, lienzo, (t - inicio) / duracion);
         else fundiendo = false;
         if (calor.lectura.maximo() > 0.005) fondo.resaltar?.(ctx, calor.lectura);
+        fondo.sobre?.(ctx, t);
     };
 
     const ocupado = (t: number) => {
@@ -251,6 +253,12 @@ export function crearFondos(despertar: () => void, habilitado: () => boolean) {
     };
 
     const alzar = (x: number, y: number) => {
+        if (fondo.onda && !reduce.matches && inicio >= 0) {
+            fondo.onda(x, y, performance.now() / 1000);
+            calor.sumar(x, y, 40, 1);
+            despertar();
+            return;
+        }
         if (fondo.sopla && !reduce.matches && inicio >= 0) {
             rafagas.push({ x, y, t0: performance.now() / 1000 });
             if (rafagas.length > 3) rafagas.shift();

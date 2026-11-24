@@ -19,13 +19,13 @@ const fecha = new Intl.DateTimeFormat(t.lang, { day: 'numeric', month: 'short', 
 ---
 
 <div class="acciones-cabecera">
-    <button type="button" class="accion redes" aria-controls="perfiles" aria-expanded="false" aria-label={t.redes} data-tip={t.redes}>
+    <button type="button" class="accion redes" aria-controls="perfiles" aria-expanded="false" aria-label={t.redes} data-tip={t.redes} data-etiqueta={t.redes}>
         <svg viewBox="0 0 24 24" aria-hidden="true" class="compartir"><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1" /></svg>
         <span class="ciclo-redes" aria-hidden="true">
             {perfiles.map((p) => (p.icono ? <svg viewBox="0 0 24 24" set:html={p.icono} /> : <Fragment set:html={renderIcon(mail, { size: 24, stroke: 1.75 })} />))}
         </span>
     </button>
-    <button type="button" class="accion contenido" data-orden="5" aria-pressed="false" aria-label={t.ocultarContenido} data-tip={t.ocultarContenido} data-ocultar={t.ocultarContenido} data-mostrar={t.mostrarContenido}>
+    <button type="button" class="accion contenido" data-orden="5" aria-pressed="false" aria-label={t.ocultarContenido} data-tip={t.ocultarContenido} data-ocultar={t.ocultarContenido} data-mostrar={t.mostrarContenido} data-solo={t.soloFondo} data-con={t.conContenido}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="3" /><path class="tachado" d="M4 20 20 4" pathLength="1" /></svg>
     </button>
     <button type="button" class="accion control tema" data-orden="0"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button>
@@ -33,11 +33,12 @@ const fecha = new Intl.DateTimeFormat(t.lang, { day: 'numeric', month: 'short', 
         <svg viewBox="0 0 24 24" aria-hidden="true"></svg>
     </button>
     <button type="button" class="accion control polvo" data-orden="2"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button>
-    <a class="accion idioma" data-orden="3" href={t.cambiar.ruta} hreflang={t.cambiar.hreflang} aria-label={t.cambiar.etiqueta} data-tip={t.cambiar.etiqueta}>
+    <a class="accion idioma" data-orden="3" href={t.cambiar.ruta} hreflang={t.cambiar.hreflang} aria-label={t.cambiar.etiqueta} data-tip={t.cambiar.etiqueta} data-etiqueta={t.cambiar.etiqueta}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2.5H19A2.5 2.5 0 0 1 21.5 5v13a2.5 2.5 0 0 1-2.5 2.5H7.5A2.5 2.5 0 0 1 5 18V17L2 15.8l3-2.4V5A2.5 2.5 0 0 1 7.5 2.5Z" /><text x="13.25" y="14.5" class="letras-icono grande">{actual}</text></svg>
     </a>
-    <a class="accion pdf" data-orden="4" href="/edgar-villarreal-cv.pdf" download="edgar-villarreal-cv.pdf" aria-label={t.descargarCv} data-tip={t.cvPdf}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5h7.5l5 5V19a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 19V5A2.5 2.5 0 0 1 7 2.5Z" /><text x="12" y="16" class="letras-icono grande flecha-pdf">CV</text></svg>
+    <a class="accion pdf" data-orden="4" href="/edgar-villarreal-cv.pdf" download="edgar-villarreal-cv.pdf" aria-label={t.descargarCv} data-tip={t.cvPdf} data-etiqueta={t.cvPdf}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="flecha-pdf" d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14" /></svg>
+        <span class="cv-texto" aria-hidden="true">CV</span>
     </a>
 </div>
 <nav class="perfiles" id="perfiles" aria-label={t.redes}>

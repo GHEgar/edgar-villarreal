@@ -15,14 +15,18 @@ export function iniciarCicloRedes(escena: HTMLElement) {
         { opacity: 1, transform: 'none', filter: 'blur(0px)' },
         { opacity: 0, transform: 'translateY(-35%) scale(0.7)', filter: 'blur(3px)' },
     ];
+    const nombres = Array.from(escena.querySelectorAll<HTMLElement>('.perfiles a')).map((a) => a.querySelector('.nombre-red')?.textContent ?? '');
+    const general = boton.dataset.etiqueta ?? '';
     const girar = async () => {
         if (boton.matches(':hover, :focus-visible') || boton.getAttribute('aria-expanded') === 'true') return;
         let actual: SVGElement = compartir;
-        for (const siguiente of [...iconos, compartir]) {
+        for (const [k, siguiente] of [...iconos, compartir].entries()) {
+            boton.dataset.etiqueta = nombres[k] || general;
             actual.animate(sale, { duration: PASO, easing: SUAVE, fill: 'forwards' });
             await siguiente.animate(entra, { duration: PASO, delay: PASO * 0.3, easing: SUAVE, fill: 'both' }).finished.catch(() => undefined);
             actual = siguiente;
         }
+        boton.dataset.etiqueta = general;
         [compartir, ...iconos].forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
     };
     const esperar = () => {

@@ -17,6 +17,12 @@ const EN: Record<string, string> = {
     'Cambiar a tema oscuro': 'Switch to dark theme',
     'Cambiar a tema claro': 'Switch to light theme',
     'por explorar': 'to explore',
+    Minimizar: 'Minimize',
+    'Vas a salir a': 'You are leaving for',
+    'Abrir en otra pestaña': 'Open in a new tab',
+    'Abrir aquí': 'Open here',
+    Cancelar: 'Cancel',
+    Expandir: 'Expand',
 };
 
 export const lang = () => document.documentElement.lang || 'es-MX';

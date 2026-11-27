@@ -5,6 +5,13 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.24.0] - 2026-11-27
+
+### Agregado
+
+- Ecosistema: caso «Servicio nuevo, credencial nueva» en el panel de casos: la bóveda crea la
+  credencial de base de un servicio nuevo, viaja cifrada por TLS y caduca sola.
+
 ## [0.23.1] - 2026-11-27
 
 ### Cambiado

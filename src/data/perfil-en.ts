@@ -1,7 +1,7 @@
 import type { Textos } from './perfil';
 
 export const textosEn: Textos = {
-    rol: 'Software Engineer (Full-Stack) | Forward Deployed Engineer | Geospatial Platforms (PostGIS, GeoServer) | Agentic AI · MCP · LLM | React · TypeScript · Python · FastAPI · Docker',
+    rol: 'Software Engineer (Full-Stack) | Agentic AI · MCP · LLM · RAG | Geospatial Platforms (PostGIS, GeoServer) | Forward Deployed Engineer | React · Python',
     rolBanner: 'Software Engineer',
     titulo: 'Edgar Villarreal — Software Engineer',
     descripcion:

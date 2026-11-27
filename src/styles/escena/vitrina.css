@@ -24,11 +24,25 @@
         visibility 0s 200ms;
 }
 
+@property --vit-h {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+}
+
 .vitrina {
+    --vit: max(var(--vit-p, 0), var(--vit-h));
+    --esc: calc(var(--min, 1) + (1 - var(--min, 1)) * var(--vit));
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0.95rem;
     width: var(--vitrina-ancho, min(56vw, 60rem));
+    margin-top: calc((var(--esc) - 1) * var(--alto-vit, 0px));
+    transition: --vit-h 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vitrina[data-expandida] {
+    --vit-h: 1;
 }
 
 .vitrina-fila {
@@ -53,10 +67,23 @@
     margin: 0;
     padding: 0.2rem 0;
     list-style: none;
+    transform-origin: left bottom;
+    scale: var(--esc);
+    will-change: scale;
 }
 
 .vitrina-proyectos .vitrina-banda {
+    max-width: min(100%, var(--recorte, 100%));
     mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+    transition: max-width 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-color] .vitrina-proyectos .vitrina-banda {
+    max-width: 100%;
+}
+
+.portada:not([data-color]) .vitrina-flecha {
+    display: none;
 }
 
 .vitrina-tarjeta {
@@ -68,23 +95,34 @@
     aspect-ratio: 16 / 10;
 }
 
+.vitrina-tarjeta :is(.cubierta-linea, .cubierta-tec) {
+    max-height: calc(max(0, var(--vit) - 0.4) * 6rem);
+    margin-top: 0;
+    overflow: hidden;
+    opacity: calc((var(--vit) - 0.4) * 2.5);
+}
+
 .portada {
     --vitrina-grande: clamp(9rem, 27vh, 16rem);
 }
 
-.vitrina-tarjeta .cubierta-img img {
+.vitrina-tarjeta .cubierta-img :is(img, video) {
     filter: grayscale(1);
     transition:
         filter 380ms ease,
         scale 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-color] .vitrina-tarjeta .cubierta-img img {
+[data-color] .vitrina-tarjeta .cubierta-img :is(img, video) {
     filter: grayscale(0);
 }
 
 .vitrina-tarjeta .cubierta-texto {
-    gap: 0.3rem;
+    right: auto;
+    width: calc(100% * var(--esc));
+    transform-origin: left bottom;
+    scale: calc(1 / var(--esc));
+    gap: calc(0.3rem * var(--vit));
     padding: 0.45rem 0.85rem 0.5rem;
 }
 

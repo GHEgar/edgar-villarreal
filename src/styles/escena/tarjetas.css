@@ -242,3 +242,9 @@
         padding-inline: 0.8rem;
     }
 }
+
+@media (max-width: 40rem) {
+    .tramo.etapas {
+        --reposo: 1.5;
+    }
+}

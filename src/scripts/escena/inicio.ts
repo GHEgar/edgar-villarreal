@@ -1,6 +1,7 @@
 import { createScrollEdges, edgeMask } from 'scroll-edges';
 import { crearCalendario } from './calendario';
 import { suave, tramo } from './curvas';
+import { flotante, nacer, recoger } from './modal';
 
 const HEX: Array<[number, number]> = [[0, -1], [0.866, -0.5], [0.866, 0.5], [0, 1], [-0.866, 0.5], [-0.866, -0.5]];
 const CARA: [number, number] = [46, 30];
@@ -12,9 +13,9 @@ export function iniciarInicio(escena: HTMLElement) {
     const inicio = portada.querySelector<HTMLElement>('.inicio');
     const avatar = portada.querySelector<HTMLElement>('.inicio-avatar');
     const rol = portada.querySelector<HTMLElement>('.presentacion-rol');
-    const cuerpo = portada.querySelector<HTMLElement>('.presentacion-texto');
     const mas = portada.querySelector<HTMLElement>('.presentacion-mas');
     const banda = portada.querySelector<HTMLElement>('.vitrina-proyectos .vitrina-banda');
+    const vitrina = portada.querySelector<HTMLElement>('.vitrina');
     const calendario = crearCalendario(escena);
     const lado = portada.querySelector<HTMLElement>('.inicio-lado');
     const figura = lado?.querySelector<HTMLElement>('.calendario');
@@ -59,6 +60,7 @@ export function iniciarInicio(escena: HTMLElement) {
         if (ancho > 0) nombre.style.setProperty('--nombre-k', (20 / ancho).toFixed(5));
     };
     let asomado = false;
+    let expandida = false;
     const raton = window.matchMedia('(hover: hover)');
     const texto = portada.querySelector<HTMLElement>('.presentacion-texto');
     const asomar = (si: boolean) => (e: PointerEvent) => {
@@ -69,6 +71,24 @@ export function iniciarInicio(escena: HTMLElement) {
     };
     texto?.addEventListener('pointerenter', asomar(true));
     texto?.addEventListener('pointerleave', asomar(false));
+    const expandir = (e: Event) => {
+        if (expandida || (e instanceof PointerEvent && e.pointerType !== 'mouse')) return;
+        expandida = true;
+        vitrina?.setAttribute('data-expandida', '');
+        previo = -1;
+        pintar();
+    };
+    vitrina?.addEventListener('pointerenter', expandir);
+    vitrina?.addEventListener('focusin', expandir);
+    const ajustarVitrina = () => {
+        const lis = banda?.querySelectorAll<HTMLElement>('.vitrina-pista > li');
+        const tercera = lis?.[2];
+        if (!banda || !tercera) return;
+        const ajuste = movil.matches ? banda.clientWidth / (tercera.offsetLeft + tercera.offsetWidth / 3) : 0.6;
+        vitrina?.style.setProperty('--min', Math.min(1, ajuste).toFixed(4));
+        vitrina?.style.setProperty('--alto-vit', `${banda.offsetHeight}px`);
+    };
+    if (banda) new ResizeObserver(ajustarVitrina).observe(banda);
     banda?.querySelectorAll<HTMLElement>('.vitrina-tarjeta').forEach((tarjeta) => {
         let reloj = 0;
         tarjeta.addEventListener('pointerenter', (e) => {
@@ -94,8 +114,15 @@ export function iniciarInicio(escena: HTMLElement) {
     let recorrido = 0;
     let arranque = 0;
     let cerca = true;
+    const presentacion = portada.querySelector<HTMLElement>('.presentacion');
+    const huecear = () => {
+        if (!presentacion || !rol) return;
+        const hueco = presentacion.getBoundingClientRect().bottom - rol.getBoundingClientRect().bottom;
+        inicio?.style.setProperty('--hueco-abre', `${Math.max(0, hueco).toFixed(1)}px`);
+    };
+    if (presentacion) new ResizeObserver(huecear).observe(presentacion);
     const ubicar = () => {
-        inicio?.style.setProperty('--hueco-abre', `${Math.max(0, (cuerpo?.offsetHeight ?? 0) - (rol?.offsetHeight ?? 0))}px`);
+        huecear();
         recorrido = tramoInicio.offsetHeight - portada.offsetHeight - reposo();
         arranque = tramoInicio.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(portada).top) || 0);
     };
@@ -104,16 +131,25 @@ export function iniciarInicio(escena: HTMLElement) {
         cuadro = 0;
         const p = recorrido > 0 ? Math.max(0, Math.min(1, (window.scrollY - arranque) / recorrido)) : 1;
         if (p === previo) return;
+        const antes = previo;
         previo = p;
         iris(suave(tramo(p, 0.15, 0.5)));
         const tira = suave(tramo(p, 0.1, 0.45));
         portada.style.setProperty('--tira', tira.toFixed(3));
         escena.toggleAttribute('data-calendario', tira > 0.05 && p < 1.01);
         calendario.colorear(tramo(p, 0.3, 0.95));
-        const abre = asomado ? 1 : suave(tramo(p, 0.2, 0.8));
+        const crece = suave(tramo(p, 0.2, 0.8));
+        const abre = asomado ? 1 : crece;
         inicio?.style.setProperty('--abre', abre.toFixed(3));
-        portada.toggleAttribute('data-color', p > 0.65);
-        if (banda && p > 0 && !banda.matches(':hover')) banda.scrollLeft = tramo(p, 0.05, 1) * (banda.scrollWidth - banda.clientWidth);
+        if (p > 0.65) portada.setAttribute('data-color', '');
+        inicio?.style.setProperty('--vit-p', crece.toFixed(3));
+        if (expandida && p <= 0.02 && antes > 0.02) {
+            expandida = false;
+            vitrina?.removeAttribute('data-expandida');
+            banda?.scrollTo({ left: 0, behavior: 'smooth' });
+        }
+        const grande = expandida ? 1 : crece;
+        portada.toggleAttribute('data-color', grande > 0.65);
     };
 
     const pedir = () => {
@@ -125,15 +161,43 @@ export function iniciarInicio(escena: HTMLElement) {
         pedir();
     }).observe(tramoInicio);
 
+    const hoja = escena.querySelector<HTMLElement>('.detalle-actividad');
+    const origen = () => escena.querySelector('.datos-movil .dato');
+    const cerrarHoja = () => {
+        if (!hoja || hoja.hidden) return;
+        recoger(hoja, origen(), () => {
+            hoja.hidden = true;
+        });
+    };
+    const abrirHoja = () => {
+        if (!hoja) return;
+        hoja.hidden = false;
+        hoja.scrollTop = 0;
+        nacer(hoja, origen());
+    };
     escena.querySelectorAll<HTMLElement>('.dato').forEach((d) =>
         d.addEventListener('click', (e) => {
             e.stopPropagation();
+            if ((e.target as Element).closest('a')) return;
+            if (hoja && flotante(hoja)) {
+                if (hoja.hidden) abrirHoja();
+                else cerrarHoja();
+                return;
+            }
             d.classList.toggle('abierto');
         })
     );
-    escena.addEventListener('click', () => escena.querySelectorAll('.dato.abierto').forEach((d) => d.classList.remove('abierto')));
+    hoja?.addEventListener('click', (e) => e.stopPropagation());
+    hoja?.querySelector('.cerrar-modal')?.addEventListener('click', cerrarHoja);
+    escena.addEventListener('click', () => {
+        escena.querySelectorAll('.dato.abierto').forEach((d) => d.classList.remove('abierto'));
+        cerrarHoja();
+    });
     window.addEventListener('scroll', () => {
-        if (escena.dataset.pos !== 'center') escena.querySelectorAll('.dato.abierto').forEach((d) => d.classList.remove('abierto'));
+        if (escena.dataset.pos !== 'center') {
+            escena.querySelectorAll('.dato.abierto').forEach((d) => d.classList.remove('abierto'));
+            cerrarHoja();
+        }
         pedir();
     }, { passive: true });
     window.addEventListener('resize', () => {

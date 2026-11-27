@@ -69,15 +69,15 @@
         mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cpath d='M0 -17L14.7 -8.5V8.5L0 17L-14.7 8.5V-8.5Z' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
     }
 
-    #escena[data-transito]:not([data-construye]) .isla-ir[aria-current]:not(.isla-inicio) {
+    #escena[data-transito]:not([data-construye]) .isla-ir[data-origen]:not(.isla-inicio) {
         color: color-mix(in srgb, var(--tono-polvo, var(--color-activo)) calc((1 - var(--transito, 0)) * 100%), var(--color-secundario));
     }
 
-    #escena[data-transito]:not([data-construye]) .isla-ir[aria-current]:not(.isla-inicio)::before {
+    #escena[data-transito]:not([data-construye]) .isla-ir[data-origen]:not(.isla-inicio)::before {
         opacity: calc(1 - var(--transito, 0));
     }
 
-    #escena[data-transito]:not([data-construye]) :is(.isla-ir[data-destino], .isla-ir[aria-current]:not(.isla-inicio)) .icono-isla path {
+    #escena[data-transito]:not([data-construye]) :is(.isla-ir[data-destino], .isla-ir[data-origen]:not(.isla-inicio)) .icono-isla path {
         transition: none;
     }
 
@@ -93,12 +93,12 @@
         stroke-dashoffset: calc(1 - var(--transito, 0));
     }
 
-    #escena[data-transito]:not([data-construye]) .isla-ir[aria-current]:not(.isla-inicio) .plano {
+    #escena[data-transito]:not([data-construye]) .isla-ir[data-origen]:not(.isla-inicio) .plano {
         opacity: var(--transito, 0);
         scale: calc(0.6 + var(--transito, 0) * 0.4);
     }
 
-    #escena[data-transito]:not([data-construye]) .isla-ir[aria-current]:not(.isla-inicio) .cubo:not(.tec, .constel) {
+    #escena[data-transito]:not([data-construye]) .isla-ir[data-origen]:not(.isla-inicio) .cubo:not(.tec, .constel) {
         opacity: min(1, calc((1 - var(--transito, 0)) * 3));
         scale: calc(1.35 - var(--transito, 0) * 0.65);
         stroke-dashoffset: var(--transito, 0);

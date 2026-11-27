@@ -5,6 +5,22 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.23.1] - 2026-11-27
+
+### Cambiado
+
+- Inicio: la vitrina de proyectos vuelve a crecer de chica y gris a grande y a color con el scroll o
+  el hover, con el nombre y el puesto pegados arriba y subiendo con ella; el texto de cada tarjeta
+  conserva su tamaño y la descripción y las tecnologías aparecen al crecer.
+- Inicio: la vitrina se mueve con scroll lateral y deslizamiento sin avanzar el parallax, y regresa
+  a su estado chico al volver arriba.
+- Celular: npm y PyPI comparten una fila en la actividad del inicio.
+- Rol y puesto del perfil reordenados (IA agéntica antes de la geoespacial); el CV se regenera.
+
+### Corregido
+
+- Celular: el nombre ya no queda separado de la vitrina por un hueco al estar chica.
+
 ## [0.23.0] - 2026-11-24
 
 ### Agregado

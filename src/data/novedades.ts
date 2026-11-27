@@ -9,6 +9,18 @@ interface Novedad {
 
 const novedades: Novedad[] = [
     {
+        version: '0.23.1',
+        fecha: '2026-11-27',
+        es: [
+            'La vitrina de proyectos crece de gris a color con el scroll o el hover, y se mueve con scroll lateral sin mover el parallax.',
+            'Celular: npm y PyPI en una sola fila y el nombre pegado a la vitrina.',
+        ],
+        en: [
+            'The project showcase grows from gray to color on scroll or hover, and moves with sideways scroll without moving the parallax.',
+            'Mobile: npm and PyPI in a single row and the name sitting right above the showcase.',
+        ],
+    },
+    {
         version: '0.23.0',
         fecha: '2026-11-24',
         es: [

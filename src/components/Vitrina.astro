@@ -6,30 +6,14 @@ import { seccionDe } from '../data/rumbos';
 import { capturasDe } from '../data/capturas';
 import { Image } from 'astro:assets';
 import avatar from '../assets/avatar.png';
+import Actividad from './Actividad.astro';
 import Calendario from './Calendario.astro';
-import github from '../data/github.json';
 import Cubierta from './Cubierta.astro';
 
 const idioma = idiomaDe(Astro.url);
 const t = ui[idioma];
 const { rolBanner, entrada } = perfilDe(idioma);
 const etiqueta = seccionDe(idioma, 'top');
-const datos = [{ clase: 'total', valor: github.total.toLocaleString(t.lang), texto: t.cifras.contribuciones }];
-const porMes = new Map<string, number>();
-github.dias.forEach(([, n], k) => {
-    const d = new Date(`${github.inicio}T12:00:00Z`);
-    d.setUTCDate(d.getUTCDate() + k);
-    const clave = `${d.getUTCFullYear()}-${d.getUTCMonth()}`;
-    porMes.set(clave, (porMes.get(clave) ?? 0) + n);
-});
-const meses = [...porMes.entries()].slice(-12).map(([clave, n], k) => {
-    const [anio = '', mes = '0'] = clave.split('-');
-    return { n, mes: t.meses[Number(mes)] ?? '', anio, enero: mes === '0', k };
-}).map((m, _, lista) => {
-    const primerEnero = lista.find((x) => x.enero)?.k ?? 99;
-    return { ...m, anio: m.enero || (m.k === 0 && primerEnero >= 3) ? m.anio : '' };
-});
-const tope = Math.max(1, ...meses.map((m) => m.n));
 const rango = (p: Proyecto, img: boolean) => p.produccion ?? (p.demo ? (img ? 10 : 20) : 30);
 const proyectos = (await Promise.all(proyectosDe(idioma).map(async (p, i) => ({ p, i, ...(await capturasDe(p.nombre, 960)) }))))
     .filter((d) => d.img)
@@ -41,22 +25,8 @@ const proyectos = (await Promise.all(proyectosDe(idioma).map(async (p, i) => ({ 
         <span class="inicio-avatar" aria-hidden="true">
             <Image src={avatar} alt="" widths={[320, 640]} sizes="14rem" loading="eager" />
         </span>
-        <div class="datos datos-movil" aria-hidden="true">
-            {datos.map((d) => (
-                <button type="button" class="dato" tabindex="-1">
-                    <span class="barras-mes">
-                        {meses.map((m) => (
-                            <i style={`--h: ${(m.n / tope).toFixed(3)}`}>
-                                <b>{m.n.toLocaleString(t.lang)}</b>
-                                <small>{m.mes}</small>
-                                {m.anio && <em>{m.anio}</em>}
-                            </i>
-                        ))}
-                    </span>
-                    <span class:list={['dato-valor', d.clase]}>{d.valor}</span>
-                    <span class="dato-texto">{d.texto}</span>
-                </button>
-            ))}
+        <div class="datos datos-movil">
+            <Actividad />
         </div>
     </div>
     <div class="presentacion">
@@ -96,22 +66,9 @@ const proyectos = (await Promise.all(proyectosDe(idioma).map(async (p, i) => ({ 
     </div>
 </div>
 <aside class="inicio-lado" aria-hidden="true">
-    <div class="datos" aria-hidden="true">
-        {datos.map((d) => (
-            <button type="button" class="dato" tabindex="-1">
-                <span class="barras-mes">
-                    {meses.map((m) => (
-                        <i style={`--h: ${(m.n / tope).toFixed(3)}`}>
-                            <b>{m.n.toLocaleString(t.lang)}</b>
-                            <small>{m.mes}</small>
-                            {m.anio && <em>{m.anio}</em>}
-                        </i>
-                    ))}
-                </span>
-                <span class:list={['dato-valor', d.clase]}>{d.valor}</span>
-                <span class="dato-texto">{d.texto}</span>
-            </button>
-        ))}
+    <div class="datos">
+        <Actividad suelto />
     </div>
     <Calendario />
 </aside>
+<Actividad modo="hoja" />

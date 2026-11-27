@@ -1,0 +1,75 @@
+---
+import github from '../data/github.json';
+import { idiomaDe, ui } from '../data/idioma';
+import { enlaces, paquetes } from '../data/perfil';
+import { marca } from '../data/secciones/leyenda';
+
+interface Props {
+    modo?: 'dato' | 'hoja';
+    suelto?: boolean;
+}
+
+const { modo = 'dato', suelto = false } = Astro.props;
+const idioma = idiomaDe(Astro.url);
+const t = ui[idioma];
+const total = github.total.toLocaleString(t.lang);
+const cifra = (nombre: string) => (nombre === 'GitHub' ? total : String(paquetes[nombre as keyof typeof paquetes]));
+const redes = ['GitHub', 'npm', 'PyPI'].map((nombre) => ({ nombre, url: enlaces.find((e) => e.nombre === nombre)?.url ?? '', icono: marca(nombre), cifra: cifra(nombre) }));
+const porMes = new Map<string, number>();
+github.dias.forEach(([, n], k) => {
+    const d = new Date(`${github.inicio}T12:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + k);
+    const clave = `${d.getUTCFullYear()}-${d.getUTCMonth()}`;
+    porMes.set(clave, (porMes.get(clave) ?? 0) + n);
+});
+const meses = [...porMes.entries()].slice(-12).map(([clave, n], k) => {
+    const [anio = '', mes = '0'] = clave.split('-');
+    return { n, mes: t.meses[Number(mes)] ?? '', anio, enero: mes === '0', k };
+}).map((m, _, lista) => {
+    const primerEnero = lista.find((x) => x.enero)?.k ?? 99;
+    return { ...m, anio: m.enero || (m.k === 0 && primerEnero >= 3) ? m.anio : '' };
+});
+const tope = Math.max(1, ...meses.map((m) => m.n));
+const tab = suelto ? -1 : undefined;
+---
+
+{
+    modo === 'dato' ? (
+        <div class="dato">
+            <span class="barras-mes" aria-hidden="true">
+                {meses.map((m) => (
+                    <i style={`--h: ${(m.n / tope).toFixed(3)}`}>
+                        <b>{m.n.toLocaleString(t.lang)}</b>
+                        <small>{m.mes}</small>
+                        {m.anio && <em>{m.anio}</em>}
+                    </i>
+                ))}
+            </span>
+            {redes.map((r) => (
+                <span class="dato-fila">
+                    <span class:list={['dato-valor', r.nombre === 'GitHub' ? 'total' : 'cifra']}>{r.cifra}</span>
+                    <a class="dato-logo" href={r.url} target="_blank" rel="noopener me" aria-label={r.nombre} tabindex={tab}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={r.icono} /></a>
+                </span>
+            ))}
+        </div>
+    ) : (
+        <div class="detalle-actividad modal" role="dialog" aria-labelledby="titulo-actividad" hidden>
+            <button type="button" class="cerrar-modal" aria-label={t.cerrar}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+            <h3 id="titulo-actividad">{t.actividad}</h3>
+            <span class="barras-mes barras-hoja" aria-hidden="true">
+                {meses.map((m) => (
+                    <i style={`--h: ${(m.n / tope).toFixed(3)}`}>
+                        <b>{m.n.toLocaleString(t.lang)}</b>
+                        <small>{m.mes}</small>
+                        {m.anio && <em>{m.anio}</em>}
+                    </i>
+                ))}
+            </span>
+            <ul class="actividad-enlaces">
+                {redes.map((r) => <li><a href={r.url} target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={r.icono} /><b class:list={[r.nombre === 'GitHub' && 'polvo']}>{r.cifra}</b></a></li>)}
+            </ul>
+        </div>
+    )
+}

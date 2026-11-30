@@ -1,6 +1,15 @@
 # eavp.win
 
-Página personal de presentación de Edgar Villarreal.
+Página personal de presentación de Edgar Villarreal, en línea en [eavp.win](https://eavp.win).
+Sitio estático con Astro sobre Cloudflare Workers: una escena con fondos interactivos y cuatro
+secciones (Trayectoria, Proyectos, Tecnologías y Quién soy). Versión 1.0.0.
+
+Es un sitio personal, no una librería: el código es MIT y el contenido personal no se reutiliza
+(ver [Licencia](#licencia)). Para sugerencias o errores, abre un issue.
+
+## Requisitos
+
+- [Bun](https://bun.sh) y Node 22.22 o superior
 
 ## Stack
 
@@ -151,3 +160,9 @@ Tres ajustes viven en el panel de Cloudflare y no en el repositorio:
   lo sirve el propio Worker), así que el modo de cifrado con el origen no aplica.
 - SSL/TLS → Edge Certificates → **Always Use HTTPS**, para redirigir HTTP a HTTPS.
 - Rules → Redirect Rules: de `www.eavp.win/*` a `https://eavp.win/${1}` con 301.
+
+## Licencia
+
+El código es [MIT](LICENSE). El contenido personal (textos, datos del perfil, logo EAVP, imágenes
+y CV) queda con todos los derechos reservados. Las calles son © colaboradores de OpenStreetMap
+(ODbL).

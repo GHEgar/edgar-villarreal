@@ -1,6 +1,7 @@
 {
     "name": "edgar-villarreal",
-    "version": "0.24.0",
+    "version": "1.0.0",
+    "license": "MIT",
     "description": "Página personal de presentación de Edgar Villarreal.",
     "keywords": [
         "astro",

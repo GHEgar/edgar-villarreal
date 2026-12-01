@@ -9,6 +9,26 @@ interface Novedad {
 
 const novedades: Novedad[] = [
     {
+        version: '1.0.0',
+        fecha: '2026-11-30',
+        es: [
+            'El repositorio es público: el código es MIT y el contenido personal queda con todos los derechos reservados.',
+        ],
+        en: [
+            'The repository is now public: the code is MIT and the personal content is all rights reserved.',
+        ],
+    },
+    {
+        version: '0.24.0',
+        fecha: '2026-11-27',
+        es: [
+            'Ecosistema: caso «Servicio nuevo, credencial nueva»; la bóveda crea la credencial de base de un servicio nuevo y caduca sola.',
+        ],
+        en: [
+            'Ecosystem: “New service, new credential” case; the vault creates the base credential for a new service and it expires on its own.',
+        ],
+    },
+    {
         version: '0.23.1',
         fecha: '2026-11-27',
         es: [

@@ -2,7 +2,7 @@
 
 Página personal de presentación de Edgar Villarreal, en línea en [eavp.win](https://eavp.win).
 Sitio estático con Astro sobre Cloudflare Workers: una escena con fondos interactivos y cuatro
-secciones (Trayectoria, Proyectos, Tecnologías y Quién soy). Versión 1.0.0.
+secciones (Trayectoria, Proyectos, Tecnologías y Quién soy). Versión 1.0.1.
 
 Es un sitio personal, no una librería: el código es MIT y el contenido personal no se reutiliza
 (ver [Licencia](#licencia)). Para sugerencias o errores, abre un issue.

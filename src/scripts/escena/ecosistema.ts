@@ -1,5 +1,6 @@
 import { vidrio } from './eco-vidrio';
 import { iniciarCasos, type Casos } from './eco-casos';
+import { desplegar, llenarSvg } from './diferido';
 
 type Vista = 'proyectos' | 'ecosistema';
 
@@ -26,6 +27,13 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
     const movil = () => window.matchMedia('(max-width: 40rem)').matches;
 
     let base = '';
+    let resaltar: (id: string | null, ficha?: boolean) => void = () => {};
+    const llenar = (cual: (svg: SVGSVGElement) => boolean) => {
+        const nuevas = todas.filter((svg) => cual(svg) && llenarSvg(svg));
+        if (!nuevas.length) return;
+        nuevas.filter((svg) => ecos.includes(svg)).forEach(vidrio);
+        resaltar(fijo, false);
+    };
 
     const moviles = ecos.filter((svg) => svg.dataset.movil).map((svg) => svg.viewBox.baseVal.width / svg.viewBox.baseVal.height);
     new ResizeObserver(([e]) => {
@@ -35,6 +43,7 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
         const i = moviles.findIndex((p) => p >= ratio);
         const elegido = String(i < 0 ? moviles.length - 1 : i);
         if (lamina.dataset.movil !== elegido) lamina.dataset.movil = elegido;
+        if (movil()) llenar((svg) => svg.dataset.movil === elegido);
     }).observe(lamina);
 
     const desplazable = lamina.querySelector<HTMLElement>('.desplazable');
@@ -49,11 +58,15 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
             if (desplazable.dataset.variante === String(i)) return;
             if (desplazable.dataset.variante) ecos.forEach((svg) => svg.classList.add('asentado'));
             desplazable.dataset.variante = String(i);
+            llenar((svg) => svg.dataset.variante === String(i));
         }).observe(desplazable);
     }
 
     const verFicha = (id: string) => {
-        fichas.forEach((f) => (f.hidden = f.dataset.id !== id));
+        fichas.forEach((f) => {
+            f.hidden = f.dataset.id !== id;
+            if (!f.hidden) desplegar(f);
+        });
         casosBtn?.setAttribute('aria-pressed', String(id === 'casos'));
     };
 
@@ -64,7 +77,7 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
         panelBtn?.setAttribute('data-tip', texto);
     };
 
-    const resaltar = (id: string | null, ficha = true) => {
+    resaltar = (id: string | null, ficha = true) => {
         todas.forEach((svg) => {
             svg.classList.toggle('eligiendo', id !== null);
             const cerca = new Set<string>(id ? [id] : []);
@@ -166,7 +179,6 @@ export function iniciarEcosistema(escena: HTMLElement, alSalir: () => void) {
 
     ecos.forEach((svg) => {
         const nodoDe = (e: Event) => (e.target as Element | null)?.closest<SVGGElement>('.eco-nodo, .vm') ?? null;
-        vidrio(svg);
         svg.addEventListener('pointerover', (e) => {
             const g = nodoDe(e);
             if (g && fijo === null && !casos?.activo() && e.pointerType === 'mouse') resaltar(g.dataset.id ?? null);

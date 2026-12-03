@@ -74,16 +74,20 @@ const comunes = (i: number) => {
                 <svg class="cielo" viewBox={`0 0 ${ANCHO} ${ALTO}`} role="img" aria-label={t.constelacion(proyectos.length, aristas.length)} set:html={svgConstelacion} />
                 {eco.svgs.map((v, i) => (
                     <Fragment>
-                        <svg class="eco eco-bajo" data-variante={i} preserveAspectRatio="xMidYMin meet" viewBox={`0 ${ECO.y0} ${ECO.ancho} ${v.alto}`} aria-hidden="true" set:html={v.bajo} />
-                        <svg class="eco" data-variante={i} preserveAspectRatio="xMidYMin meet" viewBox={`0 ${ECO.y0} ${ECO.ancho} ${v.alto}`} role="img" aria-label={eco.textos.aria(eco.componentes.length)} inert set:html={v.principal} />
+                        <svg class="eco eco-bajo" data-variante={i} data-diferido={`eco-v${i}-bajo`} preserveAspectRatio="xMidYMin meet" viewBox={`0 ${ECO.y0} ${ECO.ancho} ${v.alto}`} aria-hidden="true" />
+                        <template id={`eco-v${i}-bajo`}><svg set:html={v.bajo} /></template>
+                        <svg class="eco" data-variante={i} data-diferido={`eco-v${i}`} preserveAspectRatio="xMidYMin meet" viewBox={`0 ${ECO.y0} ${ECO.ancho} ${v.alto}`} role="img" aria-label={eco.textos.aria(eco.componentes.length)} inert />
+                        <template id={`eco-v${i}`}><svg set:html={v.principal} /></template>
                     </Fragment>
                 ))}
             </div>
             <svg class="cielo cielo-movil" viewBox={`0 0 ${MOVIL_ANCHO} ${MOVIL_ALTO}`} role="img" aria-label={t.constelacionMovil(proyectos.length)} set:html={svgConstelacionMovil} />
             {eco.svgsMovil.map((v, i) => (
                 <Fragment>
-                    <svg class="eco eco-movil eco-bajo" data-movil={i} preserveAspectRatio="xMidYMin meet" viewBox={`0 ${ECO.movilY0} ${ECO.movilAncho} ${v.alto}`} aria-hidden="true" set:html={v.bajo} />
-                    <svg class="eco eco-movil" data-movil={i} preserveAspectRatio="xMidYMin meet" viewBox={`0 ${ECO.movilY0} ${ECO.movilAncho} ${v.alto}`} role="img" aria-label={eco.textos.aria(eco.componentes.length)} inert set:html={v.principal} />
+                    <svg class="eco eco-movil eco-bajo" data-movil={i} data-diferido={`eco-m${i}-bajo`} preserveAspectRatio="xMidYMin meet" viewBox={`0 ${ECO.movilY0} ${ECO.movilAncho} ${v.alto}`} aria-hidden="true" />
+                    <template id={`eco-m${i}-bajo`}><svg set:html={v.bajo} /></template>
+                    <svg class="eco eco-movil" data-movil={i} data-diferido={`eco-m${i}`} preserveAspectRatio="xMidYMin meet" viewBox={`0 ${ECO.movilY0} ${ECO.movilAncho} ${v.alto}`} role="img" aria-label={eco.textos.aria(eco.componentes.length)} inert />
+                    <template id={`eco-m${i}`}><svg set:html={v.principal} /></template>
                 </Fragment>
             ))}
             <div class="fichas modal" aria-live="polite">
@@ -216,38 +220,40 @@ const comunes = (i: number) => {
                 {
                     eco.fichas.map((c) => (
                         <article class="eco-ficha" data-id={c.id} hidden>
-                            <span class="serie">
-                                <span class:list={['red', c.internet ? 'internet' : 'local']}>{c.internet ? 'Internet' : 'Local'}</span>
-                                {'capa' in c && <span>{c.serie}</span>}
-                            </span>
-                            <h3>{c.rol}</h3>
-                            <span class="repo">{c.detalle}</span>
-                            <p class="descripcion">{c.descripcion}</p>
-                            {'specs' in c && c.specs.length > 0 && (
-                                <dl class="specs">
-                                    <dt>{eco.textos.specs}</dt>
-                                    <dd>
-                                        <ul class="lista-specs">{c.specs.map((x) => <li>{x}</li>)}</ul>
-                                    </dd>
+                            <template data-diferido>
+                                <span class="serie">
+                                    <span class:list={['red', c.internet ? 'internet' : 'local']}>{c.internet ? 'Internet' : 'Local'}</span>
+                                    {'capa' in c && <span>{c.serie}</span>}
+                                </span>
+                                <h3>{c.rol}</h3>
+                                <span class="repo">{c.detalle}</span>
+                                <p class="descripcion">{c.descripcion}</p>
+                                {'specs' in c && c.specs.length > 0 && (
+                                    <dl class="specs">
+                                        <dt>{eco.textos.specs}</dt>
+                                        <dd>
+                                            <ul class="lista-specs">{c.specs.map((x) => <li>{x}</li>)}</ul>
+                                        </dd>
+                                    </dl>
+                                )}
+                                <dl class="specs opciones">
+                                    {('capa' in c ? [c.tecnologias, ...(opciones[c.id] ?? [])] : [[], ...opcionesVm]).map((lista, i) => lista.length > 0 && (
+                                        <div class:list={{ elegido: i === 0 }}>
+                                            <dt>{eco.textos.opciones[i]}</dt>
+                                            <dd>{lista.map((x) => <span class="insignia">{x}</span>)}</dd>
+                                        </div>
+                                    ))}
                                 </dl>
-                            )}
-                            <dl class="specs opciones">
-                                {('capa' in c ? [c.tecnologias, ...(opciones[c.id] ?? [])] : [[], ...opcionesVm]).map((lista, i) => lista.length > 0 && (
-                                    <div class:list={{ elegido: i === 0 }}>
-                                        <dt>{eco.textos.opciones[i]}</dt>
-                                        <dd>{lista.map((x) => <span class="insignia">{x}</span>)}</dd>
-                                    </div>
-                                ))}
-                            </dl>
-                            <ul class="conexiones">
-                                {(eco.vecinos[c.id] ?? []).map((v) => (
-                                    <li>
-                                        <span class="flecha">{v.sale ? '→' : '←'}</span>
-                                        {eco.rolDe(v.id)}
-                                        <span class="tipo">{v.tipo}</span>
-                                    </li>
-                                ))}
-                            </ul>
+                                <ul class="conexiones">
+                                    {(eco.vecinos[c.id] ?? []).map((v) => (
+                                        <li>
+                                            <span class="flecha">{v.sale ? '→' : '←'}</span>
+                                            {eco.rolDe(v.id)}
+                                            <span class="tipo">{v.tipo}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </template>
                         </article>
                     ))
                 }

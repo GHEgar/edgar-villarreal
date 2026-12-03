@@ -5,6 +5,15 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.0.4] - 2026-12-03
+
+### Cambiado
+
+- Ecosistema: de las nueve variantes del diagrama solo se monta la que corresponde a la pantalla; las
+  demás esperan en `<template>` y se montan al cambiar de tamaño.
+- Fichas de componentes del ecosistema montadas al abrirse. El DOM inicial baja de 11 600 a 5 900
+  elementos.
+
 ## [1.0.3] - 2026-12-03
 
 ### Cambiado

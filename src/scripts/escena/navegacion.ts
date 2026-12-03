@@ -107,7 +107,7 @@ export function iniciarNavegacion(ctx: Contexto) {
     });
 
     window.addEventListener('keydown', (e) => {
-        if (e.key !== 'Escape' || e.altKey || e.ctrlKey || e.metaKey || e.repeat || escribiendo(e.target)) return;
+        if (e.key !== 'Escape' || e.altKey || e.ctrlKey || e.metaKey || e.repeat || escribiendo(e.target) || document.querySelector('dialog:modal')) return;
         e.preventDefault();
         mover('center');
     });

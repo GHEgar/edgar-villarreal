@@ -5,6 +5,21 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.0.2] - 2026-12-03
+
+### Cambiado
+
+- Diálogos de novedades y de salida declarativos: `commandfor`/`command` y `closedby="any"`, con
+  respaldo en JS solo donde el navegador no los soporta.
+- Retardo de aparición de la isla con `sibling-index()` en lugar de una regla por posición.
+- Arreglos con `toSorted()` y `toReversed()`, y listas vaciadas con `replaceChildren()`.
+- CSS en línea en el HTML para quitar las hojas que bloqueaban el primer render.
+
+### Corregido
+
+- Esc cierra el diálogo abierto en lugar de mover la escena al inicio.
+- Botón de versión: área táctil de 24 px y nombre accesible que incluye el texto visible.
+
 ## [1.0.1] - 2026-12-01
 
 ### Corregido

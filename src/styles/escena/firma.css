@@ -10,6 +10,7 @@
 
 .firma .version {
     position: static;
+    min-block-size: 24px;
 }
 
 :root[data-fondo='calles'] .firma {

@@ -73,13 +73,12 @@ export function iniciarMosaico(escena: HTMLElement) {
         ficha.style.setProperty('--uso', String(total ? d.u / total : 0));
         const lista = ficha.querySelector('.usan');
         if (lista) {
-            lista.innerHTML = '';
-            d.usan.forEach((p, i) => {
+            lista.replaceChildren(...d.usan.map((p, i) => {
                 const li = document.createElement('li');
                 li.textContent = p;
                 li.style.setProperty('--i', String(i));
-                lista.append(li);
-            });
+                return li;
+            }));
         }
         contar(d.u);
     };

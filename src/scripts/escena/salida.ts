@@ -1,8 +1,10 @@
+import { cerrarConFondo } from './fondo-dialogo';
 import { tr } from './idioma';
 
 export function iniciarSalida(escena: HTMLElement) {
     const dialogo = document.createElement('dialog');
     dialogo.className = 'salida';
+    dialogo.setAttribute('closedby', 'any');
     dialogo.innerHTML = '<p class="salida-texto"></p><p class="salida-url"></p><div class="salida-botones"><button type="button" class="salida-nueva"></button><button type="button" class="salida-aqui"></button><button type="button" class="salida-cancelar"></button></div>';
     escena.append(dialogo);
     const [texto, url] = Array.from(dialogo.querySelectorAll<HTMLElement>('.salida-texto, .salida-url'));
@@ -32,7 +34,5 @@ export function iniciarSalida(escena: HTMLElement) {
         location.href = destino;
     });
     cancelar?.addEventListener('click', () => dialogo.close());
-    dialogo.addEventListener('click', (e) => {
-        if (e.target === dialogo) dialogo.close();
-    });
+    cerrarConFondo(dialogo);
 }

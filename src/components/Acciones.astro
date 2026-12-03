@@ -53,11 +53,11 @@ const fecha = new Intl.DateTimeFormat(t.lang, { day: 'numeric', month: 'short', 
 </nav>
 <a class="atribucion" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Guadalajara · © OpenStreetMap</a>
 <div class="firma">
-    <button type="button" class="version" aria-haspopup="dialog" aria-label={t.verNovedades} title={t.novedades}>v{version}</button>
+    <button type="button" class="version" commandfor="novedades" command="show-modal" aria-haspopup="dialog" aria-label={`v${version} · ${t.verNovedades}`} title={t.novedades}>v{version}</button>
     <span class="fondo-nombre" aria-hidden="true"></span>
 </div>
-<dialog class="novedades" aria-labelledby="titulo-novedades">
-    <button type="button" class="cerrar-modal cerrar-novedades" aria-label={t.cerrar}>
+<dialog id="novedades" class="novedades" closedby="any" aria-labelledby="titulo-novedades">
+    <button type="button" class="cerrar-modal cerrar-novedades" commandfor="novedades" command="close" aria-label={t.cerrar}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
     </button>
     <h2 id="titulo-novedades">{t.novedades}</h2>

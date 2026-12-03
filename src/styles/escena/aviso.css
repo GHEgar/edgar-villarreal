@@ -4,20 +4,8 @@
     pointer-events: auto;
 }
 
-.isla-grupo > .isla-ir:nth-child(1) {
-    --k: 1;
-}
-
-.isla-grupo > .isla-ir:nth-child(2) {
-    --k: 2;
-}
-
-.isla-grupo > .isla-ir:nth-child(3) {
-    --k: 3;
-}
-
-.isla-grupo > .isla-ir:nth-child(4) {
-    --k: 4;
+.isla-grupo > .isla-ir {
+    --k: sibling-index();
 }
 
 .isla-ajustes {

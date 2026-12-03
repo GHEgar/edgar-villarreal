@@ -1,3 +1,5 @@
+import { cerrarConFondo } from './fondo-dialogo';
+
 export function iniciarAcciones(escena: HTMLElement) {
     const pdf = escena.querySelector<HTMLAnchorElement>('.acciones-cabecera .pdf');
     pdf?.addEventListener('click', () => {
@@ -9,9 +11,9 @@ export function iniciarAcciones(escena: HTMLElement) {
         pdf.classList.remove('bajando');
     });
     const dialogo = escena.querySelector<HTMLDialogElement>('dialog.novedades');
-    escena.querySelector('.version')?.addEventListener('click', () => dialogo?.showModal());
-    dialogo?.querySelector('.cerrar-novedades')?.addEventListener('click', () => dialogo.close());
-    dialogo?.addEventListener('click', (e) => {
-        if (e.target === dialogo) dialogo.close();
-    });
+    if (!dialogo) return;
+    cerrarConFondo(dialogo);
+    if ('commandForElement' in HTMLButtonElement.prototype) return;
+    escena.querySelector('.version')?.addEventListener('click', () => dialogo.showModal());
+    dialogo.querySelector('.cerrar-novedades')?.addEventListener('click', () => dialogo.close());
 }

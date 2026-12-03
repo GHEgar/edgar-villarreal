@@ -12,8 +12,8 @@ const luz = (hex: string) => {
 const tamano = (u: number) => (u >= 12 ? 3 : u >= 6 ? 2 : 1);
 
 const ordenadas = stack.flatMap((g, grupo) =>
-    [...g.items]
-        .sort((a, b) => usos(b) - usos(a))
+    g.items
+        .toSorted((a, b) => usos(b) - usos(a))
         .map((t, k) => {
             const ic = icono(t);
             const l = ic ? luz(ic.hex) : 0.5;

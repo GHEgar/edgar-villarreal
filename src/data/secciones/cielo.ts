@@ -69,7 +69,7 @@ export function juntar(elegido: number, vecinos: number[], libre: Punto[], lienz
     });
     destino[elegido] = centro;
     const angulo = (i: number) => Math.atan2((libre[i]?.[1] ?? cy) - cy, (libre[i]?.[0] ?? cx) - cx);
-    const orden = [...vecinos].sort((a, b) => angulo(a) - angulo(b));
+    const orden = vecinos.toSorted((a, b) => angulo(a) - angulo(b));
     const inicio = orden[0] === undefined ? 0 : angulo(orden[0]);
     orden.forEach((i, k) => {
         const a = inicio + (k / Math.max(1, n)) * Math.PI * 2;

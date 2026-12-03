@@ -39,7 +39,7 @@ function carrete(t: HTMLElement): Pintor {
         paso = ((anchos[0] ?? 200) * 1.25) / 2;
         altos = new Map(puestos.map((q) => [q.li, q.li.offsetHeight + 18]));
         let arriba = 0;
-        [...puestos].reverse().forEach((q) => {
+        puestos.toReversed().forEach((q) => {
             q.li.style.translate = `0 ${arriba.toFixed(1)}px`;
             arriba += altos.get(q.li) ?? 64;
         });
@@ -217,7 +217,7 @@ export function iniciarTramos(ctx: Contexto) {
         if (y >= (tramos[0]?.t.offsetTop ?? finInicio() + portada.offsetHeight) - 1) {
             const centro = y + alto / 2;
             const distancia = (t: HTMLElement) => Math.max(0, t.offsetTop - centro, centro - t.offsetTop - t.offsetHeight);
-            pos = [...tramos].sort((a, b) => distancia(a.t) - distancia(b.t))[0]?.t.dataset.panel ?? 'center';
+            pos = tramos.toSorted((a, b) => distancia(a.t) - distancia(b.t))[0]?.t.dataset.panel ?? 'center';
         }
         if (!reducido.matches) etapas(y, alto);
         if (escena.dataset.pos !== pos) {

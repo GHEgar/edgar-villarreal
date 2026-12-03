@@ -50,10 +50,9 @@ export function crearPersonajes(raiz: HTMLElement, ecos: SVGSVGElement[]) {
     const poner = (li: HTMLLIElement, i: number, total: number) => {
         if (rotulo) {
             rotulo.hidden = false;
-            rotulo.innerHTML = '';
             const n = document.createElement('b');
             n.textContent = `${i + 1}/${total}`;
-            rotulo.append(n, ` ${li.textContent ?? ''}`);
+            rotulo.replaceChildren(n, ` ${li.textContent ?? ''}`);
             rotulo.classList.remove('cambia');
             void rotulo.offsetWidth;
             rotulo.classList.add('cambia');

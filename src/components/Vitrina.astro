@@ -15,7 +15,7 @@ const t = ui[idioma];
 const { rolBanner, entrada } = perfilDe(idioma);
 const etiqueta = seccionDe(idioma, 'top');
 const rango = (p: Proyecto, img: boolean) => p.produccion ?? (p.demo ? (img ? 10 : 20) : 30);
-const proyectos = (await Promise.all(proyectosDe(idioma).map(async (p, i) => ({ p, i, ...(await capturasDe(p.nombre, 960)) }))))
+const proyectos = (await Promise.all(proyectosDe(idioma).map(async (p, i) => ({ p, i, ...(await capturasDe(p, 960)) }))))
     .filter((d) => d.img)
     .sort((a, b) => rango(a.p, Boolean(a.img)) - rango(b.p, Boolean(b.img)));
 ---

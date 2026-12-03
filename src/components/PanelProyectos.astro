@@ -111,9 +111,9 @@ const comunes = (i: number) => {
                                     </h3>
                                     <p class="descripcion" set:html={enlazar(p.descripcion, p.nombre)} />
                                     {p.medio && (
-                                        <span class:list={['medio-marco', !videoDe(p.nombre) && !p.medio.endsWith('.gif') && 'quieta']}>
+                                        <span class:list={['medio-marco', !videoDe(p) && !p.medio.endsWith('.gif') && 'quieta']}>
                                             <img class="medio" src={p.medio} alt={`${t.vistaDe} ${p.nombre}`} loading="lazy" decoding="async" />
-                                            {videoDe(p.nombre) && <video class="medio-video" src={videoDe(p.nombre)} muted loop playsinline preload="none" aria-hidden="true" />}
+                                            {videoDe(p) && <video class="medio-video" src={videoDe(p)} muted loop playsinline preload="none" aria-hidden="true" />}
                                         </span>
                                     )}
                                     {(p.demo || p.codigo || p.produccion !== undefined) && (

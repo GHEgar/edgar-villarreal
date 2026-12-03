@@ -6,7 +6,7 @@ import Cubierta from './Cubierta.astro';
 
 const idioma = idiomaDe(Astro.url);
 const rango = (p: Proyecto) => p.produccion ?? (p.demo ? 20 : 30);
-const lista = (await Promise.all(proyectosDe(idioma).map(async (p, i) => ({ p, i, ...(await capturasDe(p.nombre, 960)) })))).sort(
+const lista = (await Promise.all(proyectosDe(idioma).map(async (p, i) => ({ p, i, ...(await capturasDe(p, 960)) })))).sort(
     (a, b) => Number(Boolean(a.p.iconoId)) - Number(Boolean(b.p.iconoId)) || rango(a.p) - rango(b.p)
 );
 const vivas = (d: (typeof lista)[number]) => Number(!(d.video || d.animada));

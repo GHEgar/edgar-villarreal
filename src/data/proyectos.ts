@@ -13,6 +13,7 @@ export interface Proyecto {
     iconoId?: string;
     simbolo?: string;
     medio?: string;
+    video?: string;
     demo?: string;
     codigo?: string;
     produccion?: number;
@@ -133,6 +134,7 @@ const propios: Proyecto[] = [
         inicio: '2025-12',
         usa: ['zootropo', 'eslint-config', 'mariachi', 'gateway', 'scroll-edges', 'biombo'],
         codigo: 'https://github.com/iieg-oficial/mapalab',
+        video: 'visor-de-mapas',
         descripcion:
             'Visor de mapas institucional: catálogo de capas, series de tiempo, tabla de atributos, impresión, vista 3D y widget embebible.',
         en: 'Institutional map viewer: layer catalog, time series, attribute table, printing, 3D view and embeddable widget.',

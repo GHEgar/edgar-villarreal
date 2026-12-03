@@ -5,6 +5,13 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.0.6] - 2026-12-03
+
+### Cambiado
+
+- Los videos de proyecto pueden tener un nombre de archivo propio (`video` en el proyecto) en lugar
+  del nombre del proyecto; el video del visor de mapas pasa a `visor-de-mapas.webm`.
+
 ## [1.0.5] - 2026-12-03
 
 ### Cambiado

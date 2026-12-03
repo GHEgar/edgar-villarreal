@@ -5,6 +5,13 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto se
 adhiere al [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.0.3] - 2026-12-03
+
+### Cambiado
+
+- Video de proyecto recomprimido en VP9 a 960 px: de 1.8 MB a 0.7 MB. Los otros dos ya estaban
+  optimizados y se quedan igual.
+
 ## [1.0.2] - 2026-12-03
 
 ### Cambiado

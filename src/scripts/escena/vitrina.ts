@@ -68,5 +68,7 @@ export function iniciarVitrina(escena: HTMLElement) {
             }
         })
     );
-    escena.querySelectorAll<HTMLElement>('.cubierta:not(.sin-img), .medio-marco:has(video)').forEach((c) => vista.observe(c));
+    const observar = (raiz: ParentNode) => raiz.querySelectorAll<HTMLElement>('.cubierta:not(.sin-img), .medio-marco:has(video)').forEach((c) => vista.observe(c));
+    observar(escena);
+    escena.addEventListener('diferido:montado', (e) => observar(e.target as Element));
 }

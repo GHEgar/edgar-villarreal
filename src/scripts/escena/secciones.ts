@@ -1,5 +1,6 @@
 import { AMPLIO, MOVIL, type Punto } from '../../data/secciones/cielo';
 import { crearCielo } from './cielo';
+import { desplegar } from './diferido';
 import { iniciarEcosistema } from './ecosistema';
 import { flotante, nacer, recoger } from './modal';
 import { iniciarMosaico } from './mosaico';
@@ -61,6 +62,7 @@ function iniciarConstelacion(escena: HTMLElement) {
     const ver = (i: number | null) => {
         fichas.forEach((f) => {
             f.hidden = Number(f.dataset.i) !== (i ?? -1);
+            if (!f.hidden) desplegar(f);
         });
         if (hoja) hoja.scrollTop = 0;
     };

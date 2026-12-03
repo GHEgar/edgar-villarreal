@@ -11,5 +11,9 @@ export function llenarSvg(svg: SVGSVGElement) {
 
 export function desplegar(el: Element) {
     const t = el.querySelector(':scope > template[data-diferido]');
-    if (t instanceof HTMLTemplateElement) t.replaceWith(t.content);
+    if (!(t instanceof HTMLTemplateElement)) return false;
+    t.replaceWith(t.content);
+    el.querySelectorAll('video').forEach((v) => v.load());
+    el.dispatchEvent(new CustomEvent('diferido:montado', { bubbles: true }));
+    return true;
 }

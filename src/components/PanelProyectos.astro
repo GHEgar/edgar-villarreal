@@ -99,63 +99,65 @@ const comunes = (i: number) => {
                         const compartidas = comunes(i);
                         return (
                             <article class="ficha" data-i={i} hidden>
-                                <span class="serie">{p.iconoId ? t.libreria : t.producto} · {p.inicio.slice(0, 4)}</span>
-                                <h3>
-                                    {p.iconoId && (
-                                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                                            <use href={`#${p.iconoId}`} />
-                                        </svg>
+                                <template data-diferido>
+                                    <span class="serie">{p.iconoId ? t.libreria : t.producto} · {p.inicio.slice(0, 4)}</span>
+                                    <h3>
+                                        {p.iconoId && (
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <use href={`#${p.iconoId}`} />
+                                            </svg>
+                                        )}
+                                        {p.nombre}
+                                    </h3>
+                                    <p class="descripcion" set:html={enlazar(p.descripcion, p.nombre)} />
+                                    {p.medio && (
+                                        <span class:list={['medio-marco', !videoDe(p.nombre) && !p.medio.endsWith('.gif') && 'quieta']}>
+                                            <img class="medio" src={p.medio} alt={`${t.vistaDe} ${p.nombre}`} loading="lazy" decoding="async" />
+                                            {videoDe(p.nombre) && <video class="medio-video" src={videoDe(p.nombre)} muted loop playsinline preload="none" aria-hidden="true" />}
+                                        </span>
                                     )}
-                                    {p.nombre}
-                                </h3>
-                                <p class="descripcion" set:html={enlazar(p.descripcion, p.nombre)} />
-                                {p.medio && (
-                                    <span class:list={['medio-marco', !videoDe(p.nombre) && !p.medio.endsWith('.gif') && 'quieta']}>
-                                        <img class="medio" src={p.medio} alt={`${t.vistaDe} ${p.nombre}`} loading="lazy" decoding="async" />
-                                        {videoDe(p.nombre) && <video class="medio-video" src={videoDe(p.nombre)} muted loop playsinline preload="none" aria-hidden="true" />}
-                                    </span>
-                                )}
-                                {(p.demo || p.codigo || p.produccion !== undefined) && (
-                                    <ul class="enlaces">
-                                        {p.produccion !== undefined && (
-                                            <li>
-                                                {p.demo ? (
-                                                    <a href={p.demo} target="_blank" rel="noopener" class="produccion">
-                                                        {faviconDe(p.nombre) ? <img src={faviconDe(p.nombre)} width="18" height="18" alt="" /> : <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-demo" /></svg>}
-                                                        {t.produccion}
-                                                    </a>
-                                                ) : (
-                                                    <span class="produccion">
+                                    {(p.demo || p.codigo || p.produccion !== undefined) && (
+                                        <ul class="enlaces">
+                                            {p.produccion !== undefined && (
+                                                <li>
+                                                    {p.demo ? (
+                                                        <a href={p.demo} target="_blank" rel="noopener" class="produccion">
+                                                            {faviconDe(p.nombre) ? <img src={faviconDe(p.nombre)} width="18" height="18" alt="" /> : <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-demo" /></svg>}
+                                                            {t.produccion}
+                                                        </a>
+                                                    ) : (
+                                                        <span class="produccion">
+                                                            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-demo" /></svg>
+                                                            {t.produccion}
+                                                        </span>
+                                                    )}
+                                                </li>
+                                            )}
+                                            {p.demo && p.produccion === undefined && (
+                                                <li>
+                                                    <a href={p.demo} target="_blank" rel="noopener">
                                                         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-demo" /></svg>
-                                                        {t.produccion}
-                                                    </span>
-                                                )}
-                                            </li>
-                                        )}
-                                        {p.demo && p.produccion === undefined && (
-                                            <li>
-                                                <a href={p.demo} target="_blank" rel="noopener">
-                                                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-demo" /></svg>
-                                                    Demo
-                                                </a>
-                                            </li>
-                                        )}
-                                        {p.codigo && (
-                                            <li>
-                                                <a href={p.codigo} target="_blank" rel="noopener">
-                                                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-codigo" /></svg>
-                                                    {t.codigo}
-                                                </a>
-                                            </li>
-                                        )}
+                                                        Demo
+                                                    </a>
+                                                </li>
+                                            )}
+                                            {p.codigo && (
+                                                <li>
+                                                    <a href={p.codigo} target="_blank" rel="noopener">
+                                                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#i-codigo" /></svg>
+                                                        {t.codigo}
+                                                    </a>
+                                                </li>
+                                            )}
+                                        </ul>
+                                    )}
+                                    <span class="etiqueta-chips">{seccionDe(idioma, 'bottom')}</span>
+                                    <ul class="chips">
+                                        {p.tecnologias.map((t) => (
+                                            <li class={compartidas.has(t) ? 'comun' : undefined}>{t}</li>
+                                        ))}
                                     </ul>
-                                )}
-                                <span class="etiqueta-chips">{seccionDe(idioma, 'bottom')}</span>
-                                <ul class="chips">
-                                    {p.tecnologias.map((t) => (
-                                        <li class={compartidas.has(t) ? 'comun' : undefined}>{t}</li>
-                                    ))}
-                                </ul>
+                                </template>
                             </article>
                         );
                     })
